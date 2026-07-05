@@ -17,6 +17,7 @@ export default function Hero({ locale, messages }: Props) {
   const scrollLabel =
     messages['hero.scroll'] ?? (locale === 'en' ? 'Scroll' : locale === 'ar' ? 'مرر' : 'اسکرول');
   const slogan = messages['hero.slogan'] ?? 'Quality is our business plan';
+  const sloganLabel = messages['hero.sloganLabel'] ?? '';
 
   const anim = (delay?: 'delay' | 'delay-2') =>
     cn(
@@ -33,17 +34,22 @@ export default function Hero({ locale, messages }: Props) {
 
       <div className="hero-cinematic__main">
         <div className="hero-cinematic__content">
-          <p className={cn('hero-cinematic__slogan font-en', anim())}>{slogan}</p>
-
-          <p className={cn('hero-cinematic__eyebrow', anim('delay'))}>
+          <p className={cn('hero-cinematic__eyebrow', anim())}>
             {messages['hero.locationBadge']}
           </p>
+
+          <div className={cn('hero-cinematic__slogan-block', anim('delay'))}>
+            {sloganLabel ? (
+              <span className="hero-cinematic__slogan-label">{sloganLabel}</span>
+            ) : null}
+            <p className="hero-cinematic__slogan font-en">{slogan}</p>
+          </div>
 
           <h1
             className={cn(
               'hero-cinematic__title',
               isEn && 'hero-cinematic__title--serif',
-              anim(),
+              anim('delay'),
             )}
           >
             <span>{messages['hero.h1']}</span>
@@ -51,7 +57,7 @@ export default function Hero({ locale, messages }: Props) {
             <em className="hero-cinematic__emphasis not-italic">{messages['hero.h1b']}</em>
           </h1>
 
-          <p className={cn('hero-cinematic__sub', anim('delay'))}>{messages['hero.sub']}</p>
+          <p className={cn('hero-cinematic__sub', anim('delay-2'))}>{messages['hero.sub']}</p>
 
           <div className={cn('hero-cinematic__actions', anim('delay-2'))}>
             <a href="#projects" className="liquid-glass hero-cinematic__cta">
@@ -63,7 +69,7 @@ export default function Hero({ locale, messages }: Props) {
           </div>
 
           <a
-            href="#services"
+            href="#trust"
             className={cn('hero-cinematic__scroll', anim('delay-2'))}
             aria-label={scrollLabel}
           >

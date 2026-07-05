@@ -11,7 +11,7 @@
   },
   "shop": {
     "label": "المتجر",
-    "title": "الكتب والدورات التدريبية",
+    "title": "الكتب|والدورات التدريبية",
     "sub": "بعد الدفع الناجح، يمكنك تنزيل ملف PDF فوراً.",
     "buyNow": "عرض وشراء",
     "backToShop": "العودة إلى المتجر",
@@ -37,8 +37,9 @@
   },
   "hero": {
     "badge": "رواد الابتكار الرقمي",
-    "locationBadge": "طهران · تأسست ٢٠١٩ · ٢١ متخصص",
+    "locationBadge": "تأسست ١٣٩٨ · ٢١ متخصص",
     "slogan": "Quality is our business plan",
+    "sloganLabel": "",
     "tagline": "من فكرة خام إلى منتج قابل للتوسع",
     "h1": "فكرتك،",
     "h1b": "المنتج التالي للسوق",
@@ -58,7 +59,7 @@
   },
   "services": {
     "label": "Services",
-    "title": "What We Build",
+    "title": "What We|Build",
     "sub": "End-to-end digital solutions from idea to final product",
     "items": [
       {
@@ -101,7 +102,7 @@
   },
   "portfolio": {
     "label": "Portfolio",
-    "title": "Selected Work",
+    "title": "Selected|Work",
     "sub": "See some of our selected projects we launched",
     "viewAll": "View All Projects",
     "visitSite": "زيارة الموقع",
@@ -123,6 +124,7 @@
       "All": "الكل",
       "AI": "ذكاء اصطناعي",
       "Mobile": "جوال",
+      "Super App": "تطبيق شامل",
       "SaaS": "SaaS",
       "Web": "ويب",
       "E-comm": "تجارة",
@@ -162,7 +164,7 @@
   },
   "process": {
     "label": "Process",
-    "title": "From Idea to Product",
+    "title": "From Idea|to Product",
     "sub": "A proven approach that delivers real results",
     "steps": [
       {
@@ -205,20 +207,20 @@
     "proto4Label": "متخصصو الفريق"
   },
   "cta": {
-    "title": "لنبني شيئاً|رائعاً معاً",
+    "title": "لنبني مستقبل|عملك|معاً",
     "sub": "مستعد لتحويل حضورك الرقمي؟ لنتحدث عن مشروعك القادم.",
     "btn1": "ابدأ مشروعاً",
     "btn2": "استعرض الأعمال"
   },
   "tech": {
     "label": "التكنولوجيا",
-    "title": "أدوات متقدمة",
+    "title": "أدوات|متقدمة",
     "sub": "التقنيات التي نستخدمها لبناء منتجاتك"
   },
   "team": {
     "label": "أعضاء الفريق",
     "meet": "تعرّف على",
-    "title": "فريقنا",
+    "title": "تعرّف على|فريقنا",
     "sub": "21 متخصصاً في الهندسة والذكاء الاصطناعي والجوال",
     "showing": "عرض {count} عضو",
     "filters": {
@@ -235,14 +237,14 @@
   "about": {
     "label": "من نحن",
     "title": "عن بارسيان IT",
-    "statement": "نحن لا نكتب كوداً فقط.",
-    "statementHighlight": "نبني أشياء تهم.",
+    "statement": "كل سطر برمجي،",
+    "statementHighlight": "خطوة نحو منتج أفضل.",
     "desc": "تساعد بارسيان IT العلامات الطموحة على بناء مكانتها الفريدة من خلال حلول رقمية ذكية — من طهران منذ 2019.",
     "points": ["ثقافة الجودة أولاً", "التسليم في الوقت المحدد", "خبرة Full-Stack"]
   },
   "faq": {
     "label": "الأسئلة الشائعة",
-    "title": "الأسئلة المتكررة",
+    "title": "إجابات على|أسئلتكم",
     "items": [
       { "q": "ما المدة المعتادة لتسليم المشروع؟", "a": "تختلف حسب النطاق — معظم المشاريع تستغرق 2–4 أسابيع. التطبيقات المعقدة قد تستغرق وقتاً أطول." },
       { "q": "هل تقدمون دعماً بعد الإطلاق؟", "a": "نعم. نقدم الصيانة والتحديثات والدعم الفني المستمر." },
@@ -252,32 +254,36 @@
     ]
   },
   "testimonials": {
-    "label": "Testimonials",
-    "title": "What Clients Say",
-    "items": [
-      {
-        "name": "Saber Foroutan",
-        "role": "CEO — UsedConex",
-        "text": "Designed and implemented the CRM on time. Our system had high complexity that others could not handle. Many thanks to the dedicated Parsian IT team.",
-        "stars": 5
-      },
-      {
-        "name": "Masoud Koburani",
-        "role": "CEO — TaxiBoard",
-        "text": "Parsian IT, managed by Ms. Maryam Askari, represents reliability. The result was exactly what I envisioned.",
-        "stars": 5
-      },
-      {
-        "name": "Amirhossein Ghorbani",
-        "role": "CEO — Hel3y",
-        "text": "A very committed and professional team. Their proactive thinking helps clients find solutions, not just execute tasks.",
-        "stars": 5
-      }
-    ]
+    "label": "ثقة العملاء",
+    "title": "تجربة التعاون|معنا"
+  },
+  "reviews": {
+    "empty": "لم يتم تسجيل أي مراجعة بعد.",
+    "cta": "عرض وتسجيل مراجعة",
+    "pageTitle": "عرض وتسجيل|المراجعات",
+    "pageSub": "مراجعات العملاء المعتمدة ونموذج لمشاركة تجربتك مع بارسيان IT",
+    "listTitle": "مراجعات العملاء",
+    "formTitle": "تسجيل مراجعة جديدة",
+    "name": "الاسم الكامل",
+    "namePlaceholder": "مثال: أحمد علي",
+    "company": "الشركة (اختياري)",
+    "companyPlaceholder": "مثال: UsedConex",
+    "project": "اسم المشروع (اختياري)",
+    "projectPlaceholder": "مثال: تطبيق جوال",
+    "reviewTitle": "عنوان المراجعة (اختياري)",
+    "reviewTitlePlaceholder": "مثال: تعاون ممتاز",
+    "rating": "التقييم",
+    "stars": "نجوم",
+    "comment": "نص المراجعة",
+    "commentPlaceholder": "اكتب تجربتك…",
+    "submit": "إرسال المراجعة",
+    "sending": "جارٍ الإرسال…",
+    "success": "تم إرسال مراجعتك وستظهر بعد الموافقة.",
+    "error": "تعذر إرسال المراجعة. حاول مرة أخرى."
   },
   "contact": {
     "label": "اتصل",
-    "title": "لنتحدث|عن مشروعك القادم",
+    "title": "لديك فكرة في ذهنك؟|لنحوّلها|إلى واقع.",
     "sub": "الاستشارة الأولية مجانية تماماً",
     "formLabel": "املأ النموذج أدناه",
     "name": "اسمك",

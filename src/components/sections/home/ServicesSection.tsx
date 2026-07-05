@@ -1,9 +1,10 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { GripHorizontal } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
 import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 interface SvcItem {
   icon: string;
@@ -23,41 +24,81 @@ export default function ServicesSection({ locale, messages, items }: Props) {
   const stripRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
 
-  const titleParts = messages['services.title'].split(' ');
-  const lastWord = titleParts.pop() ?? '';
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+
+    const onTouchStart = (e: TouchEvent) => {
+      dragRef.current = {
+        active: true,
+        startX: e.touches[0].pageX,
+        scrollLeft: el.scrollLeft,
+      };
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!dragRef.current.active) return;
+      const delta = e.touches[0].pageX - dragRef.current.startX;
+      el.scrollLeft = dragRef.current.scrollLeft - delta;
+    };
+
+    const onTouchEnd = () => {
+      dragRef.current.active = false;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if (el.scrollWidth <= el.clientWidth) return;
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    };
+
+    el.addEventListener('touchstart', onTouchStart, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: true });
+    el.addEventListener('touchend', onTouchEnd);
+    el.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      el.removeEventListener('touchstart', onTouchStart);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('touchend', onTouchEnd);
+      el.removeEventListener('wheel', onWheel);
+    };
+  }, []);
 
   const onDown = (e: React.MouseEvent) => {
     const el = stripRef.current;
     if (!el) return;
     dragRef.current = { active: true, startX: e.pageX, scrollLeft: el.scrollLeft };
+    e.preventDefault();
   };
+
   const onMove = (e: React.MouseEvent) => {
     const el = stripRef.current;
     if (!el || !dragRef.current.active) return;
     e.preventDefault();
     const delta = e.pageX - dragRef.current.startX;
-    el.scrollLeft = dragRef.current.scrollLeft - (dir === 'rtl' ? -delta : delta);
+    el.scrollLeft = dragRef.current.scrollLeft - delta;
   };
-  const onUp = () => { dragRef.current.active = false; };
+
+  const onUp = () => {
+    dragRef.current.active = false;
+  };
 
   const dragHint = dir === 'rtl' ? 'بکشید برای کاوش' : 'Drag to explore';
 
   return (
-    <section id="services" className="section section--proto" data-horizontal-pin>
+    <section id="services" className="section section--proto">
       <div className="container-proto">
         <span className="sec-eyebrow-proto">{messages['services.label']}</span>
 
         <div className="section-head-proto">
-          <h2 className="section-title-proto">
-            {titleParts.join(' ')}{' '}
-            <span className="gradient-text">{lastWord}</span>
-          </h2>
+          <SectionTitle title={messages['services.title']} />
           <p className="section-desc-proto">{messages['services.sub']}</p>
         </div>
 
         <div
           className="service-strip"
-          data-horizontal-strip
           ref={stripRef}
           onMouseDown={onDown}
           onMouseMove={onMove}

@@ -21,7 +21,7 @@ import CtaBanner from '@/components/sections/home/CtaBanner';
 import ShopSection from '@/components/sections/home/ShopSection';
 import ProcessSection from '@/components/sections/home/ProcessSection';
 import TechSection from '@/components/sections/home/TechSection';
-import TestimonialsSection from '@/components/sections/home/TestimonialsSection';
+import TestimonialsSection from '@/components/sections/TestimonialsSection';
 
 import RevealObserver from '@/components/shared/RevealObserver';
 import ScrollAnimations from '@/components/shared/ScrollAnimations';
@@ -81,9 +81,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const faqRaw = rawMessages.faq as Record<string, unknown>;
   const faqItems = (faqRaw?.items as { q: string; a: string }[]) ?? [];
 
-  const testRaw = rawMessages.testimonials as Record<string, unknown>;
-  const testItems = (testRaw?.items as { name: string; role: string; text: string; stars: number }[]) ?? [];
-
   const processRaw = rawMessages.process as Record<string, unknown>;
   const processSteps = (processRaw?.steps as { num: string; title: string; desc: string }[]) ?? [];
 
@@ -112,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <TeamSection locale={locale} messages={messages} members={TEAM} />
 
-        <TestimonialsSection messages={messages} items={testItems} />
+        <TestimonialsSection locale={locale} messages={messages} limit={3} />
 
         <ShopSection locale={locale} messages={messages} />
 

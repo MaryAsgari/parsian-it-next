@@ -1,0 +1,38 @@
+[
+  {
+    "id": "rev-usedconex-001",
+    "customerName": "صابر فروتن",
+    "customerCompany": "UsedConex",
+    "comment": "مدیریت مشتری را طراحی و اجرا کردند و به موقع تحویل دادند. سیستم ما پیچیدگی زیادی داشت و پارسیان آی‌تی کاملاً آن را حل کرد.",
+    "rating": 5,
+    "avatar": "/clients/forootan.png",
+    "status": "approved",
+    "isPublished": true,
+    "isVerified": true,
+    "createdAt": "2024-06-01T10:00:00.000Z"
+  },
+  {
+    "id": "rev-taxiboard-002",
+    "customerName": "مسعود کبورانی",
+    "customerCompany": "TaxiBoard",
+    "comment": "گروه پارسیان آی‌تی با مدیریت خانم مریم عسکری برای من نمادی از اطمینان خاطره. نتیجه پروژه دقیقاً همان چیزی بود که می‌خواستم.",
+    "rating": 5,
+    "avatar": "/clients/kaboorani.png",
+    "status": "approved",
+    "isPublished": true,
+    "isVerified": true,
+    "createdAt": "2024-05-15T10:00:00.000Z"
+  },
+  {
+    "id": "rev-hel3y-003",
+    "customerName": "امیرحسین قربانی",
+    "customerCompany": "Hel3y",
+    "comment": "تیم پارسیان آی‌تی متعهد و با اخلاق است. با طرز فکر پیشاهنگی، کارفرما را در پیدا کردن راه حل یاری می‌کنند.",
+    "rating": 5,
+    "avatar": "/clients/ghorbani.png",
+    "status": "approved",
+    "isPublished": true,
+    "isVerified": true,
+    "createdAt": "2024-04-20T10:00:00.000Z"
+  }
+]

@@ -25,7 +25,7 @@ export default function LocaleRoot({ locale, children }: Props) {
     ? "'Cairo',Tahoma,sans-serif"
     : isRtl
       ? "'Vazirmatn',Tahoma,sans-serif"
-      : "'Inter',system-ui,sans-serif";
+      : "'Montserrat',system-ui,sans-serif";
 
   return (
     <ThemeProvider>

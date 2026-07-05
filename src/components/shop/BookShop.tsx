@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BOOKS, formatToman } from '@/config/books';
 import { type Locale, localeConfig } from '@/lib/i18n';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 interface Props {
   locale: Locale;
@@ -21,10 +22,7 @@ export default function BookShop({ locale, messages }: Props) {
       <div className="container">
         <div className="sec-header reveal">
           <div className="sec-eyebrow">{t('shop.label')}</div>
-          <h1 className="text-[clamp(1.85rem,3.8vw,2.9rem)] font-extrabold heading-display text-[var(--text)]">
-            <span className="gradient-text">{t('shop.title').split(' ')[0]}</span>{' '}
-            {t('shop.title').split(' ').slice(1).join(' ')}
-          </h1>
+          <SectionTitle as="h1" title={t('shop.title')} />
           <p>{t('shop.sub')}</p>
         </div>
 

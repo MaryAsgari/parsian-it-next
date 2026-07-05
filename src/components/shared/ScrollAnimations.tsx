@@ -4,10 +4,6 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-function getHorizontalScrollMax(el: HTMLElement) {
-  return Math.max(0, el.scrollWidth - el.clientWidth);
-}
-
 export default function ScrollAnimations() {
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,35 +50,6 @@ export default function ScrollAnimations() {
         );
       });
 
-      const setupHorizontalPin = () => {
-        if (window.innerWidth < 1024) return;
-
-        gsap.utils.toArray<HTMLElement>('[data-horizontal-pin]').forEach((section) => {
-          const strip = section.querySelector<HTMLElement>('[data-horizontal-strip]');
-          if (!strip) return;
-
-          const max = getHorizontalScrollMax(strip);
-          if (max <= 0) return;
-
-          const rtl = document.documentElement.dir === 'rtl';
-
-          gsap.to(strip, {
-            scrollLeft: rtl ? -max : max,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              pin: true,
-              scrub: 1,
-              start: 'top top',
-              end: () => `+=${max + window.innerHeight * 0.25}`,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-            },
-          });
-        });
-      };
-
-      setupHorizontalPin();
       window.addEventListener('resize', () => ScrollTrigger.refresh());
     });
 

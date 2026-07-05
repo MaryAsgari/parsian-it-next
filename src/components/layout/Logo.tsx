@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { LOGO_PATHS, LOGO_WORDMARK_ASPECT } from '@/lib/brand';
 import { getLogoSrc } from '@/lib/theme';
 import { useThemeSafe } from './ThemeProvider';
 import { cn } from '@/lib/utils';
@@ -14,12 +14,9 @@ interface Props {
   variant?: 'auto' | 'dark' | 'light';
 }
 
-/** نسبت افقی لوگو: 616×166 */
-const LOGO_ASPECT = 616 / 166;
-
 export default function Logo({
-  width = 200,
-  height = Math.round(200 / LOGO_ASPECT),
+  width = 220,
+  height = Math.round(220 / LOGO_WORDMARK_ASPECT),
   className,
   priority,
   variant = 'auto',
@@ -27,20 +24,23 @@ export default function Logo({
   const theme = useThemeSafe();
   const src =
     variant === 'dark'
-      ? '/logo-horizontal-dark.png'
+      ? LOGO_PATHS.wordmarkDark
       : variant === 'light'
-        ? '/logo-horizontal-light.png'
+        ? LOGO_PATHS.wordmarkLight
         : getLogoSrc(theme);
 
   return (
-    <Image
+    // SVG wordmarks — native img (next/image does not render SVG reliably)
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
       src={src}
       alt="Parsian IT"
       width={width}
       height={height}
-      className={cn('object-contain', className)}
+      className={cn('object-contain object-left', className)}
       style={{ width: 'auto', height: 'auto', maxWidth: width, maxHeight: height }}
-      priority={priority}
+      decoding="async"
+      fetchPriority={priority ? 'high' : 'auto'}
     />
   );
 }

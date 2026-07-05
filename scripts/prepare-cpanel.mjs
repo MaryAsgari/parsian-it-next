@@ -50,24 +50,35 @@ if (!process.env.PORT) {
 }
 
 console.log('[parsian-it] Starting… Node', process.version, 'PORT=', process.env.PORT || '(unset)');
-require('./server.js');
+try {
+  require('./server.js');
+} catch (err) {
+  if (err && err.code === 'MODULE_NOT_FOUND') {
+    console.error('[parsian-it] Module not found:', err.message);
+    console.error('Fix: re-upload the FULL cpanel-deploy/ folder (including node_modules/).');
+    console.error('If you ran npm install on the server, rebuild locally and upload again.');
+  }
+  throw err;
+}
 `;
 
-const PKG = {
-  name: 'parsian-next',
-  version: '0.1.0',
-  private: true,
-  engines: { node: '>=20.9.0' },
-  scripts: {
-    start: 'node app.js',
-    postinstall: 'node -e "console.log(\\"Deps OK — do not run npm run dev on server\\")"',
-  },
-  dependencies: {
-    next: '16.2.7',
-    react: '19.2.4',
-    'react-dom': '19.2.4',
-  },
-};
+function buildCpanelPackageJson() {
+  const standalonePkgPath = path.join(standaloneDir, 'package.json');
+  const pkg = JSON.parse(fs.readFileSync(standalonePkgPath, 'utf8'));
+  const dependencies = { ...(pkg.dependencies || {}) };
+  dependencies.prisma = dependencies['@prisma/client']?.match(/^[\d.]+/)?.[0] ?? '6.19.2';
+  return {
+    name: pkg.name || 'parsian-next',
+    version: pkg.version || '0.1.0',
+    private: true,
+    engines: pkg.engines || { node: '>=20.9.0' },
+    scripts: {
+      start: 'node app.js',
+      'prisma:generate': 'prisma generate',
+    },
+    dependencies,
+  };
+}
 
 function rmDir(dir) {
   if (fs.existsSync(dir)) {
@@ -90,8 +101,52 @@ fs.mkdirSync(outDir, { recursive: true });
 
 copyDir(standaloneDir, outDir);
 
+copyDir(path.join(root, 'prisma'), path.join(outDir, 'prisma'));
+
+const setupPrisma = `#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+echo "=== Parsian IT: Prisma fix for Linux server ==="
+if [ ! -f prisma/schema.prisma ]; then
+  echo "ERROR: prisma/schema.prisma not found. Upload the prisma/ folder first."
+  exit 1
+fi
+echo "Generating Prisma client..."
+npx --yes prisma@6.19.2 generate
+echo ""
+echo "Linux binaries:"
+ls -la node_modules/.prisma/client/libquery_engine*.so* 2>/dev/null || echo "WARNING: no .so binary found"
+echo ""
+echo "Done. Now run: pm2 restart all   (or Restart in cPanel)"
+`;
+fs.writeFileSync(path.join(outDir, 'setup-prisma.sh'), setupPrisma, { mode: 0o755 });
+
+const setupDb = `#!/bin/bash
+set -e
+cd "$(dirname "$0")"
+if [ -z "$DATABASE_URL" ]; then
+  echo "ERROR: DATABASE_URL is not set."
+  echo "Export it first, e.g.:"
+  echo '  export DATABASE_URL="mongodb://USER:PASS@127.0.0.1:27017/parsian4_reviews?authSource=parsian4_reviews"'
+  exit 1
+fi
+echo "=== Parsian IT: MongoDB setup ==="
+npx --yes prisma@6.19.2 generate
+npx --yes prisma@6.19.2 db push
+node -e "
+const { PrismaClient } = require('@prisma/client');
+const p = new PrismaClient();
+p.reviewRequest.count()
+  .then((n) => console.log('OK — MongoDB connected, documents:', n))
+  .catch((e) => { console.error('FAIL:', e.message); process.exit(1); })
+  .finally(() => p.\\\$disconnect());
+"
+echo "Done. Restart Node app in cPanel."
+`;
+fs.writeFileSync(path.join(outDir, 'setup-db.sh'), setupDb, { mode: 0o755 });
+
 fs.writeFileSync(path.join(outDir, 'app.js'), APP_JS);
-fs.writeFileSync(path.join(outDir, 'package.json'), `${JSON.stringify(PKG, null, 2)}\n`);
+fs.writeFileSync(path.join(outDir, 'package.json'), `${JSON.stringify(buildCpanelPackageJson(), null, 2)}\n`);
 
 if (fs.existsSync(path.join(root, '.env.example'))) {
   fs.copyFileSync(path.join(root, '.env.example'), path.join(outDir, '.env.example'));
@@ -102,12 +157,12 @@ const readme = `# Parsian IT — cPanel deploy bundle
 This folder is ready to upload to cPanel Node.js application root.
 
 ## Steps
-1. Upload ALL files in this folder (keep \`public/\` — do not delete it).
-2. In cPanel → Setup Node.js App → Run NPM Install (or SSH: npm install).
-3. Set Application startup file to: app.js
-4. Add environment variables from .env.example in cPanel (or upload .env).
-5. Do NOT run \`npm run dev\` or \`npm run build\` on the server.
-6. Restart / Reload the application.
+1. Upload ALL files in this folder (keep \`public/\`, \`node_modules/\`, \`.next/\`, \`prisma/\`).
+2. Set Application startup file to: app.js
+3. Add environment variables from .env.example in cPanel.
+4. **SSH (once):** \`bash setup-prisma.sh\` — builds Prisma for Linux server
+5. Restart the Node app in cPanel
+6. Do NOT run \`npm run dev\` or \`npm run build\` on the server.
 
 ## Local rebuild
 From project root on your computer:

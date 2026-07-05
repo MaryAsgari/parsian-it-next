@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
+import { useTheme } from './ThemeProvider';
 
 interface Props {
   locale: Locale;
@@ -32,9 +33,12 @@ function navHref(locale: Locale, id: string, isPage?: boolean) {
 
 export default function Navbar({ locale, messages }: Props) {
   const pathname = usePathname();
+  const { theme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const onHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const onDarkHero = onHome && !scrolled;
+  const logoVariant = onDarkHero ? 'dark' : theme === 'light' ? 'light' : 'dark';
   const active = useActiveSection(onHome ? NAV_ITEMS.filter((n) => !n.page).map((n) => n.id) : []);
 
   useEffect(() => {
@@ -70,7 +74,13 @@ export default function Navbar({ locale, messages }: Props) {
       <header className={cn('navbar', onHome && !scrolled && 'navbar--glass', scrolled && 'navbar--scrolled')}>
         <div className="container-proto navbar__inner">
           <Link href={`/${locale}/`} className="navbar__logo" onClick={() => setOpen(false)}>
-            <Logo variant="dark" width={140} height={36} className="navbar__logo-img" priority />
+            <Logo
+              variant={logoVariant}
+              width={160}
+              height={40}
+              className="navbar__logo-img"
+              priority
+            />
           </Link>
 
           <nav className="navbar__nav" aria-label="Main">

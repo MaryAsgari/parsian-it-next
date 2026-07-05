@@ -7,6 +7,7 @@ import { type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { PORTFOLIO } from '@/config/site';
 import dynamic from 'next/dynamic';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 const PortfolioVideoScroll = dynamic(
   () => import('@/components/sections/home/PortfolioVideoScroll'),
@@ -104,10 +105,11 @@ export default function Portfolio({ locale, messages, items, variant = 'preview'
         <span className="sec-eyebrow-proto">{messages['portfolio.label']}</span>
 
         <div className="section-head-proto section-head-proto--compact">
-          <h2 className="section-title-proto section-title-proto--sm gsap-reveal">
-            {messages['portfolio.title'].split(' ')[0]}{' '}
-            <span className="gradient-text">{messages['portfolio.title'].split(' ').slice(1).join(' ')}</span>
-          </h2>
+          <SectionTitle
+            title={messages['portfolio.title']}
+            size="sm"
+            className="gsap-reveal"
+          />
           {isPreview ? (
             <Link href={`/${locale}/portfolio/`} className="portfolio-view-all">
               {messages['portfolio.viewAll']} <ArrowUpRight size={14} aria-hidden />

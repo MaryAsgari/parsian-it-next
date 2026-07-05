@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { SITE } from '@/config/site';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 const ContactSphere = dynamic(() => import('@/components/three/ContactSphere'), { ssr: false });
 
@@ -21,10 +22,6 @@ export default function ContactSection({ locale, messages, serviceOptions, compa
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '' });
-
-  const titleParts = (messages['contact.title'] ?? "Let's Talk|Your Next Project").split('|');
-  const line1 = titleParts[0] ?? '';
-  const line2 = titleParts[1] ?? '';
 
   const handleSubmit = async () => {
     if (!form.name.trim() || !form.email.trim()) return;
@@ -61,11 +58,10 @@ export default function ContactSection({ locale, messages, serviceOptions, compa
         <div className="contact-grid">
           <div className="contact-intro gsap-reveal">
             <span className="sec-eyebrow-proto">{messages['contact.label']}</span>
-            <h2 className="section-title-proto">
-              {line1}
-              <br />
-              <span className="gradient-text">{line2}</span>
-            </h2>
+            <SectionTitle
+              title={messages['contact.title'] ?? "Let's Talk|Your Next Project"}
+              className="contact-title"
+            />
             <p className="contact-sub">{messages['contact.sub']}</p>
 
             <div className="contact-info-cards">

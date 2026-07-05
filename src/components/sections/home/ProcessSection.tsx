@@ -1,5 +1,7 @@
 'use client';
 
+import SectionTitle from '@/components/ui/SectionTitle';
+
 interface Step {
   num: string;
   title: string;
@@ -12,19 +14,13 @@ interface Props {
 }
 
 export default function ProcessSection({ messages, steps }: Props) {
-  const titleParts = messages['process.title'].split(' ');
-  const last = titleParts.pop() ?? '';
-
   return (
     <section id="process" className="section section--proto process-section-proto">
       <div className="container-proto">
         <span className="sec-eyebrow-proto">{messages['process.label']}</span>
 
         <div className="section-head-proto">
-          <h2 className="section-title-proto gsap-reveal">
-            {titleParts.join(' ')}{' '}
-            <span className="gradient-text">{last}</span>
-          </h2>
+          <SectionTitle title={messages['process.title']} className="gsap-reveal" />
           <p className="section-desc-proto">{messages['process.sub']}</p>
         </div>
 

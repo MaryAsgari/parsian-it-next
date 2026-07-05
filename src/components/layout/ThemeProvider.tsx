@@ -12,7 +12,10 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    return getInitialTheme();
+  });
 
   useEffect(() => {
     const initial = getInitialTheme();
@@ -48,8 +51,10 @@ export function useTheme() {
   return ctx;
 }
 
-/** Avoid hydration mismatch on logo until client theme is known */
+/** Avoid hydration mismatch — prefer context, then stored/DOM theme */
 export function useThemeSafe(): Theme {
   const ctx = useContext(ThemeContext);
-  return ctx?.theme ?? 'dark';
+  if (ctx) return ctx.theme;
+  if (typeof window !== 'undefined') return getInitialTheme();
+  return 'dark';
 }

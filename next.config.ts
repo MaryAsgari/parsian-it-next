@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   images: { unoptimized: true },
   trailingSlash: true,
+  outputFileTracingIncludes: {
+    '/*': [
+      './node_modules/.prisma/client/**/*',
+      './node_modules/@prisma/client/**/*',
+    ],
+  },
   turbopack: {
     root: projectRoot,
     resolveAlias: {

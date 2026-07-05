@@ -15,6 +15,7 @@ export interface PortfolioProjectItem {
   num: string;
   name: string;
   category: string;
+  categoryKey: string;
   url?: string;
   img: string;
   images: string[];

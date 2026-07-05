@@ -5,7 +5,7 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 const PALETTE = {
-  primary: '#A78BFA',
+  primary: '#802392',
   secondary: '#7C3AED',
   highlight: '#C4B5FD',
 };

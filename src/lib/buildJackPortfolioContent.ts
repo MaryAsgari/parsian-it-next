@@ -9,7 +9,7 @@ type ServiceItem = { title: string; desc: string };
 
 /** Map project id → portfoliop folder name when they differ */
 const PORTFOLIO_FOLDER_ALIASES: Record<string, string> = {
-  prum: 'piyarum',
+  prum: 'piyaram',
 };
 
 function pick<T extends Record<string, unknown>>(obj: T, key: string, fallback = ''): string {
@@ -73,6 +73,7 @@ export function buildJackPortfolioContent(
   const nav = rawMessages.nav as Record<string, string> | undefined;
   const portfolio = rawMessages.portfolio as Record<string, string> | undefined;
   const portfolioPage = rawMessages.portfolioPage as Record<string, unknown> | undefined;
+  const categoryLabels = (portfolioPage?.categories as Record<string, string> | undefined) ?? {};
   const servicesRaw = rawMessages.services as { items?: ServiceItem[] } | undefined;
   const contactRaw = rawMessages.contact as Record<string, string> | undefined;
 
@@ -84,7 +85,8 @@ export function buildJackPortfolioContent(
     return {
       num: p.num,
       name: p.title,
-      category: p.cat,
+      category: categoryLabels[p.cat] ?? p.cat,
+      categoryKey: p.cat,
       url: p.url,
       img: images[0] ?? '/portfolio/ai-agent.png',
       images,
@@ -112,7 +114,7 @@ export function buildJackPortfolioContent(
 
   const heroTaglines: Record<Locale, string> = {
     fa: portfolio?.sub ?? 'راهکارهای دیجیتال از ایده تا محصول نهایی',
-    en: portfolio?.sub ?? 'Digital products built from Tehran for global clients',
+    en: portfolio?.sub ?? 'Digital products built for global clients',
     ar: portfolio?.sub ?? 'منتجات رقمية من طهران للعملاء حول العالم',
   };
 

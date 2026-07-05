@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import ContactButton from '../ui/ContactButton';
 import LiveProjectButton from '../ui/LiveProjectButton';
 import type { PortfolioPageContent, PortfolioProjectItem } from '../types';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 interface Props {
   content: PortfolioPageContent;
@@ -86,9 +87,14 @@ function ProjectCard({
           </div>
           {project.url ? (
             isSite ? (
-              <Link href={project.url} target="_blank" rel="noopener noreferrer" className="btn-ghost text-xs sm:text-sm">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost text-xs sm:text-sm"
+              >
                 {liveLabel}
-              </Link>
+              </a>
             ) : (
               <LiveProjectButton href={project.url} label={liveLabel} />
             )
@@ -131,21 +137,18 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
   const isSite = variant === 'site';
 
   const categories = useMemo(() => {
-    const set = new Set<string>();
-    for (const p of projects) set.add(p.category);
-    const list = Array.from(set);
-    list.sort((a, b) => a.localeCompare(b));
-    return ['All', ...list];
+    const map = new Map<string, string>();
+    for (const p of projects) map.set(p.categoryKey, p.category);
+    const keys = Array.from(map.keys()).sort((a, b) => a.localeCompare(b));
+    return { keys: ['All', ...keys], labels: map };
   }, [projects]);
+
+  const allLabel = messages?.['portfolioPage.categories.All'] ?? 'All';
 
   const visibleProjects = useMemo(() => {
     if (active === 'All') return projects;
-    return projects.filter((p) => p.category === active);
+    return projects.filter((p) => p.categoryKey === active);
   }, [active, projects]);
-
-  const titleParts = messages?.['portfolio.title']?.split(' ') ?? [projectsTitle];
-  const titleLast = titleParts.pop() ?? '';
-  const titleFirst = titleParts.join(' ');
 
   return (
     <section
@@ -162,10 +165,7 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
           <div className="section-head-proto">
             <div>
               <span className="sec-eyebrow-proto">{messages?.['portfolio.label'] ?? projectsTitle}</span>
-              <h2 className="section-title-proto">
-                {titleFirst}{' '}
-                <span className="gradient-text">{titleLast}</span>
-              </h2>
+              <SectionTitle title={messages?.['portfolio.title'] ?? projectsTitle} />
             </div>
             <p className="section-desc-proto">{messages?.['portfolio.sub']}</p>
           </div>
@@ -179,8 +179,9 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
         )}
 
         <div className={isSite ? 'home-project-filters' : 'mx-auto mb-10 flex max-w-6xl flex-wrap items-center justify-center gap-2 sm:mb-14'}>
-          {categories.map((c) => {
+          {categories.keys.map((c) => {
             const selected = c === active;
+            const label = c === 'All' ? allLabel : categories.labels.get(c) ?? c;
             return (
               <button
                 key={c}
@@ -188,7 +189,7 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
                 onClick={() => setActive(c)}
                 className={selected ? 'home-project-filter home-project-filter--active' : 'home-project-filter'}
               >
-                {c}
+                {label}
               </button>
             );
           })}

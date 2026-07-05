@@ -186,15 +186,15 @@ const DRAWERS: Record<TechIconId, (ctx: CanvasRenderingContext2D, color: string)
 };
 
 export const FLOATING_TECH_ICONS: { id: TechIconId; color: string }[] = [
-  { id: 'laptop', color: '#5B3FBF' },
+  { id: 'laptop', color: '#802392' },
   { id: 'ai', color: '#00C9A7' },
-  { id: 'cloud', color: '#5B3FBF' },
+  { id: 'cloud', color: '#802392' },
   { id: 'mobile', color: '#E85D2F' },
   { id: 'cpu', color: '#00C9A7' },
-  { id: 'monitor', color: '#5B3FBF' },
+  { id: 'monitor', color: '#802392' },
   { id: 'database', color: '#00C9A7' },
   { id: 'server', color: '#E85D2F' },
-  { id: 'wifi', color: '#5B3FBF' },
+  { id: 'wifi', color: '#802392' },
 ];
 
 export function createTechIconSprite(id: TechIconId, color: string, scale = 1.6): THREE.Sprite {

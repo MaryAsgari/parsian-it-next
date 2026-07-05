@@ -53,7 +53,7 @@ export default function HeroSection({ content }: Props) {
 
         <div className="relative z-20 mt-auto flex items-end justify-between gap-6 px-6 pb-7 sm:px-8 sm:pb-8 md:px-10 md:pb-10">
           <FadeIn delay={0.35} y={20} className="max-w-[70%]">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#A78BFA] sm:text-xs">
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#802392] sm:text-xs">
               {hero.badge}
             </p>
             <p

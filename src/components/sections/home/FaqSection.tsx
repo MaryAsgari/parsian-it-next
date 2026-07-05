@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 export interface FaqItem {
   q: string;
@@ -16,17 +17,12 @@ interface Props {
 
 export default function FaqSection({ messages, items }: Props) {
   const [open, setOpen] = useState<number | null>(0);
-  const titleParts = messages['faq.title'].split(' ');
-  const last = titleParts.pop() ?? '';
 
   return (
     <section id="faq" className="section section--proto">
       <div className="container-proto">
         <span className="sec-eyebrow-proto">{messages['faq.label']}</span>
-        <h2 className="section-title-proto gsap-reveal" style={{ marginBottom: '3rem' }}>
-          {titleParts.join(' ')}{' '}
-          <span className="gradient-text">{last}</span>
-        </h2>
+        <SectionTitle title={messages['faq.title']} className="gsap-reveal" style={{ marginBottom: '3rem' }} />
 
         <div className="faq-list gsap-stagger">
           {items.map((item, i) => {

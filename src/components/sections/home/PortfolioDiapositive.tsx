@@ -184,7 +184,7 @@ export default function PortfolioDiapositive({ locale, messages, items }: Props)
                     )}
                     style={
                       i === active
-                        ? { borderColor: current?.color ?? '#A78BFA', color: current?.color ?? '#A78BFA' }
+                        ? { borderColor: current?.color ?? '#802392', color: current?.color ?? '#802392' }
                         : undefined
                     }
                     onClick={() => selectSlide(i)}

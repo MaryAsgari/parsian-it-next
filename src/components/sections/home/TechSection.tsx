@@ -1,14 +1,13 @@
 'use client';
 
 import { TECH_STACK } from '@/lib/it-icons';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 interface Props {
   messages: Record<string, string>;
 }
 
 export default function TechSection({ messages }: Props) {
-  const titleParts = messages['tech.title'].split(' ');
-  const last = titleParts.pop() ?? '';
   const items = [...TECH_STACK, ...TECH_STACK];
 
   return (
@@ -17,10 +16,7 @@ export default function TechSection({ messages }: Props) {
         <span className="sec-eyebrow-proto">{messages['tech.label']}</span>
 
         <div className="section-head-proto">
-          <h2 className="section-title-proto gsap-reveal">
-            {titleParts.join(' ')}{' '}
-            <span className="gradient-text">{last}</span>
-          </h2>
+          <SectionTitle title={messages['tech.title']} className="gsap-reveal" />
           <p className="section-desc-proto">{messages['tech.sub']}</p>
         </div>
 

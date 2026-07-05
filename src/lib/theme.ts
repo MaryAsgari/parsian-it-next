@@ -1,3 +1,5 @@
+import { LOGO_PATHS } from '@/lib/brand';
+
 export type Theme = 'dark' | 'light';
 
 export const THEME_STORAGE_KEY = 'parsian-theme';
@@ -30,7 +32,7 @@ export function getInitialTheme(): Theme {
   return 'dark';
 }
 
-/** تم روشن → متن تیره | تم تیره / Hero → متن سفید */
+/** تم تیره / پس‌زمینه تیره → وردمارک روشن | تم روشن → وردمارک تیره */
 export function getLogoSrc(theme: Theme): string {
-  return theme === 'light' ? '/logo-horizontal-light.png' : '/logo-horizontal-dark.png';
+  return theme === 'light' ? LOGO_PATHS.wordmarkLight : LOGO_PATHS.wordmarkDark;
 }

@@ -2,6 +2,7 @@
 
 import { Sparkles } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 interface Props {
   locale: Locale;
@@ -18,13 +19,10 @@ export default function AboutSection({ messages, points, statItems }: Props) {
 
         <div className="about-grid">
           <div className="about-statement gsap-reveal">
-            <h2 className="section-title-proto about-statement__title">
-              {messages['about.statement'] ?? "We don't just write code."}
-              <br />
-              <span className="gradient-text">
-                {messages['about.statementHighlight'] ?? 'We build things that matter.'}
-              </span>
-            </h2>
+            <SectionTitle
+              title={`${messages['about.statement'] ?? "We don't just write code."}|${messages['about.statementHighlight'] ?? 'We build things that matter.'}`}
+              className="about-statement__title"
+            />
             <p className="about-statement__desc">{messages['about.desc']}</p>
           </div>
 

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import './globals.css';
 
-const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');var d=t==='light'?'light':'dark';document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
+const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');var d=t==='light'?'light':'dark';if(t!=='light'&&t!=='dark'){d='dark';try{localStorage.setItem('parsian-theme','dark');}catch(e){}}document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
 
 const localeInit = `(function(){var p=location.pathname.split('/').filter(Boolean);var l=['fa','en','ar'].includes(p[0])?p[0]:'fa';document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';})();`;
 
@@ -11,7 +10,7 @@ const orgJsonLd = {
   '@type': 'Organization',
   name: 'Parsian IT',
   url: 'https://parsianitco.com',
-  logo: 'https://parsianitco.com/logo-horizontal-dark.png',
+  logo: 'https://parsianitco.com/logo-horizontal-dark.svg',
   slogan: 'Quality is our business plan',
   contactPoint: {
     '@type': 'ContactPoint',
@@ -43,21 +42,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Kanit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=Kanit:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <script dangerouslySetInnerHTML={{ __html: localeInit }} />
       </head>
       <body suppressHydrationWarning>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInit}
-        </Script>
-        <Script id="locale-init" strategy="beforeInteractive">
-          {localeInit}
-        </Script>
         {children}
       </body>
     </html>

@@ -42,7 +42,7 @@ export default function Footer({ locale, messages }: Props) {
         <div className="footer-main">
           <div className="footer-brand">
             <Link href={`/${locale}/`} className="footer-logo-link">
-              <Logo width={200} height={54} className="max-h-10" />
+              <Logo variant="auto" width={200} height={54} className="max-h-10" />
             </Link>
             <p className="footer-desc">{t('footer.desc')}</p>
             <p className="footer-slogan font-en">{SITE.slogan}</p>
@@ -95,7 +95,7 @@ export default function Footer({ locale, messages }: Props) {
         <div className="footer-bar">
           <span className="footer-copy">© 2025 Parsian IT · {t('footer.rights')}</span>
           <span className="footer-made">
-            Made with <Heart size={12} className="footer-made__heart" aria-hidden /> in Tehran
+            Made with <Heart size={12} className="footer-made__heart" aria-hidden /> in Iran
           </span>
           <div className="footer-lang">
             {locales.map((l) => (

@@ -12,7 +12,7 @@ export default function TrustStrip({ messages }: Props) {
   const brands = [...TRUST_BRANDS, ...TRUST_BRANDS];
 
   return (
-    <section className="trust-strip" aria-label={messages['trust.label']}>
+    <section id="trust" className="trust-strip" aria-label={messages['trust.label']}>
       <p className="trust-strip__label font-en">{messages['trust.seeUsAt'] ?? 'See Us At'}</p>
       <div className="trust-strip__marquee">
         <div className="trust-strip__track">

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { type Locale } from '@/lib/i18n';
 import type { TEAM } from '@/config/site';
 import { cn } from '@/lib/utils';
+import SectionTitle from '@/components/ui/SectionTitle';
 
 type TeamMember = (typeof TEAM)[number];
 type TeamDept = 'leadership' | 'frontend' | 'backend' | 'ai' | 'mobile' | 'wordpress' | 'admin';
@@ -80,10 +81,10 @@ export default function TeamSection({ locale, messages, members }: Props) {
       <div className="container-proto">
         <span className="sec-eyebrow-proto">{messages['team.label']}</span>
         <div className="section-head-proto">
-          <h2 className="section-title-proto gsap-reveal">
-            {messages['team.meet']}{' '}
-            <span className="gradient-text">{messages['team.title']}</span>
-          </h2>
+          <SectionTitle
+            title={messages['team.title']}
+            className="team-section__title gsap-reveal"
+          />
           <p className="section-desc-proto">{messages['team.sub']}</p>
         </div>
 

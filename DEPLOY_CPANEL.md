@@ -39,16 +39,80 @@ npm run build:cpanel
    - **Application startup file:** `app.js`
    - **Node.js version:** 20 یا بالاتر
    - **Application mode:** Production
-4. **Run NPM Install** (یا SSH):
+4. **Run NPM Install** فقط اگر `node_modules/` آپلود نشده — اگر کل پوشه `cpanel-deploy` را آپلود کردید، مستقیم **Restart** کنید
+5. متغیرهای محیطی را از `.env.example` در cPanel اضافه کنید (حتماً `DATABASE_URL` برای MongoDB)
+6. **Restart** اپلیکیشن
 
-```bash
-source /home/USER/nodevenv/APP/20/bin/activate   # مسیر virtual env در cPanel
-cd ~/APP_ROOT
-npm install
+## MongoDB (نظرات مشتریان)
+
+سیستم نظرسنجی از **MongoDB** استفاده می‌کند (Prisma). Prisma برای **نوشتن** داده به **replica set** نیاز دارد.
+
+### تنظیم DATABASE_URL در cPanel
+
+در **Environment Variables** فقط **مقدار** connection string را بگذارید — نه `DATABASE_URL=...`:
+
+| Name | Value (نمونه) |
+|------|----------------|
+| `DATABASE_URL` | `mongodb://USER:PASSWORD@127.0.0.1:27017/parsian4_reviews?authSource=parsian4_reviews` |
+| `NODE_ENV` | `production` |
+| `ADMIN_PASSWORD` | رمز قوی |
+| `ADMIN_SESSION_SECRET` | رشته تصادفی طولانی |
+| `NEXT_PUBLIC_SITE_URL` | `https://parsianitco.com` |
+
+**حذف کنید:** `HOST`، `PORT` — cPanel و `app.js` خودشان تنظیم می‌کنند.
+
+### پیشنهاد برای هاست اشتراکی: MongoDB Atlas (رایگان)
+
+MongoDB داخلی cPanel معمولاً **replica set نیست** و ایجاد لینک نظرسنجی خطا می‌دهد. Atlas replica set دارد:
+
+1. در [mongodb.com/atlas](https://www.mongodb.com/atlas) یک کلاستر رایگان بسازید
+2. Database User و Network Access (IP سرور هاست یا `0.0.0.0/0`) را تنظیم کنید
+3. Connection String را در cPanel → Environment Variables بگذارید:
+
+```env
+DATABASE_URL=mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/parsian4_reviews?retryWrites=true&w=majority
+ADMIN_PASSWORD=رمز-قوی-ادمین
+ADMIN_SESSION_SECRET=یک-رشته-تصادفی-طولانی
+NEXT_PUBLIC_SITE_URL=https://parsianitco.com
 ```
 
-5. متغیرهای محیطی را از `.env.example` در cPanel اضافه کنید
-6. **Restart** اپلیکیشن
+4. **لوکال** (قبل از deploy) یک‌بار schema را بسازید:
+
+```bash
+export DATABASE_URL="mongodb+srv://..."
+yarn db:push
+yarn db:seed
+```
+
+> بعد از deploy: **Stop → Start** اپ Node.js در cPanel.
+
+### MongoDB داخلی cPanel (VPS / دسترسی root)
+
+اگر MongoDB روی همان سرور است و replica set فعال است:
+
+```bash
+mongosh -u USER -p --authenticationDatabase parsian4_reviews --eval 'rs.initiate()'
+export DATABASE_URL="mongodb://USER:PASSWORD@127.0.0.1:27017/parsian4_reviews?authSource=parsian4_reviews&replicaSet=rs0"
+npx prisma@6.19.2 db push
+```
+
+### لوکال با Docker
+
+```bash
+docker compose up -d
+docker compose exec mongo mongosh --eval 'rs.initiate({_id:"rs0", members:[{_id:0, host:"127.0.0.1:27017"}]})'
+yarn db:push
+yarn db:seed
+```
+
+`DATABASE_URL=mongodb://127.0.0.1:27017/parsian_reviews?replicaSet=rs0`
+
+> Prisma برای MongoDB به replica set نیاز دارد — `docker-compose.yml` از `--replSet rs0` استفاده می‌کند؛ فقط یک‌بار `rs.initiate` لازم است.
+
+### پنل ادمین نظرسنجی
+
+- ورود: `https://YOUR-DOMAIN/admin/login/`
+- مدیریت: `https://YOUR-DOMAIN/admin/reviews/`
 
 ---
 
