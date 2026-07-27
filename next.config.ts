@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   images: { unoptimized: true },
   trailingSlash: true,
+  experimental: {
+    serverActions: {
+      // Avatar uploads allow up to 2MB; multipart adds overhead beyond raw file size.
+      bodySizeLimit: '3mb',
+    },
+  },
   outputFileTracingIncludes: {
     '/*': [
       './node_modules/.prisma/client/**/*',

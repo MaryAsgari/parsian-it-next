@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
@@ -110,7 +110,7 @@ export default function PortfolioDiapositive({ locale, messages, items }: Props)
                 )}
                 onClick={() => selectSlide(i)}
               >
-                <Image src={p.img} alt={p.title} fill className="portfolio-diapositive__fallback-img" sizes="85vw" />
+                <SafeImage src={p.img} alt={p.title} fill className="portfolio-diapositive__fallback-img" sizes="85vw" />
               </button>
             ))}
           </div>

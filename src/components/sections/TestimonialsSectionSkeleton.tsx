@@ -7,20 +7,17 @@ export default function TestimonialsSectionSkeleton() {
           <div className="testimonials-skeleton testimonials-skeleton--title" />
         </div>
 
-        <div className="testimonials-clients">
-          {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="testimonials-client">
-              <div className="testimonials-skeleton testimonials-skeleton--photo" />
-              <div className="testimonials-skeleton testimonials-skeleton--name" />
-              <div className="testimonials-skeleton testimonials-skeleton--role" />
-            </div>
-          ))}
-        </div>
-
-        <div className="testimonials-quotes">
-          {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="testimonials-skeleton testimonials-skeleton--card" />
-          ))}
+        <div className="testimonials-marquee-wrap">
+          <div className="infinite-marquee__group" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
+            {Array.from({ length: 3 }, (_, i) => (
+              <div key={i} className="testimonials-marquee-card" style={{ opacity: 0.6 }}>
+                <div className="testimonials-skeleton testimonials-skeleton--photo" />
+                <div className="testimonials-skeleton testimonials-skeleton--name" />
+                <div className="testimonials-skeleton testimonials-skeleton--role" />
+                <div className="testimonials-skeleton testimonials-skeleton--card" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

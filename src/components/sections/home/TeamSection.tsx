@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Image from 'next/image';
+import ReviewAvatar from '@/components/ui/ReviewAvatar';
+import { guessTeamAvatarGender } from '@/lib/team-avatar-gender';
 import { type Locale } from '@/lib/i18n';
 import type { TEAM } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -114,13 +115,16 @@ export default function TeamSection({ locale, messages, members }: Props) {
           {filteredMembers.map((member, i) => (
             <article key={`${member.en}-${i}`} className="team-card-proto team-card-proto--grid">
               <div className="team-card-proto__media team-card-proto__media--compact">
-                <Image
+                <ReviewAvatar
+                  key={member.img}
+                  name={locale === 'en' ? member.en : member.fa}
                   src={member.img}
-                  alt={locale === 'en' ? member.en : member.fa}
+                  gender={guessTeamAvatarGender(member.fa, member.en)}
                   fill
-                  className="team-card-proto__img"
+                  imageClassName="team-card-proto__img"
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  loading="lazy"
+                  loading={i < 6 ? 'eager' : 'lazy'}
+                  priority={i < 4}
                 />
                 <div className="team-card-proto__overlay" />
               </div>

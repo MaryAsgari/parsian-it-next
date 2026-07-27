@@ -10,7 +10,7 @@ const orgJsonLd = {
   '@type': 'Organization',
   name: 'Parsian IT',
   url: 'https://parsianitco.com',
-  logo: 'https://parsianitco.com/logo-horizontal-dark.svg',
+  logo: 'https://parsianitco.com/logo-horizontal-dark.png',
   slogan: 'Quality is our business plan',
   contactPoint: {
     '@type': 'ContactPoint',

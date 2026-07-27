@@ -1,9 +1,12 @@
 import 'server-only';
 
 import { randomBytes } from 'node:crypto';
+import type { ReviewAvatarGender } from '@/lib/review-avatar';
+import { deleteReviewAvatarFile, saveReviewAvatarFile } from '@/lib/review-avatar-storage';
 import { parseMongoError } from '@/lib/database-url';
 import type { Prisma, ReviewRequest, ReviewRequestStatus } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
+import { resolveClientAvatar } from '@/lib/client-avatars';
 import type { PublicTestimonial, ReviewFilter } from '@/types/review-request';
 
 function generateToken(): string {
@@ -28,7 +31,6 @@ export async function getPublishedTestimonials(limit?: number): Promise<PublicTe
         isPublished: true,
         allowPublish: true,
         rating: { gte: 4 },
-        publicComment: { not: null },
       },
       orderBy: { submittedAt: 'desc' },
       take: limit,
@@ -41,14 +43,34 @@ export async function getPublishedTestimonials(limit?: number): Promise<PublicTe
   }
 }
 
+function resolveDisplayComment(row: ReviewRequest): string {
+  const custom = row.publicComment?.trim();
+  if (custom) return custom;
+
+  const recommendation = row.answerRecommendation?.trim();
+  if (recommendation) return recommendation;
+
+  const quality = row.answerQuality?.trim();
+  if (quality) return quality;
+
+  return '';
+}
+
 function toPublicTestimonial(row: ReviewRequest): PublicTestimonial {
   return {
     id: row.id,
     customerName: row.customerName ?? 'مشتری',
     projectName: row.projectName ?? undefined,
     customerCompany: row.serviceName ?? undefined,
-    comment: row.publicComment ?? '',
+    comment: resolveDisplayComment(row),
     rating: row.rating ?? 5,
+    avatarUrl: resolveClientAvatar({
+      customerName: row.customerName,
+      customerCompany: row.serviceName,
+      projectName: row.projectName,
+      avatarUrl: row.avatarUrl,
+    }),
+    avatarGender: row.avatarGender ?? 'female',
   };
 }
 
@@ -103,6 +125,7 @@ export async function createReviewRequest(input: {
   projectName?: string;
   serviceName?: string;
   expiresInDays?: number;
+  avatarGender?: ReviewAvatarGender;
 }): Promise<ReviewRequest> {
   try {
     const expiresAt = input.expiresInDays
@@ -123,6 +146,7 @@ export async function createReviewRequest(input: {
         customerEmail: input.customerEmail?.trim() || null,
         projectName: input.projectName?.trim() || null,
         serviceName: input.serviceName?.trim() || null,
+        avatarGender: input.avatarGender ?? 'female',
         expiresAt,
         status: 'pending',
       },
@@ -200,7 +224,6 @@ export async function publishReviewRequest(id: string): Promise<ReviewRequest> {
   if (!row) throw new Error('NOT_FOUND');
   if (!row.allowPublish) throw new Error('PUBLISH_NOT_ALLOWED');
   if ((row.rating ?? 0) < 4) throw new Error('RATING_TOO_LOW');
-  if (!row.publicComment?.trim()) throw new Error('MISSING_PUBLIC_COMMENT');
 
   return prisma.reviewRequest.update({
     where: { id },
@@ -218,10 +241,49 @@ export async function unpublishReviewRequest(id: string): Promise<ReviewRequest>
 export async function updateReviewPublicComment(id: string, publicComment: string): Promise<ReviewRequest> {
   return prisma.reviewRequest.update({
     where: { id },
-    data: { publicComment: publicComment.trim() },
+    data: { publicComment: publicComment.trim() || null },
+  });
+}
+
+export async function updateReviewAvatarGender(
+  id: string,
+  avatarGender: ReviewAvatarGender,
+): Promise<ReviewRequest> {
+  return prisma.reviewRequest.update({
+    where: { id },
+    data: { avatarGender },
+  });
+}
+
+export async function uploadReviewAvatar(id: string, file: File): Promise<ReviewRequest> {
+  const row = await prisma.reviewRequest.findUnique({ where: { id } });
+  if (!row) throw new Error('NOT_FOUND');
+
+  const avatarUrl = await saveReviewAvatarFile(id, file);
+  await deleteReviewAvatarFile(row.avatarUrl);
+
+  return prisma.reviewRequest.update({
+    where: { id },
+    data: { avatarUrl },
+  });
+}
+
+export async function removeReviewAvatar(id: string): Promise<ReviewRequest> {
+  const row = await prisma.reviewRequest.findUnique({ where: { id } });
+  if (!row) throw new Error('NOT_FOUND');
+
+  await deleteReviewAvatarFile(row.avatarUrl);
+
+  return prisma.reviewRequest.update({
+    where: { id },
+    data: { avatarUrl: null },
   });
 }
 
 export async function deleteReviewRequest(id: string): Promise<void> {
+  const row = await prisma.reviewRequest.findUnique({ where: { id } });
+  if (row?.avatarUrl) {
+    await deleteReviewAvatarFile(row.avatarUrl);
+  }
   await prisma.reviewRequest.delete({ where: { id } });
 }

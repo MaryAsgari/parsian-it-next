@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import PortfolioGallery from '@/components/ui/PortfolioGallery';
+import SafeImg from '@/components/ui/SafeImg';
 import { useMemo, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ContactButton from '../ui/ContactButton';
@@ -106,23 +108,18 @@ function ProjectCard({
         </div>
 
         {isSite ? (
-          <div className="home-project-gallery">
-            {[img0, img1, img2].map((src, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${src}-${i}`} src={src} alt={i === 0 ? project.name : ''} loading="lazy" />
-            ))}
-          </div>
+          <PortfolioGallery
+            images={[img0, img1, img2]}
+            projectName={project.name}
+          />
         ) : (
           <div className="flex flex-col gap-3 md:flex-row md:gap-4">
             <div className="flex w-full flex-col gap-3 md:w-[40%]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img1} alt="" className="w-full rounded-[40px] object-cover object-top sm:rounded-[50px] md:rounded-[60px]" style={{ height: 'clamp(130px, 16vw, 230px)' }} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img2} alt="" className="w-full rounded-[40px] object-cover object-center sm:rounded-[50px] md:rounded-[60px]" style={{ height: 'clamp(160px, 22vw, 340px)' }} />
+              <SafeImg src={img1} alt="" className="w-full rounded-[40px] object-cover object-top sm:rounded-[50px] md:rounded-[60px]" style={{ height: 'clamp(130px, 16vw, 230px)' }} />
+              <SafeImg src={img2} alt="" className="w-full rounded-[40px] object-cover object-center sm:rounded-[50px] md:rounded-[60px]" style={{ height: 'clamp(160px, 22vw, 340px)' }} />
             </div>
             <div className="w-full md:w-[60%]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img0} alt={project.name} className="h-full min-h-[280px] w-full rounded-[40px] object-cover object-top sm:rounded-[50px] md:min-h-[480px] md:rounded-[60px]" />
+              <SafeImg src={img0} alt={project.name} className="h-full min-h-[280px] w-full rounded-[40px] object-cover object-top sm:rounded-[50px] md:min-h-[480px] md:rounded-[60px]" />
             </div>
           </div>
         )}

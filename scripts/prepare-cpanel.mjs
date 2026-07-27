@@ -101,6 +101,9 @@ fs.mkdirSync(outDir, { recursive: true });
 
 copyDir(standaloneDir, outDir);
 
+// Standalone build may omit assets added after `next build` — always sync full public/
+copyDir(path.join(root, 'public'), path.join(outDir, 'public'));
+
 copyDir(path.join(root, 'prisma'), path.join(outDir, 'prisma'));
 
 const setupPrisma = `#!/bin/bash

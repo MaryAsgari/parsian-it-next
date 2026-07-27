@@ -23,7 +23,7 @@ export const BOOKS: BookProduct[] = [
   {
     id: 'zan-modir',
     fileName: 'zan-modir.pdf',
-    cover: '/books/zan-modir-cover.png',
+    cover: '/books/zan-modir-cover.jpeg',
     title: { fa: 'زن مدیر', en: 'Woman Manager', ar: 'المرأة المديرة' },
     subtitle: {
       fa: 'کلیدهای موفقیت در دنیای کار و زندگی',
@@ -41,7 +41,7 @@ export const BOOKS: BookProduct[] = [
   {
     id: 'pm-ai',
     fileName: 'pm-ai.pdf',
-    cover: '/books/pm-ai-cover.png',
+    cover: '/books/pm-ai-cover.jpeg',
     title: {
       fa: 'مدیریت پروژه در عصر هوش مصنوعی',
       en: 'Project Management in the Age of AI',

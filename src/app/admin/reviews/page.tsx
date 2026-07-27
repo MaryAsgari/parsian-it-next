@@ -12,8 +12,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+export const dynamic = 'force-dynamic';
+
 interface Props {
-  searchParams: Promise<{ filter?: string }>;
+  searchParams: Promise<{ filter?: string; selected?: string }>;
 }
 
 function parseFilter(value?: string): ReviewFilter {
@@ -34,6 +36,7 @@ export default async function AdminReviewsPage({ searchParams }: Props) {
 
   const params = await searchParams;
   const filter = parseFilter(params.filter);
+  const initialSelectedId = params.selected ?? null;
   const db = await checkDatabase();
   const dbReady = db.ready;
   const rows = dbReady ? await listReviewRequests(filter) : [];
@@ -61,10 +64,15 @@ mongodb://USER:PASSWORD@127.0.0.1:27017/parsian4_reviews?authSource=parsian4_rev
 cd ~/APP_ROOT
 export DATABASE_URL="mongodb://..."
 npx prisma@6.19.2 db push
-# Stop → Start اپ Node.js در cPanel`}
+# Stop → Start اپ Node.js در cPanel`}</pre>
         </div>
       ) : null}
-      <ReviewsAdminPanel initialRows={rows} initialFilter={filter} dbReady={dbReady} />
+      <ReviewsAdminPanel
+        initialRows={rows}
+        initialFilter={filter}
+        initialSelectedId={initialSelectedId}
+        dbReady={dbReady}
+      />
     </main>
   );
 }

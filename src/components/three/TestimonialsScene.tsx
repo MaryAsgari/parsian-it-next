@@ -34,8 +34,28 @@ export default function TestimonialsScene() {
     const positions = [-2.1, 0, 2.1];
 
     CLIENT_PHOTOS.forEach((src, i) => {
-      const tex = loader.load(src);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const photoGeo = new THREE.PlaneGeometry(1.22, 1.55);
+      const photoMat = new THREE.MeshBasicMaterial({
+        color: palette.secondary,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+
+      const tex = loader.load(
+        src,
+        (loaded) => {
+          loaded.colorSpace = THREE.SRGBColorSpace;
+          photoMat.map = loaded;
+          photoMat.color.set(0xffffff);
+          photoMat.needsUpdate = true;
+        },
+        undefined,
+        () => {
+          photoMat.map = null;
+          photoMat.color.copy(palette.secondary);
+          photoMat.needsUpdate = true;
+        },
+      );
       textures.push(tex);
 
       const frameGeo = new THREE.PlaneGeometry(1.35, 1.75);
@@ -50,12 +70,6 @@ export default function TestimonialsScene() {
       frames.push(frame);
       group.add(frame);
 
-      const photoGeo = new THREE.PlaneGeometry(1.22, 1.55);
-      const photoMat = new THREE.MeshBasicMaterial({
-        map: tex,
-        transparent: true,
-        side: THREE.DoubleSide,
-      });
       const photo = new THREE.Mesh(photoGeo, photoMat);
       photo.position.set(positions[i], 0, 0);
       portraits.push(photo);

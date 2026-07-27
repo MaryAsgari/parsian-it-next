@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, Lightbulb, Target, TrendingUp } from 'lucide-react';
@@ -189,7 +189,7 @@ export default function PortfolioPageView({ locale, projects, ui, messages }: Pr
 
             <div className="portfolio-page__case-hero portfolio-page__ani-up-d1" style={{ borderColor: `${active.accent}20` }}>
               {active.img ? (
-                <Image src={active.img} alt={active.title} fill className="portfolio-page__case-hero-img" sizes="(max-width: 1040px) 100vw, 1040px" priority />
+                <SafeImage src={active.img} alt={active.title} fill className="portfolio-page__case-hero-img" sizes="(max-width: 1040px) 100vw, 1040px" priority />
               ) : (
                 <>
                   <div className="portfolio-page__case-hero-bg" style={{ background: `radial-gradient(ellipse at 30% 50%, ${active.accent}20 0%, #0C0B17 70%)` }} />

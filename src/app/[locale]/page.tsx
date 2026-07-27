@@ -109,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <TeamSection locale={locale} messages={messages} members={TEAM} />
 
-        <TestimonialsSection locale={locale} messages={messages} limit={3} />
+        <TestimonialsSection locale={locale} messages={messages} />
 
         <ShopSection locale={locale} messages={messages} />
 

@@ -109,7 +109,9 @@ Download: https://github.com/iraniYekan/IranYekanX
 # Vercel (recommended)
 vercel deploy
 
-# Or static hosting — upload /out folder
-npm run build
-# → /out ready for Netlify, GitHub Pages, etc.
-```
+اجرا روی سی پنل
+npm run prisma:generate
+PORT=1875 npm run start
+اگه بازم خطا داد یا اجرا نشد، این‌ها رو بفرست تا دقیق‌تر ببینم:
+bashcat app.js | head -20
+ls prisma

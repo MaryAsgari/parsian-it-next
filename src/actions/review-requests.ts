@@ -8,19 +8,22 @@ import {
   deleteReviewRequest,
   publishReviewRequest,
   rejectReviewRequest,
+  removeReviewAvatar,
   submitCustomerReview,
   unpublishReviewRequest,
+  updateReviewAvatarGender,
   updateReviewPublicComment,
+  uploadReviewAvatar,
 } from '@/lib/review-requests';
 import {
   createReviewRequestSchema,
   customerReviewSubmitSchema,
+  removeReviewAvatarSchema,
   updatePublicCommentSchema,
+  updateReviewAvatarGenderSchema,
 } from '@/lib/validations/review-request';
 
-export type ActionResult<T = undefined> =
-  | { ok: true; data: T }
-  | { ok: false; error: string };
+import type { ActionResult } from '@/types/action-result';
 
 function revalidateReviewPaths() {
   revalidatePath('/');
@@ -44,6 +47,7 @@ export async function createReviewRequestAction(
       projectName: parsed.data.projectName,
       serviceName: parsed.data.serviceName,
       expiresInDays: parsed.data.expiresInDays,
+      avatarGender: parsed.data.avatarGender,
     });
 
     const { buildReviewLink } = await import('@/lib/review-link');
@@ -115,7 +119,6 @@ export async function publishReviewAction(id: string): Promise<ActionResult> {
     if (code === 'UNAUTHORIZED') return { ok: false, error: 'دسترسی غیرمجاز.' };
     if (code === 'PUBLISH_NOT_ALLOWED') return { ok: false, error: 'مشتری اجازه انتشار نداده است.' };
     if (code === 'RATING_TOO_LOW') return { ok: false, error: 'امتیاز کمتر از ۴ است.' };
-    if (code === 'MISSING_PUBLIC_COMMENT') return { ok: false, error: 'متن عمومی نظر خالی است.' };
     return { ok: false, error: 'انتشار ناموفق بود.' };
   }
 }
@@ -155,5 +158,55 @@ export async function deleteReviewAction(id: string): Promise<ActionResult> {
   } catch (err) {
     if ((err as Error).message === 'UNAUTHORIZED') return { ok: false, error: 'دسترسی غیرمجاز.' };
     return { ok: false, error: 'حذف ناموفق بود.' };
+  }
+}
+
+export async function updateReviewAvatarGenderAction(input: unknown): Promise<ActionResult> {
+  try {
+    await requireAdminSession();
+    const parsed = updateReviewAvatarGenderSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: 'انتخاب آواتار نامعتبر است.' };
+    await updateReviewAvatarGender(parsed.data.id, parsed.data.avatarGender);
+    revalidateReviewPaths();
+    return { ok: true, data: undefined as undefined };
+  } catch (err) {
+    if ((err as Error).message === 'UNAUTHORIZED') return { ok: false, error: 'دسترسی غیرمجاز.' };
+    return { ok: false, error: 'ذخیره آواتار ناموفق بود.' };
+  }
+}
+
+export async function uploadReviewAvatarAction(formData: FormData): Promise<ActionResult<{ avatarUrl: string }>> {
+  try {
+    await requireAdminSession();
+    const id = String(formData.get('id') ?? '');
+    const file = formData.get('file');
+    if (!id || !(file instanceof File) || file.size === 0) {
+      return { ok: false, error: 'فایل تصویر انتخاب نشده است.' };
+    }
+
+    const row = await uploadReviewAvatar(id, file);
+    revalidateReviewPaths();
+    return { ok: true, data: { avatarUrl: row.avatarUrl ?? '' } };
+  } catch (err) {
+    const code = (err as Error).message;
+    if (code === 'UNAUTHORIZED') return { ok: false, error: 'دسترسی غیرمجاز.' };
+    if (code === 'INVALID_AVATAR_TYPE') return { ok: false, error: 'فقط JPG، PNG یا WebP مجاز است.' };
+    if (code === 'AVATAR_TOO_LARGE') return { ok: false, error: 'حداکثر حجم تصویر ۲ مگابایت است.' };
+    console.error('uploadReviewAvatarAction:', err);
+    return { ok: false, error: 'آپلود تصویر ناموفق بود.' };
+  }
+}
+
+export async function removeReviewAvatarAction(input: unknown): Promise<ActionResult> {
+  try {
+    await requireAdminSession();
+    const parsed = removeReviewAvatarSchema.safeParse(input);
+    if (!parsed.success) return { ok: false, error: 'درخواست نامعتبر است.' };
+    await removeReviewAvatar(parsed.data.id);
+    revalidateReviewPaths();
+    return { ok: true, data: undefined as undefined };
+  } catch (err) {
+    if ((err as Error).message === 'UNAUTHORIZED') return { ok: false, error: 'دسترسی غیرمجاز.' };
+    return { ok: false, error: 'حذف تصویر ناموفق بود.' };
   }
 }

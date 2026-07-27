@@ -11,7 +11,7 @@ interface Props {
   showCTA?: boolean;
 }
 
-async function TestimonialsSectionContent({ locale, messages, limit = 3, showCTA = true }: Props) {
+async function TestimonialsSectionContent({ locale, messages, limit, showCTA = true }: Props) {
   const reviews = await getPublishedTestimonials(limit);
 
   return (

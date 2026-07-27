@@ -21,9 +21,9 @@ export const LOGO_WORDMARK_ASPECT = 520 / 130;
 
 export const LOGO_PATHS = {
   /** Wordmark for dark backgrounds / dark theme */
-  wordmarkDark: '/logo-horizontal-dark.svg',
+  wordmarkDark: '/logo-horizontal-dark.png',
   /** Wordmark for light backgrounds / light theme */
-  wordmarkLight: '/logo-horizontal-light.svg',
+  wordmarkLight: '/logo-horizontal-light.png',
   /** P icon only */
-  icon: '/logo-icon.png',
+  icon: '/logo.png',
 } as const;

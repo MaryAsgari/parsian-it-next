@@ -18,6 +18,11 @@ enum ReviewRequestStatus {
   published
 }
 
+enum ReviewAvatarGender {
+  female
+  male
+}
+
 model ReviewRequest {
   id                   String              @id @default(auto()) @map("_id") @db.ObjectId
   token                String              @unique
@@ -32,6 +37,8 @@ model ReviewRequest {
   answerExpectation    String?
   answerRecommendation String?
   publicComment        String?
+  avatarUrl            String?
+  avatarGender         ReviewAvatarGender? @default(female)
   allowPublish         Boolean             @default(false)
   isPublished          Boolean             @default(false)
   submittedAt          DateTime?

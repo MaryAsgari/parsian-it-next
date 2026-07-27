@@ -9,6 +9,8 @@ export interface PublicTestimonial {
   projectName?: string;
   comment: string;
   rating: number;
+  avatarUrl?: string;
+  avatarGender?: 'female' | 'male';
 }
 
 export type ReviewFilter =

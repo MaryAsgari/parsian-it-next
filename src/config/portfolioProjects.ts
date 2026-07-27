@@ -124,10 +124,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     },
   },
   {
-    id: 'shindokht', num: '08', year: '2024', cat: 'E-comm', accent: '#EC4899',
+    id: 'shiindokht', num: '08', year: '2024', cat: 'E-comm', accent: '#EC4899',
     tags: ['e-commerce', 'fashion', 'nextjs', 'rtl', 'payments'],
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'ZarinPal'],
-    img: img('shindokht'), url: url('shindokht'),
+    img: img('shiindokht'), url: url('shiindokht'),
     copy: {
       en: { title: 'Shindokht', logline: 'Premium fashion e-commerce — curated, fast, and beautifully RTL.', challenge: 'Client wanted Net-A-Porter quality, not a bazaar feel.', approach: 'Next.js ISR, RTL Tailwind, advanced filters, local payments.', outcome: 'Conversion rate 3.4% — 2× Iranian fashion average.' },
       fa: { title: 'Shindokht', logline: 'فروشگاه آنلاین پوشاک زنانه پریمیوم — سریع و RTL.', challenge: 'تجربه خرید باید حس برند لوکس بدهد.', approach: 'Next.js با ISR و درگاه‌های پرداخت محلی.', outcome: 'نرخ تبدیل ۳.۴٪ — دو برابر میانگین.' },

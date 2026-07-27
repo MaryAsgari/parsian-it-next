@@ -33,3 +33,7 @@ yarn-error.log*
 
 # book PDFs (serve only after payment)
 /private/books/*.pdf
+
+# uploaded review avatars (server-generated)
+/public/uploads/reviews/*
+!/public/uploads/reviews/.gitkeep

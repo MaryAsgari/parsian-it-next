@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SafeImage from '@/components/ui/SafeImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
@@ -40,7 +40,7 @@ function PortfolioCard({
   const inner = (
     <>
       <div className={cn('portfolio-card-proto__media', compact && 'portfolio-card-proto__media--compact')}>
-        <Image
+        <SafeImage
           src={p.img}
           alt={p.title}
           fill

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import type { ReviewRequest } from '@prisma/client';
 import {
   approveReviewAction,
@@ -8,12 +8,16 @@ import {
   deleteReviewAction,
   publishReviewAction,
   rejectReviewAction,
+  removeReviewAvatarAction,
   unpublishReviewAction,
   updatePublicCommentAction,
-  type ActionResult,
+  updateReviewAvatarGenderAction,
+  uploadReviewAvatarAction,
 } from '@/actions/review-requests';
 import { buildReviewLink } from '@/lib/review-link';
+import { REVIEW_AVATAR_GENDERS, normalizeReviewAvatarGender, type ReviewAvatarGender } from '@/lib/review-avatar';
 import type { ReviewFilter } from '@/types/review-request';
+import ReviewAvatar from '@/components/ui/ReviewAvatar';
 import RatingStars from '@/components/ui/RatingStars';
 import { cn } from '@/lib/utils';
 import { AlertTriangle, Check, Copy, Trash2, X } from 'lucide-react';
@@ -21,6 +25,7 @@ import { AlertTriangle, Check, Copy, Trash2, X } from 'lucide-react';
 interface Props {
   initialRows: ReviewRequest[];
   initialFilter: ReviewFilter;
+  initialSelectedId?: string | null;
   dbReady?: boolean;
 }
 
@@ -43,34 +48,133 @@ const STATUS_LABELS: Record<string, string> = {
   published: 'منتشرشده',
 };
 
-export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady = true }: Props) {
+export default function ReviewsAdminPanel({
+  initialRows,
+  initialFilter,
+  initialSelectedId = null,
+  dbReady = true,
+}: Props) {
+  const resolveInitialSelected = () => {
+    if (initialSelectedId && initialRows.some((row) => row.id === initialSelectedId)) {
+      return initialRows.find((row) => row.id === initialSelectedId) ?? null;
+    }
+    return initialRows[0] ?? null;
+  };
+
+  const initialSelected = resolveInitialSelected();
+
   const [rows, setRows] = useState(initialRows);
   const [filter, setFilter] = useState<ReviewFilter>(initialFilter);
-  const [selectedId, setSelectedId] = useState<string | null>(initialRows[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialSelected?.id ?? null);
   const [message, setMessage] = useState('');
-  const [publicCommentDraft, setPublicCommentDraft] = useState('');
+  const [publicCommentDraft, setPublicCommentDraft] = useState(initialSelected?.publicComment ?? '');
   const [createForm, setCreateForm] = useState({
     customerName: '',
     customerEmail: '',
     projectName: '',
     serviceName: '',
     expiresInDays: 30,
+    avatarGender: 'female' as ReviewAvatarGender,
   });
+  const [avatarGenderDraft, setAvatarGenderDraft] = useState<ReviewAvatarGender>(
+    normalizeReviewAvatarGender(initialSelected?.avatarGender),
+  );
+  const [avatarUploading, setAvatarUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [createdLink, setCreatedLink] = useState('');
   const [pending, startTransition] = useTransition();
 
   const selected = rows.find((row) => row.id === selectedId) ?? null;
 
-  const run = (fn: () => Promise<ActionResult>, onSuccess?: () => void) => {
+  const patchRow = (id: string, patch: Partial<ReviewRequest>) => {
+    setRows((prev) => prev.map((row) => (row.id === id ? { ...row, ...patch } : row)));
+  };
+
+  const handleSaveComment = (reviewId: string) => {
     startTransition(async () => {
-      const result = await fn();
+      const result = await updatePublicCommentAction({ id: reviewId, publicComment: publicCommentDraft });
       if (result.ok === false) {
-        setMessage(result.error ?? 'خطا');
+        setMessage(result.error ?? 'ذخیره متن ناموفق بود.');
         return;
       }
-      setMessage('انجام شد.');
-      onSuccess?.();
-      window.location.reload();
+      patchRow(reviewId, { publicComment: publicCommentDraft.trim() });
+      setMessage('متن ذخیره شد.');
+    });
+  };
+
+  const handleApprove = (reviewId: string) => {
+    startTransition(async () => {
+      const result = await approveReviewAction(reviewId);
+      if (result.ok === false) {
+        setMessage(result.error ?? 'تأیید ناموفق بود.');
+        return;
+      }
+      patchRow(reviewId, { status: 'approved' });
+      setMessage('تأیید شد.');
+    });
+  };
+
+  const handlePublish = (reviewId: string) => {
+    startTransition(async () => {
+      const comment = publicCommentDraft.trim();
+      const savedComment = (selected?.publicComment ?? '').trim();
+      if (comment !== savedComment) {
+        const saveResult = await updatePublicCommentAction({ id: reviewId, publicComment: comment });
+        if (saveResult.ok === false) {
+          setMessage(saveResult.error ?? 'ذخیره متن ناموفق بود.');
+          return;
+        }
+        patchRow(reviewId, { publicComment: comment || null });
+      }
+
+      const result = await publishReviewAction(reviewId);
+      if (result.ok === false) {
+        setMessage(result.error ?? 'انتشار ناموفق بود.');
+        return;
+      }
+      patchRow(reviewId, { status: 'published', isPublished: true });
+      setMessage('در سایت منتشر شد.');
+    });
+  };
+
+  const handleUnpublish = (reviewId: string) => {
+    startTransition(async () => {
+      const result = await unpublishReviewAction(reviewId);
+      if (result.ok === false) {
+        setMessage(result.error ?? 'لغو انتشار ناموفق بود.');
+        return;
+      }
+      patchRow(reviewId, { status: 'approved', isPublished: false });
+      setMessage('انتشار لغو شد.');
+    });
+  };
+
+  const handleReject = (reviewId: string) => {
+    startTransition(async () => {
+      const result = await rejectReviewAction(reviewId);
+      if (result.ok === false) {
+        setMessage(result.error ?? 'رد کردن ناموفق بود.');
+        return;
+      }
+      patchRow(reviewId, { status: 'rejected', isPublished: false });
+      setMessage('رد شد.');
+    });
+  };
+
+  const handleDelete = (reviewId: string) => {
+    startTransition(async () => {
+      const result = await deleteReviewAction(reviewId);
+      if (result.ok === false) {
+        setMessage(result.error ?? 'حذف ناموفق بود.');
+        return;
+      }
+      const remaining = rows.filter((row) => row.id !== reviewId);
+      setRows(remaining);
+      const next = remaining[0] ?? null;
+      setSelectedId(next?.id ?? null);
+      setPublicCommentDraft(next?.publicComment ?? '');
+      setAvatarGenderDraft(normalizeReviewAvatarGender(next?.avatarGender));
+      setMessage('حذف شد.');
     });
   };
 
@@ -90,6 +194,52 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
   const copyLink = async (token: string) => {
     await navigator.clipboard.writeText(buildReviewLink(token));
     setMessage('لینک کپی شد.');
+  };
+
+  const handleAvatarUpload = async (reviewId: string, file: File) => {
+    const maxBytes = 2 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      setMessage('حداکثر حجم تصویر ۲ مگابایت است.');
+      return;
+    }
+
+    setAvatarUploading(true);
+    const formData = new FormData();
+    formData.set('id', reviewId);
+    formData.set('file', file);
+    const result = await uploadReviewAvatarAction(formData);
+    setAvatarUploading(false);
+    if (result.ok === false) {
+      setMessage(result.error ?? 'آپلود ناموفق بود.');
+      return;
+    }
+    patchRow(reviewId, { avatarUrl: result.data.avatarUrl });
+    setMessage('عکس مشتری آپلود شد.');
+  };
+
+  const handleAvatarGenderChange = (reviewId: string, gender: ReviewAvatarGender) => {
+    setAvatarGenderDraft(gender);
+    startTransition(async () => {
+      const result = await updateReviewAvatarGenderAction({ id: reviewId, avatarGender: gender });
+      if (result.ok === false) {
+        setMessage(result.error ?? 'خطا');
+        return;
+      }
+      patchRow(reviewId, { avatarGender: gender });
+      setMessage('نوع آواتار ذخیره شد.');
+    });
+  };
+
+  const handleRemoveAvatar = (reviewId: string) => {
+    startTransition(async () => {
+      const result = await removeReviewAvatarAction({ id: reviewId });
+      if (result.ok === false) {
+        setMessage(result.error ?? 'خطا');
+        return;
+      }
+      patchRow(reviewId, { avatarUrl: null });
+      setMessage('عکس حذف شد.');
+    });
   };
 
   return (
@@ -124,6 +274,24 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
             value={createForm.serviceName}
             onChange={(e) => setCreateForm((f) => ({ ...f, serviceName: e.target.value }))}
           />
+        </div>
+        <div className="admin-reviews__avatar-gender">
+          <span>آواتار پیش‌فرض (بدون عکس)</span>
+          <div className="admin-reviews__avatar-gender-btns">
+            {REVIEW_AVATAR_GENDERS.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                className={cn(
+                  'admin-reviews__avatar-gender-btn',
+                  createForm.avatarGender === item.value && 'admin-reviews__avatar-gender-btn--active',
+                )}
+                onClick={() => setCreateForm((f) => ({ ...f, avatarGender: item.value }))}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
         <button type="button" className="btn-primary" onClick={handleCreate} disabled={pending || !dbReady}>
           ایجاد لینک
@@ -160,6 +328,10 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
               onClick={() => {
                 setSelectedId(row.id);
                 setPublicCommentDraft(row.publicComment ?? '');
+                setAvatarGenderDraft(normalizeReviewAvatarGender(row.avatarGender));
+                const params = new URLSearchParams(window.location.search);
+                params.set('selected', row.id);
+                window.history.replaceState(null, '', `/admin/reviews/?${params.toString()}`);
               }}
             >
               <div className="admin-reviews__row-top">
@@ -193,6 +365,70 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
 
             {selected.rating ? <RatingStars rating={selected.rating} /> : null}
 
+            <div className="admin-reviews__avatar card">
+              <h3>عکس / آواتار مشتری</h3>
+              <p className="admin-reviews__avatar-help">
+                عکس واقعی آپلود کنید، یا بدون عکس از آواتار شیک خانم / آقا استفاده می‌شود.
+              </p>
+              <div className="admin-reviews__avatar-preview">
+                <ReviewAvatar
+                  name={selected.customerName || 'مشتری'}
+                  src={selected.avatarUrl}
+                  gender={avatarGenderDraft}
+                  width={140}
+                  height={175}
+                  imageClassName="admin-reviews__avatar-img"
+                />
+              </div>
+              <div className="admin-reviews__avatar-gender-btns">
+                {REVIEW_AVATAR_GENDERS.map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={cn(
+                      'admin-reviews__avatar-gender-btn',
+                      avatarGenderDraft === item.value && 'admin-reviews__avatar-gender-btn--active',
+                    )}
+                    disabled={pending || avatarUploading}
+                    onClick={() => handleAvatarGenderChange(selected.id, item.value)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <div className="admin-reviews__avatar-actions">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="admin-reviews__avatar-file"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) void handleAvatarUpload(selected.id, file);
+                    e.target.value = '';
+                  }}
+                />
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  disabled={pending || avatarUploading}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  {avatarUploading ? 'در حال آپلود…' : 'آپلود عکس مشتری'}
+                </button>
+                {selected.avatarUrl ? (
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    disabled={pending || avatarUploading}
+                    onClick={() => handleRemoveAvatar(selected.id)}
+                  >
+                    حذف عکس
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
             <dl className="admin-reviews__answers">
               <div><dt>کیفیت همکاری</dt><dd>{selected.answerQuality || '—'}</dd></div>
               <div><dt>ارتباط و پاسخگویی</dt><dd>{selected.answerCommunication || '—'}</dd></div>
@@ -201,7 +437,7 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
             </dl>
 
             <label className="admin-reviews__comment-edit">
-              <span>متن عمومی برای سایت</span>
+              <span>متن عمومی برای سایت (اختیاری)</span>
               <textarea
                 rows={4}
                 value={publicCommentDraft}
@@ -211,26 +447,31 @@ export default function ReviewsAdminPanel({ initialRows, initialFilter, dbReady 
                 type="button"
                 className="btn-ghost"
                 disabled={pending}
-                onClick={() => run(() => updatePublicCommentAction({ id: selected.id, publicComment: publicCommentDraft }))}
+                onClick={() => handleSaveComment(selected.id)}
               >
                 ذخیره متن
               </button>
             </label>
 
             <div className="admin-reviews__actions">
-              <button type="button" className="btn-ghost" disabled={pending} onClick={() => run(() => approveReviewAction(selected.id))}>
+              <button type="button" className="btn-ghost" disabled={pending} onClick={() => handleApprove(selected.id)}>
                 <Check size={14} /> تأیید
               </button>
-              <button type="button" className="btn-primary" disabled={pending} onClick={() => run(() => publishReviewAction(selected.id))}>
+              <button type="button" className="btn-primary" disabled={pending} onClick={() => handlePublish(selected.id)}>
                 انتشار در سایت
               </button>
-              <button type="button" className="btn-ghost" disabled={pending} onClick={() => run(() => unpublishReviewAction(selected.id))}>
+              <button type="button" className="btn-ghost" disabled={pending} onClick={() => handleUnpublish(selected.id)}>
                 لغو انتشار
               </button>
-              <button type="button" className="btn-ghost" disabled={pending} onClick={() => run(() => rejectReviewAction(selected.id))}>
+              <button type="button" className="btn-ghost" disabled={pending} onClick={() => handleReject(selected.id)}>
                 <X size={14} /> رد
               </button>
-              <button type="button" className="admin-reviews__delete" disabled={pending} onClick={() => run(() => deleteReviewAction(selected.id))}>
+              <button
+                type="button"
+                className="admin-reviews__delete"
+                disabled={pending}
+                onClick={() => handleDelete(selected.id)}
+              >
                 <Trash2 size={14} /> حذف
               </button>
             </div>

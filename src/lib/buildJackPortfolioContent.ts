@@ -9,8 +9,10 @@ type ServiceItem = { title: string; desc: string };
 
 /** Map project id → portfoliop folder name when they differ */
 const PORTFOLIO_FOLDER_ALIASES: Record<string, string> = {
-  prum: 'piyaram',
+  prum: 'piyarum',
 };
+
+const PORTFOLIO_IMAGE_FALLBACK = '/logo-horizontal-dark.png';
 
 function pick<T extends Record<string, unknown>>(obj: T, key: string, fallback = ''): string {
   const v = obj[key];
@@ -18,8 +20,7 @@ function pick<T extends Record<string, unknown>>(obj: T, key: string, fallback =
 }
 
 function resolvePublicPortfolioImages(projectId: string | undefined, img: string | undefined): string[] {
-  const fallback = '/portfolio/ai-agent.png';
-  const src = img && typeof img === 'string' ? img : fallback;
+  const src = img && typeof img === 'string' ? img : PORTFOLIO_IMAGE_FALLBACK;
   if (!src.startsWith('/portfolio/') && !src.startsWith('/portfoliop/')) return [src];
 
   const publicDir = path.join(process.cwd(), 'public');
@@ -62,7 +63,12 @@ function resolvePublicPortfolioImages(projectId: string | undefined, img: string
 
   const existing = candidates.filter((p) => fs.existsSync(path.join(publicDir, p)));
 
-  return existing.length ? existing : [src];
+  if (existing.length) return existing;
+
+  const direct = path.join(publicDir, src.replace(/^\//, ''));
+  if (fs.existsSync(direct)) return [src];
+
+  return [PORTFOLIO_IMAGE_FALLBACK];
 }
 
 export function buildJackPortfolioContent(
@@ -134,10 +140,10 @@ export function buildJackPortfolioContent(
 
   const imgs = PORTFOLIO.map((p) => p.img).filter(Boolean);
   const decor: [string, string, string, string] = [
-    imgs[0] ?? '/portfolio/ai-agent.png',
-    imgs[1] ?? imgs[0] ?? '/portfolio/usedconex.png',
-    imgs[2] ?? imgs[0] ?? '/portfolio/italfit.jpg',
-    imgs[3] ?? imgs[0] ?? '/portfolio/pullback.webp',
+    imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
+    imgs[1] ?? imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
+    imgs[2] ?? imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
+    imgs[3] ?? imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
   ];
 
   const servicesTitles: Record<Locale, string> = {
@@ -166,7 +172,7 @@ export function buildJackPortfolioContent(
       title: heroTitles[locale],
       tagline: heroTaglines[locale],
       badge: heroBadges[locale],
-      portrait: '/portfolio/ai-agent.png',
+      portrait: PORTFOLIO_IMAGE_FALLBACK,
       ctaHref: '#contact',
       ctaLabel: nav?.cta ?? 'Get Started',
     },
