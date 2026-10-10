@@ -1,0 +1,52 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "rhel-openssl-1.1.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum ReviewRequestStatus {
+  pending
+  submitted
+  pending_publication
+  internal_only
+  approved
+  rejected
+  published
+}
+
+enum ReviewAvatarGender {
+  female
+  male
+}
+
+model ReviewRequest {
+  id                   String              @id @default(auto()) @map("_id") @db.ObjectId
+  token                String              @unique
+  customerName         String?
+  customerEmail        String?
+  projectName          String?
+  serviceName          String?
+  status               ReviewRequestStatus @default(pending)
+  rating               Int?
+  answerQuality        String?
+  answerCommunication  String?
+  answerExpectation    String?
+  answerRecommendation String?
+  publicComment        String?
+  avatarUrl            String?
+  avatarGender         ReviewAvatarGender? @default(female)
+  allowPublish         Boolean             @default(false)
+  isPublished          Boolean             @default(false)
+  submittedAt          DateTime?
+  expiresAt            DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@index([status])
+  @@index([isPublished])
+  @@index([submittedAt])
+}

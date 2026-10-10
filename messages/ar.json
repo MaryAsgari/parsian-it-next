@@ -1,0 +1,306 @@
+{
+  "nav": {
+    "services": "الخدمات",
+    "portfolio": "الأعمال",
+    "shop": "الكتب والدورات",
+    "about": "من نحن",
+    "team": "الفريق",
+    "blog": "المدونة",
+    "contact": "اتصل",
+    "cta": "لننمو!"
+  },
+  "shop": {
+    "label": "المتجر",
+    "title": "الكتب|والدورات التدريبية",
+    "sub": "بعد الدفع الناجح، يمكنك تنزيل ملف PDF فوراً.",
+    "buyNow": "عرض وشراء",
+    "backToShop": "العودة إلى المتجر",
+    "priceLabel": "السعر",
+    "format": "نسخة PDF رقمية",
+    "checkoutTitle": "معلومات المشتري",
+    "checkoutSub": "أدخل بياناتك للانتقال إلى بوابة نكست‌بي الآمنة.",
+    "name": "الاسم الكامل",
+    "email": "البريد الإلكتروني",
+    "mobile": "رقم الجوال",
+    "pay": "الدفع والشراء",
+    "paying": "جاري التحويل إلى البوابة…",
+    "paymentFailed": "فشل الدفع أو تم إلغاؤه. حاول مرة أخرى.",
+    "successTitle": "تم الدفع بنجاح",
+    "successSub": "شكراً لشرائك. يمكنك تنزيل الكتاب الآن.",
+    "download": "تنزيل الكتاب (PDF)",
+    "back": "العودة إلى المتجر",
+    "downloadNote": "رابط التنزيل صالح لمدة ۷ أيام.",
+    "error": {
+      "fields": "يرجى ملء جميع الحقول.",
+      "checkout": "تعذر الاتصال ببوابة الدفع. حاول لاحقاً."
+    }
+  },
+  "hero": {
+    "badge": "رواد الابتكار الرقمي",
+    "locationBadge": "تأسست ١٣٩٨ · ٢١ متخصص",
+    "slogan": "Quality is our business plan",
+    "sloganLabel": "",
+    "tagline": "من فكرة خام إلى منتج قابل للتوسع",
+    "h1": "فكرتك،",
+    "h1b": "المنتج التالي للسوق",
+    "sub": "في Parsian IT، نحوّل الأفكار الخام إلى منتجات برمجية قابلة للتوسع. من التحليل والتصميم إلى التطوير والنمو، نرافقك في كل خطوة.",
+    "cta1": "استعرض أعمالنا",
+    "cta2": "تواصل معنا",
+    "scroll": "مرر",
+    "stat1": "مشاريع مُسلَّمة",
+    "stat2": "تطبيقات جوال",
+    "stat3": "سنوات الخبرة",
+    "stat4": "أعضاء الفريق",
+    "statClients": "عملاء نشطون"
+  },
+  "trust": {
+    "label": "موثوق به كبار الشركات",
+    "seeUsAt": "تعاون مع"
+  },
+  "services": {
+    "label": "Services",
+    "title": "What We|Build",
+    "sub": "End-to-end digital solutions from idea to final product",
+    "items": [
+      {
+        "icon": "🌐",
+        "title": "Website Development",
+        "desc": "High-performance web apps with Next.js, React and WordPress",
+        "stack": "Next.js · React · WordPress"
+      },
+      {
+        "icon": "📱",
+        "title": "Mobile App Dev",
+        "desc": "Native iOS & Android apps with React Native, Flutter and Swift",
+        "stack": "React Native · Flutter · Swift"
+      },
+      {
+        "icon": "🤖",
+        "title": "AI Solutions",
+        "desc": "Custom AI, chatbots, NLP and recommendation systems",
+        "stack": "Python · LLM · NLP · RAG"
+      },
+      {
+        "icon": "📊",
+        "title": "CRM Systems",
+        "desc": "Custom CRM with data analytics and sales automation",
+        "stack": "Node.js · PostgreSQL · AI"
+      },
+      {
+        "icon": "🔍",
+        "title": "SEO Services",
+        "desc": "Data-driven SEO strategies for organic growth",
+        "stack": "Technical SEO · Content · Analytics"
+      },
+      {
+        "icon": "📺",
+        "title": "Digital Signage",
+        "desc": "Cloud-powered digital displays for commercial spaces",
+        "stack": "Cloud · IoT · React · MQTT"
+      }
+    ]
+  },
+  "portfolio": {
+    "label": "Portfolio",
+    "title": "Selected|Work",
+    "sub": "See some of our selected projects we launched",
+    "viewAll": "View All Projects",
+    "visitSite": "زيارة الموقع",
+    "visit": "View",
+    "videoLabel": "SHOWREEL",
+    "videoHint": "مرّر للتشغيل",
+    "diapositiveLabel": "DIAPOSITIVE",
+    "diapositiveHint": "انقر أو استخدم الأسهم للاستكشاف"
+  },
+  "portfolioPage": {
+    "eyebrow": "أعمال مميزة",
+    "meta": "18 مشروع · 2022–2024",
+    "title": "أعمال",
+    "titleHighlight": "مختارة",
+    "sub": "منتجات رقمية ومنصات وتجارب بُنيت من طهران لعملاء في إيران وأوروبا وأمريكا الشمالية.",
+    "industriesLabel": "المجالات",
+    "industries": "AI · جوال · SaaS · EdTech · صحة",
+    "categories": {
+      "All": "الكل",
+      "AI": "ذكاء اصطناعي",
+      "Mobile": "جوال",
+      "Super App": "تطبيق شامل",
+      "SaaS": "SaaS",
+      "Web": "ويب",
+      "E-comm": "تجارة",
+      "Platform": "منصة",
+      "CRM": "CRM",
+      "EdTech": "تعليم",
+      "Health": "صحة",
+      "Media": "إعلام"
+    },
+    "results": "نتائج",
+    "result": "نتيجة",
+    "noResults": "لا توجد مشاريع في هذه الفئة.",
+    "backToAll": "كل المشاريع",
+    "challenge": "التحدي",
+    "approach": "النهج",
+    "outcome": "النتيجة",
+    "techStack": "التقنيات",
+    "deliverables": "المخرجات",
+    "deliverableItems": ["هندسة النظام", "تطوير الواجهة", "الخلفية وAPI", "اختبار الأداء", "النشر وDevOps", "التوثيق والتسليم"],
+    "projectVisual": "عرض المشروع",
+    "nextProject": "المشروع التالي",
+    "ctaEyebrow": "الخطوة التالية",
+    "ctaTitle": "هل فكرتك الكبيرة",
+    "ctaTitleHighlight": "جاهزة للإطلاق؟",
+    "ctaSub": "نبني بدقة — من الهندسة إلى الإطلاق، كل تفصيل مصمم للأداء.",
+    "ctaBtn1": "لنعمل معاً",
+    "ctaBtn2": "عرض الخدمات",
+    "stat1": "18",
+    "stat1Label": "مشاريع مُسلَّمة",
+    "stat2": "100+",
+    "stat2Label": "مخرجات مُشحونة",
+    "stat3": "5+",
+    "stat3Label": "سنوات الخبرة",
+    "stat4": "21",
+    "stat4Label": "متخصصو الفريق",
+    "marquee": ["تطوير الويب", "✦", "تطبيقات الجوال", "✦", "وكلاء AI", "✦", "أنظمة CRM", "✦", "العلامة والتصميم", "✦", "منصات SaaS", "✦", "تجارة إلكترونية", "✦", "EdTech", "✦", "HealthTech", "✦"]
+  },
+  "process": {
+    "label": "Process",
+    "title": "From Idea|to Product",
+    "sub": "A proven approach that delivers real results",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Discovery & Strategy",
+        "desc": "Deep understanding of business goals, competitor analysis and solution architecture"
+      },
+      {
+        "num": "02",
+        "title": "UX/UI Design",
+        "desc": "Wireframing, interactive prototyping and premium interface design"
+      },
+      {
+        "num": "03",
+        "title": "Agile Development",
+        "desc": "Sprint-based development with CI/CD, code review and comprehensive testing"
+      },
+      {
+        "num": "04",
+        "title": "Deployment & Launch",
+        "desc": "Cloud infrastructure deployment with zero downtime"
+      },
+      {
+        "num": "05",
+        "title": "Ongoing Support",
+        "desc": "Maintenance, updates and continuous technical support"
+      }
+    ]
+  },
+  "stats": {
+    "label": "الإحصائيات",
+    "title": "ما أنجزته بارسيان IT",
+    "sub": "أرقام حقيقية من مشاريعنا ومنتجاتنا وفريقنا",
+    "proto1": "18",
+    "proto1Label": "مشاريع مُسلَّمة",
+    "proto2": "10",
+    "proto2Label": "تطبيقات جوال",
+    "proto3": "7+",
+    "proto3Label": "سنوات الخبرة",
+    "proto4Label": "متخصصو الفريق"
+  },
+  "cta": {
+    "title": "لنبني مستقبل|عملك|معاً",
+    "sub": "مستعد لتحويل حضورك الرقمي؟ لنتحدث عن مشروعك القادم.",
+    "btn1": "ابدأ مشروعاً",
+    "btn2": "استعرض الأعمال"
+  },
+  "tech": {
+    "label": "التكنولوجيا",
+    "title": "أدوات|متقدمة",
+    "sub": "التقنيات التي نستخدمها لبناء منتجاتك"
+  },
+  "team": {
+    "label": "أعضاء الفريق",
+    "meet": "تعرّف على",
+    "title": "تعرّف على|فريقنا",
+    "sub": "21 متخصصاً في الهندسة والذكاء الاصطناعي والجوال",
+    "showing": "عرض {count} عضو",
+    "filters": {
+      "all": "الكل",
+      "leadership": "الإدارة",
+      "frontend": "الواجهة",
+      "backend": "الخلفية",
+      "ai": "الذكاء الاصطناعي",
+      "mobile": "الجوال",
+      "wordpress": "ووردبريس وUI",
+      "admin": "العمليات"
+    }
+  },
+  "about": {
+    "label": "من نحن",
+    "title": "عن بارسيان IT",
+    "statement": "كل سطر برمجي،",
+    "statementHighlight": "خطوة نحو منتج أفضل.",
+    "desc": "تساعد بارسيان IT العلامات الطموحة على بناء مكانتها الفريدة من خلال حلول رقمية ذكية — من طهران منذ 2019.",
+    "points": ["ثقافة الجودة أولاً", "التسليم في الوقت المحدد", "خبرة Full-Stack"]
+  },
+  "faq": {
+    "label": "الأسئلة الشائعة",
+    "title": "إجابات على|أسئلتكم",
+    "items": [
+      { "q": "ما المدة المعتادة لتسليم المشروع؟", "a": "تختلف حسب النطاق — معظم المشاريع تستغرق 2–4 أسابيع. التطبيقات المعقدة قد تستغرق وقتاً أطول." },
+      { "q": "هل تقدمون دعماً بعد الإطلاق؟", "a": "نعم. نقدم الصيانة والتحديثات والدعم الفني المستمر." },
+      { "q": "ماذا لو أردت التصميم أو التطوير فقط؟", "a": "نقدم مرونة كاملة — تصميم فقط، تطوير فقط، أو تسليم شامل." },
+      { "q": "هل تعملون مع العلامات الكبيرة فقط؟", "a": "لا. نتعاون مع الشركات الناشئة والمتوسطة والمؤسسات." },
+      { "q": "هل يمكن دمج الذكاء الاصطناعي في منتجنا؟", "a": "بالتأكيد. نبني روبوتات محادثة ووكلاء ذكيين وتكاملات تعلم آلي." }
+    ]
+  },
+  "testimonials": {
+    "label": "ثقة العملاء",
+    "title": "تجربة التعاون|معنا"
+  },
+  "reviews": {
+    "empty": "لم يتم تسجيل أي مراجعة بعد.",
+    "cta": "عرض وتسجيل مراجعة",
+    "pageTitle": "عرض وتسجيل|المراجعات",
+    "pageSub": "مراجعات العملاء المعتمدة ونموذج لمشاركة تجربتك مع بارسيان IT",
+    "listTitle": "مراجعات العملاء",
+    "formTitle": "تسجيل مراجعة جديدة",
+    "name": "الاسم الكامل",
+    "namePlaceholder": "مثال: أحمد علي",
+    "company": "الشركة (اختياري)",
+    "companyPlaceholder": "مثال: UsedConex",
+    "project": "اسم المشروع (اختياري)",
+    "projectPlaceholder": "مثال: تطبيق جوال",
+    "reviewTitle": "عنوان المراجعة (اختياري)",
+    "reviewTitlePlaceholder": "مثال: تعاون ممتاز",
+    "rating": "التقييم",
+    "stars": "نجوم",
+    "comment": "نص المراجعة",
+    "commentPlaceholder": "اكتب تجربتك…",
+    "submit": "إرسال المراجعة",
+    "sending": "جارٍ الإرسال…",
+    "success": "تم إرسال مراجعتك وستظهر بعد الموافقة.",
+    "error": "تعذر إرسال المراجعة. حاول مرة أخرى."
+  },
+  "contact": {
+    "label": "اتصل",
+    "title": "لديك فكرة في ذهنك؟|لنحوّلها|إلى واقع.",
+    "sub": "الاستشارة الأولية مجانية تماماً",
+    "formLabel": "املأ النموذج أدناه",
+    "name": "اسمك",
+    "email": "بريدك الإلكتروني",
+    "company": "ما نوع شركتك؟",
+    "service": "ما الذي تحتاجه منا؟",
+    "message": "المزيد عن المشروع",
+    "location": "طهران، إيران",
+    "send": "إرسال الرسالة",
+    "sending": "جارٍ الإرسال…",
+    "sent": "✓ تم إرسال الرسالة!",
+    "error": "فشل إرسال الرسالة. حاول مرة أخرى.",
+    "services": ["تصميم تطبيق", "تصميم ويب", "هوية بصرية", "تطوير", "ذكاء اصطناعي", "CRM", "أخرى"],
+    "companyTypes": ["SAAS", "وكالة", "أعمال", "بنك", "أخرى"]
+  },
+  "footer": {
+    "desc": "Parsian IT has been building world-class digital solutions since 2019.",
+    "rights": "All rights reserved"
+  }
+}

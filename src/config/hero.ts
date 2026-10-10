@@ -1,0 +1,5 @@
+/** Local hero background video (desktop + mobile) */
+export const HERO_VIDEO_DESKTOP = '/video/738d5813-0520-447a-bec5-292b031c15b4.mp4';
+export const HERO_VIDEO_MOBILE = '/video/738d5813-0520-447a-bec5-292b031c15b4.mp4';
+/** Slightly slower playback for a calmer cinematic feel */
+export const HERO_VIDEO_PLAYBACK_RATE = 0.72;

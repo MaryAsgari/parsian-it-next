@@ -1,0 +1,20 @@
+{
+  "name": "Parsian IT | پارسیان آی‌تی",
+  "short_name": "Parsian IT",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "theme_color": "#802392",
+  "background_color": "#0d0d1a",
+  "display": "standalone"
+}
