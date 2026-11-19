@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { formatToman, type BookProduct } from '@/config/books';
 import { type Locale, localeConfig } from '@/lib/i18n';
-import NextPayTrustBadge from '@/components/shop/NextPayTrustBadge';
 
 interface Props {
   locale: Locale;
@@ -133,7 +132,6 @@ export default function BookCheckout({ locale, messages, book, paymentFailed }: 
               {loading ? t('shop.paying') : t('shop.pay')}
             </button>
 
-            <NextPayTrustBadge />
           </div>
         </div>
       </div>

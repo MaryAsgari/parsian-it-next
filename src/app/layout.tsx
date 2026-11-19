@@ -20,6 +20,7 @@ const orgJsonLd = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com'),
   title: { default: 'Parsian IT | پارسیان آی‌تی', template: '%s | Parsian IT' },
   description: 'ایده شما، محصول بعدی بازار — Parsian IT ایده‌های خام را به محصولات نرم‌افزاری مقیاس‌پذیر تبدیل می‌کند | Quality is our business plan',
   keywords: ['software company', 'mobile app', 'web development', 'AI', 'CRM', 'digital signage', 'پارسیان آی‌تی'],

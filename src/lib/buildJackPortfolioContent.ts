@@ -31,10 +31,18 @@ function resolvePublicPortfolioImages(projectId: string | undefined, img: string
     const folderName = PORTFOLIO_FOLDER_ALIASES[projectId] ?? projectId;
     const dirPath = path.join(publicDir, 'portfoliop', folderName);
     if (fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()) {
-      const files = fs
-        .readdirSync(dirPath)
-        .filter((f) => /\.(png|jpe?g|webp|gif)$/i.test(f))
-        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
+      // One entry per screenshot; prefer the optimised .webp copy made by
+      // scripts/optimize-portfolio-images.py when it sits next to the original.
+      const byBase = new Map<string, string>();
+      for (const f of fs.readdirSync(dirPath)) {
+        if (!/\.(png|jpe?g|webp|gif)$/i.test(f)) continue;
+        const base = f.replace(/\.[^.]+$/, '');
+        const current = byBase.get(base);
+        if (!current || /\.webp$/i.test(f)) byBase.set(base, f);
+      }
+      const files = Array.from(byBase.values()).sort((a, b) =>
+        a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }),
+      );
 
       const picked = files.slice(0, 3).map((f) => `/portfoliop/${folderName}/${f}`);
       if (picked.length) return picked;

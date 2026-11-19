@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { GripHorizontal } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
 import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
@@ -18,6 +19,8 @@ interface Props {
   messages: Record<string, string>;
   items: SvcItem[];
 }
+
+const MORE: Record<Locale, string> = { fa: 'جزئیات همهٔ خدمات', en: 'All services in detail', ar: 'تفاصيل كل الخدمات' };
 
 export default function ServicesSection({ locale, messages, items }: Props) {
   const dir = localeConfig[locale].dir;
@@ -120,10 +123,15 @@ export default function ServicesSection({ locale, messages, items }: Props) {
           })}
         </div>
 
-        <p className="drag-hint-proto">
-          <GripHorizontal size={14} aria-hidden />
-          <span>{dragHint}</span>
-        </p>
+        <div className="svc-home-foot">
+          <p className="drag-hint-proto">
+            <GripHorizontal size={14} aria-hidden />
+            <span>{dragHint}</span>
+          </p>
+          <Link href={`/${locale}/services/`} className="svc-home-more">
+            {MORE[locale]}
+          </Link>
+        </div>
       </div>
     </section>
   );

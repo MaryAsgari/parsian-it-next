@@ -9,11 +9,17 @@ import ContactButton from '../ui/ContactButton';
 import LiveProjectButton from '../ui/LiveProjectButton';
 import type { PortfolioPageContent, PortfolioProjectItem } from '../types';
 import SectionTitle from '@/components/ui/SectionTitle';
+import { localizeDigits } from '@/lib/numerals';
+import type { Locale } from '@/lib/i18n';
 
 interface Props {
   content: PortfolioPageContent;
   variant?: 'site' | 'jack';
   messages?: Record<string, string>;
+  /** home page: show only the first N projects and link to the full list */
+  limit?: number;
+  allHref?: string;
+  locale?: Locale;
 }
 
 function ProjectCard({
@@ -128,7 +134,7 @@ function ProjectCard({
   );
 }
 
-export default function ProjectsSection({ content, variant = 'jack', messages }: Props) {
+export default function ProjectsSection({ content, variant = 'jack', messages, limit, allHref, locale = 'en' }: Props) {
   const { projects, projectsTitle, contact, isRtl } = content;
   const [active, setActive] = useState<string>('All');
   const isSite = variant === 'site';
@@ -142,10 +148,13 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
 
   const allLabel = messages?.['portfolioPage.categories.All'] ?? 'All';
 
+  const isPreview = typeof limit === 'number' && limit < projects.length;
+
   const visibleProjects = useMemo(() => {
+    if (isPreview) return projects.slice(0, limit);
     if (active === 'All') return projects;
     return projects.filter((p) => p.categoryKey === active);
-  }, [active, projects]);
+  }, [active, projects, isPreview, limit]);
 
   return (
     <section
@@ -175,6 +184,7 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
           </h2>
         )}
 
+        {isPreview ? null : (
         <div className={isSite ? 'home-project-filters' : 'mx-auto mb-10 flex max-w-6xl flex-wrap items-center justify-center gap-2 sm:mb-14'}>
           {categories.keys.map((c) => {
             const selected = c === active;
@@ -184,6 +194,7 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
                 key={c}
                 type="button"
                 onClick={() => setActive(c)}
+                aria-pressed={selected}
                 className={selected ? 'home-project-filter home-project-filter--active' : 'home-project-filter'}
               >
                 {label}
@@ -191,6 +202,7 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
             );
           })}
         </div>
+        )}
 
         <div className={isSite ? 'home-project-list' : 'mx-auto max-w-6xl'}>
           {visibleProjects.map((project, i) => (
@@ -206,7 +218,18 @@ export default function ProjectsSection({ content, variant = 'jack', messages }:
         </div>
 
         <div className={isSite ? 'mt-14 flex justify-center' : 'mt-20 flex justify-center pb-10 sm:mt-28'}>
-          {isSite ? (
+          {isSite && isPreview && allHref ? (
+            <div className="fold-projects-more">
+              <p>
+                {(messages?.['portfolio.moreCount'] ?? '')
+                  .replace('{shown}', localizeDigits(String(visibleProjects.length), locale))
+                  .replace('{total}', localizeDigits(String(projects.length), locale))}
+              </p>
+              <Link href={allHref} className="fold-btn fold-btn--quiet">
+                {messages?.['portfolio.viewAll'] ?? 'All projects'}
+              </Link>
+            </div>
+          ) : isSite ? (
             <Link href="#contact" className="btn-primary">
               {contact.contactLabel}
             </Link>

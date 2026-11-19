@@ -25,7 +25,14 @@ export default function HeroScene() {
     const camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 1000);
     camera.position.z = 35;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+    } catch {
+      return;
+    }
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x171626, 1);

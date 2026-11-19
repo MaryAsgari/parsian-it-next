@@ -20,7 +20,14 @@ export default function HeroCanvas() {
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 40);
     camera.position.z = 8;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    } catch {
+      return;
+    }
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 

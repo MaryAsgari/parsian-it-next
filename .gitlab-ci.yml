@@ -1,0 +1,114 @@
+# Parsian IT website — CI/CD
+# push to main → lint → build → package → deploy to cPanel (via cPanel API) → health check
+# → automatic rollback if the new release is unhealthy.
+# Secrets live in GitLab → Settings → CI/CD → Variables (masked + protected). See docs/DEPLOY-CICD.md
+
+stages: [verify, build, deploy, monitor]
+
+default:
+  image: node:20-bookworm
+  interruptible: true
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  NEXT_TELEMETRY_DISABLED: "1"
+  NODE_OPTIONS: "--max-old-space-size=4096"
+
+.npm_cache: &npm_cache
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [.npm/]
+    policy: pull-push
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+lint:
+  stage: verify
+  <<: *npm_cache
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run lint
+  allow_failure: true   # make blocking once the existing lint warnings are cleaned up
+
+build:
+  stage: build
+  <<: *npm_cache
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+  script:
+    - npm ci --no-audit --no-fund
+    - export NEXT_PUBLIC_BUILD_SHA="${CI_COMMIT_SHORT_SHA}"
+    - npm run build:cpanel
+    - mkdir -p cpanel-deploy/tmp && date +%s > cpanel-deploy/tmp/restart.txt
+    - test -f cpanel-deploy/server.js && test -d cpanel-deploy/node_modules/next
+    - tar -czf release.tar.gz -C cpanel-deploy .
+    - ls -lh release.tar.gz
+  artifacts:
+    paths: [release.tar.gz]
+    expire_in: 14 days
+
+.deploy_env: &deploy_env
+  image: node:20-bookworm-slim
+  environment:
+    name: production
+    url: $SITE_URL
+  resource_group: production   # never two deploys at once
+  interruptible: false
+
+deploy:
+  stage: deploy
+  <<: *deploy_env
+  needs: [build]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+  script:
+    - export BUILD_SHA="${CI_COMMIT_SHORT_SHA}"
+    - node scripts/deploy/cpanel-deploy.mjs deploy release.tar.gz
+  after_script:
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "deploy ${CI_COMMIT_SHORT_SHA}: ${CI_COMMIT_TITLE}"
+
+rollback:
+  stage: deploy
+  <<: *deploy_env
+  needs: []
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+      when: manual
+  allow_failure: true
+  script:
+    - node scripts/deploy/cpanel-deploy.mjs rollback
+  after_script:
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "manual rollback"
+
+check-server:
+  stage: deploy
+  image: node:20-bookworm-slim
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CHECK_ONLY == "1"
+  script:
+    - node scripts/deploy/cpanel-deploy.mjs check
+
+# Schedule this pipeline every 10 minutes (CI/CD → Schedules) for uptime alerts.
+uptime:
+  stage: monitor
+  image: curlimages/curl:latest
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  script:
+    - |
+      for i in 1 2 3; do
+        if curl -fsS --max-time 20 "$SITE_URL/api/health/" | grep -q '"ok":true'; then echo "UP"; exit 0; fi
+        sleep 20
+      done
+      echo "DOWN"; exit 1
+  after_script:
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "uptime check $SITE_URL"

@@ -4,7 +4,7 @@ import type { BookId } from '@/config/books';
 const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function secret(): string {
-  const s = process.env.SHOP_DOWNLOAD_SECRET ?? process.env.NEXTPAY_API_KEY;
+  const s = process.env.SHOP_DOWNLOAD_SECRET ?? process.env.NEXTPAY_API_KEY ?? process.env.ZIBAL_MERCHANT;
   if (!s) throw new Error('SHOP_DOWNLOAD_SECRET is not configured');
   return s;
 }

@@ -5,6 +5,7 @@ import { type Locale, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from './ThemeProvider';
 import SmoothScroll from './SmoothScroll';
+import PageStory from '@/components/shared/PageStory';
 
 interface Props {
   locale: Locale;
@@ -24,12 +25,13 @@ export default function LocaleRoot({ locale, children }: Props) {
   const fontFamily = isAr
     ? "'Cairo',Tahoma,sans-serif"
     : isRtl
-      ? "'Vazirmatn',Tahoma,sans-serif"
+      ? "'Estedad','Vazirmatn',Tahoma,sans-serif"
       : "'Montserrat',system-ui,sans-serif";
 
   return (
     <ThemeProvider>
       <SmoothScroll />
+      <PageStory />
       <div
         className={cn(isRtl ? 'font-fa' : 'font-en', 'site-shell min-h-screen')}
         dir={dir}

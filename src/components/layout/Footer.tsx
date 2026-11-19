@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { Globe, Heart, Mail, Network } from 'lucide-react';
 import { type Locale, locales } from '@/lib/i18n';
 import { SITE } from '@/config/site';
@@ -30,7 +31,7 @@ export default function Footer({ locale, messages }: Props) {
   const companyLinks: [string, string][] = [
     [locale === 'en' ? 'About' : locale === 'ar' ? 'من نحن' : 'درباره ما', `/${locale}/#about`],
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? 'الأعمال' : 'نمونه‌کارها', `/${locale}/#projects`],
-    [t('nav.shop'), `/${locale}/shop/`],
+    BOOK_SHOP_ENABLED ? [t('nav.shop'), `/${locale}/shop/`] : [t('nav.pricing'), '/fa/pricing/'],
     [t('nav.team'), `/${locale}/#team`],
     [locale === 'en' ? 'Contact' : locale === 'ar' ? 'اتصل' : 'تماس', `/${locale}/#contact`],
   ];
@@ -93,7 +94,7 @@ export default function Footer({ locale, messages }: Props) {
         </div>
 
         <div className="footer-bar">
-          <span className="footer-copy">© 2025 Parsian IT · {t('footer.rights')}</span>
+          <span className="footer-copy">© {new Date().getFullYear()} Parsian IT · {t('footer.rights')}</span>
           <span className="footer-made">
             Made with <Heart size={12} className="footer-made__heart" aria-hidden /> in Iran
           </span>

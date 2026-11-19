@@ -28,11 +28,18 @@ export default function WorldCanvas() {
     const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 120);
     camera.position.set(0, 1.2, 9);
 
-    const renderer = new THREE.WebGLRenderer({
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: !mobile,
       powerPreference: 'high-performance',
     });
+    } catch {
+      return;
+    }
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 

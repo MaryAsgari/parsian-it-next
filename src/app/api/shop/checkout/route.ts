@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
+import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { getBook } from '@/config/books';
-import { createShopOrderId, nextpayRequestPayment, NEXTPAY_PAYMENT_URL } from '@/lib/nextpay';
+import { createOrderId, requestPayment } from '@/lib/payment';
 import { rememberOrder } from '@/lib/shop-orders';
 import { getSiteUrl } from '@/lib/site-url';
 
 export async function POST(request: Request) {
+  if (!BOOK_SHOP_ENABLED) return NextResponse.json({ error: 'not_available' }, { status: 404 });
   try {
     const body = await request.json();
     const bookId = String(body.bookId ?? '').trim();
@@ -26,8 +28,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'book_not_found' }, { status: 404 });
     }
 
-    const orderId = createShopOrderId();
-    const callbackUrl = `${getSiteUrl()}/api/shop/verify`;
+    const orderId = createOrderId();
+    const callbackUrl = `${getSiteUrl()}/api/shop/verify/`;
 
     rememberOrder(orderId, {
       bookId: book.id,
@@ -35,19 +37,15 @@ export async function POST(request: Request) {
       amountToman: book.priceToman,
     });
 
-    const { transId } = await nextpayRequestPayment({
+    const { paymentUrl, ref } = await requestPayment({
       orderId,
       amountToman: book.priceToman,
       callbackUrl,
-      customerPhone: mobile,
+      mobile,
       payerName: name,
     });
 
-    return NextResponse.json({
-      paymentUrl: `${NEXTPAY_PAYMENT_URL}/${transId}`,
-      transId,
-      orderId,
-    });
+    return NextResponse.json({ paymentUrl, transId: ref, orderId });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'checkout_failed';
     const code = err instanceof Error ? (err as Error & { code?: number }).code : undefined;

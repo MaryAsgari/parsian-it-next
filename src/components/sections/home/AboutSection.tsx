@@ -38,6 +38,7 @@ export default function AboutSection({ messages, points, statItems }: Props) {
           </div>
         </div>
 
+        {statItems.length > 0 ? (
         <div className="about-mini-stats gsap-stagger">
           {statItems.map(([num, label], i) => (
             <div key={i} className="about-mini-stat">
@@ -46,6 +47,7 @@ export default function AboutSection({ messages, points, statItems }: Props) {
             </div>
           ))}
         </div>
+        ) : null}
       </div>
     </section>
   );

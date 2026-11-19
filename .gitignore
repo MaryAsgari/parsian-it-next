@@ -38,3 +38,20 @@ yarn-error.log*
 /public/uploads/reviews/*
 !/public/uploads/reviews/.gitkeep
 *.zip
+*.zip
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# original showcase bundles kept for rollback (not deployed)
+_showcase-orig/
+
+# local scratch / working folders (never deployed)
+/_claude-*/
+/_previews/
+/_to_delete/
+/.claude/
+/.vscode/
+*.tmp
+/ziPK2yqQ
+/release.tar.gz

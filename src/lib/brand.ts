@@ -16,14 +16,14 @@ export const BRAND = {
 
 export const BRAND_FONT = 'Montserrat';
 
-/** Horizontal wordmark aspect ratio (520×130) */
-export const LOGO_WORDMARK_ASPECT = 520 / 130;
+/** Horizontal lockup aspect ratio (753×240) — design system vector rebuild, 1405-08-16 */
+export const LOGO_WORDMARK_ASPECT = 753 / 240;
 
 export const LOGO_PATHS = {
   /** Wordmark for dark backgrounds / dark theme */
-  wordmarkDark: '/logo-horizontal-dark.png',
+  wordmarkDark: '/brand/logo-on-dark.svg',
   /** Wordmark for light backgrounds / light theme */
-  wordmarkLight: '/logo-horizontal-light.png',
+  wordmarkLight: '/brand/logo-on-light.svg',
   /** P icon only */
   icon: '/logo.png',
 } as const;
