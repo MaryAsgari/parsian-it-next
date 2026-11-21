@@ -48,7 +48,7 @@ deploy:
     - NEXT_PUBLIC_BUILD_SHA="$CI_COMMIT_SHORT_SHA" nice -n 10 npm run build:cpanel
     - BUILD_SHA="$CI_COMMIT_SHORT_SHA" bash scripts/deploy/deploy-local.sh deploy cpanel-deploy
   after_script:
-    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "deploy ${CI_COMMIT_SHORT_SHA}: ${CI_COMMIT_TITLE}"
+    - 'sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "deploy ${CI_COMMIT_SHORT_SHA} - ${CI_COMMIT_TITLE}"'
 
 # Manual: press ▶ on this job in any main pipeline, or Run pipeline with ROLLBACK=1.
 rollback:
