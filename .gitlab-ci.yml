@@ -1,25 +1,21 @@
 # Parsian IT website — CI/CD
-# push to main → lint → build → package → deploy to cPanel (via cPanel API) → health check
-# → automatic rollback if the new release is unhealthy.
-# Secrets live in GitLab → Settings → CI/CD → Variables (masked + protected). See docs/DEPLOY-CICD.md
+# Runner: "sahand-parsian4-shell" (shell executor, runs as parsian4 on the same
+# server as the live site, under PM2). push to main → build → deploy → health
+# check → automatic rollback if unhealthy. Runbook: docs/DEPLOY-CICD.md
 
-stages: [verify, build, deploy, monitor]
+stages: [build, deploy, monitor]
 
 default:
-  image: node:20-bookworm
-  interruptible: true
+  tags: [sahand]
+  before_script:
+    - source ~/.nvm/nvm.sh >/dev/null 2>&1 || true
+    - node -v
 
 variables:
-  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  GIT_DEPTH: "10"
   NEXT_TELEMETRY_DISABLED: "1"
   NODE_OPTIONS: "--max-old-space-size=4096"
-
-.npm_cache: &npm_cache
-  cache:
-    key:
-      files: [package-lock.json]
-    paths: [.npm/]
-    policy: pull-push
+  SITE_URL: "https://parsianitco.com"
 
 workflow:
   rules:
@@ -28,87 +24,59 @@ workflow:
     - if: $CI_COMMIT_BRANCH == "main"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-lint:
-  stage: verify
-  <<: *npm_cache
-  rules:
-    - if: $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
-  script:
-    - npm ci --no-audit --no-fund
-    - npm run lint
-  allow_failure: true   # make blocking once the existing lint warnings are cleaned up
-
-build:
+# Branches / merge requests: prove it builds, deploy nothing.
+build-check:
   stage: build
-  <<: *npm_cache
   rules:
-    - if: $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
   script:
-    - npm ci --no-audit --no-fund
-    - export NEXT_PUBLIC_BUILD_SHA="${CI_COMMIT_SHORT_SHA}"
-    - npm run build:cpanel
-    - mkdir -p cpanel-deploy/tmp && date +%s > cpanel-deploy/tmp/restart.txt
-    - test -f cpanel-deploy/server.js && test -d cpanel-deploy/node_modules/next
-    - tar -czf release.tar.gz -C cpanel-deploy .
-    - ls -lh release.tar.gz
-  artifacts:
-    paths: [release.tar.gz]
-    expire_in: 14 days
-
-.deploy_env: &deploy_env
-  image: node:20-bookworm-slim
-  environment:
-    name: production
-    url: $SITE_URL
-  resource_group: production   # never two deploys at once
-  interruptible: false
+    - nice -n 10 npm ci --no-audit --no-fund
+    - npm run lint || echo "⚠ lint warnings (non-blocking)"
+    - NEXT_PUBLIC_BUILD_SHA="$CI_COMMIT_SHORT_SHA" nice -n 10 npm run build:cpanel
 
 deploy:
   stage: deploy
-  <<: *deploy_env
-  needs: [build]
   rules:
-    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web)$/ && $ROLLBACK != "1"
+  environment:
+    name: production
+    url: https://parsianitco.com
+  resource_group: production
+  interruptible: false
   script:
-    - export BUILD_SHA="${CI_COMMIT_SHORT_SHA}"
-    - node scripts/deploy/cpanel-deploy.mjs deploy release.tar.gz
+    - nice -n 10 npm ci --no-audit --no-fund
+    - NEXT_PUBLIC_BUILD_SHA="$CI_COMMIT_SHORT_SHA" nice -n 10 npm run build:cpanel
+    - BUILD_SHA="$CI_COMMIT_SHORT_SHA" bash scripts/deploy/deploy-local.sh deploy cpanel-deploy
   after_script:
     - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "deploy ${CI_COMMIT_SHORT_SHA}: ${CI_COMMIT_TITLE}"
 
+# Manual: press ▶ on this job in any main pipeline, or Run pipeline with ROLLBACK=1.
 rollback:
   stage: deploy
-  <<: *deploy_env
-  needs: []
   rules:
-    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE != "schedule" && $CHECK_ONLY != "1"
+    - if: $CI_COMMIT_BRANCH == "main" && $ROLLBACK == "1"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web)$/
       when: manual
-  allow_failure: true
+      allow_failure: true
+  resource_group: production
+  interruptible: false
   script:
-    - node scripts/deploy/cpanel-deploy.mjs rollback
+    - bash scripts/deploy/deploy-local.sh rollback
   after_script:
-    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "manual rollback"
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "rollback"
 
-check-server:
-  stage: deploy
-  image: node:20-bookworm-slim
-  needs: []
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "web" && $CHECK_ONLY == "1"
-  script:
-    - node scripts/deploy/cpanel-deploy.mjs check
-
-# Schedule this pipeline every 10 minutes (CI/CD → Schedules) for uptime alerts.
+# CI/CD → Schedules: every 10 min on main → alerts when the site is down.
 uptime:
   stage: monitor
-  image: curlimages/curl:latest
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
+  before_script: []
   script:
     - |
       for i in 1 2 3; do
-        if curl -fsS --max-time 20 "$SITE_URL/api/health/" | grep -q '"ok":true'; then echo "UP"; exit 0; fi
+        if curl -fsS --max-time 20 "$SITE_URL/api/health/" | grep -q '"ok":true'; then echo UP; exit 0; fi
         sleep 20
       done
-      echo "DOWN"; exit 1
+      echo DOWN; pm2 restart parsianitco.com || true; exit 1
   after_script:
     - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "uptime check $SITE_URL"
