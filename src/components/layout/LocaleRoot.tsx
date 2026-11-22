@@ -5,6 +5,7 @@ import { type Locale, localeConfig } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from './ThemeProvider';
 import SmoothScroll from './SmoothScroll';
+import HashScroll from './HashScroll';
 import PageStory from '@/components/shared/PageStory';
 
 interface Props {
@@ -31,6 +32,7 @@ export default function LocaleRoot({ locale, children }: Props) {
   return (
     <ThemeProvider>
       <SmoothScroll />
+      <HashScroll />
       <PageStory />
       <div
         className={cn(isRtl ? 'font-fa' : 'font-en', 'site-shell min-h-screen')}
