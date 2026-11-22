@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from './ThemeProvider';
 import SmoothScroll from './SmoothScroll';
 import HashScroll from './HashScroll';
+import PortfolioLinkGuard from './PortfolioLinkGuard';
 import PageStory from '@/components/shared/PageStory';
 
 interface Props {
@@ -33,6 +34,7 @@ export default function LocaleRoot({ locale, children }: Props) {
     <ThemeProvider>
       <SmoothScroll />
       <HashScroll />
+      <PortfolioLinkGuard locale={locale} />
       <PageStory />
       <div
         className={cn(isRtl ? 'font-fa' : 'font-en', 'site-shell min-h-screen')}
