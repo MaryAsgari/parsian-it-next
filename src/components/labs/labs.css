@@ -1145,6 +1145,7 @@ textarea.lb-input { min-height: 110px; resize: vertical; line-height: 1.9; }
 .lb-gr__intro { max-width: 46rem; }
 .lb-gr__demo { margin-top: clamp(2rem, 5vw, 3rem); }
 .lb-gr__note { margin-top: 0.85rem; font-size: 0.82rem; color: var(--lb-ink-3); text-align: center; }
+.lb-gr__note a { display: inline-block; padding: 0.4rem 0.25rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .lb-gr__code-label { margin-top: 1.5rem; font-size: 0.82rem; font-weight: 700; color: var(--lb-ink-3); }
 .lb-gr__code {
   display: block;

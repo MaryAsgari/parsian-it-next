@@ -68,9 +68,9 @@ export default function Footer({ locale, messages }: Props) {
             <div className="footer-col">
               <h4 className="footer-col-title">{t('nav.services')}</h4>
               <ul className="footer-links">
-                {SERVICE_LABELS[locale].map((label) => (
+                {SERVICE_LABELS[locale].map((label, i) => (
                   <li key={label}>
-                    <Link href={`/${locale}/#services`} className="footer-link">
+                    <Link href={`/${locale}/services/#svc-${i + 1}`} className="footer-link">
                       {label}
                     </Link>
                   </li>

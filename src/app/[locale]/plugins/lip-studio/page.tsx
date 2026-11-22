@@ -125,7 +125,7 @@ export default async function LipStudioPage({ params }: { params: Promise<{ loca
                 <a href={DEMO_PATH} target="_blank" rel="noopener" className="lb-btn lb-btn--primary">
                   دموی زنده را امتحان کن <ArrowUpLeft size={18} aria-hidden />
                 </a>
-                <a href="#editions" className="lb-btn lb-btn--ghost">
+                <a href="#pricing" className="lb-btn lb-btn--ghost">
                   نسخه‌ها
                 </a>
               </div>
@@ -202,7 +202,7 @@ export default async function LipStudioPage({ params }: { params: Promise<{ loca
         </section>
 
         {/* Editions */}
-        <section id="editions" className="lb-sec lb-pricing" aria-labelledby="ls-ed-title">
+        <section id="pricing" className="lb-sec lb-pricing" aria-labelledby="ls-ed-title">
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="ls-ed-title">

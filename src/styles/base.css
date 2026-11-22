@@ -640,12 +640,16 @@ html[dir="ltr"] .footer-slogan {
 .footer-links {
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: .1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .footer-link {
+  display: inline-block;
+  padding: .3rem 0;
+  min-height: 24px;
+  min-width: 24px;
   font-size: .8rem;
   color: var(--text2);
   text-decoration: none;

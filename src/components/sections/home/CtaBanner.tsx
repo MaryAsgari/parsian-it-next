@@ -21,7 +21,7 @@ export default function CtaBanner({ locale, messages }: Props) {
         </div>
         <div className="cta-banner-proto__actions">
           <a href="#contact" className="btn-primary">{messages['cta.btn1']}</a>
-          <a href="#portfolio" className="btn-ghost">{messages['cta.btn2']}</a>
+          <a href="#projects" className="btn-ghost">{messages['cta.btn2']}</a>
         </div>
       </div>
     </section>

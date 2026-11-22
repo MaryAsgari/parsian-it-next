@@ -171,7 +171,7 @@ export default async function OutfitAdviserPage({ params }: { params: Promise<{ 
               </p>
               <div className="lb-hero__actions">
                 <DownloadPluginButton href={FREE_FILE} label="دانلود نسخهٔ رایگان" from="hero" product={PRODUCT_SLUG} />
-                <a href="#editions" className="lb-btn lb-btn--ghost">
+                <a href="#pricing" className="lb-btn lb-btn--ghost">
                   مقایسهٔ نسخه‌ها
                 </a>
               </div>
@@ -255,7 +255,7 @@ export default async function OutfitAdviserPage({ params }: { params: Promise<{ 
           </div>
         </section>
 
-        <section id="editions" className="lb-sec lb-pricing" aria-labelledby="oa-ed-title" style={{ background: 'var(--lb-mist)' }}>
+        <section id="pricing" className="lb-sec lb-pricing" aria-labelledby="oa-ed-title" style={{ background: 'var(--lb-mist)' }}>
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="oa-ed-title">

@@ -6,7 +6,7 @@ export const CATALOG_META: Record<string, { fa: string; href?: string }> = {
   'smart-size-finder': { fa: 'راهنمای هوشمند سایز', href: '/fa/plugins/smart-size-finder/' },
   'ai-product-finder': { fa: 'دستیار هوشمند انتخاب کالا', href: '/fa/plugins/ai-product-finder/' },
   'interactive-gift-box': { fa: 'جعبهٔ هدیهٔ تعاملی', href: '/fa/plugins/gift-box/' },
-  'beauty-shade-matcher': { fa: 'انتخاب‌گر رنگ آرایشی' },
+  'beauty-shade-matcher': { fa: 'انتخاب‌گر رنگ آرایشی', href: '/fa/plugins/lip-studio/' },
   'furniture-bundle-builder': { fa: 'چیدمان مجموعهٔ مبلمان' },
   'smart-product-comparison': { fa: 'مقایسهٔ هوشمند کالا', href: '/fa/plugins/smart-compare/' },
   'interactive-unboxing': { fa: 'جعبه‌گشایی تعاملی' },

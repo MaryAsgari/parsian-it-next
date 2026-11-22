@@ -96,7 +96,7 @@ export default function WidgetsMenu({ locale, pathname, label, items: list = WID
         {label ?? WIDGETS_LABEL[locale]}
         <ChevronDown size={14} aria-hidden className="widgets-menu__chev" />
       </button>
-      <div id={menuId} className={cn('widgets-menu__panel', open && 'is-open')} hidden={!open}>
+      <div id={menuId} className={cn('widgets-menu__panel', list.length > 6 && 'widgets-menu__panel--wide', open && 'is-open')} hidden={!open}>
         <ul>
           {list.map((w) => (
             <li key={w.slug}>

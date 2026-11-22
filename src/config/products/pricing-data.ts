@@ -100,7 +100,7 @@ export const LABS_PRICING: LabsPricing[] = [
     "basic": 1500000,
     "pro": 4500000,
     "customFrom": 18000000,
-    "customTo": 51500000,
+    "customTo": 50000000,
     "audience": "دیجیتال و لوازم خانگی",
     "scope": {
       "basic": "مقایسه ۳ کالا و ۱۰ مشخصه",
