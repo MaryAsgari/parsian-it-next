@@ -52,3 +52,16 @@ pm2 restart parsianitco.com
 - Build روی همین سرور با `nice` انجام می‌شود تا سایت‌های دیگر کند نشوند؛ همزمان فقط یک deploy اجرا می‌شود.
 - فایل‌های PDF کتاب و ZIP افزونه‌ها در git نیستند؛ یک بار در `~/parsian/private/books` و `~/parsian/private/plugins` بگذارید، deploy آن‌ها را منتقل می‌کند.
 - Runner اگر از کار افتاد: `pm2 restart gitlab-runner`.
+
+## Push and deploy with one command
+
+```bash
+npm run ship                      # push the commits you already made, then wait until they are live
+npm run ship -- -m "what changed" # commit every change first, then push and wait
+npm run ship -- --no-wait         # push only
+```
+
+`scripts/deploy/push-and-deploy.mjs` pulls (rebase) from GitLab, pushes `main`, and polls
+`https://parsianitco.com/api/health/` until it reports the pushed commit (up to 20 min,
+`DEPLOY_TIMEOUT_MIN` to change). With `GITLAB_TOKEN` set (personal access token, `read_api`)
+it also follows the pipeline and stops as soon as a job fails.
