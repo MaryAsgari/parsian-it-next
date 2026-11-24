@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
       { source: '/labs/hair-color/', destination: '/labs/hair-color/index.html', permanent: false },
       { source: '/labs/lip-studio/', destination: '/labs/lip-studio/index.html', permanent: false },
       { source: '/labs/coffee-slider/demo/', destination: '/labs/coffee-slider/demo/index.html', permanent: false },
+      // Jewelry virtual try-on (3D rings, necklaces, bracelets) + short link
+      { source: '/labs/jewelry-tryon/', destination: '/labs/jewelry-tryon/index.html', permanent: false },
+      { source: '/tryon/', destination: '/labs/jewelry-tryon/index.html', permanent: false },
     ];
   },
   experimental: {
