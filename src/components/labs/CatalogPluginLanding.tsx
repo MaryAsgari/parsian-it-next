@@ -148,8 +148,12 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
               <p className="lb-hero__sub">{p.heroSub}</p>
               <div className="lb-hero__actions">
                 {p.demo ? (
-                  <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
-                    دمو را امتحان کن
+                  <a
+                    href={p.demo.path ?? '#demo'}
+                    className="lb-btn lb-btn--primary"
+                    {...(p.demo.path ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {p.demo.path ? 'دمو را امتحان کن' : 'دیدن دمو'}
                   </a>
                 ) : null}
                 <a href="#pricing" className={p.demo ? 'lb-btn lb-btn--ghost' : 'lb-btn lb-btn--primary'}>
@@ -176,14 +180,16 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
               <div className="lb-free" style={{ alignItems: 'center' }}>
                 <div>
                   <h2 className="lb-h2" id={`${id}-demo`}>
-                    دموی زنده
+                    {p.demo.path ? 'دموی زنده' : 'دموی ویدیویی'}
                   </h2>
                   <p className="lb-lead">{p.demo.note}</p>
-                  <div className="lb-hero__actions" style={{ marginTop: '1.25rem' }}>
-                    <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
-                      باز کردن دمو
-                    </a>
-                  </div>
+                  {p.demo.path ? (
+                    <div className="lb-hero__actions" style={{ marginTop: '1.25rem' }}>
+                      <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
+                        باز کردن دمو
+                      </a>
+                    </div>
+                  ) : null}
                 </div>
                 {p.demo.video ? (
                   <video

@@ -2,7 +2,7 @@
  * Parsian plugins sold as a setup service (one build, no Free/Pro split yet).
  *
  * Every claim below comes from the plugin's own code or readme (Archive.zip, 1 Azar 1405).
- * There is no recorded demo for these plugins yet: each page shows the features and the request form.
+ * Pages show a demo video (public/labs/<slug>/demo.mp4, recorded on a test WooCommerce store) or a live demo when one exists.
  * Prices: set priceToman when they are in Parsian-IT-Pricing.xlsx; until then the card says «قیمت را با پیام می‌گوییم».
  */
 export type CatalogIcon =
@@ -52,7 +52,7 @@ export interface CatalogPlugin {
   offer: { tagline: string; features: string[] };
   faq: { q: string; a: string }[];
   /** live demo hosted on this site (public/labs/<slug>/), shown as a button and a video section */
-  demo?: { path: string; video?: string; poster?: string; note: string };
+  demo?: { path?: string; video?: string; poster?: string; note: string };
 }
 
 const SETUP_FAQ = {
@@ -67,7 +67,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
     nameFa: 'گالری تعاملی پارچه',
     licensePrefix: 'PFG',
     pricingKey: 'interactive-fabric-gallery',
-    version: '1.1.0',
+    version: '1.2.0',
     pill: 'ویجت المنتور برای فروشگاه پارچه',
     title: 'گالری تعاملی پارچه برای ووکامرس | ذره‌بین بافت، پرو روی پرده و مبل، محاسبهٔ متراژ',
     description:
@@ -86,7 +86,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
     platform: { fa: 'وردپرس · ووکامرس · المنتور', en: 'WordPress · WooCommerce · Elementor', ar: 'ووردبريس · ووكومرس · إليمنتور' },
     features: [
       { icon: 'zoom', title: 'ذره‌بین بافت', body: 'مشتری روی پارچه ذره‌بین می‌کشد و بافت را از نزدیک می‌بیند؛ با «تصویر بافت» بدون درز، نتیجه واقعی‌تر است.' },
-      { icon: 'shirt', title: 'پرو روی لباس، پرده و کوسن', body: 'همان پارچه روی پیراهن، لباس، پرده یا کوسن نشان داده می‌شود و اندازهٔ طرح قابل تغییر است.' },
+      { icon: 'shirt', title: 'پرو روی عکس واقعی', body: 'همان پارچه روی عکس واقعی لباس تن مدل، پیراهن، پرده و کوسن می‌نشیند و چین و سایهٔ عکس روی آن می‌ماند؛ شدت رنگ و اندازهٔ طرح قابل تنظیم است و عکس‌های پایه را می‌شود با عکس‌های خودتان عوض کرد.' },
       { icon: 'sun', title: 'نورپردازی', body: 'پارچه زیر نورهای مختلف دیده می‌شود تا مشتری رنگ و جلای آن را بهتر بسنجد.' },
       { icon: 'ruler', title: 'محاسبهٔ متراژ', body: 'متراژ لازم حساب می‌شود و فروش متراژ اعشاری (مثلاً ۲٫۵ متر) با گام دلخواه فعال است؛ قیمت محصول همان قیمت هر متر است.' },
       { icon: 'scale', title: 'مقایسه و علاقه‌مندی', body: 'چند پارچه کنار هم مقایسه می‌شوند؛ اگر YITH Wishlist نصب باشد، دکمهٔ علاقه‌مندی خود آن نمایش داده می‌شود.' },
@@ -113,6 +113,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
       { q: 'فروش متری هم دارد؟', a: 'بله. فروش متراژ اعشاری با گام دلخواه فعال می‌شود و قیمت محصول به‌عنوان قیمت هر متر حساب می‌شود.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/fabric-gallery/demo.mp4', poster: '/labs/fabric-gallery/demo-poster.jpg', note: 'ضبط‌شده از یک فروشگاه ووکامرس آزمایشی: فیلتر، ذره‌بین، پارچه روی عکس واقعی لباس، پیراهن، پرده و کوسن، نور و متراژ.' },
   },
   {
     slug: 'jewelry-tryon',
@@ -223,6 +224,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
       { q: 'پیش‌نمایش همان چیزی است که حکاکی می‌شود؟', a: 'یک پیش‌نمایش است تا مشتری متن و چیدمان را ببیند. متن، فونت، فلز و قطعهٔ انتخابی در جزئیات سفارش ثبت می‌شود و کار نهایی را کارگاه حکاکی انجام می‌دهد.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/jewelry-engraving/demo.mp4', poster: '/labs/jewelry-engraving/demo-poster.jpg', note: 'ضبط‌شده از یک فروشگاه ووکامرس آزمایشی: متن حکاکی زنده روی عکس خود محصول (در این دمو عکس حلقه با هوش مصنوعی ساخته شده)، بیرون و داخل، و افزودن به سبد.' },
   },
   {
     slug: 'sofa-studio',
@@ -324,6 +326,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
       { q: 'پرو مجازی اجباری است؟', a: 'نه. پیشنهاد سایز و گزارش فیت بدون هوش مصنوعی کار می‌کند؛ پرو روی عکس فقط وقتی فعال است که کلید سرویس را بگذارید.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/fit-tryon/demo.mp4', poster: '/labs/fit-tryon/demo-poster.jpg', note: 'ضبط‌شده از یک فروشگاه ووکامرس آزمایشی: پیشنهاد سایز از اندازه‌های بدن و گزارش فیت هر قسمت.' },
   },
   {
     slug: 'product-configurator',
@@ -376,6 +379,7 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
       { q: 'پیش‌فاکتور کجا ذخیره می‌شود؟', a: 'در خود سایت؛ فهرستش در «ووکامرس ← پیش‌فاکتورها» است و هر پیش‌فاکتور لینک عمومی برای ارسال و چاپ دارد.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/product-configurator/demo.mp4', poster: '/labs/product-configurator/demo-poster.jpg', note: 'ضبط‌شده از یک فروشگاه ووکامرس آزمایشی: انتخاب گزینه‌ها، قیمت زنده، پیش‌فاکتور و افزودن به سبد.' },
   },
   {
     slug: 'product-finder',
@@ -425,13 +429,14 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
       { q: 'عکس مشتری جایی فرستاده می‌شود؟', a: 'نه. مقایسهٔ رنگ در مرورگر انجام می‌شود و به سرویس بیرونی نیاز ندارد.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/product-finder/demo.mp4', poster: '/labs/product-finder/demo-poster.jpg', note: 'ضبط‌شده از یک فروشگاه ووکامرس آزمایشی: کوییز چندمرحله‌ای و پیشنهاد محصولات فروشگاه با درصد تطابق.' },
   },
   {
     slug: 'ramp-slider',
     name: 'Parsian Ramp Slider',
     nameFa: 'اسلایدر رمپ مدل‌ها',
     licensePrefix: 'PRS',
-    version: '1.1.0',
+    version: '1.2.0',
     pill: 'ویجت المنتور برای برند پوشاک',
     title: 'اسلایدر رمپ مدل‌ها برای ووکامرس | لوک‌ها با پرسپکتیو و پنل «در این استایل»',
     description:
@@ -450,13 +455,14 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
     platform: { fa: 'وردپرس · ووکامرس · المنتور', en: 'WordPress · WooCommerce · Elementor', ar: 'ووردبريس · ووكومرس · إليمنتور' },
     features: [
       { icon: 'layers', title: 'رمپ با پرسپکتیو', body: 'مدل‌های دورتر کوچک‌تر، بالاتر، کم‌رنگ‌تر و کمی محو؛ تعداد مدل‌ها برای دسکتاپ، تبلت و موبایل جدا تنظیم می‌شود.' },
-      { icon: 'shirt', title: 'پنل «در این استایل»', body: 'با جلو آمدن هر مدل، محصولات همان لوک با عکس، توضیح کوتاه، قیمت و دکمهٔ افزودن به سبد نمایش داده می‌شوند.' },
+      { icon: 'shirt', title: 'پنل «در این استایل»', body: 'با جلو آمدن هر مدل، کارت‌های همان لوک با عکس، توضیح کوتاه، قیمت و دکمهٔ افزودن به سبد نمایش داده می‌شوند.' },
+      { icon: 'list', title: 'کارت‌ها از سه منبع', body: 'برای هر لوک: محصولات انتخابی فروشگاه، پر شدن خودکار از محصولات مرتبط (هم‌دسته، Upsell، Cross-sell یا یک دسته)، یا کارت دستی با عکس، نام، توضیح، قیمت و لینک دلخواه که در خود المنتور وارد می‌شود.' },
       { icon: 'move', title: 'حرکت روان', body: 'کلیک، کشیدن با انگشت یا موس، دکمه‌های قبلی و بعدی، پخش خودکار با توقف روی هاور، و شمارنده.' },
       { icon: 'palette', title: 'قابل تنظیم در المنتور', body: 'برچسب لوک، سایه زیر پا، سرعت و نوع حرکت، جای پنل و همهٔ رنگ‌ها از پنل المنتور.' },
     ],
     steps: [
       'عکس تمام‌قد مدل‌ها را بدون پس‌زمینه و هم‌اندازه آماده می‌کنیم.',
-      'برای هر لوک، محصولات ووکامرسی را که مدل پوشیده انتخاب می‌کنیم.',
+      'برای هر لوک کارت‌ها را می‌چینیم: محصولات خود فروشگاه، محصولات مرتبط خودکار، یا کارت دستی.',
       'ویجت را در صفحهٔ اصلی یا صفحهٔ کالکشن می‌گذاریم.',
     ],
     requirements: ['وردپرس، ووکامرس و المنتور', 'عکس PNG تمام‌قد مدل‌ها بدون پس‌زمینه'],
@@ -472,8 +478,10 @@ export const CATALOG_PLUGINS: CatalogPlugin[] = [
     faq: [
       { q: 'عکس مدل‌ها چه شرایطی دارد؟', a: 'بهترین نتیجه با عکس تمام‌قد PNG بدون پس‌زمینه است که پاها دقیقاً لبهٔ پایین تصویر باشند و ارتفاع همهٔ عکس‌ها یکسان باشد.' },
       { q: 'در موبایل چطور است؟', a: 'تعداد مدل‌های قابل مشاهده برای موبایل جدا تنظیم می‌شود، با انگشت کشیده می‌شود و پنل محصولات زیر اسلایدر می‌رود.' },
+      { q: 'اگر لباس‌های لوک در فروشگاه نباشند چه؟', a: 'کارت‌ها را دستی در المنتور می‌سازید: عکس، نام، توضیح، قیمت و لینک هر کارت را خودتان وارد می‌کنید.' },
       SETUP_FAQ,
     ],
+    demo: { video: '/labs/ramp-slider/demo.mp4', poster: '/labs/ramp-slider/demo-poster.jpg', note: 'اسلایدر روی صفحهٔ آزمایشی سایت vegawear.ir؛ کارت‌های کنار هر لوک لباس‌های همان مدل‌اند.' },
   },
 ];
 
