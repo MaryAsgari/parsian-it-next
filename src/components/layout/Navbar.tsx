@@ -25,7 +25,8 @@ const NAV_ITEMS: { id: string; key: string; page?: boolean }[] = [
   { id: 'projects', key: 'portfolio' },
   { id: 'team', key: 'team' },
   { id: 'about', key: 'about' },
-  ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : [{ id: 'pricing', key: 'pricing', page: true }]),
+  { id: 'pricing', key: 'pricing', page: true },
+  ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : []),
   { id: 'contact', key: 'contact' },
 ];
 

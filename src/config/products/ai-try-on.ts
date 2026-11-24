@@ -36,7 +36,7 @@ export const DEMO_VIDEO: { src: string; poster: string; width: number; height: n
   src: '/labs/ai-try-on/demo.mp4',
   poster: '/labs/ai-try-on/demo-poster.webp',
   width: 1280,
-  height: 720,
+  height: 648,
 };
 
 /* ───────────────────────── Content ───────────────────────── */

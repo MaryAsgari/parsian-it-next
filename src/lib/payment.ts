@@ -1,12 +1,9 @@
 /**
  * One entry point for online payments, whichever gateway is in use.
  *
- * Gateway choice (server environment, no rebuild needed):
- *   ZIBAL_MERCHANT set                → Zibal (default)
- *   PAYMENT_GATEWAY=nextpay           → NextPay (needs NEXTPAY_API_KEY)
- *   only NEXTPAY_API_KEY set          → NextPay
- * The callback is matched by its own parameters (Zibal sends trackId, NextPay
- * sends trans_id), so an order started on one gateway still verifies after a switch.
+ * All new payments go through Zibal with Parsian IT's merchant (see lib/zibal.ts).
+ * NextPay stays only to verify callbacks of orders that were started on it earlier
+ * (the callback is matched by its own parameters: Zibal sends trackId, NextPay trans_id).
  */
 import { nextpayRequestPayment, nextpayVerifyPayment, NEXTPAY_PAYMENT_URL } from '@/lib/nextpay';
 import { zibalMerchant, zibalRequestPayment, zibalVerifyPayment } from '@/lib/zibal';
@@ -14,12 +11,7 @@ import { zibalMerchant, zibalRequestPayment, zibalVerifyPayment } from '@/lib/zi
 export type Gateway = 'zibal' | 'nextpay';
 
 export function activeGateway(): Gateway | null {
-  const pref = process.env.PAYMENT_GATEWAY?.trim().toLowerCase();
-  const hasNextpay = Boolean(process.env.NEXTPAY_API_KEY?.trim());
-  if (pref === 'nextpay') return hasNextpay ? 'nextpay' : null;
-  if (zibalMerchant()) return 'zibal';
-  if (pref !== 'zibal' && hasNextpay) return 'nextpay';
-  return null;
+  return zibalMerchant() ? 'zibal' : null;
 }
 
 export function paymentConfigured(): boolean {

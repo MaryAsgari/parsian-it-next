@@ -1,5 +1,5 @@
 {
-  "nav": { "services": "خدمات", "portfolio": "نمونه‌کار", "shop": "فروشگاه", "about": "درباره ما", "team": "تیم", "blog": "بلاگ", "contact": "تماس", "cta": "شروع کنیم!", "webDesign": "طراحی وبسایت", "scrollingTrends": "Scrolling Trends", "pricing": "تعرفه‌ها" },
+  "nav": { "services": "خدمات", "portfolio": "نمونه‌کار", "shop": "کتاب‌ها", "about": "درباره ما", "team": "تیم", "blog": "بلاگ", "contact": "تماس", "cta": "شروع کنیم!", "webDesign": "طراحی وبسایت", "scrollingTrends": "Scrolling Trends", "pricing": "تعرفه‌ها" },
   "webDesign": {
     "label": "طراحی وبسایت",
     "title": "Scrolling|Trends",

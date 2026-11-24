@@ -157,7 +157,7 @@ export const EDITION_PRODUCTS: EditionProduct[] = [
       'شورت‌کد را در یک برگه بگذار.',
     ],
     requirements: ['وردپرس ۶ یا بالاتر و PHP ۷٫۴ یا بالاتر', 'ووکامرس', 'افزونهٔ GD در PHP', 'برای نتیجهٔ بهتر: عکس محصول با پس‌زمینهٔ ساده'],
-    demo: { video: '/labs/ai-product-finder/demo.mp4', poster: '/labs/ai-product-finder/demo-poster.jpg', seconds: 28, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
+    demo: { video: '/labs/ai-product-finder/demo.mp4', poster: '/labs/ai-product-finder/demo-poster.jpg', seconds: 9, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
     faq: [
       { q: 'برای نسخهٔ رایگان کلید API لازم است؟', a: 'نه. نسخهٔ رایگان مقایسه را روی سرور خودت و فقط بر اساس رنگ انجام می‌دهد. نسخهٔ حرفه‌ای به کلید یکی از سرویس‌های تصویری نیاز دارد و هزینهٔ هر درخواست را همان سرویس می‌گیرد.' },
       PRO_FAQ_INSTALL,
@@ -263,7 +263,7 @@ export const EDITION_PRODUCTS: EditionProduct[] = [
       'از «تنظیمات ← مقایسه محصولات» همان برگه را انتخاب کن.',
     ],
     requirements: ['وردپرس ۶ یا بالاتر و PHP ۷٫۴ یا بالاتر', 'ووکامرس'],
-    demo: { video: '/labs/smart-compare/demo.mp4', poster: '/labs/smart-compare/demo-poster.jpg', seconds: 37, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
+    demo: { video: '/labs/smart-compare/demo.mp4', poster: '/labs/smart-compare/demo-poster.jpg', seconds: 27, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
     faq: [
       { q: 'حالت هوش مصنوعی هزینه دارد؟', a: 'فقط در نسخهٔ حرفه‌ای و فقط اگر فعالش کنی. کلید سرویس هوش مصنوعی و جستجو (Tavily یا Brave) را خودت می‌گذاری و هزینهٔ هر درخواست را همان سرویس می‌گیرد.' },
       PRO_FAQ_INSTALL,

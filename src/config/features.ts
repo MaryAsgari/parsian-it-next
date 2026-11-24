@@ -7,4 +7,4 @@
  * web-design products. Set to true to bring the shop back.
  * Download/verify routes stay on so earlier buyers keep their files.
  */
-export const BOOK_SHOP_ENABLED = false;
+export const BOOK_SHOP_ENABLED = true;

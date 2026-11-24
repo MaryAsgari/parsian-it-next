@@ -31,7 +31,8 @@ export default function Footer({ locale, messages }: Props) {
   const companyLinks: [string, string][] = [
     [locale === 'en' ? 'About' : locale === 'ar' ? 'من نحن' : 'درباره ما', `/${locale}/#about`],
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? 'الأعمال' : 'نمونه‌کارها', `/${locale}/#projects`],
-    BOOK_SHOP_ENABLED ? [t('nav.shop'), `/${locale}/shop/`] : [t('nav.pricing'), '/fa/pricing/'],
+    [t('nav.pricing'), '/fa/pricing/'],
+    ...(BOOK_SHOP_ENABLED ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.team'), `/${locale}/#team`],
     [locale === 'en' ? 'Contact' : locale === 'ar' ? 'اتصل' : 'تماس', `/${locale}/#contact`],
   ];

@@ -5,7 +5,7 @@
  *   callback: GET callbackUrl?success=1|0&trackId=…&orderId=…&status=…
  *   verify:   POST {base}/v1/verify    → result 100 (201 = already verified → /v1/inquiry)
  * Amounts go to Zibal in Rial; the site works in Toman (× 10 here).
- * Test without a real account: ZIBAL_MERCHANT=zibal (Zibal's sandbox merchant).
+ * Merchant: PARSIAN_ZIBAL_MERCHANT below. Test without real money: ZIBAL_SANDBOX=1.
  */
 const BASE = (process.env.ZIBAL_API_URL ?? 'https://gateway.zibal.ir').replace(/\/$/, '');
 const REQUEST_TIMEOUT_MS = 25_000;
@@ -38,8 +38,15 @@ interface VerifyResponse {
   paidAt?: string;
 }
 
-export function zibalMerchant(): string | null {
-  return process.env.ZIBAL_MERCHANT?.trim() || null;
+/**
+ * Parsian IT's Zibal merchant: every payment on the site (plugins, books, services)
+ * goes to this account. ZIBAL_SANDBOX=1 switches to Zibal's test merchant for local
+ * testing; no other server setting can redirect payments to a different merchant.
+ */
+export const PARSIAN_ZIBAL_MERCHANT = '6ae6e85b3b49392bbc1c37dc';
+
+export function zibalMerchant(): string {
+  return process.env.ZIBAL_SANDBOX === '1' ? 'zibal' : PARSIAN_ZIBAL_MERCHANT;
 }
 
 function merchant(): string {
