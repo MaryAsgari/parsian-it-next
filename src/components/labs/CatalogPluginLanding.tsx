@@ -125,7 +125,7 @@ function editionsOf(p: CatalogPlugin): EditionCard[] {
   ];
 }
 
-/** Landing page for a Parsian plugin sold as a setup service (no demo recording yet). */
+/** Landing page for a Parsian plugin sold as a setup service (with a live demo when `p.demo` is set). */
 export default function CatalogPluginLanding({ p, locale, messages }: { p: CatalogPlugin; locale: Locale; messages: Record<string, string> }) {
   const id = `cp-${p.slug}`;
   return (
@@ -147,7 +147,12 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
               </h1>
               <p className="lb-hero__sub">{p.heroSub}</p>
               <div className="lb-hero__actions">
-                <a href="#pricing" className="lb-btn lb-btn--primary">
+                {p.demo ? (
+                  <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
+                    دمو را امتحان کن
+                  </a>
+                ) : null}
+                <a href="#pricing" className={p.demo ? 'lb-btn lb-btn--ghost' : 'lb-btn lb-btn--primary'}>
                   درخواست نصب
                 </a>
                 <a href="#features" className="lb-btn lb-btn--ghost">
@@ -164,6 +169,38 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
             </div>
           </div>
         </section>
+
+        {p.demo ? (
+          <section id="demo" className="lb-sec" aria-labelledby={`${id}-demo`}>
+            <div className="lb-wrap">
+              <div className="lb-free" style={{ alignItems: 'center' }}>
+                <div>
+                  <h2 className="lb-h2" id={`${id}-demo`}>
+                    دموی زنده
+                  </h2>
+                  <p className="lb-lead">{p.demo.note}</p>
+                  <div className="lb-hero__actions" style={{ marginTop: '1.25rem' }}>
+                    <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
+                      باز کردن دمو
+                    </a>
+                  </div>
+                </div>
+                {p.demo.video ? (
+                  <video
+                    src={p.demo.video}
+                    poster={p.demo.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    style={{ width: '100%', maxWidth: 340, aspectRatio: '9 / 16', borderRadius: 24, justifySelf: 'center', boxShadow: '0 24px 60px rgba(0,0,0,.18)', background: '#111' }}
+                  />
+                ) : null}
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <section id="features" className="lb-sec" aria-labelledby={`${id}-feat`} style={{ background: 'var(--lb-mist)' }}>
           <div className="lb-wrap">
