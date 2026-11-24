@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { CATALOG_PLUGINS } from '@/config/products/plugin-catalog';
 import { WIDGETS_NAV } from '@/config/widgets-nav';
 
 /**
@@ -333,6 +334,21 @@ const WIDGETS: Widget[] = [
     offer: { fa: 'فقط همراه پروژهٔ طراحی وبسایت', en: 'Only with a web-design project', ar: 'فقط مع مشروع تصميم موقع' },
   },
 ];
+
+// Parsian plugins sold as a setup service (plugin-catalog.ts)
+for (const c of CATALOG_PLUGINS) {
+  WIDGETS.push({
+    slug: c.slug,
+    version: `v${c.version}`,
+    images: [`/labs/${c.slug}/og.png`],
+    tech: c.tech,
+    desc: c.portfolio,
+    platform: c.platform,
+    offer: c.pricingKey
+      ? { fa: 'Basic · Pro', en: 'Basic · Pro', ar: 'Basic · Pro' }
+      : { fa: 'نصب و راه‌اندازی', en: 'Installed and set up for you', ar: 'تركيب وإعداد' },
+  });
+}
 
 const WIDGET_UI: Record<Locale, { platform: string; offer: string; visit: string }> = {
   fa: { platform: 'پلتفرم', offer: 'عرضه', visit: 'صفحهٔ ویجت و دمو' },

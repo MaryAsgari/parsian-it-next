@@ -10,6 +10,7 @@ import * as outfitAdviser from './outfit-adviser';
 import * as branchLocator from './branch-locator';
 import * as hairColor from './hair-color';
 import * as lipStudio from './lip-studio';
+import { CATALOG_PLUGINS } from './plugin-catalog';
 import * as pizzaBuilder from './pizza-builder';
 import * as coffeeSlider from './coffee-slider';
 import type { Plan } from './shoppable-reels';
@@ -122,6 +123,18 @@ for (const e of EDITION_PRODUCTS) {
     plans: [],
     getPlan: () => undefined,
     serviceKey: e.pricingKey,
+  };
+}
+
+// افزونه‌های تک‌نسخه‌ای که به‌صورت سرویس نصب فروخته می‌شوند (plugin-catalog.ts)
+for (const c of CATALOG_PLUGINS) {
+  LABS_PRODUCTS[c.slug] = {
+    slug: c.slug,
+    name: c.name,
+    licensePrefix: c.licensePrefix,
+    plans: [],
+    getPlan: () => undefined,
+    ...(c.pricingKey ? { serviceKey: c.pricingKey } : {}),
   };
 }
 

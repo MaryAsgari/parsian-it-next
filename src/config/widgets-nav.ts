@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { CATALOG_PLUGINS } from '@/config/products/plugin-catalog';
 
 /**
  * «ویجت‌ها» menu: one entry per Parsian Interactive Labs product page.
@@ -128,4 +129,14 @@ export function isCurrentNav(pathname: string, href: string): boolean {
   const base = href.replace(/#.*$/, '').replace(/\/$/, '');
   const path = pathname.replace(/\/$/, '');
   return path === base || (!href.includes('#') && path.startsWith(`${base}/`));
+}
+
+// Parsian plugins sold as a setup service (plugin-catalog.ts)
+for (const c of CATALOG_PLUGINS) {
+  WIDGETS_NAV.push({
+    slug: c.slug,
+    href: `/fa/plugins/${c.slug}/`,
+    label: { fa: c.nameFa, en: c.navLabel.en, ar: c.navLabel.ar },
+    note: c.navNote,
+  });
 }
