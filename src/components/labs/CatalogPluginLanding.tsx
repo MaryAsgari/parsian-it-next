@@ -200,7 +200,7 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
                     loop
                     playsInline
                     preload="metadata"
-                    style={{ width: '100%', maxWidth: 340, aspectRatio: '9 / 16', borderRadius: 24, justifySelf: 'center', boxShadow: '0 24px 60px rgba(0,0,0,.18)', background: '#111' }}
+                    style={{ width: '100%', maxWidth: p.demo.aspect ? 560 : 340, aspectRatio: p.demo.aspect ?? '9 / 16', borderRadius: p.demo.aspect ? 16 : 24, justifySelf: 'center', boxShadow: '0 24px 60px rgba(0,0,0,.18)', background: '#111' }}
                   />
                 ) : null}
               </div>

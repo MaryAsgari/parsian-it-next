@@ -2596,19 +2596,14 @@ html[dir='rtl'] .testimonials-marquee-wrap {
 }
 
 /* ── Arkitek features ── */
-body.custom-cursor-active,
-body.custom-cursor-active * {
-  cursor: none !important;
-}
-
 .custom-cursor {
   position: fixed;
   z-index: 9999;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(128, 35, 146, 0.65);
-  background: rgba(128, 35, 146, 0.08);
-  mix-blend-mode: difference;
+  border: 1.5px solid rgba(186, 104, 200, 0.9);
+  background: rgba(128, 35, 146, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 4px 18px rgba(128, 35, 146, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2618,7 +2613,7 @@ body.custom-cursor-active * {
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--text);
+  color: #fff;
 }
 
 .back-to-top {
