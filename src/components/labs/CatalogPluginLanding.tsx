@@ -29,7 +29,7 @@ import CustomInquiryForm from '@/components/labs/shoppable-reels/CustomInquiryFo
 import BuyMessageButton from '@/components/labs/branch-locator/BuyMessageButton';
 import EditionCards from '@/components/labs/EditionCards';
 import type { CatalogIcon, CatalogPlugin } from '@/config/products/plugin-catalog';
-import { getLabsPricing } from '@/config/products/pricing';
+import { getLabsPricing, payablePrice } from '@/config/products/pricing';
 import type { EditionCard } from '@/components/labs/EditionCards';
 import '@/components/labs/labs.css';
 
@@ -120,8 +120,8 @@ function editionsOf(p: CatalogPlugin): EditionCard[] {
   // prices and scope from Parsian-IT-Pricing.xlsx
   const pr = getLabsPricing(p.pricingKey);
   return [
-    { id: 'basic', name: 'پایه', nameEn: 'Basic', tagline: pr.scope.basic, priceToman: pr.basic, features: p.offer.features.slice(0, 3) },
-    { id: 'pro', name: 'حرفه‌ای', nameEn: 'Pro', tagline: pr.scope.pro, priceToman: pr.pro, features: ['همهٔ امکانات پایه', ...p.offer.features.slice(3)], recommended: true },
+    { id: 'basic', name: 'پایه', nameEn: 'Basic', tagline: pr.scope.basic, priceToman: pr.basic, payableToman: payablePrice(pr.basic), features: p.offer.features.slice(0, 3) },
+    { id: 'pro', name: 'حرفه‌ای', nameEn: 'Pro', tagline: pr.scope.pro, priceToman: pr.pro, payableToman: payablePrice(pr.pro), features: ['همهٔ امکانات پایه', ...p.offer.features.slice(3)], recommended: true },
   ];
 }
 
