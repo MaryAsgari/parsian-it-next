@@ -81,7 +81,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ paymentUrl, orderId });
   } catch (err) {
     const message = err instanceof Error ? err.message : 'checkout_failed';
-    console.error('[plugins] checkout error:', message);
-    return NextResponse.json({ error: 'checkout_failed' }, { status: 502 });
+    const code = err instanceof Error ? (err as Error & { code?: number }).code : undefined;
+    console.error('[plugins] checkout error:', message, code ?? '');
+    // the gateway's own result code tells the buyer (and us) what went wrong
+    return NextResponse.json({ error: 'checkout_failed', gatewayCode: code ?? null }, { status: 502 });
   }
 }

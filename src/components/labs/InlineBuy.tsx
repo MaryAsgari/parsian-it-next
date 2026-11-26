@@ -68,7 +68,7 @@ export default function InlineBuy({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product, plan, name, mobile, email, utm }),
       });
-      const json = (await res.json().catch(() => ({}))) as { paymentUrl?: string; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { paymentUrl?: string; error?: string; gatewayCode?: number | null };
       if (res.ok && json.paymentUrl) {
         window.location.href = json.paymentUrl;
         return;
@@ -80,7 +80,8 @@ export default function InlineBuy({
         invalid_mobile: 'شمارهٔ موبایل درست نیست.',
         invalid_fields: 'نام، موبایل یا ایمیل درست نیست.',
       };
-      setFormError(msg[json.error ?? ''] ?? 'اتصال به درگاه انجام نشد. دوباره امتحان کن.');
+      const code = json.gatewayCode ? ` (کد خطای زیبال: ${faNum(json.gatewayCode).replace(/٬/g, '')})` : '';
+      setFormError((msg[json.error ?? ''] ?? 'اتصال به درگاه انجام نشد. دوباره امتحان کن.') + code);
     } catch {
       setFormError('اتصال برقرار نشد. اینترنت را بررسی کن و دوباره امتحان کن.');
     }
