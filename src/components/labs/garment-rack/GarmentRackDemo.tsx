@@ -1,5 +1,8 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
+import { useMemo } from 'react';
+import type { Ct } from '@/lib/content-i18n/core';
 import Script from 'next/script';
 import { DEMO_GARMENTS, DEMO_SCRIPT, formatTomanFa } from '@/config/products/garment-rack';
 import demo from './demo-settings.json';
@@ -13,7 +16,7 @@ type Settings = Record<string, string | number>;
 const settings = demo.settings as Settings;
 
 /** Same data shape the plugin's PHP (gr_product_data) hands to its script. */
-const products = DEMO_GARMENTS.map((g, i) => ({
+const buildProducts = (ct: Ct) => ct.l(DEMO_GARMENTS).map((g, i) => ({
   id: i + 1,
   name: g.name,
   url: '#gr-demo-note',
@@ -21,12 +24,12 @@ const products = DEMO_GARMENTS.map((g, i) => ({
   side: '',
   video: '',
   views: [
-    { url: `${ITEMS}/${g.slug}-front.svg`, alt: `${g.name}، نمای روبه‌رو`, id: i * 3 + 1 },
-    { url: `${ITEMS}/${g.slug}-back.svg`, alt: `${g.name}، نمای پشت`, id: i * 3 + 2 },
-    { url: `${ITEMS}/${g.slug}-detail.svg`, alt: `${g.name}، جزئیات`, id: i * 3 + 3 },
+    { url: `${ITEMS}/${g.slug}-front.svg`, alt: ct.t("${g.name}، نمای روبه‌رو", [g.name]), id: i * 3 + 1 },
+    { url: `${ITEMS}/${g.slug}-back.svg`, alt: ct.t("${g.name}، نمای پشت", [g.name]), id: i * 3 + 2 },
+    { url: `${ITEMS}/${g.slug}-detail.svg`, alt: ct.t("${g.name}، جزئیات", [g.name]), id: i * 3 + 3 },
   ],
   subtitle: g.subtitle,
-  price: `<span class="woocommerce-Price-amount amount"><bdi>${formatTomanFa(g.priceToman)}</bdi></span>`,
+  price: `<span class="woocommerce-Price-amount amount"><bdi>${ct.l(formatTomanFa(g.priceToman))}</bdi></span>`,
   excerpt: `<p>${g.excerpt}</p>`,
 }));
 
@@ -37,7 +40,6 @@ const classes = [
   ...demo.toggles.map((k) => `gr-${k.replace(/_/g, '-')}-${settings[k]}`),
 ].join(' ');
 
-const dataGr = JSON.stringify({ settings, products });
 
 function Hanger() {
   return (
@@ -59,11 +61,15 @@ function Hanger() {
  * cleans itself up when the section leaves the DOM.
  */
 export default function GarmentRackDemo() {
+  const ct = useCt();
+  const products = useMemo(() => buildProducts(ct), [ct]);
+  const lsettings = useMemo(() => ct.l(settings), [ct]);
+  const dataGr = JSON.stringify({ settings: lsettings, products });
   return (
     <>
-      <section id={UID} className={classes} aria-label={String(settings.title)} data-gr={dataGr}>
+      <section id={UID} className={classes} aria-label={String(lsettings.title)} data-gr={dataGr}>
         <div className="gr-rest">
-          <p className="gr-title">{settings.title}</p>
+          <p className="gr-title">{lsettings.title}</p>
           <div className="gr-frame" aria-hidden="true">
             <i className="gr-floor" />
             <i className="gr-post gr-post-left" />
@@ -97,19 +103,19 @@ export default function GarmentRackDemo() {
           </div>
           <div className="gr-footer">
             <div className="gr-caption" aria-live="polite" aria-atomic="true" />
-            <p className="gr-hint">{settings.hint}</p>
+            <p className="gr-hint">{lsettings.hint}</p>
           </div>
         </div>
-        <div className="gr-dialog" id={DIALOG} role="dialog" aria-modal="true" aria-label="نمایش محصول" tabIndex={-1} hidden>
+        <div className="gr-dialog" id={DIALOG} role="dialog" aria-modal="true" aria-label={ct("نمایش محصول")} tabIndex={-1} hidden>
           <div className="gr-overlay" />
           <span className="gr-thread" aria-hidden="true" />
           <button className="gr-close" type="button">
-            {settings.close_text}
+            {lsettings.close_text}
           </button>
-          <button className="gr-prev gr-arrow" type="button" aria-label="محصول قبلی">
+          <button className="gr-prev gr-arrow" type="button" aria-label={ct("محصول قبلی")}>
             ←
           </button>
-          <button className="gr-next gr-arrow" type="button" aria-label="محصول بعدی">
+          <button className="gr-next gr-arrow" type="button" aria-label={ct("محصول بعدی")}>
             →
           </button>
           <div className="gr-gallery-panel" hidden>
@@ -119,13 +125,13 @@ export default function GarmentRackDemo() {
             <div className="gr-counter" />
             <h3 className="gr-name" />
             <p className="gr-subtitle" />
-            <div className="gr-tabs" role="tablist" aria-label="نماهای محصول" />
+            <div className="gr-tabs" role="tablist" aria-label={ct("نماهای محصول")} />
             <div className="gr-excerpt" />
             <div className="gr-divider">
               <div className="gr-price" />
-              <a className="gr-buy">{settings.buy_text}</a>
+              <a className="gr-buy">{lsettings.buy_text}</a>
               <button className="gr-back" type="button">
-                {settings.back_text}
+                {lsettings.back_text}
               </button>
             </div>
           </div>
@@ -133,9 +139,9 @@ export default function GarmentRackDemo() {
         </div>
       </section>
       <p id="gr-demo-note" className="lb-gr__note">
-        لباس‌ها و قیمت‌ها نمونه‌اند. در فروشگاه تو، محصولات دستهٔ «رگال» با عکس‌ها و قیمت واقعی‌شان این‌جا می‌نشینند.
+        {ct("لباس‌ها و قیمت‌ها نمونه‌اند. در فروشگاه تو، محصولات دستهٔ «رگال» با عکس‌ها و قیمت واقعی‌شان این‌جا می‌نشینند.")}
       </p>
-      <Script src={DEMO_SCRIPT} strategy="lazyOnload" />
+      <Script src={ct.l(DEMO_SCRIPT)} strategy="lazyOnload" />
     </>
   );
 }

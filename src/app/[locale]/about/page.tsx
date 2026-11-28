@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import { type Locale } from '@/lib/i18n';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -5,6 +6,7 @@ import { getMessages } from '@/lib/messages';
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
+  setContentLocale(loc);
   const locale = loc as Locale;
   const raw = await getMessages(locale) as Record<string, unknown>;
   const messages: Record<string,string> = {};

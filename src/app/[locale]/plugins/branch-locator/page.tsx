@@ -1,7 +1,8 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Building2, Check, ChevronDown, Clock, Filter, LayoutList, LocateFixed, Map, Navigation, Type } from 'lucide-react';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -42,26 +43,26 @@ const ICONS: Record<BranchIcon, typeof Map> = {
 };
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'ویجت نقشه شعب با لیست شعبه‌ها کنار نقشه' }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct('ویجت نقشه شعب با لیست شعبه‌ها کنار نقشه') }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
@@ -70,42 +71,42 @@ function jsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: PRODUCT_NAME_FA,
-      alternateName: PRODUCT_NAME,
-      serviceType: 'طراحی وبسایت با ویجت نقشه شعب',
+      name: ct.l(PRODUCT_NAME_FA),
+      alternateName: ct.l(PRODUCT_NAME),
+      serviceType: ct('طراحی وبسایت با ویجت نقشه شعب'),
       url: CANONICAL,
       inLanguage: 'fa',
-      description: DESCRIPTION,
+      description: ct.l(DESCRIPTION),
       provider: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME_FA, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(FAQ).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function BranchLocatorPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
-        <LandingTracker product={PRODUCT_SLUG} />
+        <LandingTracker product={ct.l(PRODUCT_SLUG)} />
 
         {/* Hero: the message, then the widget at work */}
         <section className="lb-hero lb-bl__hero" aria-labelledby="bl-hero-title">
@@ -113,37 +114,37 @@ export default async function BranchLocatorPage({ params }: { params: Promise<{ 
             <div className="lb-bl__intro">
               <span className="lb-pill">
                 <span className="lb-dot" aria-hidden />
-                ویجت همراه طراحی وبسایت
+                {ct("ویجت همراه طراحی وبسایت")}
               </span>
               <h1 className="lb-hero__title" id="bl-hero-title">
-                مشتری، نزدیک‌ترین شعبه را با یک نگاه پیدا کند
+                {ct("مشتری، نزدیک‌ترین شعبه را با یک نگاه پیدا کند")}
               </h1>
               <p className="lb-hero__sub">
-                برای کسب‌وکارهایی که چند شعبه دارند: نزدیک‌ترین شعبه کجاست، همین حالا باز است یا نه، و چطور می‌شود به آن رسید. همه روی یک نقشهٔ زنده، کنار لیست شعبه‌ها.
+                {ct("برای کسب‌وکارهایی که چند شعبه دارند: نزدیک‌ترین شعبه کجاست، همین حالا باز است یا نه، و چطور می‌شود به آن رسید. همه روی یک نقشهٔ زنده، کنار لیست شعبه‌ها.")}
               </p>
               <div className="lb-hero__actions">
-                <BuyMessageButton product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} from="hero" />
+                <BuyMessageButton product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} from="hero" />
                 <a href="#features" className="lb-btn lb-btn--ghost">
-                  امکانات
+                  {ct("امکانات")}
                 </a>
               </div>
               <ul className="lb-hero__facts">
                 <li>
-                  <Check size={16} aria-hidden /> فارسی و راست‌چین
+                  <Check size={16} aria-hidden />{ct(" فارسی و راست‌چین")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> نقشهٔ بدون کلید یا نشان و گوگل‌مپ
+                  <Check size={16} aria-hidden />{ct(" نقشهٔ بدون کلید یا نشان و گوگل‌مپ")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> ابزارک المنتور
+                  <Check size={16} aria-hidden />{ct(" ابزارک المنتور")}
                 </li>
               </ul>
             </div>
           </div>
           <div className="lb-wrap lb-bl__stage">
             <figure className="lb-bl__frame">
-              <LoopVideo {...DEMO_VIDEO} label="ویدیوی ویجت نقشه شعب: انتخاب شعبه، نزدیک من و مسیر" product={PRODUCT_SLUG} />
-              <figcaption className="lb-gr__note">ضبط‌شده از خود ویجت با شعبه‌های نمونه.</figcaption>
+              <LoopVideo {...ct.l(DEMO_VIDEO)} label={ct("ویدیوی ویجت نقشه شعب: انتخاب شعبه، نزدیک من و مسیر")} product={ct.l(PRODUCT_SLUG)} />
+              <figcaption className="lb-gr__note">{ct("ضبط‌شده از خود ویجت با شعبه‌های نمونه.")}</figcaption>
             </figure>
           </div>
         </section>
@@ -153,12 +154,12 @@ export default async function BranchLocatorPage({ params }: { params: Promise<{ 
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="bl-feat-title">
-                امکانات
+                {ct("امکانات")}
               </h2>
-              <p className="lb-lead">همهٔ این موارد در نسخهٔ فعلی ویجت وجود دارد.</p>
+              <p className="lb-lead">{ct("همهٔ این موارد در نسخهٔ فعلی ویجت وجود دارد.")}</p>
             </div>
             <ul className="lb-features">
-              {FEATURES.map((f) => {
+              {ct.l(FEATURES).map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
                   <li key={f.title} className="lb-feature">
@@ -182,20 +183,20 @@ export default async function BranchLocatorPage({ params }: { params: Promise<{ 
             <div className="lb-free lb-bl__offer">
               <div>
                 <h2 className="lb-h2" id="bl-offer-title">
-                  همراه طراحی وبسایت شما
+                  {ct("همراه طراحی وبسایت شما")}
                 </h2>
                 <p className="lb-lead">
-                  نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، با شعبه‌ها، ساعات کاری و رنگ‌های برند شما تنظیم و روی سایت راه‌اندازی می‌شود.
+                  {ct("نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، با شعبه‌ها، ساعات کاری و رنگ‌های برند شما تنظیم و روی سایت راه‌اندازی می‌شود.")}
                 </p>
                 <div className="lb-free__actions">
-                  <BuyMessageButton product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} from="offer" />
+                  <BuyMessageButton product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} from="offer" />
                 </div>
-                <p className="lb-free__meta">شرایط و هزینه را بعد از پیامتان، متناسب با پروژه می‌گوییم.</p>
+                <p className="lb-free__meta">{ct("شرایط و هزینه را بعد از پیامتان، متناسب با پروژه می‌گوییم.")}</p>
               </div>
               <div className="lb-tryon__req">
-                <h3>مناسب برای</h3>
+                <h3>{ct("مناسب برای")}</h3>
                 <ul>
-                  {FIT.map((r) => (
+                  {ct.l(FIT).map((r) => (
                     <li key={r}>
                       <Check size={16} aria-hidden /> {r}
                     </li>
@@ -212,15 +213,15 @@ export default async function BranchLocatorPage({ params }: { params: Promise<{ 
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id="bl-faq-title">
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">سؤال دیگری داری؟ پیام بده.</p>
+                <p className="lb-lead">{ct("سؤال دیگری داری؟ پیام بده.")}</p>
                 <div style={{ marginTop: '1.25rem' }}>
-                  <BuyMessageButton product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} from="faq" variant="ghost" label="پیام بده" />
+                  <BuyMessageButton product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} from="faq" variant="ghost" label={ct("پیام بده")} />
                 </div>
               </div>
               <div className="lb-faq__list">
-                {FAQ.map((item, i) => (
+                {ct.l(FAQ).map((item, i) => (
                   <details key={item.q} open={i === 0}>
                     <summary>
                       <span>{item.q}</span>
@@ -235,9 +236,9 @@ export default async function BranchLocatorPage({ params }: { params: Promise<{ 
         </section>
 
         <CustomInquiryForm
-          slug={PRODUCT_SLUG}
-          title={`خرید ${PRODUCT_NAME_FA}`}
-          intro="این ویجت همراه طراحی وبسایت تحویل می‌شود. اطلاعات تماست را بگذار؛ شرایط و هزینه را برایت می‌فرستیم."
+          slug={ct.l(PRODUCT_SLUG)}
+          title={ct.t("خرید ${PRODUCT_NAME_FA}", [ct.l(PRODUCT_NAME_FA)])}
+          intro={ct("این ویجت همراه طراحی وبسایت تحویل می‌شود. اطلاعات تماست را بگذار؛ شرایط و هزینه را برایت می‌فرستیم.")}
         />
       </main>
       <Footer locale={locale} messages={messages} />

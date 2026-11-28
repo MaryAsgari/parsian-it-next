@@ -1,3 +1,4 @@
+import { ct, languageAlternates } from '@/lib/content-i18n/server';
 import {
   Check,
   ChevronDown,
@@ -58,21 +59,23 @@ const ICONS: Record<CatalogIcon, typeof Palette> = {
 };
 
 export function catalogPath(p: CatalogPlugin) {
-  return `/fa/plugins/${p.slug}/`;
+  return ct(`/fa/plugins/${p.slug}/`);
 }
 
 export function catalogMetadata(p: CatalogPlugin) {
+  const languages = languageAlternates(`/fa/plugins/${p.slug}/`);
+  p = ct.l(p);
   const canonical = `${SITE_URL}${catalogPath(p)}`;
   const og = `${SITE_URL}/labs/${p.slug}/og.png`;
   return {
     title: { absolute: p.title },
     description: p.description,
-    alternates: { canonical },
+    alternates: { canonical, languages },
     openGraph: {
       type: 'website' as const,
       url: canonical,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
+      locale: ct.og,
       title: p.title,
       description: p.description,
       images: [{ url: og, width: 1200, height: 630, alt: p.nameFa }],
@@ -101,7 +104,7 @@ function jsonLd(p: CatalogPlugin) {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
         { '@type': 'ListItem', position: 2, name: p.nameFa, item: url },
       ],
     },
@@ -118,20 +121,21 @@ function editionsOf(p: CatalogPlugin): EditionCard[] {
     return [{ id: 'setup', name: p.nameFa, nameEn: p.name, tagline: p.offer.tagline, priceToman: null, features: p.offer.features, recommended: true }];
   }
   // prices and scope from Parsian-IT-Pricing.xlsx
-  const pr = getLabsPricing(p.pricingKey);
+  const pr = ct.l(getLabsPricing(p.pricingKey));
   return [
-    { id: 'basic', name: 'پایه', nameEn: 'Basic', tagline: pr.scope.basic, priceToman: pr.basic, payableToman: payablePrice(pr.basic), features: p.offer.features.slice(0, 3) },
-    { id: 'pro', name: 'حرفه‌ای', nameEn: 'Pro', tagline: pr.scope.pro, priceToman: pr.pro, payableToman: payablePrice(pr.pro), features: ['همهٔ امکانات پایه', ...p.offer.features.slice(3)], recommended: true },
+    { id: 'basic', name: ct('پایه'), nameEn: 'Basic', tagline: pr.scope.basic, priceToman: pr.basic, payableToman: payablePrice(pr.basic), features: p.offer.features.slice(0, 3) },
+    { id: 'pro', name: ct('حرفه‌ای'), nameEn: 'Pro', tagline: pr.scope.pro, priceToman: pr.pro, payableToman: payablePrice(pr.pro), features: [ct('همهٔ امکانات پایه'), ...p.offer.features.slice(3)], recommended: true },
   ];
 }
 
 /** Landing page for a Parsian plugin sold as a setup service (with a live demo when `p.demo` is set). */
 export default function CatalogPluginLanding({ p, locale, messages }: { p: CatalogPlugin; locale: Locale; messages: Record<string, string> }) {
+  p = ct.l(p);
   const id = `cp-${p.slug}`;
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)) }} />
         <LandingTracker product={p.slug} />
 
@@ -153,14 +157,14 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
                     className="lb-btn lb-btn--primary"
                     {...(p.demo.path ? { target: '_blank', rel: 'noopener' } : {})}
                   >
-                    {p.demo.path ? 'دمو را امتحان کن' : 'دیدن دمو'}
+                    {p.demo.path ? ct('دمو را امتحان کن') : ct('دیدن دمو')}
                   </a>
                 ) : null}
                 <a href="#pricing" className={p.demo ? 'lb-btn lb-btn--ghost' : 'lb-btn lb-btn--primary'}>
-                  درخواست نصب
+                  {ct("درخواست نصب")}
                 </a>
                 <a href="#features" className="lb-btn lb-btn--ghost">
-                  امکانات
+                  {ct("امکانات")}
                 </a>
               </div>
               <ul className="lb-hero__facts">
@@ -180,13 +184,13 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
               <div className="lb-free" style={{ alignItems: 'center' }}>
                 <div>
                   <h2 className="lb-h2" id={`${id}-demo`}>
-                    {p.demo.path ? 'دموی زنده' : 'دموی ویدیویی'}
+                    {p.demo.path ? ct('دموی زنده') : ct('دموی ویدیویی')}
                   </h2>
                   <p className="lb-lead">{p.demo.note}</p>
                   {p.demo.path ? (
                     <div className="lb-hero__actions" style={{ marginTop: '1.25rem' }}>
                       <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
-                        باز کردن دمو
+                        {ct("باز کردن دمو")}
                       </a>
                     </div>
                   ) : null}
@@ -212,10 +216,10 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id={`${id}-feat`}>
-                آنچه این افزونه انجام می‌دهد
+                {ct("آنچه این افزونه انجام می‌دهد")}
               </h2>
               <p className="lb-lead">
-                {p.name} نسخهٔ <span dir="ltr">{p.version}</span>. همهٔ موارد از خود افزونه است.
+                {p.name}{ct(" نسخهٔ ")}<span dir="ltr">{p.version}</span>{ct(". همهٔ موارد از خود افزونه است.")}
               </p>
             </div>
             <ul className="lb-features">
@@ -242,7 +246,7 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
             <div className="lb-free">
               <div>
                 <h2 className="lb-h2" id={`${id}-steps`}>
-                  راه‌اندازی، با ما
+                  {ct("راه‌اندازی، با ما")}
                 </h2>
                 <ol className="lb-steps">
                   {p.steps.map((s) => (
@@ -251,7 +255,7 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
                 </ol>
               </div>
               <div className="lb-tryon__req">
-                <h3>پیش‌نیازها</h3>
+                <h3>{ct("پیش‌نیازها")}</h3>
                 <ul>
                   {p.requirements.map((r) => (
                     <li key={r}>
@@ -268,9 +272,9 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id={`${id}-ed`}>
-                نصب و راه‌اندازی
+                {ct("نصب و راه‌اندازی")}
               </h2>
-              <p className="lb-lead">افزونه را روی سایتت نصب می‌کنیم و به محصولاتت وصل می‌کنیم.</p>
+              <p className="lb-lead">{ct("افزونه را روی سایتت نصب می‌کنیم و به محصولاتت وصل می‌کنیم.")}</p>
             </div>
             <EditionCards
               product={p.slug}
@@ -285,11 +289,11 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id={`${id}-faq`}>
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">سؤال دیگری داری؟ پیام بده.</p>
+                <p className="lb-lead">{ct("سؤال دیگری داری؟ پیام بده.")}</p>
                 <div style={{ marginTop: '1.25rem' }}>
-                  <BuyMessageButton product={p.slug} productName={p.nameFa} from="faq" variant="ghost" label="پیام بده" planLabel={p.nameFa} intro="سؤال یا نیازت را بنویس؛ پاسخ را برایت می‌فرستیم." />
+                  <BuyMessageButton product={p.slug} productName={p.nameFa} from="faq" variant="ghost" label={ct("پیام بده")} planLabel={p.nameFa} intro={ct("سؤال یا نیازت را بنویس؛ پاسخ را برایت می‌فرستیم.")} />
                 </div>
               </div>
               <div className="lb-faq__list">
@@ -309,8 +313,8 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
 
         <CustomInquiryForm
           slug={p.slug}
-          title={`درخواست ${p.nameFa}`}
-          intro="اطلاعات تماست را بگذار و بنویس سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم."
+          title={ct.t("درخواست ${p.nameFa}", [p.nameFa])}
+          intro={ct("اطلاعات تماست را بگذار و بنویس سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم.")}
         />
       </main>
       <Footer locale={locale} messages={messages} />

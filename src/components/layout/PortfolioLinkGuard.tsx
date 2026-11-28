@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { PORTFOLIO } from '@/config/site';
@@ -28,6 +29,7 @@ type Status = Record<string, boolean>;
  * listening for clicks on links whose host is a portfolio host.
  */
 export default function PortfolioLinkGuard({ locale }: { locale: Locale }) {
+  const ct = useCt();
   const [open, setOpen] = useState<string | null>(null);
   const status = useRef<Status | null>(null);
   const loading = useRef<Promise<Status | null> | null>(null);
@@ -100,7 +102,7 @@ export default function PortfolioLinkGuard({ locale }: { locale: Locale }) {
   }, [open]);
 
   if (!open) return null;
-  const t = TEXT[locale] ?? TEXT.fa;
+  const t = ct.l(TEXT)[locale] ?? ct.l(TEXT).fa;
   return (
     <div className="site-unavail" onClick={() => setOpen(null)}>
       <div

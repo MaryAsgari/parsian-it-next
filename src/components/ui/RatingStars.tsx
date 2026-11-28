@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -15,7 +16,7 @@ export default function RatingStars({ rating, max = 5, size = 14, className }: P
     <div
       className={cn('testimonials-stars', className)}
       role="img"
-      aria-label={`${safeRating} از ${max} ستاره`}
+      aria-label={ct.t("${safeRating} از ${max} ستاره", [safeRating, max])}
     >
       {Array.from({ length: max }, (_, i) => (
         <Star

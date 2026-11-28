@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Branch Locator moved from the web-design menu to the widgets menu.
-      { source: '/:locale/web-design/branch-locator/', destination: '/fa/plugins/branch-locator/', permanent: true },
+      { source: '/:locale/web-design/branch-locator/', destination: '/:locale/plugins/branch-locator/', permanent: true },
       // static demos are folders with index.html; Next does not serve folder indexes
       { source: '/labs/hair-color/', destination: '/labs/hair-color/index.html', permanent: false },
       { source: '/labs/lip-studio/', destination: '/labs/lip-studio/index.html', permanent: false },

@@ -1,3 +1,4 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -13,7 +14,7 @@ import {
   Sparkles,
   Type,
 } from 'lucide-react';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -65,26 +66,26 @@ const MSG = {
 };
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'اسلایدر طعم قهوه: فنجان لاته از بالا و نام نوشیدنی' }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct('اسلایدر طعم قهوه: فنجان لاته از بالا و نام نوشیدنی') }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
@@ -93,44 +94,44 @@ function jsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: PRODUCT_NAME_FA,
-      alternateName: PRODUCT_NAME,
+      name: ct.l(PRODUCT_NAME_FA),
+      alternateName: ct.l(PRODUCT_NAME),
       url: CANONICAL,
-      description: DESCRIPTION,
+      description: ct.l(DESCRIPTION),
       brand: { '@type': 'Brand', name: 'Parsian IT' },
-      offers: ldOffers(PRODUCT_NAME, getLabsPricing(PRICING_KEY)),
+      offers: ldOffers(ct.l(PRODUCT_NAME), getLabsPricing(ct.l(PRICING_KEY))),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME_FA, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(FAQ).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function CoffeeSliderPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
   const buy = (from: string, variant?: 'primary' | 'ghost' | 'ink', label?: string) => (
-    <BuyMessageButton product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} from={from} variant={variant} label={label} planLabel={MSG.planLabel} intro={MSG.intro} />
+    <BuyMessageButton product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} from={from} variant={variant} label={label} planLabel={ct.l(MSG).planLabel} intro={ct.l(MSG).intro} />
   );
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
-        <LandingTracker product={PRODUCT_SLUG} />
+        <LandingTracker product={ct.l(PRODUCT_SLUG)} />
 
         {/* Hero: the hook, then the widget itself, live */}
         <section className="lb-hero lb-bl__hero" aria-labelledby="cs-hero-title">
@@ -138,37 +139,37 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
             <div className="lb-bl__intro">
               <span className="lb-pill">
                 <span className="lb-dot" aria-hidden />
-                ویجت سایت کافه و رستوران
+                {ct("ویجت سایت کافه و رستوران")}
               </span>
               <h1 className="lb-hero__title" id="cs-hero-title">
-                از سایت‌های تکراری خسته شدی؟ اسلایدر طعم قهوه
+                {ct("از سایت‌های تکراری خسته شدی؟ اسلایدر طعم قهوه")}
               </h1>
               <p className="lb-hero__sub">
-                صفحهٔ اول سایت کافه‌ات را به یک ویترین لوکس تبدیل کن: هر نوشیدنی با عکس، رنگ و داستان خودش، با جابه‌جایی نرم و سینمایی بین طعم‌ها.
+                {ct("صفحهٔ اول سایت کافه‌ات را به یک ویترین لوکس تبدیل کن: هر نوشیدنی با عکس، رنگ و داستان خودش، با جابه‌جایی نرم و سینمایی بین طعم‌ها.")}
               </p>
               <div className="lb-hero__actions">
                 {buy('hero')}
-                <a href={DEMO_PATH} target="_blank" rel="noopener" className="lb-btn lb-btn--ghost">
-                  دمو در صفحهٔ کامل <ArrowUpLeft size={18} aria-hidden />
+                <a href={ct.l(DEMO_PATH)} target="_blank" rel="noopener" className="lb-btn lb-btn--ghost">
+                  {ct("دمو در صفحهٔ کامل ")}<ArrowUpLeft size={18} aria-hidden />
                 </a>
               </div>
               <ul className="lb-hero__facts">
                 <li>
-                  <Check size={16} aria-hidden /> فارسی و راست‌چین
+                  <Check size={16} aria-hidden />{ct(" فارسی و راست‌چین")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> موبایل و دسکتاپ
+                  <Check size={16} aria-hidden />{ct(" موبایل و دسکتاپ")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> وردپرس و المنتور
+                  <Check size={16} aria-hidden />{ct(" وردپرس و المنتور")}
                 </li>
               </ul>
             </div>
           </div>
           <div className="lb-wrap lb-bl__stage">
             <figure className="lb-bl__frame lb-pz__frame">
-              <iframe src={DEMO_PATH} title="دموی زندهٔ اسلایدر طعم قهوه" loading="lazy" className="lb-pz__iframe" />
-              <figcaption className="lb-gr__note">دموی زنده با پنج نوشیدنی نمونه؛ سفارش واقعی ثبت نمی‌شود.</figcaption>
+              <iframe src={ct.l(DEMO_PATH)} title={ct("دموی زندهٔ اسلایدر طعم قهوه")} loading="lazy" className="lb-pz__iframe" />
+              <figcaption className="lb-gr__note">{ct("دموی زنده با پنج نوشیدنی نمونه؛ سفارش واقعی ثبت نمی‌شود.")}</figcaption>
             </figure>
           </div>
         </section>
@@ -178,12 +179,12 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="cs-feat-title">
-                امکانات
+                {ct("امکانات")}
               </h2>
-              <p className="lb-lead">همهٔ این موارد در دموی بالا کار می‌کند.</p>
+              <p className="lb-lead">{ct("همهٔ این موارد در دموی بالا کار می‌کند.")}</p>
             </div>
             <ul className="lb-features">
-              {FEATURES.map((f) => {
+              {ct.l(FEATURES).map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
                   <li key={f.title} className="lb-feature">
@@ -207,12 +208,12 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
             <div className="lb-free lb-bl__offer">
               <div>
                 <h2 className="lb-h2" id="cs-offer-title">
-                  ببین روی سایت چطور اجرا می‌شود
+                  {ct("ببین روی سایت چطور اجرا می‌شود")}
                 </h2>
-                <p className="lb-lead">اجرای کامل اسلایدر: جابه‌جایی بین طعم‌ها، انتخاب اندازه و تعداد و پنجرهٔ سفارش.</p>
+                <p className="lb-lead">{ct("اجرای کامل اسلایدر: جابه‌جایی بین طعم‌ها، انتخاب اندازه و تعداد و پنجرهٔ سفارش.")}</p>
                 <video
-                  src={DEMO_VIDEO}
-                  poster={DEMO_POSTER}
+                  src={ct.l(DEMO_VIDEO)}
+                  poster={ct.l(DEMO_POSTER)}
                   controls
                   muted
                   playsInline
@@ -221,9 +222,9 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
                 />
               </div>
               <div className="lb-tryon__req">
-                <h3>مناسب برای</h3>
+                <h3>{ct("مناسب برای")}</h3>
                 <ul>
-                  {FIT.map((r) => (
+                  {ct.l(FIT).map((r) => (
                     <li key={r}>
                       <Check size={16} aria-hidden /> {r}
                     </li>
@@ -239,26 +240,26 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="cs-price-title">
-                قیمت‌ها
+                {ct("قیمت‌ها")}
               </h2>
-              <p className="lb-lead">پرامپت ساخت را رایگان بگیر، یا راه‌اندازی و پشتیبانی را به ما بسپار.</p>
+              <p className="lb-lead">{ct("پرامپت ساخت را رایگان بگیر، یا راه‌اندازی و پشتیبانی را به ما بسپار.")}</p>
             </div>
             <LabsPricingSection
-              product={PRODUCT_SLUG}
-              productName={PRODUCT_NAME_FA}
-              pricing={getLabsPricing(PRICING_KEY)}
+              product={ct.l(PRODUCT_SLUG)}
+              productName={ct.l(PRODUCT_NAME_FA)}
+              pricing={getLabsPricing(ct.l(PRICING_KEY))}
               free={{
-                name: 'پرامپت رایگان',
-                tagline: `در اینستاگرام کلمهٔ «${PROMPT_KEYWORD}» را کامنت کن تا پرامپت ساخت برایت فرستاده شود.`,
-                highlights: ['پرامپت کامل ساخت اسلایدر', 'ساخت و نصب با خودت', 'بدون پشتیبانی'],
+                name: ct('پرامپت رایگان'),
+                tagline: ct.t("در اینستاگرام کلمهٔ «${PROMPT_KEYWORD}» را کامنت کن تا پرامپت ساخت برایت فرستاده شود.", [ct.l(PROMPT_KEYWORD)]),
+                highlights: [ct('پرامپت کامل ساخت اسلایدر'), ct('ساخت و نصب با خودت'), ct('بدون پشتیبانی')],
                 action: (
-                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="lb-btn lb-btn--ghost" style={{ width: '100%', justifyContent: 'center' }}>
-                    دریافت از اینستاگرام
+                  <a href={ct.l(INSTAGRAM_URL)} target="_blank" rel="noopener" className="lb-btn lb-btn--ghost" style={{ width: '100%', justifyContent: 'center' }}>
+                    {ct("دریافت از اینستاگرام")}
                   </a>
                 ),
               }}
-              basic={['تا ۵ نوشیدنی با عکس‌های شما', 'رنگ و فونت هماهنگ با برند', 'نسخهٔ موبایل']}
-              pro={['همهٔ امکانات نسخهٔ پایه', 'تا ۳۰ نوشیدنی', 'پنجرهٔ سفارش متصل به سبد ووکامرس']}
+              basic={[ct('تا ۵ نوشیدنی با عکس‌های شما'), ct('رنگ و فونت هماهنگ با برند'), ct('نسخهٔ موبایل')]}
+              pro={[ct('همهٔ امکانات نسخهٔ پایه'), ct('تا ۳۰ نوشیدنی'), ct('پنجرهٔ سفارش متصل به سبد ووکامرس')]}
             />
           </div>
         </section>
@@ -269,13 +270,13 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id="cs-faq-title">
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">سؤال دیگری داری؟ پیام بده.</p>
-                <div style={{ marginTop: '1.25rem' }}>{buy('faq', 'ghost', 'پیام بده')}</div>
+                <p className="lb-lead">{ct("سؤال دیگری داری؟ پیام بده.")}</p>
+                <div style={{ marginTop: '1.25rem' }}>{buy('faq', 'ghost', ct('پیام بده'))}</div>
               </div>
               <div className="lb-faq__list">
-                {FAQ.map((item, i) => (
+                {ct.l(FAQ).map((item, i) => (
                   <details key={item.q} open={i === 0}>
                     <summary>
                       <span>{item.q}</span>
@@ -289,7 +290,7 @@ export default async function CoffeeSliderPage({ params }: { params: Promise<{ l
           </div>
         </section>
 
-        <CustomInquiryForm slug={PRODUCT_SLUG} title={`خرید ${PRODUCT_NAME_FA}`} intro={MSG.intro} />
+        <CustomInquiryForm slug={ct.l(PRODUCT_SLUG)} title={ct.t("خرید ${PRODUCT_NAME_FA}", [ct.l(PRODUCT_NAME_FA)])} intro={ct.l(MSG).intro} />
       </main>
       <Footer locale={locale} messages={messages} />
     </>

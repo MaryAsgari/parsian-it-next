@@ -1,3 +1,4 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { type Locale } from '@/lib/i18n';
@@ -29,7 +30,7 @@ export default async function SuccessPage({
 }) {
   const { locale: loc } = await params;
   const { token } = await searchParams;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
 
@@ -41,29 +42,29 @@ export default async function SuccessPage({
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <section className="lb-sec lb-sec--tight">
           <div className="lb-wrap" style={{ maxWidth: 820 }}>
             {access && product && plan && token ? (
               <PluginSuccess
                 productName={product.name}
-                productPath={PRODUCT_PATH}
+                productPath={ct.l(PRODUCT_PATH)}
                 planId={plan.id}
                 planName={plan.name}
                 orderId={access.orderId}
                 licenseKey={access.licenseKey}
                 email={access.email}
                 licenseSite={order?.licenseSite ?? null}
-                updatesUntil={order?.updatesUntil ? new Date(order.updatesUntil).toLocaleDateString('fa-IR') : null}
-                supportUntil={order?.supportUntil ? new Date(order.supportUntil).toLocaleDateString('fa-IR') : null}
+                updatesUntil={order?.updatesUntil ? new Date(order.updatesUntil).toLocaleDateString(ct.num) : null}
+                supportUntil={order?.supportUntil ? new Date(order.supportUntil).toLocaleDateString(ct.num) : null}
                 downloadUrl={`/api/plugins/download?token=${encodeURIComponent(token)}`}
                 value={order?.amountToman ?? plan.priceToman}
               />
             ) : (
               <>
-                <h1 className="lb-h2">لینک دسترسی معتبر نیست یا منقضی شده</h1>
-                <p className="lb-lead">لینک‌های دانلود تا ۷ روز معتبرند. با شمارهٔ سفارش و ایمیل خرید، لینک تازه بگیر.</p>
-                <OrderAccessForm slug={PRODUCT_SLUG} />
+                <h1 className="lb-h2">{ct("لینک دسترسی معتبر نیست یا منقضی شده")}</h1>
+                <p className="lb-lead">{ct("لینک‌های دانلود تا ۷ روز معتبرند. با شمارهٔ سفارش و ایمیل خرید، لینک تازه بگیر.")}</p>
+                <OrderAccessForm slug={ct.l(PRODUCT_SLUG)} />
               </>
             )}
           </div>

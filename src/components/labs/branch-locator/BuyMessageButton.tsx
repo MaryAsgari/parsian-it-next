@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { MessageCircle } from 'lucide-react';
 import { track } from '@/lib/analytics';
 import { OPEN_INQUIRY_EVENT } from '@/components/labs/shoppable-reels/PricingPlans';
@@ -11,7 +12,7 @@ export default function BuyMessageButton({
   productName,
   from,
   variant = 'primary',
-  label = 'برای خرید پیام بده',
+  label,
   planLabel,
   intro,
 }: {
@@ -25,6 +26,8 @@ export default function BuyMessageButton({
   /** text at the top of the request form; default is the branch-locator wording */
   intro?: string;
 }) {
+  const ct = useCt();
+  label = label ?? ct('برای خرید پیام بده');
   return (
     <button
       type="button"
@@ -32,11 +35,11 @@ export default function BuyMessageButton({
       onClick={() => {
         track('plan_selected', { product, plan: 'with-web-design', from });
         const detail: InquiryDetail = {
-          label: planLabel ?? `${productName}، همراه طراحی وبسایت`,
-          title: `خرید ${productName}`,
+          label: planLabel ?? ct.t("${productName}، همراه طراحی وبسایت", [productName]),
+          title: ct.t("خرید ${productName}", [productName]),
           intro:
             intro ??
-            'این ویجت همراه طراحی وبسایت تحویل می‌شود. اطلاعات تماس و چند خط دربارهٔ کسب‌وکار و تعداد شعبه‌هایت بنویس؛ شرایط و هزینه را برایت می‌فرستیم.',
+            ct('این ویجت همراه طراحی وبسایت تحویل می‌شود. اطلاعات تماس و چند خط دربارهٔ کسب‌وکار و تعداد شعبه‌هایت بنویس؛ شرایط و هزینه را برایت می‌فرستیم.'),
         };
         window.dispatchEvent(new CustomEvent(OPEN_INQUIRY_EVENT, { detail }));
       }}

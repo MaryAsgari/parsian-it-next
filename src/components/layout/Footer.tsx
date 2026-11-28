@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { Globe, Heart, Mail, Network } from 'lucide-react';
@@ -27,14 +28,14 @@ const SOCIAL_LINKS = [
 export default function Footer({ locale, messages }: Props) {
   const t = (k: string) => messages[k] ?? k;
 
-  const companyTitle = locale === 'en' ? 'Company' : locale === 'ar' ? 'الشركة' : 'شرکت';
+  const companyTitle = locale === 'en' ? 'Company' : locale === 'ar' ? ct('الشركة') : ct('شرکت');
   const companyLinks: [string, string][] = [
-    [locale === 'en' ? 'About' : locale === 'ar' ? 'من نحن' : 'درباره ما', `/${locale}/#about`],
-    [locale === 'en' ? 'Portfolio' : locale === 'ar' ? 'الأعمال' : 'نمونه‌کارها', `/${locale}/#projects`],
-    [t('nav.pricing'), '/fa/pricing/'],
-    ...(BOOK_SHOP_ENABLED ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
+    [locale === 'en' ? 'About' : locale === 'ar' ? ct('من نحن') : ct('درباره ما'), `/${locale}/#about`],
+    [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
+    [t('nav.pricing'), ct('/fa/pricing/')],
+    ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.team'), `/${locale}/#team`],
-    [locale === 'en' ? 'Contact' : locale === 'ar' ? 'اتصل' : 'تماس', `/${locale}/#contact`],
+    [locale === 'en' ? 'Contact' : locale === 'ar' ? ct('اتصل') : ct('تماس'), `/${locale}/#contact`],
   ];
 
   return (
@@ -47,7 +48,7 @@ export default function Footer({ locale, messages }: Props) {
               <Logo variant="auto" width={200} height={54} className="max-h-10" />
             </Link>
             <p className="footer-desc">{t('footer.desc')}</p>
-            <p className="footer-slogan font-en">{SITE.slogan}</p>
+            <p className="footer-slogan font-en">{ct.l(SITE).slogan}</p>
             <div className="footer-social">
               {SOCIAL_LINKS.map(({ Icon, href, label }) => (
                 <a
@@ -69,7 +70,7 @@ export default function Footer({ locale, messages }: Props) {
             <div className="footer-col">
               <h4 className="footer-col-title">{t('nav.services')}</h4>
               <ul className="footer-links">
-                {SERVICE_LABELS[locale].map((label, i) => (
+                {ct.l(SERVICE_LABELS)[locale].map((label, i) => (
                   <li key={label}>
                     <Link href={`/${locale}/services/#svc-${i + 1}`} className="footer-link">
                       {label}

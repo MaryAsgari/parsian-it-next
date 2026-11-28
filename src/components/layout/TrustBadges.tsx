@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 export default function TrustBadges() {
   return (
     <div className="footer-trust-badges" aria-label="Trust seals">
@@ -23,12 +24,12 @@ export default function TrustBadges() {
         target="_blank"
         rel="noopener"
         className="footer-trust-badge"
-        aria-label="نشان اعتماد زیبال"
+        aria-label={ct("نشان اعتماد زیبال")}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="https://zibal.ir/trust/assets/2.png"
-          alt="نشان اعتماد زیبال"
+          alt={ct("نشان اعتماد زیبال")}
           style={{ maxWidth: 110, height: 'auto', cursor: 'pointer' }}
         />
       </a>

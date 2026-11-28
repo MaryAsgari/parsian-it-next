@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, Search } from 'lucide-react';
@@ -10,11 +11,12 @@ interface Item extends LabsPricing {
   href?: string;
 }
 
-const fa = (n: number) => n.toLocaleString('fa-IR');
-const mil = (n: number) => `${(n / 1_000_000).toLocaleString('fa-IR')} میلیون`;
 
 /** Searchable catalogue of every Labs product with its three tiers. */
 export default function PricingCatalog({ items, launch, launchPercent }: { items: Item[]; launch: boolean; launchPercent: number }) {
+  const ct = useCt();
+  const fa = (n: number) => n.toLocaleString(ct.num);
+  const mil = (n: number) => ct.t("${(n / 1_000_000).toLocaleString('fa-IR')} میلیون", [(n / 1_000_000).toLocaleString(ct.num)]);
   const [q, setQ] = useState('');
   const [onlyPages, setOnlyPages] = useState(false);
   const shown = useMemo(() => {
@@ -32,20 +34,20 @@ export default function PricingCatalog({ items, launch, launchPercent }: { items
       <div className="pc__tools">
         <label className="pc__search">
           <Search size={18} aria-hidden />
-          <span className="sr-only">جست‌وجو در محصولات</span>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="جست‌وجو: پوشاک، سه‌بعدی، رستوران…" />
+          <span className="sr-only">{ct("جست‌وجو در محصولات")}</span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={ct("جست‌وجو: پوشاک، سه‌بعدی، رستوران…")} />
         </label>
         <label className="pc__toggle">
           <input type="checkbox" checked={onlyPages} onChange={(e) => setOnlyPages(e.target.checked)} />
-          <span>فقط محصولات دارای دمو</span>
+          <span>{ct("فقط محصولات دارای دمو")}</span>
         </label>
         <p className="pc__count" aria-live="polite">
-          {fa(shown.length)} محصول از {fa(items.length)}
+          {fa(shown.length)}{ct(" محصول از ")}{fa(items.length)}
         </p>
       </div>
 
       {shown.length === 0 ? (
-        <p className="pc__empty">محصولی با این عبارت پیدا نشد. عبارت کوتاه‌تری امتحان کن یا فیلتر را بردار.</p>
+        <p className="pc__empty">{ct("محصولی با این عبارت پیدا نشد. عبارت کوتاه‌تری امتحان کن یا فیلتر را بردار.")}</p>
       ) : (
         <ul className="pc__grid">
           {shown.map((p) => (
@@ -57,7 +59,7 @@ export default function PricingCatalog({ items, launch, launchPercent }: { items
                 </div>
                 {p.href ? (
                   <Link href={p.href} className="pc-card__demo">
-                    دمو و جزئیات <ArrowUpLeft size={14} aria-hidden />
+                    {ct("دمو و جزئیات ")}<ArrowUpLeft size={14} aria-hidden />
                   </Link>
                 ) : null}
               </header>
@@ -66,40 +68,40 @@ export default function PricingCatalog({ items, launch, launchPercent }: { items
               <dl className="pc-card__tiers">
                 {(
                   [
-                    ['basic', 'پایه', p.basic, p.scope.basic],
-                    ['pro', 'حرفه‌ای', p.pro, p.scope.pro],
+                    ['basic', ct('پایه'), p.basic, p.scope.basic],
+                    ['pro', ct('حرفه‌ای'), p.pro, p.scope.pro],
                   ] as const
                 ).map(([id, label, price, scope]) => (
                   <div key={id} className={`pc-tier pc-tier--${id}`}>
                     <dt>
                       <span className="pc-tier__label">{label}</span>
-                      <span className="pc-tier__price lb-num">{fa(price)} <small>تومان</small></span>
-                      {launch ? <span className="pc-tier__launch">آغاز فروش: {fa(launchOf(price))}</span> : null}
+                      <span className="pc-tier__price lb-num">{fa(price)} <small>{ct("تومان")}</small></span>
+                      {launch ? <span className="pc-tier__launch">{ct("آغاز فروش: ")}{fa(launchOf(price))}</span> : null}
                     </dt>
                     <dd>{scope}</dd>
                   </div>
                 ))}
                 <div className="pc-tier pc-tier--custom">
                   <dt>
-                    <span className="pc-tier__label">اختصاصی</span>
+                    <span className="pc-tier__label">{ct("اختصاصی")}</span>
                     <span className="pc-tier__price">
-                      {mil(p.customFrom)} تا {mil(p.customTo)} <small>تومان</small>
+                      {mil(p.customFrom)}{ct(" تا ")}{mil(p.customTo)} <small>{ct("تومان")}</small>
                     </span>
                   </dt>
                   <dd>{p.scope.custom}</dd>
                 </div>
               </dl>
 
-              <p className="pc-card__note">خارج از قیمت: {p.exceptions}</p>
+              <p className="pc-card__note">{ct("خارج از قیمت: ")}{p.exceptions}</p>
 
               <div className="pc-card__actions">
                 {p.href ? (
                   <Link href={`${p.href}#pricing`} className="lb-btn lb-btn--primary">
-                    خرید و جزئیات
+                    {ct("خرید و جزئیات")}
                   </Link>
                 ) : (
-                  <Link href="/fa/#contact" className="lb-btn lb-btn--ink">
-                    سفارش با تماس
+                  <Link href={ct("/fa/#contact")} className="lb-btn lb-btn--ink">
+                    {ct("سفارش با تماس")}
                   </Link>
                 )}
               </div>

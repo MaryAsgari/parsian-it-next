@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -35,6 +36,7 @@ export default async function BookCheckoutPage({
 }) {
   if (!BOOK_SHOP_ENABLED) notFound();
   const { locale: loc, bookId } = await params;
+  setContentLocale(loc);
   const { payment } = await searchParams;
   const locale = loc as Locale;
   const book = getBook(bookId);

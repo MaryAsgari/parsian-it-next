@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import type { ReactNode } from 'react';
 import { track } from '@/lib/analytics';
 import { OPEN_INQUIRY_EVENT } from '@/components/labs/shoppable-reels/PricingPlans';
@@ -23,6 +24,7 @@ export default function LabsPlanButton({
   title: string;
   children: ReactNode;
 }) {
+  const ct = useCt();
   const cls = `lb-btn lb-btn--block lb-btn--${variant}`;
   if (href) {
     return (
@@ -40,7 +42,7 @@ export default function LabsPlanButton({
         const detail: InquiryDetail = {
           label,
           title,
-          intro: 'اطلاعات تماست را بگذار؛ پیش‌فاکتور و مراحل نصب را برایت می‌فرستیم.',
+          intro: ct('اطلاعات تماست را بگذار؛ پیش‌فاکتور و مراحل نصب را برایت می‌فرستیم.'),
         };
         window.dispatchEvent(new CustomEvent(OPEN_INQUIRY_EVENT, { detail }));
       }}

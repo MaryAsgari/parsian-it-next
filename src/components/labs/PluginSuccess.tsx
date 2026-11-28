@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useState } from 'react';
 import { Check, CircleCheck, Copy, Download } from 'lucide-react';
 import { track } from '@/lib/analytics';
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function PluginSuccess(p: Props) {
+  const ct = useCt();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -45,12 +47,12 @@ export default function PluginSuccess(p: Props) {
   };
 
   const rows: [string, string][] = [
-    ['محصول', `${p.productName}، نسخهٔ ${p.planName}`],
-    ['شمارهٔ سفارش', p.orderId],
-    ['ایمیل', p.email],
-    ['وب‌سایت مجوز', p.licenseSite || 'هنگام فعال‌سازی ثبت می‌شود'],
-    ...(p.updatesUntil ? ([['به‌روزرسانی تا', p.updatesUntil]] as [string, string][]) : []),
-    ...(p.supportUntil ? ([['پشتیبانی تا', p.supportUntil]] as [string, string][]) : []),
+    [ct('محصول'), ct.t("${p.productName}، نسخهٔ ${p.planName}", [p.productName, p.planName])],
+    [ct('شمارهٔ سفارش'), p.orderId],
+    [ct('ایمیل'), p.email],
+    [ct('وب‌سایت مجوز'), p.licenseSite || ct('هنگام فعال‌سازی ثبت می‌شود')],
+    ...(p.updatesUntil ? ([[ct('به‌روزرسانی تا'), p.updatesUntil]] as [string, string][]) : []),
+    ...(p.supportUntil ? ([[ct('پشتیبانی تا'), p.supportUntil]] as [string, string][]) : []),
   ];
 
   return (
@@ -59,16 +61,16 @@ export default function PluginSuccess(p: Props) {
         <CircleCheck size={30} aria-hidden />
       </span>
       <h1 className="lb-h2" style={{ marginTop: '1rem' }}>
-        پرداخت تأیید شد
+        {ct("پرداخت تأیید شد")}
       </h1>
-      <p className="lb-lead">فایل افزونه و کلید مجوز آماده است. همین اطلاعات به ایمیلت هم فرستاده شد.</p>
+      <p className="lb-lead">{ct("فایل افزونه و کلید مجوز آماده است. همین اطلاعات به ایمیلت هم فرستاده شد.")}</p>
 
       <div className="lb-co__form" style={{ marginTop: '2rem' }}>
         <label className="lb-field" style={{ gap: '0.5rem' }}>
-          <span style={{ fontWeight: 800 }}>کلید مجوز</span>
+          <span style={{ fontWeight: 800 }}>{ct("کلید مجوز")}</span>
           <span className="lb-license">
             <span>{p.licenseKey}</span>
-            <button type="button" className="lb-iconbtn" onClick={copy} aria-label={copied ? 'کپی شد' : 'کپی کلید مجوز'}>
+            <button type="button" className="lb-iconbtn" onClick={copy} aria-label={copied ? ct('کپی شد') : ct('کپی کلید مجوز')}>
               {copied ? <Check size={18} /> : <Copy size={18} />}
             </button>
           </span>
@@ -76,7 +78,7 @@ export default function PluginSuccess(p: Props) {
 
         <a href={p.downloadUrl} className="lb-btn lb-btn--primary lb-btn--block">
           <Download size={18} aria-hidden />
-          دانلود فایل افزونه (ZIP)
+          {ct("دانلود فایل افزونه (ZIP)")}
         </a>
 
         <div>
@@ -89,19 +91,19 @@ export default function PluginSuccess(p: Props) {
         </div>
       </div>
 
-      <h2 style={{ margin: '2.5rem 0 1rem', fontSize: '1.15rem', fontWeight: 800 }}>نصب در چند قدم</h2>
+      <h2 style={{ margin: '2.5rem 0 1rem', fontSize: '1.15rem', fontWeight: 800 }}>{ct("نصب در چند قدم")}</h2>
       <ol className="lb-steps lb-steps--with">
-        <li>در پیشخوان وردپرس به افزونه‌ها › افزودن › بارگذاری افزونه برو و فایل ZIP را نصب و فعال کن.</li>
-        <li>در تنظیمات › «ویدیوی پارسیان» منبع ویدئوها را انتخاب کن: محصولات دارای ویدئو در ووکامرس یا تا ۱۲ ویدئوی سفارشی.</li>
-        <li>برای هر محصول، در صفحهٔ ویرایش محصول بخش «ویدیوی قابل خرید» را با لینک ویدئو و کاور کامل کن.</li>
-        <li>ویجت المنتور «ویدیوی قابل خرید» یا کد کوتاه [parsian_shoppable_video] را در برگهٔ دلخواه قرار بده.</li>
+        <li>{ct("در پیشخوان وردپرس به افزونه‌ها › افزودن › بارگذاری افزونه برو و فایل ZIP را نصب و فعال کن.")}</li>
+        <li>{ct("در تنظیمات › «ویدیوی پارسیان» منبع ویدئوها را انتخاب کن: محصولات دارای ویدئو در ووکامرس یا تا ۱۲ ویدئوی سفارشی.")}</li>
+        <li>{ct("برای هر محصول، در صفحهٔ ویرایش محصول بخش «ویدیوی قابل خرید» را با لینک ویدئو و کاور کامل کن.")}</li>
+        <li>{ct("ویجت المنتور «ویدیوی قابل خرید» یا کد کوتاه [parsian_shoppable_video] را در برگهٔ دلخواه قرار بده.")}</li>
       </ol>
 
       <p className="lb-alert lb-alert--info" style={{ marginTop: '2rem' }}>
-        کلید مجوز را نگه دار؛ برای پشتیبانی و دریافت نسخه‌های جدید لازم است. لینک این صفحه تا ۷ روز معتبر است. بعد از آن، با شمارهٔ سفارش و ایمیلت از پایین صفحهٔ محصول لینک تازه بگیر.
+        {ct("کلید مجوز را نگه دار؛ برای پشتیبانی و دریافت نسخه‌های جدید لازم است. لینک این صفحه تا ۷ روز معتبر است. بعد از آن، با شمارهٔ سفارش و ایمیلت از پایین صفحهٔ محصول لینک تازه بگیر.")}
       </p>
       <a href={p.productPath} className="lb-back" style={{ marginTop: '1.5rem' }}>
-        بازگشت به صفحهٔ محصول
+        {ct("بازگشت به صفحهٔ محصول")}
       </a>
     </div>
   );

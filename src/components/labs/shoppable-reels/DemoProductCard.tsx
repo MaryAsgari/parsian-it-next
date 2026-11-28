@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useState } from 'react';
 import { CircleCheck, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { type DemoReel } from '@/config/products/shoppable-reels';
@@ -13,6 +14,7 @@ interface Props {
 
 /** کارت محصول انتخاب‌شده در دمو: گزینه، تعداد و افزودن به سبد آزمایشی */
 export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
+  const ct = useCt();
   const [option, setOption] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -33,7 +35,7 @@ export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
     setAdded(true);
   };
 
-  const optionLabel = reel.id === 'sneaker' ? 'سایز کفش' : 'سایز';
+  const optionLabel = reel.id === 'sneaker' ? ct('سایز کفش') : ct('سایز');
 
   return (
     <div className="lb-panel" ref={panelRef} tabIndex={-1} aria-labelledby={`lb-p-${reel.id}`}>
@@ -48,8 +50,8 @@ export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
       </div>
 
       <div className="lb-panel__price">
-        <strong className="lb-num">{reel.priceToman.toLocaleString('fa-IR')}</strong>
-        <span>تومان، قیمت نمونه</span>
+        <strong className="lb-num">{reel.priceToman.toLocaleString(ct.num)}</strong>
+        <span>{ct("تومان، قیمت نمونه")}</span>
       </div>
 
       {reel.options?.length ? (
@@ -75,23 +77,23 @@ export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
           </div>
           {needOption && (
             <p className="lb-err" role="alert" style={{ marginTop: '0.4rem' }}>
-              اول {optionLabel} را انتخاب کن.
+              {ct("اول ")}{optionLabel}{ct(" را انتخاب کن.")}
             </p>
           )}
         </>
       ) : null}
 
       <span className="lb-panel__label" id={`lb-q-${reel.id}`}>
-        تعداد
+        {ct("تعداد")}
       </span>
       <div className="lb-qty" role="group" aria-labelledby={`lb-q-${reel.id}`}>
-        <button type="button" aria-label="افزایش تعداد" onClick={() => setQty((q) => Math.min(9, q + 1))} disabled={qty >= 9}>
+        <button type="button" aria-label={ct("افزایش تعداد")} onClick={() => setQty((q) => Math.min(9, q + 1))} disabled={qty >= 9}>
           <Plus size={16} />
         </button>
         <output aria-live="polite" className="lb-num">
-          {qty.toLocaleString('fa-IR')}
+          {qty.toLocaleString(ct.num)}
         </output>
-        <button type="button" aria-label="کاهش تعداد" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1}>
+        <button type="button" aria-label={ct("کاهش تعداد")} onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1}>
           <Minus size={16} />
         </button>
       </div>
@@ -99,18 +101,18 @@ export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
       <div className="lb-panel__actions">
         <button type="button" className="lb-btn lb-btn--cart lb-btn--block" onClick={handleAdd}>
           <ShoppingCart size={18} aria-hidden />
-          افزودن به سبد
+          {ct("افزودن به سبد")}
         </button>
         <div aria-live="polite">
           {added && (
             <p className="lb-panel__added">
               <CircleCheck size={18} aria-hidden />
-              به سبد آزمایشی اضافه شد.
+              {ct("به سبد آزمایشی اضافه شد.")}
             </p>
           )}
         </div>
       </div>
-      <p className="lb-panel__hint">در سایت واقعی، این دکمه محصول ووکامرس را مستقیم به سبد خرید فروشگاه اضافه می‌کند.</p>
+      <p className="lb-panel__hint">{ct("در سایت واقعی، این دکمه محصول ووکامرس را مستقیم به سبد خرید فروشگاه اضافه می‌کند.")}</p>
     </div>
   );
 }

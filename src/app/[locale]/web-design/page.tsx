@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -31,6 +32,7 @@ function flatten(o: Record<string, unknown>, out: Record<string, string>, p = ''
 
 export default async function WebDesignPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
+  setContentLocale(loc);
   const locale = loc as Locale;
   if (!locales.includes(locale)) notFound();
   const messages = flatten((await getMessages(locale)) as Record<string, unknown>, {});

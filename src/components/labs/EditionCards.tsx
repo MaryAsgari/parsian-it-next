@@ -1,5 +1,6 @@
 "use client";
 
+import { useCt } from '@/lib/content-i18n/client';
 import { Check, Minus } from "lucide-react";
 import { track } from "@/lib/analytics";
 import { OPEN_INQUIRY_EVENT } from "@/components/labs/shoppable-reels/PricingPlans";
@@ -23,7 +24,7 @@ export interface EditionCard {
   recommended?: boolean;
 }
 
-const NEGATIVE = /^بدون /;
+const NEGATIVE = /^(بدون |No |Without |دون |بدون )/;
 
 /** Two or three edition cards; priced Basic/Pro pay online (Zibal), the rest open the request form. */
 export default function EditionCards({
@@ -35,6 +36,7 @@ export default function EditionCards({
   productName: string;
   editions: EditionCard[];
 }) {
+  const ct = useCt();
   const payable = editions.some((e) => e.payableToman);
   return (
     <>
@@ -48,7 +50,7 @@ export default function EditionCards({
           >
             {e.recommended && (
               <span className="lb-tag lb-tag--plum lb-plan__rec">
-                پیشنهاد پارسیان
+                {ct("پیشنهاد پارسیان")}
               </span>
             )}
             <h3 className="lb-plan__name" id={`lb-ed-${e.id}`}>
@@ -58,25 +60,25 @@ export default function EditionCards({
             <p className="lb-plan__tagline">{e.tagline}</p>
 
             <div
-              className={`lb-plan__price${e.priceToman ? " lb-plan__price--paid" : ""}`}
+              className={`lb-plan__price${e.priceToman && ct.isFa ? " lb-plan__price--paid" : ""}`}
             >
-              {e.priceToman ? (
+              {e.priceToman && ct.isFa ? (
                 <>
                   <span className="lb-plan__amount lb-num">
-                    {e.priceToman.toLocaleString("fa-IR")}
+                    {e.priceToman.toLocaleString(ct.num)}
                   </span>
-                  <span className="lb-plan__unit">تومان</span>
+                  <span className="lb-plan__unit">{ct("تومان")}</span>
                   {e.payableToman && e.payableToman < e.priceToman ? (
                     <span className="lb-plan__launch">
-                      آغاز فروش:{" "}
+                      {ct("آغاز فروش:")}{" "}
                       <strong className="lb-num">
-                        {e.payableToman.toLocaleString("fa-IR")} تومان
+                        {e.payableToman.toLocaleString(ct.num)}{ct(" تومان")}
                       </strong>
                     </span>
                   ) : null}
                 </>
               ) : (
-                <span className="lb-plan__ask">قیمت را با پیام می‌گوییم</span>
+                <span className="lb-plan__ask">{ct("قیمت را با پیام می‌گوییم")}</span>
               )}
             </div>
 
@@ -115,17 +117,17 @@ export default function EditionCards({
                     from: "editions",
                   });
                   const detail: InquiryDetail = {
-                    label: `${productName}، نسخهٔ ${e.name} (${e.nameEn})`,
-                    title: `خرید نسخهٔ ${e.name}`,
+                    label: ct.t("${productName}، نسخهٔ ${e.name} (${e.nameEn})", [productName, e.name, e.nameEn]),
+                    title: ct.t("خرید نسخهٔ ${e.name}", [e.name]),
                     intro:
-                      "اطلاعات تماست را بگذار و بنویس سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم.",
+                      ct("اطلاعات تماست را بگذار و بنویس سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم."),
                   };
                   window.dispatchEvent(
                     new CustomEvent(OPEN_INQUIRY_EVENT, { detail }),
                   );
                 }}
               >
-                درخواست نسخهٔ {e.name}
+                {ct("درخواست نسخهٔ ")}{e.name}
               </button>
             )}
           </article>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { Fragment, useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,12 +39,13 @@ const MENU_LABELS: Record<Locale, { open: string; close: string; nav: string }> 
 
 function navHref(locale: Locale, id: string, isPage?: boolean) {
   if (id === 'services') return `/${locale}/services/`;
-  if (id === 'pricing') return '/fa/pricing/'; // tariffs page is Persian only
+  if (id === 'pricing') return `/${locale}/pricing/`;
   if (isPage || id === 'shop') return `/${locale}/shop/`;
   return `/${locale}/#${id}`;
 }
 
 export default function Navbar({ locale, messages }: Props) {
+  const ct = useCt();
   const pathname = usePathname();
   const { theme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
@@ -51,7 +53,7 @@ export default function Navbar({ locale, messages }: Props) {
   const reduceMotion = useReducedMotion();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-  const labels = MENU_LABELS[locale] ?? MENU_LABELS.en;
+  const labels = ct.l(MENU_LABELS)[locale] ?? ct.l(MENU_LABELS).en;
   const onHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   // The home hero now follows the theme (no dark video behind the bar),
   // so the bar and logo follow the theme everywhere.
@@ -119,7 +121,7 @@ export default function Navbar({ locale, messages }: Props) {
 
   const isActive = (id: string, href: string) => {
     if (id === 'shop') return pathname.startsWith(`/${locale}/shop`);
-    if (id === 'pricing') return pathname.startsWith('/fa/pricing');
+    if (id === 'pricing') return pathname.startsWith(ct('/fa/pricing'));
     if (id === 'services') return pathname.startsWith(`/${locale}/services`) || (onHome && active === 'services');
     if (onHome) return active === id;
     return pathname === href;
@@ -156,8 +158,8 @@ export default function Navbar({ locale, messages }: Props) {
                       <WidgetsMenu
                         locale={locale}
                         pathname={pathname}
-                        label={messages['nav.webDesign'] ?? WEB_DESIGN_LABEL[locale]}
-                        items={webDesignNav(locale)}
+                        label={messages['nav.webDesign'] ?? ct.l(WEB_DESIGN_LABEL)[locale]}
+                        items={ct.l(webDesignNav(locale))}
                         activePrefix="/web-design"
                       />
                       <WidgetsMenu locale={locale} pathname={pathname} />
@@ -252,8 +254,8 @@ export default function Navbar({ locale, messages }: Props) {
                 </motion.div>
               ))}
               {[
-                { id: 'web-design', title: messages['nav.webDesign'] ?? WEB_DESIGN_LABEL[locale], items: webDesignNav(locale) },
-                { id: 'widgets', title: WIDGETS_LABEL[locale], items: WIDGETS_NAV },
+                { id: 'web-design', title: messages['nav.webDesign'] ?? ct.l(WEB_DESIGN_LABEL)[locale], items: ct.l(webDesignNav(locale)) },
+                { id: 'widgets', title: ct.l(WIDGETS_LABEL)[locale], items: ct.l(WIDGETS_NAV) },
               ].map((g, gi) => (
               <motion.div
                 key={g.id}

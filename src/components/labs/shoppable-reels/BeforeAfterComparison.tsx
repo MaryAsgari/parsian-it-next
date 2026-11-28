@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useId, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { formatTomanFa, type DemoReel } from '@/config/products/shoppable-reels';
@@ -8,13 +9,14 @@ import { ProductGlyph, ProductThumb, ReelPoster, toneStyle } from './ReelSurface
 type Mode = 'without' | 'with';
 
 export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) {
+  const ct = useCt();
   const [mode, setMode] = useState<Mode>('with');
   const uid = useId();
   const items = reels.slice(0, 3);
 
   const tabs: { id: Mode; label: string }[] = [
-    { id: 'without', label: 'بدون Shoppable Reels' },
-    { id: 'with', label: 'با Parsian Shoppable Reels' },
+    { id: 'without', label: ct('بدون Shoppable Reels') },
+    { id: 'with', label: ct('با Parsian Shoppable Reels') },
   ];
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -30,12 +32,12 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
       <div className="lb-wrap">
         <div className="lb-head">
           <h2 className="lb-h2" id={`${uid}-title`}>
-            از تماشای محصول تا انتخاب و خرید
+            {ct("از تماشای محصول تا انتخاب و خرید")}
           </h2>
-          <p className="lb-lead">همان محصولات، دو تجربهٔ متفاوت. بین دو حالت جابه‌جا شو و مسیر مشتری را مقایسه کن.</p>
+          <p className="lb-lead">{ct("همان محصولات، دو تجربهٔ متفاوت. بین دو حالت جابه‌جا شو و مسیر مشتری را مقایسه کن.")}</p>
         </div>
 
-        <div className="lb-toggle" role="tablist" aria-label="حالت نمایش" onKeyDown={onKey}>
+        <div className="lb-toggle" role="tablist" aria-label={ct("حالت نمایش")} onKeyDown={onKey}>
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -49,7 +51,7 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
             >
               {t.id === 'with' ? (
                 <>
-                  با <span className="lb-latin">Parsian Shoppable Reels</span>
+                  {ct("با ")}<span className="lb-latin">Parsian Shoppable Reels</span>
                 </>
               ) : (
                 t.label
@@ -70,7 +72,7 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
             </div>
             <div className="lb-browser__body" key={mode}>
               <div className="lb-shop-head">
-                <span>{mode === 'with' ? 'تازه‌ها را ببین و بخر' : 'محصولات جدید'}</span>
+                <span>{mode === 'with' ? ct('تازه‌ها را ببین و بخر') : ct('محصولات جدید')}</span>
               </div>
               {mode === 'without' ? (
                 <div className="lb-shop-grid">
@@ -86,7 +88,7 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
                       </div>
                       <div className="lb-shop-card__body">
                         <div>{r.product}</div>
-                        <div className="lb-shop-card__link">مشاهدهٔ محصول</div>
+                        <div className="lb-shop-card__link">{ct("مشاهدهٔ محصول")}</div>
                       </div>
                     </div>
                   ))}
@@ -100,7 +102,7 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
                           <ProductThumb reel={r} className="lb-reel__chip-thumb" />
                           <span className="lb-reel__chip-text">
                             <span className="lb-reel__chip-name" style={{ fontSize: '0.66rem' }}>{r.product}</span>
-                            <span className="lb-reel__chip-price lb-num" style={{ fontSize: '0.62rem' }}>{formatTomanFa(r.priceToman)}</span>
+                            <span className="lb-reel__chip-price lb-num" style={{ fontSize: '0.62rem' }}>{ct.l(formatTomanFa(r.priceToman))}</span>
                           </span>
                           <span className="lb-reel__chip-add" style={{ width: 26, height: 26, borderRadius: 8 }}>
                             <Plus size={14} />
@@ -117,24 +119,24 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
           <div aria-live="polite">
             {mode === 'without' ? (
               <>
-                <p className="lb-compare__caption">مسیر معمول مشتری</p>
+                <p className="lb-compare__caption">{ct("مسیر معمول مشتری")}</p>
                 <ol className="lb-steps">
-                  <li>عکس ثابت محصول را در فهرست می‌بیند.</li>
-                  <li>برای دیدن جزئیات وارد صفحهٔ محصول می‌شود.</li>
-                  <li>اگر محصول را در ویدئوی شبکه‌های اجتماعی دیده، باید دوباره آن را در سایت جست‌وجو کند.</li>
-                  <li>سایز را انتخاب می‌کند و به سبد اضافه می‌کند.</li>
+                  <li>{ct("عکس ثابت محصول را در فهرست می‌بیند.")}</li>
+                  <li>{ct("برای دیدن جزئیات وارد صفحهٔ محصول می‌شود.")}</li>
+                  <li>{ct("اگر محصول را در ویدئوی شبکه‌های اجتماعی دیده، باید دوباره آن را در سایت جست‌وجو کند.")}</li>
+                  <li>{ct("سایز را انتخاب می‌کند و به سبد اضافه می‌کند.")}</li>
                 </ol>
               </>
             ) : (
               <>
-                <p className="lb-compare__caption">مسیر با ریلز قابل خرید</p>
+                <p className="lb-compare__caption">{ct("مسیر با ریلز قابل خرید")}</p>
                 <ol className="lb-steps lb-steps--with">
-                  <li>ویدئوی کوتاه محصول را همان‌جا در سایت تماشا می‌کند.</li>
-                  <li>از کارت محصول روی ویدئو، سایز را انتخاب و محصول را به سبد اضافه می‌کند.</li>
+                  <li>{ct("ویدئوی کوتاه محصول را همان‌جا در سایت تماشا می‌کند.")}</li>
+                  <li>{ct("از کارت محصول روی ویدئو، سایز را انتخاب و محصول را به سبد اضافه می‌کند.")}</li>
                 </ol>
               </>
             )}
-            <p className="lb-compare__foot">نتیجهٔ فروش به محصول، محتوای ویدئو و مخاطب هر فروشگاه بستگی دارد.</p>
+            <p className="lb-compare__foot">{ct("نتیجهٔ فروش به محصول، محتوای ویدئو و مخاطب هر فروشگاه بستگی دارد.")}</p>
           </div>
         </div>
       </div>

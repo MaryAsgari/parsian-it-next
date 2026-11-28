@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import type { CSSProperties, ReactNode } from 'react';
 import { Droplet, Footprints, Handbag, Headphones, Keyboard, Shirt, ShoppingBag, SprayCan, Watch } from 'lucide-react';
 import type { DemoReel } from '@/config/products/shoppable-reels';
@@ -55,7 +56,7 @@ export function ReelPoster({ reel, children, showMissing = false }: { reel: Demo
           <span className="lb-reel__glyph">
             <ProductGlyph id={reel.id} />
           </span>
-          {showMissing && <span className="lb-reel__missing">ویدئوی نمونه به‌زودی</span>}
+          {showMissing && <span className="lb-reel__missing">{ct("ویدئوی نمونه به‌زودی")}</span>}
         </div>
       )}
       <span className="lb-reel__shade" />

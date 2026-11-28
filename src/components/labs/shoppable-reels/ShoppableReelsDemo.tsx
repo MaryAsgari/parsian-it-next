@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, CircleCheck, Info, Minus, Pause, Play, Plus, ShoppingCart, Trash2, Volume2, VolumeX, X } from 'lucide-react';
 import { formatTomanFa, type DemoReel } from '@/config/products/shoppable-reels';
@@ -27,6 +28,7 @@ export const DEMO_SELECT_EVENT = 'labs:demo-select';
  * - سبد خرید کاملاً محلی و جدا از خرید واقعی است.
  */
 export default function ShoppableReelsDemo({ reels }: Props) {
+  const ct = useCt();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -246,11 +248,11 @@ export default function ShoppableReelsDemo({ reels }: Props) {
           <div className="lb-demo__top">
             <div>
               <h2 className="lb-h2" id="lb-demo-title">
-                خودت امتحانش کن
+                {ct("خودت امتحانش کن")}
               </h2>
               <p className="lb-demo__note">
                 <Info size={15} aria-hidden />
-                این بخش، دموی تعاملی محصول است. نام‌ها و قیمت‌ها نمونه‌اند و هیچ خریدی انجام نمی‌شود.
+                {ct("این بخش، دموی تعاملی محصول است. نام‌ها و قیمت‌ها نمونه‌اند و هیچ خریدی انجام نمی‌شود.")}
               </p>
             </div>
             <button
@@ -258,13 +260,13 @@ export default function ShoppableReelsDemo({ reels }: Props) {
               type="button"
               className="lb-btn lb-btn--ghost lb-btn--sm lb-cartbtn"
               onClick={openCart}
-              aria-label={`سبد خرید آزمایشی، ${count.toLocaleString('fa-IR')} کالا`}
+              aria-label={ct.t("سبد خرید آزمایشی، ${count.toLocaleString(ct.num)} کالا", [count.toLocaleString(ct.num)])}
             >
               <ShoppingCart size={18} aria-hidden />
-              سبد آزمایشی
+              {ct("سبد آزمایشی")}
               {count > 0 && (
                 <span key={bump} className="lb-cartbtn__count lb-cartbtn__count--bump lb-num" aria-hidden>
-                  {count.toLocaleString('fa-IR')}
+                  {count.toLocaleString(ct.num)}
                 </span>
               )}
             </button>
@@ -277,8 +279,8 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                 ref={playerRef}
                 className="lb-player"
                 role="region"
-                aria-roledescription="کاروسل"
-                aria-label={`ریلز ${(index + 1).toLocaleString('fa-IR')} از ${reels.length.toLocaleString('fa-IR')}: ${reel.product}`}
+                aria-roledescription={ct("کاروسل")}
+                aria-label={ct.t("ریلز ${(index + 1).toLocaleString(ct.num)} از ${reels.length.toLocaleString(ct.num)}: ${reel.product}", [(index + 1).toLocaleString(ct.num), reels.length.toLocaleString(ct.num), reel.product])}
                 tabIndex={0}
                 onKeyDown={onKeyDown}
                 onPointerDown={onPointerDown}
@@ -298,7 +300,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                     type="button"
                     onClick={togglePlay}
                     disabled={!hasVideo}
-                    aria-label={playing ? 'توقف ویدئو' : 'پخش ویدئو'}
+                    aria-label={playing ? ct('توقف ویدئو') : ct('پخش ویدئو')}
                   >
                     {playing ? <Pause size={18} /> : <Play size={18} />}
                   </button>
@@ -306,7 +308,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                     type="button"
                     onClick={() => setMuted((m) => !m)}
                     disabled={!hasVideo}
-                    aria-label={muted ? 'روشن کردن صدا' : 'قطع صدا'}
+                    aria-label={muted ? ct('روشن کردن صدا') : ct('قطع صدا')}
                     aria-pressed={!muted}
                   >
                     {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
@@ -345,18 +347,18 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                               onEnded={() => {
                                 if (active) go(index + 1);
                               }}
-                              aria-label={`ویدئوی ${r.product}`}
+                              aria-label={ct.t("ویدئوی ${r.product}", [r.product])}
                             />
                           ) : (
                             <div className="lb-reel__placeholder">
                               <span className="lb-reel__glyph">
                                 <ProductGlyph id={r.id} />
                               </span>
-                              <span className="lb-reel__missing">ویدئوی نمونه به‌زودی اضافه می‌شود</span>
+                              <span className="lb-reel__missing">{ct("ویدئوی نمونه به‌زودی اضافه می‌شود")}</span>
                             </div>
                           )}
                           <span className="lb-reel__shade" />
-                          <span className="lb-reel__demo-flag">دادهٔ دمو</span>
+                          <span className="lb-reel__demo-flag">{ct("دادهٔ دمو")}</span>
                           {(r.caption || r.credit) && (
                             <span className="lb-reel__meta">
                               {r.caption && <span className="lb-reel__caption">{r.caption}</span>}
@@ -368,7 +370,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                                   rel="noopener noreferrer"
                                   tabIndex={active ? 0 : -1}
                                 >
-                                  ویدئو: <span className="lb-latin">{r.credit.author} / Pexels</span>
+                                  {ct("ویدئو: ")}<span className="lb-latin">{r.credit.author} / Pexels</span>
                                 </a>
                               )}
                             </span>
@@ -378,12 +380,12 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                             className="lb-reel__chip"
                             onClick={selectProduct}
                             tabIndex={active ? 0 : -1}
-                            aria-label={`مشاهدهٔ محصول: ${r.product}، ${formatTomanFa(r.priceToman)}`}
+                            aria-label={ct.t("مشاهدهٔ محصول: ${r.product}، ${formatTomanFa(r.priceToman)}", [r.product, formatTomanFa(r.priceToman)])}
                           >
                             <ProductThumb reel={r} className="lb-reel__chip-thumb" />
                             <span className="lb-reel__chip-text">
                               <span className="lb-reel__chip-name">{r.product}</span>
-                              <span className="lb-reel__chip-price lb-num">{formatTomanFa(r.priceToman)}</span>
+                              <span className="lb-reel__chip-price lb-num">{ct.l(formatTomanFa(r.priceToman))}</span>
                             </span>
                             <span className="lb-reel__chip-add" aria-hidden>
                               <Plus size={18} />
@@ -411,13 +413,13 @@ export default function ShoppableReelsDemo({ reels }: Props) {
               </div>
 
               <div className="lb-player__nav">
-                <button type="button" className="lb-iconbtn" onClick={() => go(index - 1)} aria-label="ریلز قبلی">
+                <button type="button" className="lb-iconbtn" onClick={() => go(index - 1)} aria-label={ct("ریلز قبلی")}>
                   <ChevronRight size={20} />
                 </button>
                 <span className="lb-num" aria-live="polite">
-                  {(index + 1).toLocaleString('fa-IR')} / {reels.length.toLocaleString('fa-IR')}
+                  {(index + 1).toLocaleString(ct.num)} / {reels.length.toLocaleString(ct.num)}
                 </span>
-                <button type="button" className="lb-iconbtn" onClick={() => go(index + 1)} aria-label="ریلز بعدی">
+                <button type="button" className="lb-iconbtn" onClick={() => go(index + 1)} aria-label={ct("ریلز بعدی")}>
                   <ChevronLeft size={20} />
                 </button>
               </div>
@@ -430,7 +432,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
 
             {/* Rail */}
             <div className="lb-demo__rail-col">
-              <div className="lb-rail" role="group" aria-label="همهٔ ریلزهای دمو" data-lenis-prevent>
+              <div className="lb-rail" role="group" aria-label={ct("همهٔ ریلزهای دمو")} data-lenis-prevent>
                 {reels.map((r, i) => (
                   <button
                     key={r.id}
@@ -438,7 +440,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                     className="lb-rail__item"
                     style={toneStyle(r)}
                     aria-current={i === index}
-                    aria-label={`نمایش ریلز ${r.product}`}
+                    aria-label={ct.t("نمایش ریلز ${r.product}", [r.product])}
                     onClick={() => {
                       setIndex(i);
                       setUserPaused(false);
@@ -477,8 +479,8 @@ export default function ShoppableReelsDemo({ reels }: Props) {
         {cartOpen && (
           <div className="lb-drawer__sheet">
             <div className="lb-drawer__head">
-              <h3 id="lb-cart-title">سبد خرید آزمایشی</h3>
-              <button type="button" className="lb-iconbtn" onClick={closeCart} aria-label="بستن سبد">
+              <h3 id="lb-cart-title">{ct("سبد خرید آزمایشی")}</h3>
+              <button type="button" className="lb-iconbtn" onClick={closeCart} aria-label={ct("بستن سبد")}>
                 <X size={18} />
               </button>
             </div>
@@ -489,13 +491,13 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                   <span className="lb-drawer__done-icon">
                     <CircleCheck size={30} aria-hidden />
                   </span>
-                  <h4>سفارش آزمایشی ثبت شد</h4>
-                  <p>این فقط دمو بود؛ هیچ پرداخت یا سفارش واقعی ثبت نشد. روی سایت تو، مشتری از همین‌جا به صفحهٔ پرداخت فروشگاه می‌رود.</p>
+                  <h4>{ct("سفارش آزمایشی ثبت شد")}</h4>
+                  <p>{ct("این فقط دمو بود؛ هیچ پرداخت یا سفارش واقعی ثبت نشد. روی سایت تو، مشتری از همین‌جا به صفحهٔ پرداخت فروشگاه می‌رود.")}</p>
                 </div>
               ) : cart.length === 0 ? (
                 <div className="lb-drawer__empty">
                   <ShoppingCart size={40} aria-hidden />
-                  <p>سبد خالی است. از روی یکی از ریلزها محصولی انتخاب کن و به سبد اضافه کن.</p>
+                  <p>{ct("سبد خالی است. از روی یکی از ریلزها محصولی انتخاب کن و به سبد اضافه کن.")}</p>
                 </div>
               ) : (
                 <ul>
@@ -507,23 +509,23 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                         <div className="lb-line__info">
                           <div className="lb-line__name">{r.product}</div>
                           <div className="lb-line__meta lb-num">
-                            {l.option ? `سایز ${l.option}، ` : ''}
-                            {formatTomanFa(r.priceToman * l.qty)}
+                            {l.option ? ct.t("سایز ${l.option}، ", [l.option]) : ''}
+                            {ct.l(formatTomanFa(r.priceToman * l.qty))}
                           </div>
                         </div>
-                        <div className="lb-qty" role="group" aria-label={`تعداد ${r.product}`}>
+                        <div className="lb-qty" role="group" aria-label={ct.t("تعداد ${r.product}", [r.product])}>
                           <button
                             type="button"
-                            aria-label="افزایش"
+                            aria-label={ct("افزایش")}
                             disabled={l.qty >= 9}
                             onClick={() => setCart((c) => c.map((x) => (x.key === l.key ? { ...x, qty: x.qty + 1 } : x)))}
                           >
                             <Plus size={14} />
                           </button>
-                          <output className="lb-num">{l.qty.toLocaleString('fa-IR')}</output>
+                          <output className="lb-num">{l.qty.toLocaleString(ct.num)}</output>
                           <button
                             type="button"
-                            aria-label={l.qty === 1 ? 'حذف از سبد' : 'کاهش'}
+                            aria-label={l.qty === 1 ? ct('حذف از سبد') : ct('کاهش')}
                             onClick={() =>
                               setCart((c) =>
                                 l.qty === 1 ? c.filter((x) => x.key !== l.key) : c.map((x) => (x.key === l.key ? { ...x, qty: x.qty - 1 } : x)),
@@ -544,20 +546,20 @@ export default function ShoppableReelsDemo({ reels }: Props) {
               {ordered ? (
                 <>
                   <a href="#pricing" className="lb-btn lb-btn--primary lb-btn--block" onClick={closeCart}>
-                    مشاهده پلن‌ها
+                    {ct("مشاهده پلن‌ها")}
                   </a>
                   <button type="button" className="lb-btn lb-btn--ghost lb-btn--block" onClick={closeCart}>
-                    ادامهٔ دمو
+                    {ct("ادامهٔ دمو")}
                   </button>
                 </>
               ) : (
                 <>
                   <div className="lb-drawer__total">
-                    <span>جمع نمونه</span>
-                    <span className="lb-num">{formatTomanFa(total)}</span>
+                    <span>{ct("جمع نمونه")}</span>
+                    <span className="lb-num">{ct.l(formatTomanFa(total))}</span>
                   </div>
                   <button type="button" className="lb-btn lb-btn--ink lb-btn--block" disabled={cart.length === 0} onClick={submitDemoOrder}>
-                    ثبت سفارش آزمایشی
+                    {ct("ثبت سفارش آزمایشی")}
                   </button>
                 </>
               )}

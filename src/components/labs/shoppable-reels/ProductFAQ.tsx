@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import { ChevronDown } from 'lucide-react';
 import OrderAccessForm from './OrderAccessForm';
 
@@ -8,9 +9,9 @@ export default function ProductFAQ({ items, slug }: { items: { q: string; a: str
         <div className="lb-faq">
           <div className="lb-head" style={{ marginBottom: 0 }}>
             <h2 className="lb-h2" id="lb-faq-title">
-              مجوز، نصب و پشتیبانی
+              {ct("مجوز، نصب و پشتیبانی")}
             </h2>
-            <p className="lb-lead">پاسخ سؤال‌هایی که معمولاً پیش از خرید پرسیده می‌شود.</p>
+            <p className="lb-lead">{ct("پاسخ سؤال‌هایی که معمولاً پیش از خرید پرسیده می‌شود.")}</p>
           </div>
           <div className="lb-faq__list">
             {items.map((item, i) => (

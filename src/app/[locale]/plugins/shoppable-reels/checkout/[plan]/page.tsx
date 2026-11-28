@@ -1,3 +1,4 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import { paymentConfigured } from '@/lib/payment';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -18,9 +19,9 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ plan: string }> }): Promise<Metadata> {
   const { plan } = await params;
-  const found = getPurchasablePlan(PRODUCT_SLUG, plan);
+  const found = getPurchasablePlan(ct.l(PRODUCT_SLUG), plan);
   return {
-    title: { absolute: `خرید ${PRODUCT_NAME}${found ? ` — نسخهٔ ${found.plan.name}` : ''} | Parsian IT` },
+    title: { absolute: `خرید ${ct.l(PRODUCT_NAME)}${found ? ct.t(" — نسخهٔ ${found.plan.name}", [found.plan.name]) : ''} | Parsian IT` },
     robots: { index: false, follow: false },
   };
 }
@@ -34,8 +35,8 @@ export default async function CheckoutPage({
 }) {
   const { locale: loc, plan: planId } = await params;
   const { payment } = await searchParams;
-  if (loc !== 'fa') notFound();
-  const found = getPurchasablePlan(PRODUCT_SLUG, planId);
+  setContentLocale(loc);
+  const found = getPurchasablePlan(ct.l(PRODUCT_SLUG), planId);
   if (!found) notFound();
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
@@ -44,18 +45,18 @@ export default async function CheckoutPage({
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <section className="lb-sec--tight lb-sec">
           <div className="lb-wrap">
             <PluginCheckout
-              product={{ slug: PRODUCT_SLUG, name: PRODUCT_NAME, path: PRODUCT_PATH }}
+              product={{ slug: ct.l(PRODUCT_SLUG), name: ct.l(PRODUCT_NAME), path: ct.l(PRODUCT_PATH) }}
               plan={{
                 id: plan.id,
                 name: plan.name,
                 nameEn: plan.nameEn,
                 priceToman: payablePrice(plan.priceToman),
                 listPriceToman: plan.priceToman,
-                discountPercent: launchOfferOn() ? PRICING_TERMS.launchDiscountPercent : 0,
+                discountPercent: launchOfferOn() ? ct.l(PRICING_TERMS).launchDiscountPercent : 0,
                 features: plan.features,
                 updateMonths: plan.updateMonths ?? 12,
                 supportMonths: plan.supportMonths ?? 12,

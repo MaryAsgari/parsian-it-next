@@ -67,8 +67,7 @@ export function getBook(id: string): BookProduct | undefined {
 }
 
 export function formatToman(price: number, locale: string): string {
-  if (locale === 'fa' || locale === 'ar') {
-    return `${price.toLocaleString('fa-IR')} تومان`;
-  }
+  if (locale === 'fa') return `${price.toLocaleString('fa-IR')} تومان`;
+  if (locale === 'ar') return `${price.toLocaleString('en-US')} تومان`;
   return `${price.toLocaleString('en-US')} Toman`;
 }

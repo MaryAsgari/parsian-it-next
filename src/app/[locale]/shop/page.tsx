@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
   if (!BOOK_SHOP_ENABLED) notFound();
   const { locale: loc } = await params;
+  setContentLocale(loc);
   const locale = loc as Locale;
   const raw = await getMessages(locale);
   const messages = flattenMessages(raw as Record<string, unknown>);

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { Check, Plus } from 'lucide-react';
 import { formatTomanFa, PRODUCT_NAME, type DemoReel } from '@/config/products/shoppable-reels';
 import { ProductThumb, ReelPoster } from './ReelSurface';
@@ -21,6 +22,7 @@ function scrollToId(id: string, focus = false) {
 }
 
 export default function ProductHero({ reels }: Props) {
+  const ct = useCt();
   // سه کارت: چپ، وسط، راست
   const [a, b, c] = [reels[1], reels[0], reels[2]];
 
@@ -35,13 +37,13 @@ export default function ProductHero({ reels }: Props) {
         <div>
           <span className="lb-pill">
             <span className="lb-dot" aria-hidden />
-            <span className="lb-latin">{PRODUCT_NAME}</span>
+            <span className="lb-latin">{ct.l(PRODUCT_NAME)}</span>
           </span>
           <h1 className="lb-hero__title" id="lb-hero-title">
-            ریلزهای سایتت رو قابل خرید کن!
+            {ct("ریلزهای سایتت رو قابل خرید کن!")}
           </h1>
           <p className="lb-hero__sub">
-            ویدئوهای محصولاتت رو مستقیماً به تجربه خرید تبدیل کن؛ مشتری ببینه، انتخاب کنه و بدون جست‌وجوی دوباره محصول رو به سبد خرید اضافه کنه.
+            {ct("ویدئوهای محصولاتت رو مستقیماً به تجربه خرید تبدیل کن؛ مشتری ببینه، انتخاب کنه و بدون جست‌وجوی دوباره محصول رو به سبد خرید اضافه کنه.")}
           </p>
           <div className="lb-hero__actions">
             <a
@@ -52,7 +54,7 @@ export default function ProductHero({ reels }: Props) {
                 scrollToId('demo', true);
               }}
             >
-              تست رایگان دمو
+              {ct("تست رایگان دمو")}
             </a>
             <a
               href="#pricing"
@@ -62,23 +64,23 @@ export default function ProductHero({ reels }: Props) {
                 scrollToId('pricing');
               }}
             >
-              مشاهده پلن‌ها
+              {ct("مشاهده پلن‌ها")}
             </a>
           </div>
           <ul className="lb-hero__facts">
             <li>
-              <Check size={16} aria-hidden /> افزونهٔ وردپرس
+              <Check size={16} aria-hidden />{ct(" افزونهٔ وردپرس")}
             </li>
             <li>
-              <Check size={16} aria-hidden /> اتصال به ووکامرس در نسخهٔ حرفه‌ای
+              <Check size={16} aria-hidden />{ct(" اتصال به ووکامرس در نسخهٔ حرفه‌ای")}
             </li>
             <li>
-              <Check size={16} aria-hidden /> پرامپت رایگان برای شروع
+              <Check size={16} aria-hidden />{ct(" پرامپت رایگان برای شروع")}
             </li>
           </ul>
         </div>
 
-        <div className="lb-stack" aria-label="پیش‌نمایش سه ریلز قابل خرید">
+        <div className="lb-stack" aria-label={ct("پیش‌نمایش سه ریلز قابل خرید")}>
           {[
             { reel: a, cls: 'lb-stack__card--l' },
             { reel: c, cls: 'lb-stack__card--r' },
@@ -90,12 +92,12 @@ export default function ProductHero({ reels }: Props) {
                   type="button"
                   className="lb-reel__chip"
                   onClick={() => openReel(reel.id)}
-                  aria-label={`امتحان ${reel.product} در دمو`}
+                  aria-label={ct.t("امتحان ${reel.product} در دمو", [reel.product])}
                 >
                   <ProductThumb reel={reel} className="lb-reel__chip-thumb" />
                   <span className="lb-reel__chip-text">
                     <span className="lb-reel__chip-name">{reel.product}</span>
-                    <span className="lb-reel__chip-price lb-num">{formatTomanFa(reel.priceToman)}</span>
+                    <span className="lb-reel__chip-price lb-num">{ct.l(formatTomanFa(reel.priceToman))}</span>
                   </span>
                   <span className="lb-reel__chip-add" aria-hidden>
                     <Plus size={18} />

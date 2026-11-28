@@ -8,13 +8,16 @@ import SmoothScroll from './SmoothScroll';
 import HashScroll from './HashScroll';
 import PortfolioLinkGuard from './PortfolioLinkGuard';
 import PageStory from '@/components/shared/PageStory';
+import { ContentLocaleProvider } from '@/lib/content-i18n/client';
+import type { Dict } from '@/lib/content-i18n/core';
 
 interface Props {
   locale: Locale;
+  contentDict?: Dict | null;
   children: React.ReactNode;
 }
 
-export default function LocaleRoot({ locale, children }: Props) {
+export default function LocaleRoot({ locale, contentDict = null, children }: Props) {
   const { dir } = localeConfig[locale];
   const isRtl = dir === 'rtl';
   const isAr = locale === 'ar';
@@ -31,6 +34,7 @@ export default function LocaleRoot({ locale, children }: Props) {
       : "'Montserrat',system-ui,sans-serif";
 
   return (
+    <ContentLocaleProvider locale={locale} dict={contentDict}>
     <ThemeProvider>
       <SmoothScroll />
       <HashScroll />
@@ -44,5 +48,6 @@ export default function LocaleRoot({ locale, children }: Props) {
         {children}
       </div>
     </ThemeProvider>
+    </ContentLocaleProvider>
   );
 }

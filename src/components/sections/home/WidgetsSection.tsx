@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Clapperboard, Layers, Shirt, Sparkles } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
@@ -18,7 +19,7 @@ const COPY: Record<Locale, { title: string; sub: string; free: string; from: (m:
     title: 'ویجت‌های آماده برای فروشگاه آنلاین',
     sub: 'افزونه‌های وردپرس و ووکامرس پارسیان؛ با نسخهٔ رایگان شروع کن.',
     free: 'نسخهٔ رایگان',
-    from: (m) => `پایه از ${m} میلیون تومان`,
+    from: (m) => ct.t("پایه از ${m} میلیون تومان", [m]),
     all: 'مشاهده',
     more: 'همهٔ ۲۱ محصول و قیمت‌ها',
   },
@@ -26,36 +27,36 @@ const COPY: Record<Locale, { title: string; sub: string; free: string; from: (m:
     title: 'Ready-made widgets for online stores',
     sub: 'Parsian WordPress & WooCommerce plugins. Start with the free edition.',
     free: 'Free edition',
-    from: (m) => `Basic from ${m}M toman`,
+    from: () => 'Price on request',
     all: 'View',
-    more: 'All 21 products and pricing (Persian)',
+    more: 'All 21 products',
   },
   ar: {
     title: 'إضافات جاهزة للمتاجر الإلكترونية',
     sub: 'إضافات ووردبريس وووكومرس من بارسيان؛ ابدأ بالنسخة المجانية.',
     free: 'نسخة مجانية',
-    from: (m) => `الأساسية من ${m} مليون تومان`,
+    from: () => 'السعر عند الطلب',
     all: 'عرض',
-    more: 'كل المنتجات الـ٢١ والأسعار (بالفارسية)',
+    more: 'كل المنتجات الـ21',
   },
 };
 
 /** A small strip of the Labs widgets, each linking straight to its page. */
 export default function WidgetsSection({ locale }: { locale: Locale }) {
-  const c = COPY[locale];
+  const c = ct.l(COPY)[locale];
   const Go = localeConfig[locale].dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
   return (
     <section id="widgets" className="section section--proto widgets-mini" aria-labelledby="widgets-title">
       <div className="container-proto">
         <div className="section-head-proto widgets-mini__head">
           <div>
-            <span className="sec-eyebrow-proto">{WIDGETS_LABEL[locale]}</span>
+            <span className="sec-eyebrow-proto">{ct.l(WIDGETS_LABEL)[locale]}</span>
             <h2 id="widgets-title" className="widgets-mini__title">{c.title}</h2>
           </div>
           <p className="section-desc-proto">{c.sub}</p>
         </div>
         <ul className="widgets-mini__grid">
-          {WIDGETS_NAV.filter((w) => w.slug !== 'pricing').map((w) => {
+          {ct.l(WIDGETS_NAV).filter((w) => w.slug !== 'pricing').map((w) => {
             const meta = META[w.slug];
             const Icon = meta?.Icon ?? Sparkles;
             const basic = meta ? getLabsPricing(meta.key).basic / 1_000_000 : 0;
@@ -77,7 +78,7 @@ export default function WidgetsSection({ locale }: { locale: Locale }) {
           })}
         </ul>
         <p className="widgets-mini__more">
-          <Link href="/fa/pricing/">
+          <Link href={ct("/fa/pricing/")}>
             {c.more} <Go size={14} aria-hidden="true" />
           </Link>
         </p>

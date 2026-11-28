@@ -1,6 +1,7 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -23,33 +24,33 @@ const DESCRIPTION =
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
-    alternates: { canonical: CANONICAL },
-    openGraph: { type: 'website', url: CANONICAL, siteName: 'Parsian IT', locale: 'fa_IR', title: TITLE, description: DESCRIPTION },
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
+    alternates: { canonical: ct.l(CANONICAL) },
+    openGraph: { type: 'website', url: ct.l(CANONICAL), siteName: 'Parsian IT', locale: ct.og, title: ct.l(TITLE), description: ct.l(DESCRIPTION) },
   };
 }
 
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
-  const items = LABS_PRICING.map((p) => ({ ...p, fa: CATALOG_META[p.key]?.fa ?? p.name, href: CATALOG_META[p.key]?.href }));
-  const fa = (n: number) => n.toLocaleString('fa-IR');
+  const items = ct.l(LABS_PRICING).map((p) => ({ ...p, fa: ct.l(CATALOG_META)[p.key]?.fa ?? p.name, href: ct.l(CATALOG_META)[p.key]?.href }));
+  const fa = (n: number) => n.toLocaleString(ct.num);
   const minBasic = Math.min(...items.map((p) => p.basic));
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <LandingTracker product="labs-catalog" />
 
         <section className="lb-hero pc-hero" aria-labelledby="pc-title">
@@ -59,26 +60,26 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               Parsian Interactive Labs
             </span>
             <h1 className="lb-hero__title" id="pc-title">
-              قیمت همهٔ محصولات
+              {ct("قیمت همهٔ محصولات")}
             </h1>
             <p className="lb-hero__sub">
-              {fa(items.length)} ویجت و تجربهٔ تعاملی برای فروشگاه آنلاین، هرکدام در سه سطح: پایه، حرفه‌ای و اختصاصی. پایه از {fa(minBasic)} تومان.
+              {fa(items.length)}{ct(" ویجت و تجربهٔ تعاملی برای فروشگاه آنلاین، هرکدام در سه سطح: پایه، حرفه‌ای و اختصاصی. پایه از ")}{fa(minBasic)}{ct(" تومان.")}
             </p>
             <ul className="pc-hero__facts">
-              <li>تمدید اختیاری از سال دوم: {fa(PRICING_TERMS.renewalPercent)}٪ قیمت روز</li>
+              <li>{ct("تمدید اختیاری از سال دوم: ")}{fa(ct.l(PRICING_TERMS).renewalPercent)}{ct("٪ قیمت روز")}</li>
               <li>
-                راهنمایی سالانه: پایه {fa(PRICING_TERMS.supportHours.basic)} و حرفه‌ای {fa(PRICING_TERMS.supportHours.pro)} ساعت
+                {ct("راهنمایی سالانه: پایه ")}{fa(ct.l(PRICING_TERMS).supportHours.basic)}{ct(" و حرفه‌ای ")}{fa(ct.l(PRICING_TERMS).supportHours.pro)}{ct(" ساعت")}
               </li>
-              {launchOfferOn() ? <li>{fa(PRICING_TERMS.launchDiscountPercent)}٪ تخفیف آغاز فروش برای پایه و حرفه‌ای</li> : null}
+              {launchOfferOn() ? <li>{fa(ct.l(PRICING_TERMS).launchDiscountPercent)}{ct("٪ تخفیف آغاز فروش برای پایه و حرفه‌ای")}</li> : null}
             </ul>
           </div>
         </section>
 
-        <section className="lb-sec pc-sec" aria-label="فهرست محصولات و قیمت‌ها">
+        <section className="lb-sec pc-sec" aria-label={ct("فهرست محصولات و قیمت‌ها")}>
           <div className="lb-wrap">
-            <PricingCatalog items={items} launch={launchOfferOn()} launchPercent={PRICING_TERMS.launchDiscountPercent} />
-            <PricingTerms exceptions="هزینهٔ API، میزبانی و داده یا مدل‌های آمادهٔ مشتری طبق توضیح هر محصول جداست." />
-            <p className="pc-version">نسخهٔ قیمت‌ها: {PRICING_TERMS.version}. قیمت نسخهٔ اختصاصی پس از برآورد واقعی دامنهٔ کار قطعی می‌شود.</p>
+            <PricingCatalog items={items} launch={launchOfferOn()} launchPercent={ct.l(PRICING_TERMS).launchDiscountPercent} />
+            <PricingTerms exceptions={ct("هزینهٔ API، میزبانی و داده یا مدل‌های آمادهٔ مشتری طبق توضیح هر محصول جداست.")} />
+            <p className="pc-version">{ct("نسخهٔ قیمت‌ها: ")}{ct.l(PRICING_TERMS).version}{ct(". قیمت نسخهٔ اختصاصی پس از برآورد واقعی دامنهٔ کار قطعی می‌شود.")}</p>
           </div>
         </section>
       </main>

@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import { ChartColumn, LayoutGrid, Palette, Play, ShoppingCart, Smartphone, Tag, Zap } from 'lucide-react';
 import type { Feature } from '@/config/products/shoppable-reels';
 
@@ -9,9 +10,9 @@ export default function FeatureGrid({ features }: { features: Feature[] }) {
       <div className="lb-wrap">
         <div className="lb-head">
           <h2 className="lb-h2" id="lb-feat-title">
-            چه چیزهایی در افزونه هست
+            {ct("چه چیزهایی در افزونه هست")}
           </h2>
-          <p className="lb-lead">بعضی قابلیت‌ها فقط در نسخهٔ حرفه‌ای هستند؛ جزئیات هر نسخه را در جدول مقایسهٔ پایین صفحه ببین.</p>
+          <p className="lb-lead">{ct("بعضی قابلیت‌ها فقط در نسخهٔ حرفه‌ای هستند؛ جزئیات هر نسخه را در جدول مقایسهٔ پایین صفحه ببین.")}</p>
         </div>
         <ul className="lb-features">
           {features.map((f) => {
@@ -24,7 +25,7 @@ export default function FeatureGrid({ features }: { features: Feature[] }) {
                 <div>
                   <h3>
                     {f.title}
-                    {f.status === 'planned' && <span className="lb-soon">به‌زودی</span>}
+                    {f.status === 'planned' && <span className="lb-soon">{ct("به‌زودی")}</span>}
                   </h3>
                   <p>{f.body}</p>
                 </div>

@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
+  setContentLocale(loc);
   if (!locales.includes(loc as Locale)) notFound();
   const locale = loc as Locale;
   const raw = (await getMessages(locale)) as Record<string, Record<string, unknown>>;

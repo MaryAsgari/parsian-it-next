@@ -6,6 +6,10 @@ import { guessTeamAvatarGender } from '@/lib/team-avatar-gender';
 import { type Locale } from '@/lib/i18n';
 import type { TEAM } from '@/config/site';
 import { cn } from '@/lib/utils';
+import { useCt } from '@/lib/content-i18n/client';
+
+/** Persian names in Arabic letters for the ar page (ی→ي، ک→ك) */
+const arName = (s: string) => s.replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/\u200c/g, ' ');
 import SectionTitle from '@/components/ui/SectionTitle';
 
 type TeamMember = (typeof TEAM)[number];
@@ -44,6 +48,9 @@ interface Props {
 }
 
 export default function TeamSection({ locale, messages, members }: Props) {
+  const ct = useCt();
+  const nameOf = (m: { fa: string; en: string }) => (locale === 'en' ? m.en : locale === 'ar' ? arName(m.fa) : m.fa);
+  const roleOf = (m: { role_fa: string; role_en: string }) => (locale === 'en' ? m.role_en : locale === 'ar' ? ct(m.role_fa) : m.role_fa);
   const [activeFilter, setActiveFilter] = useState<TeamFilter>('all');
 
   const deptCounts = useMemo(() => {
@@ -117,7 +124,7 @@ export default function TeamSection({ locale, messages, members }: Props) {
               <div className="team-card-proto__media team-card-proto__media--compact">
                 <ReviewAvatar
                   key={member.img}
-                  name={locale === 'en' ? member.en : member.fa}
+                  name={nameOf(member)}
                   src={member.img}
                   gender={guessTeamAvatarGender(member.fa, member.en)}
                   fill
@@ -129,8 +136,8 @@ export default function TeamSection({ locale, messages, members }: Props) {
                 <div className="team-card-proto__overlay" />
               </div>
               <div className="team-card-proto__body team-card-proto__body--compact">
-                <h3>{locale === 'en' ? member.en : member.fa}</h3>
-                <p>{locale === 'en' ? member.role_en : member.role_fa}</p>
+                <h3>{nameOf(member)}</h3>
+                <p>{roleOf(member)}</p>
               </div>
             </article>
           ))}

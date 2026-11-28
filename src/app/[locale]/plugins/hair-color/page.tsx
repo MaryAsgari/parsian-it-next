@@ -1,7 +1,8 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, ChevronDown, Droplets, FlaskConical, Layers, Palette, ScanFace, Sparkles, ArrowUpLeft } from 'lucide-react';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -42,26 +43,26 @@ const ICONS: Record<HairIcon, typeof Palette> = {
 };
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'دموی امتحان مجازی رنگ مو با پالت رنگ‌ها' }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct('دموی امتحان مجازی رنگ مو با پالت رنگ‌ها') }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
@@ -70,43 +71,43 @@ function jsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: PRODUCT_NAME_FA,
-      alternateName: PRODUCT_NAME,
+      name: ct.l(PRODUCT_NAME_FA),
+      alternateName: ct.l(PRODUCT_NAME),
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web, WordPress',
       url: CANONICAL,
       inLanguage: 'fa',
-      description: DESCRIPTION,
+      description: ct.l(DESCRIPTION),
       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME_FA, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(FAQ).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function HairColorPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
-        <LandingTracker product={PRODUCT_SLUG} />
+        <LandingTracker product={ct.l(PRODUCT_SLUG)} />
 
         {/* Hero: the message, then the live demo */}
         <section className="lb-hero lb-bl__hero" aria-labelledby="hc-hero-title">
@@ -114,42 +115,42 @@ export default async function HairColorPage({ params }: { params: Promise<{ loca
             <div className="lb-bl__intro">
               <span className="lb-pill">
                 <span className="lb-dot" aria-hidden />
-                ویجت امتحان مجازی رنگ مو
+                {ct("ویجت امتحان مجازی رنگ مو")}
               </span>
               <h1 className="lb-hero__title" id="hc-hero-title">
-                رنگ موی بعدی را قبل از سالن ببینند
+                {ct("رنگ موی بعدی را قبل از سالن ببینند")}
               </h1>
               <p className="lb-hero__sub">
-                مشتری عکسش را می‌گذارد، مو تار به تار تشخیص داده می‌شود و رنگ، الگو و فرمول آرایشگر را همان‌جا امتحان می‌کند. برای سالن، برند رنگ مو و فروشگاه آرایشی.
+                {ct("مشتری عکسش را می‌گذارد، مو تار به تار تشخیص داده می‌شود و رنگ، الگو و فرمول آرایشگر را همان‌جا امتحان می‌کند. برای سالن، برند رنگ مو و فروشگاه آرایشی.")}
               </p>
               <div className="lb-hero__actions">
-                <a href={DEMO_PATH} target="_blank" rel="noopener" className="lb-btn lb-btn--primary">
-                  دموی زنده را امتحان کن <ArrowUpLeft size={18} aria-hidden />
+                <a href={ct.l(DEMO_PATH)} target="_blank" rel="noopener" className="lb-btn lb-btn--primary">
+                  {ct("دموی زنده را امتحان کن ")}<ArrowUpLeft size={18} aria-hidden />
                 </a>
                 <a href="#pricing" className="lb-btn lb-btn--ghost">
-                  نسخه‌ها
+                  {ct("نسخه‌ها")}
                 </a>
               </div>
               <ul className="lb-hero__facts">
                 <li>
-                  <Check size={16} aria-hidden /> عکس از گوشی مشتری خارج نمی‌شود
+                  <Check size={16} aria-hidden />{ct(" عکس از گوشی مشتری خارج نمی‌شود")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> فارسی و انگلیسی
+                  <Check size={16} aria-hidden />{ct(" فارسی و انگلیسی")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> وردپرس، المنتور و Next.js
+                  <Check size={16} aria-hidden />{ct(" وردپرس، المنتور و Next.js")}
                 </li>
               </ul>
             </div>
           </div>
           <div className="lb-wrap lb-bl__stage">
             <figure className="lb-bl__frame">
-              <LoopVideo {...DEMO_VIDEO} label="ویدیوی ویجت امتحان رنگ مو: رنگ‌های آماده، قبل و بعد، الگوها و فرمول آرایشگر" product={PRODUCT_SLUG} />
+              <LoopVideo {...ct.l(DEMO_VIDEO)} label={ct("ویدیوی ویجت امتحان رنگ مو: رنگ‌های آماده، قبل و بعد، الگوها و فرمول آرایشگر")} product={ct.l(PRODUCT_SLUG)} />
               <figcaption className="lb-gr__note">
-                ضبط‌شده از خود ویجت با عکس نمونهٔ ساخته‌شده با هوش مصنوعی.{' '}
-                <a href={DEMO_PATH} target="_blank" rel="noopener">
-                  دموی زنده را روی عکس خودتان امتحان کنید
+                {ct("ضبط‌شده از خود ویجت با عکس نمونهٔ ساخته‌شده با هوش مصنوعی.")}{' '}
+                <a href={ct.l(DEMO_PATH)} target="_blank" rel="noopener">
+                  {ct("دموی زنده را روی عکس خودتان امتحان کنید")}
                 </a>
               </figcaption>
             </figure>
@@ -161,12 +162,12 @@ export default async function HairColorPage({ params }: { params: Promise<{ loca
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="hc-feat-title">
-                آنچه این ویجت انجام می‌دهد
+                {ct("آنچه این ویجت انجام می‌دهد")}
               </h2>
-              <p className="lb-lead">همهٔ این موارد را می‌توانید همین حالا در دموی زنده امتحان کنید.</p>
+              <p className="lb-lead">{ct("همهٔ این موارد را می‌توانید همین حالا در دموی زنده امتحان کنید.")}</p>
             </div>
             <ul className="lb-features">
-              {FEATURES.map((f) => {
+              {ct.l(FEATURES).map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
                   <li key={f.title} className="lb-feature">
@@ -189,11 +190,11 @@ export default async function HairColorPage({ params }: { params: Promise<{ loca
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="hc-ed-title">
-                دو نسخه
+                {ct("دو نسخه")}
               </h2>
-              <p className="lb-lead">نسخهٔ پایه برای فروشگاه، نسخهٔ حرفه‌ای برای سالن و برند رنگ مو. نصب و هماهنگی با رنگ‌ها و کدهای برند شما را هم انجام می‌دهیم.</p>
+              <p className="lb-lead">{ct("نسخهٔ پایه برای فروشگاه، نسخهٔ حرفه‌ای برای سالن و برند رنگ مو. نصب و هماهنگی با رنگ‌ها و کدهای برند شما را هم انجام می‌دهیم.")}</p>
             </div>
-            <EditionCards product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} editions={EDITIONS} />
+            <EditionCards product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} editions={ct.l(EDITIONS)} />
           </div>
         </section>
 
@@ -203,15 +204,15 @@ export default async function HairColorPage({ params }: { params: Promise<{ loca
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id="hc-faq-title">
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">سؤال دیگری داری؟ پیام بده.</p>
+                <p className="lb-lead">{ct("سؤال دیگری داری؟ پیام بده.")}</p>
                 <div style={{ marginTop: '1.25rem' }}>
-                  <BuyMessageButton product={PRODUCT_SLUG} productName={PRODUCT_NAME_FA} from="faq" variant="ghost" label="پیام بده" planLabel={PRODUCT_NAME_FA} intro="سؤال یا نیازت را بنویس؛ پاسخ را برایت می‌فرستیم." />
+                  <BuyMessageButton product={ct.l(PRODUCT_SLUG)} productName={ct.l(PRODUCT_NAME_FA)} from="faq" variant="ghost" label={ct("پیام بده")} planLabel={ct.l(PRODUCT_NAME_FA)} intro={ct("سؤال یا نیازت را بنویس؛ پاسخ را برایت می‌فرستیم.")} />
                 </div>
               </div>
               <div className="lb-faq__list">
-                {FAQ.map((item, i) => (
+                {ct.l(FAQ).map((item, i) => (
                   <details key={item.q} open={i === 0}>
                     <summary>
                       <span>{item.q}</span>
@@ -226,9 +227,9 @@ export default async function HairColorPage({ params }: { params: Promise<{ loca
         </section>
 
         <CustomInquiryForm
-          slug={PRODUCT_SLUG}
-          title={`خرید ${PRODUCT_NAME_FA}`}
-          intro="اطلاعات تماست را بگذار و بنویس کدام نسخه را می‌خواهی و سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم."
+          slug={ct.l(PRODUCT_SLUG)}
+          title={ct.t("خرید ${PRODUCT_NAME_FA}", [ct.l(PRODUCT_NAME_FA)])}
+          intro={ct("اطلاعات تماست را بگذار و بنویس کدام نسخه را می‌خواهی و سایتت با چه چیزی ساخته شده؛ قیمت، نصب و تحویل را برایت می‌فرستیم.")}
         />
       </main>
       <Footer locale={locale} messages={messages} />

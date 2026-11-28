@@ -1,7 +1,8 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Camera, Check, ChevronDown, Heart, Layers, Palette, ShieldCheck, SlidersHorizontal, Sparkles, Users } from 'lucide-react';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -48,32 +49,32 @@ const ICONS: Record<TryOnIcon, typeof Sparkles> = {
   heart: Heart,
 };
 
-const faDigits = (s: string) => s.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const faDigits = (s: string) => ct.digits(s);
 
 /** Re-rendered hourly so the launch offer and checkout switch follow the server's settings. */
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: PREVIEW_IMAGE.alt }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct.l(PREVIEW_IMAGE).alt }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
@@ -82,50 +83,50 @@ function jsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: PRODUCT_NAME,
-      alternateName: PRODUCT_NAME_FA,
+      name: ct.l(PRODUCT_NAME),
+      alternateName: ct.l(PRODUCT_NAME_FA),
       softwareVersion: PLUGIN_VERSION,
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'WordPress plugin',
       operatingSystem: 'WordPress',
       url: CANONICAL,
       inLanguage: 'fa',
-      description: DESCRIPTION,
-      downloadUrl: `${SITE_URL}${PLUGIN_FILE}`,
+      description: ct.l(DESCRIPTION),
+      downloadUrl: `${SITE_URL}${ct.l(PLUGIN_FILE)}`,
       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
-      offers: ldOffers(PRODUCT_NAME, getLabsPricing('ai-virtual-try-on')),
+      offers: ldOffers(ct.l(PRODUCT_NAME), getLabsPricing('ai-virtual-try-on')),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME_FA, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(FAQ).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function AiTryOnPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
   const version = faDigits(PLUGIN_VERSION);
   const sizeKb = faDigits(String(PLUGIN_FILE_SIZE_KB));
-  const hasPrompt = Boolean(PROMPT_FILES.fa || PROMPT_FILES.en);
+  const hasPrompt = Boolean(ct.l(PROMPT_FILES).fa || ct.l(PROMPT_FILES).en);
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
-        <LandingTracker product={PRODUCT_SLUG} />
+        <LandingTracker product={ct.l(PRODUCT_SLUG)} />
 
         {/* Hero */}
         <section className="lb-hero" aria-labelledby="to-hero-title">
@@ -133,29 +134,29 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
             <div>
               <span className="lb-pill">
                 <span className="lb-dot" aria-hidden />
-                افزونهٔ رایگان وردپرس
+                {ct("افزونهٔ رایگان وردپرس")}
               </span>
               <h1 className="lb-hero__title" id="to-hero-title">
-                اتاق پرو هوشمند برای فروشگاه لباس
+                {ct("اتاق پرو هوشمند برای فروشگاه لباس")}
               </h1>
               <p className="lb-hero__sub">
-                مشتری روی دکمهٔ «پرو کن» می‌زند و لباس را روی مانکن یا عکس خودش می‌بیند؛ بعد کل ست را یک‌جا به سبد خرید اضافه می‌کند. افزونه و پرامپت ساختش رایگان است.
+                {ct("مشتری روی دکمهٔ «پرو کن» می‌زند و لباس را روی مانکن یا عکس خودش می‌بیند؛ بعد کل ست را یک‌جا به سبد خرید اضافه می‌کند. افزونه و پرامپت ساختش رایگان است.")}
               </p>
               <div className="lb-hero__actions">
-                <DownloadPluginButton href={PLUGIN_FILE} label="دانلود رایگان افزونه" from="hero" />
+                <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct("دانلود رایگان افزونه")} from="hero" />
                 <a href="#pricing" className="lb-btn lb-btn--ghost">
-                  قیمت‌ها و نصب
+                  {ct("قیمت‌ها و نصب")}
                 </a>
               </div>
               <ul className="lb-hero__facts">
                 <li>
-                  <Check size={16} aria-hidden /> برای ووکامرس و المنتور
+                  <Check size={16} aria-hidden />{ct(" برای ووکامرس و المنتور")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> پنج سرویس هوش مصنوعی، از جمله AvalAI ایرانی
+                  <Check size={16} aria-hidden />{ct(" پنج سرویس هوش مصنوعی، از جمله AvalAI ایرانی")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> بدون ثبت‌نام
+                  <Check size={16} aria-hidden />{ct(" بدون ثبت‌نام")}
                 </li>
               </ul>
             </div>
@@ -163,32 +164,32 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
             <figure className="lb-tryon__shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={PREVIEW_IMAGE.src}
-                alt={PREVIEW_IMAGE.alt}
-                width={PREVIEW_IMAGE.width}
-                height={PREVIEW_IMAGE.height}
+                src={ct.l(PREVIEW_IMAGE).src}
+                alt={ct.l(PREVIEW_IMAGE).alt}
+                width={ct.l(PREVIEW_IMAGE).width}
+                height={ct.l(PREVIEW_IMAGE).height}
                 fetchPriority="high"
                 decoding="async"
               />
-              <figcaption>رابط اتاق پرو با تصاویر نمونه</figcaption>
+              <figcaption>{ct("رابط اتاق پرو با تصاویر نمونه")}</figcaption>
             </figure>
           </div>
         </section>
 
         {/* Demo video (only when a video is configured) */}
-        {DEMO_VIDEO && (
+        {ct.l(DEMO_VIDEO) && (
           <section id="demo" className="lb-sec lb-sec--tight" aria-labelledby="to-demo-title" style={{ background: 'var(--lb-mist)' }}>
             <div className="lb-wrap">
               <div className="lb-head lb-head--center">
                 <h2 className="lb-h2" id="to-demo-title">
-                  پرو مجازی در عمل
+                  {ct("پرو مجازی در عمل")}
                 </h2>
-                <p className="lb-lead">از انتخاب لباس تا افزودن ست به سبد خرید.</p>
+                <p className="lb-lead">{ct("از انتخاب لباس تا افزودن ست به سبد خرید.")}</p>
               </div>
               <div className="lb-tryon__video-wrap">
-                <DemoVideo {...DEMO_VIDEO} label="ویدیوی دموی پرو مجازی هوشمند پارسیان" />
+                <DemoVideo {...ct.l(DEMO_VIDEO)} label={ct("ویدیوی دموی پرو مجازی هوشمند پارسیان")} />
               </div>
-              <p className="lb-gr__note">رابط و رفتار همان افزونه است؛ مانکن‌ها و نتیجه‌ها برای دمو نقاشی شده‌اند. در فروشگاه واقعی، تصویر نتیجه را سرویس هوش مصنوعی انتخاب‌شده می‌سازد.</p>
+              <p className="lb-gr__note">{ct("رابط و رفتار همان افزونه است؛ مانکن‌ها و نتیجه‌ها برای دمو نقاشی شده‌اند. در فروشگاه واقعی، تصویر نتیجه را سرویس هوش مصنوعی انتخاب‌شده می‌سازد.")}</p>
             </div>
           </section>
         )}
@@ -198,23 +199,23 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="to-how-title">
-                چطور کار می‌کند
+                {ct("چطور کار می‌کند")}
               </h2>
-              <p className="lb-lead">چهار قدم برای مشتری، چهار قدم برای راه‌اندازی.</p>
+              <p className="lb-lead">{ct("چهار قدم برای مشتری، چهار قدم برای راه‌اندازی.")}</p>
             </div>
             <div className="lb-tryon__cols">
               <div className="lb-tryon__col">
-                <h3>برای مشتری</h3>
+                <h3>{ct("برای مشتری")}</h3>
                 <ol className="lb-steps lb-steps--with">
-                  {STEPS_SHOPPER.map((s) => (
+                  {ct.l(STEPS_SHOPPER).map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
               </div>
               <div className="lb-tryon__col">
-                <h3>برای مدیر فروشگاه</h3>
+                <h3>{ct("برای مدیر فروشگاه")}</h3>
                 <ol className="lb-steps">
-                  {STEPS_OWNER.map((s) => (
+                  {ct.l(STEPS_OWNER).map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
@@ -228,12 +229,12 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="to-feat-title">
-                چه چیزهایی در افزونه هست
+                {ct("چه چیزهایی در افزونه هست")}
               </h2>
-              <p className="lb-lead">همهٔ موارد زیر در نسخهٔ {version} وجود دارد.</p>
+              <p className="lb-lead">{ct("همهٔ موارد زیر در نسخهٔ ")}{version}{ct(" وجود دارد.")}</p>
             </div>
             <ul className="lb-features">
-              {FEATURES.map((f) => {
+              {ct.l(FEATURES).map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
                   <li key={f.title} className="lb-feature">
@@ -257,23 +258,23 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
             <div className="lb-free">
               <div>
                 <h2 className="lb-h2" id="to-free-title">
-                  دانلود رایگان
+                  {ct("دانلود رایگان")}
                 </h2>
-                <p className="lb-lead">افزونهٔ آمادهٔ نصب، و پرامپتی که با آن می‌توانی نسخهٔ خودت را بسازی.</p>
+                <p className="lb-lead">{ct("افزونهٔ آمادهٔ نصب، و پرامپتی که با آن می‌توانی نسخهٔ خودت را بسازی.")}</p>
                 <div className="lb-free__actions">
-                  <DownloadPluginButton href={PLUGIN_FILE} label={`افزونه، نسخهٔ ${version}`} from="download" />
-                  {PROMPT_FILES.fa && <DownloadPromptButton href={PROMPT_FILES.fa} label="پرامپت فارسی" />}
-                  {PROMPT_FILES.en && <DownloadPromptButton href={PROMPT_FILES.en} label="پرامپت انگلیسی" />}
+                  <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct.t("افزونه، نسخهٔ ${version}", [version])} from="download" />
+                  {ct.l(PROMPT_FILES).fa && <DownloadPromptButton href={ct.l(PROMPT_FILES).fa} label={ct("پرامپت فارسی")} />}
+                  {ct.l(PROMPT_FILES).en && <DownloadPromptButton href={ct.l(PROMPT_FILES).en} label={ct("پرامپت انگلیسی")} />}
                 </div>
                 <p className="lb-free__meta">
-                  فایل ZIP، {sizeKb} کیلوبایت، بدون ثبت‌نام. نصب از «افزونه‌ها ← افزودن ← بارگذاری افزونه».
-                  {!hasPrompt && ' پرامپت ساخت به‌زودی همین‌جا قرار می‌گیرد.'}
+                  {ct("فایل ZIP، ")}{sizeKb}{ct(" کیلوبایت، بدون ثبت‌نام. نصب از «افزونه‌ها ← افزودن ← بارگذاری افزونه».")}
+                  {!hasPrompt && ct(' پرامپت ساخت به‌زودی همین‌جا قرار می‌گیرد.')}
                 </p>
               </div>
               <div className="lb-tryon__req">
-                <h3>پیش‌نیازها</h3>
+                <h3>{ct("پیش‌نیازها")}</h3>
                 <ul>
-                  {REQUIREMENTS.map((r) => (
+                  {ct.l(REQUIREMENTS).map((r) => (
                     <li key={r}>
                       <Check size={16} aria-hidden /> {r}
                     </li>
@@ -289,22 +290,22 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="to-price-title">
-                قیمت‌ها
+                {ct("قیمت‌ها")}
               </h2>
-              <p className="lb-lead">نسخهٔ رایگان را خودت نصب کن، یا راه‌اندازی و پشتیبانی را به ما بسپار.</p>
+              <p className="lb-lead">{ct("نسخهٔ رایگان را خودت نصب کن، یا راه‌اندازی و پشتیبانی را به ما بسپار.")}</p>
             </div>
             <LabsPricingSection
-              product={PRODUCT_SLUG}
-              productName="پرو مجازی هوشمند"
+              product={ct.l(PRODUCT_SLUG)}
+              productName={ct("پرو مجازی هوشمند")}
               pricing={getLabsPricing('ai-virtual-try-on')}
               free={{
                 fullPluginVersion: version,
-                tagline: 'افزونهٔ آماده برای نصب و آزمایش توسط خودت.',
-                highlights: [`افزونهٔ نسخهٔ ${version}`, 'نصب و تنظیم با خودت', 'هزینهٔ API با سرویس انتخابی', 'بدون پشتیبانی'],
-                action: <DownloadPluginButton href={PLUGIN_FILE} label="دانلود رایگان" variant="ghost" from="pricing" block />,
+                tagline: ct('افزونهٔ آماده برای نصب و آزمایش توسط خودت.'),
+                highlights: [ct.t("افزونهٔ نسخهٔ ${version}", [version]), ct('نصب و تنظیم با خودت'), ct('هزینهٔ API با سرویس انتخابی'), ct('بدون پشتیبانی')],
+                action: <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct("دانلود رایگان")} variant="ghost" from="pricing" block />,
               }}
-              basic={['اتصال به یک سرویس AI آماده']}
-              pro={['همهٔ امکانات نسخهٔ پایه']}
+              basic={[ct('اتصال به یک سرویس AI آماده')]}
+              pro={[ct('همهٔ امکانات نسخهٔ پایه')]}
             />
           </div>
         </section>
@@ -315,15 +316,15 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id="to-faq-title">
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">برای نصب، راه‌اندازی یا شخصی‌سازی روی فروشگاهت، درخواستت را بفرست.</p>
+                <p className="lb-lead">{ct("برای نصب، راه‌اندازی یا شخصی‌سازی روی فروشگاهت، درخواستت را بفرست.")}</p>
                 <div style={{ marginTop: '1.25rem' }}>
-                  <SetupRequestButton label="خرید نصب و راه‌اندازی" />
+                  <SetupRequestButton label={ct("خرید نصب و راه‌اندازی")} />
                 </div>
               </div>
               <div className="lb-faq__list">
-                {FAQ.map((item, i) => (
+                {ct.l(FAQ).map((item, i) => (
                   <details key={item.q} open={i === 0}>
                     <summary>
                       <span>{item.q}</span>

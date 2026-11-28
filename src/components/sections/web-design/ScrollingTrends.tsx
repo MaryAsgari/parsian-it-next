@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
@@ -70,8 +71,8 @@ const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 function num(n: number, locale: Locale) {
   const s = String(n);
-  if (locale === 'fa') return s.replace(/\d/g, (d) => FA_DIGITS[+d]).replace('.', '٫');
-  if (locale === 'ar') return s.replace(/\d/g, (d) => AR_DIGITS[+d]).replace('.', '٫');
+  if (locale === 'fa') return s.replace(/\d/g, (d) => ct.l(FA_DIGITS)[+d]).replace('.', '٫');
+  if (locale === 'ar') return s.replace(/\d/g, (d) => ct.l(AR_DIGITS)[+d]).replace('.', '٫');
   return s;
 }
 
@@ -124,10 +125,10 @@ export default function ScrollingTrends({ locale, messages: m }: Props) {
       </section>
 
       <section className="wd-addons container-proto">
-        <h2 className="wd-trends__how-title">{ADDONS[locale].title}</h2>
-        <p className="wd-trends__sub">{ADDONS[locale].sub}</p>
+        <h2 className="wd-trends__how-title">{ct.l(ADDONS)[locale].title}</h2>
+        <p className="wd-trends__sub">{ct.l(ADDONS)[locale].sub}</p>
         <ul className="wd-trends__grid">
-          {ADDON_ITEMS.map((a) => (
+          {ct.l(ADDON_ITEMS).map((a) => (
             <li key={a.href} className="wd-card">
               <Link href={a.href} className="wd-card__link">
                 <div className="wd-card__media">
@@ -138,7 +139,7 @@ export default function ScrollingTrends({ locale, messages: m }: Props) {
                   <h3 className="wd-card__title">{a.name[locale]}</h3>
                   <p className="wd-card__desc">{a.desc[locale]}</p>
                   <span className="wd-card__open">
-                    {ADDONS[locale].open} <ArrowUpRight size={16} aria-hidden="true" />
+                    {ct.l(ADDONS)[locale].open} <ArrowUpRight size={16} aria-hidden="true" />
                   </span>
                 </div>
               </Link>

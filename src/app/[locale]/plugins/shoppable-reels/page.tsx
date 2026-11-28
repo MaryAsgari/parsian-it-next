@@ -1,6 +1,7 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -47,50 +48,50 @@ const OG_IMAGE = `${SITE_URL}/og/shoppable-reels.png`;
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Parsian Shoppable Reels — ریلز قابل خرید' }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct('Parsian Shoppable Reels — ریلز قابل خرید') }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
 function jsonLd() {
-  const paid = PLANS.filter((p) => p.priceToman > 0 && !p.priceFrom);
+  const paid = ct.l(PLANS).filter((p) => p.priceToman > 0 && !p.priceFrom);
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: PRODUCT_NAME,
+      name: ct.l(PRODUCT_NAME),
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'WordPress plugin',
       operatingSystem: 'WordPress',
       url: CANONICAL,
       inLanguage: 'fa',
-      description: DESCRIPTION,
+      description: ct.l(DESCRIPTION),
       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
       // ریال = تومان × ۱۰ (واحد استاندارد ISO 4217)
       offers: paid.map((p) => ({
         '@type': 'Offer',
-        name: `${PRODUCT_NAME} ${p.nameEn}`,
+        name: `${ct.l(PRODUCT_NAME)} ${p.nameEn}`,
         price: String(p.priceToman * 10),
         priceCurrency: 'IRR',
-        url: `${SITE_URL}/fa/plugins/${PRODUCT_SLUG}/checkout/${p.id}/`,
+        url: `${SITE_URL}/fa/plugins/${ct.l(PRODUCT_SLUG)}/checkout/${p.id}/`,
         availability: 'https://schema.org/InStock',
       })),
     },
@@ -98,55 +99,55 @@ function jsonLd() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: getFaq(pluginCheckoutEnabled()).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(getFaq(pluginCheckoutEnabled())).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function ShoppableReelsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
-  const fromPrice = formatTomanFa(Math.min(...PLANS.filter((p) => p.priceToman > 0).map((p) => p.priceToman)));
+  const fromPrice = ct.l(formatTomanFa(Math.min(...ct.l(PLANS).filter((p) => p.priceToman > 0).map((p) => p.priceToman))));
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
         <LandingTracker />
-        <ProductHero reels={DEMO_REELS} />
-        <ShoppableReelsDemo reels={DEMO_REELS} />
-        <BeforeAfterComparison reels={DEMO_REELS} />
-        <FeatureGrid features={FEATURES} />
-        <ProductGallery items={GALLERY} />
-        <FreePromptDownload file={FREE_PROMPT_FILE} />
+        <ProductHero reels={ct.l(DEMO_REELS)} />
+        <ShoppableReelsDemo reels={ct.l(DEMO_REELS)} />
+        <BeforeAfterComparison reels={ct.l(DEMO_REELS)} />
+        <FeatureGrid features={ct.l(FEATURES)} />
+        <ProductGallery items={ct.l(GALLERY)} />
+        <FreePromptDownload file={ct.l(FREE_PROMPT_FILE)} />
 
         <section id="pricing" className="lb-sec lb-pricing" aria-labelledby="lb-price-title">
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="lb-price-title">
-                نسخه‌ای که به فروشگاهت می‌خورد
+                {ct("نسخه‌ای که به فروشگاهت می‌خورد")}
               </h2>
               <p className="lb-lead">
-                خرید یک‌باره با مجوز یک وب‌سایت. تمدید اختیاری از سال دوم، {RENEWAL_PERCENT.toLocaleString('fa-IR')}٪ قیمت روز همان نسخه.
+                {ct("خرید یک‌باره با مجوز یک وب‌سایت. تمدید اختیاری از سال دوم، ")}{ct.l(RENEWAL_PERCENT).toLocaleString(ct.num)}{ct("٪ قیمت روز همان نسخه.")}
               </p>
             </div>
-            <PricingPlans plans={PLANS} freeFile={FREE_PROMPT_FILE} checkoutBase={`/fa/plugins/${PRODUCT_SLUG}/checkout/`} note={PRICES_NOTE} launchOffer={launchOfferOn()} launchUntil={launchOfferUntilFa()} checkoutOpen={pluginCheckoutEnabled()} />
-            <PricingComparison plans={PLANS} rows={COMPARISON} />
+            <PricingPlans plans={ct.l(PLANS)} freeFile={ct.l(FREE_PROMPT_FILE)} checkoutBase={ct(`/fa/plugins/${PRODUCT_SLUG}/checkout/`)} note={ct.l(PRICES_NOTE)} launchOffer={launchOfferOn()} launchUntil={launchOfferUntilFa()} checkoutOpen={pluginCheckoutEnabled()} />
+            <PricingComparison plans={ct.l(PLANS)} rows={ct.l(COMPARISON)} />
             <PricingTerms exceptions={getLabsPricing('shoppable-reels').exceptions} />
           </div>
         </section>
 
-        <ProductFAQ items={getFaq(pluginCheckoutEnabled())} slug={PRODUCT_SLUG} />
+        <ProductFAQ items={ct.l(getFaq(pluginCheckoutEnabled()))} slug={ct.l(PRODUCT_SLUG)} />
         <StickyMobileCTA fromPrice={fromPrice} />
       </main>
       <Footer locale={locale} messages={messages} />

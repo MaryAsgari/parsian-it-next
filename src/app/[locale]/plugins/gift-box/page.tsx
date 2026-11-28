@@ -1,3 +1,5 @@
+import { locales } from '@/lib/i18n';
+import { setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/lib/i18n';
@@ -10,16 +12,17 @@ const PRODUCT = getEditionProduct('gift-box');
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return locale === 'fa' ? editionMetadata(PRODUCT) : {};
+  setContentLocale(locale);
+  return editionMetadata(PRODUCT);
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  if (locale !== 'fa') notFound();
+  setContentLocale(locale);
   return <EditionLanding product={PRODUCT} locale={locale as Locale} />;
 }

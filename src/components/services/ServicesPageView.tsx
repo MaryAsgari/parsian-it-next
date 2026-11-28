@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import Link from 'next/link';
@@ -86,7 +87,7 @@ export default function ServicesPageView({
   items: ServiceItem[];
   steps: Step[];
 }) {
-  const ui = UI[locale];
+  const ui = ct.l(UI)[locale];
   const dir = localeConfig[locale].dir;
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
   const Go = dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
@@ -119,7 +120,7 @@ export default function ServicesPageView({
       {/* one chapter per service */}
       {items.map((s, i) => {
         const Icon = SERVICE_ICON_BY_KEY[s.icon] ?? SERVICE_ICON_COMPONENTS[i] ?? SERVICE_ICON_COMPONENTS[0];
-        const projects = PORTFOLIO.filter((p) => MATCH[i]?.(p))
+        const projects = ct.l(PORTFOLIO).filter((p) => MATCH[i]?.(p))
           .sort((a, b) => Number(used.has(a.id)) - Number(used.has(b.id)))
           .slice(0, 3);
         projects.forEach((p) => used.add(p.id));

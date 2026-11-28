@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { Check, Minus } from 'lucide-react';
 import type { Plan } from '@/config/products/shoppable-reels';
 import { track } from '@/lib/analytics';
@@ -23,38 +24,45 @@ interface Props {
   launchUntil?: string;
 }
 
-const NEGATIVE = /^بدون /;
+const NEGATIVE = /^(بدون |No |Without |دون )/;
 
 export default function PricingPlans({ plans, freeFile, note, launchOffer = false, checkoutOpen = true, launchUntil = '' }: Props) {
+  const ct = useCt();
   return (
     <>
       <PaymentResult />
       <div className="lb-plans">
         {plans.map((p) => (
           <article key={p.id} className={`lb-plan${p.recommended ? ' lb-plan--rec' : ''}`} aria-labelledby={`lb-plan-${p.id}`}>
-            {p.recommended && <span className="lb-tag lb-tag--plum lb-plan__rec">پیشنهاد پارسیان</span>}
+            {p.recommended && <span className="lb-tag lb-tag--plum lb-plan__rec">{ct("پیشنهاد پارسیان")}</span>}
             <h3 className="lb-plan__name" id={`lb-plan-${p.id}`}>
               {p.name}
               <small className="lb-latin">{p.nameEn}</small>
             </h3>
             <p className="lb-plan__tagline">{p.tagline}</p>
 
+            {!ct.isFa && p.priceToman !== 0 ? (
+            <div className="lb-plan__price">
+              <span className="lb-plan__ask">{ct('قیمت را با پیام می‌گوییم')}</span>
+            </div>
+            ) : (
             <div className={`lb-plan__price${p.priceToman > 0 ? ' lb-plan__price--paid' : ''}`}>
-              {p.priceFrom && <span className="lb-plan__from">شروع از</span>}
-              <span className="lb-plan__amount lb-num">{p.priceToman === 0 ? 'رایگان' : p.priceToman.toLocaleString('fa-IR')}</span>
-              {p.priceToman > 0 && <span className="lb-plan__unit">تومان</span>}
+              {p.priceFrom && <span className="lb-plan__from">{ct("شروع از")}</span>}
+              <span className="lb-plan__amount lb-num">{p.priceToman === 0 ? ct('رایگان') : p.priceToman.toLocaleString(ct.num)}</span>
+              {p.priceToman > 0 && <span className="lb-plan__unit">{ct("تومان")}</span>}
               {p.priceToman > 0 && !p.priceFrom && (
                 <>
                   {launchOffer && (
                     <span className="lb-plan__launch">
-                      آغاز فروش{launchUntil ? ` (تا ${launchUntil})` : ''}: <strong className="lb-num">{launchPriceOf(p.priceToman).toLocaleString('fa-IR')} تومان</strong>
+                      {ct("آغاز فروش")}{launchUntil ? ct.t(" (تا ${launchUntil})", [launchUntil]) : ''}: <strong className="lb-num">{launchPriceOf(p.priceToman).toLocaleString(ct.num)}{ct(" تومان")}</strong>
                     </span>
                   )}
-                  <span className="lb-plan__renew">تمدید اختیاری از سال دوم: {renewalOf(p.priceToman).toLocaleString('fa-IR')} تومان در سال</span>
+                  <span className="lb-plan__renew">{ct("تمدید اختیاری از سال دوم: ")}{renewalOf(p.priceToman).toLocaleString(ct.num)}{ct(" تومان در سال")}</span>
                 </>
               )}
-              {p.priceFrom && <span className="lb-plan__renew">قیمت نهایی پس از برآورد دامنهٔ کار</span>}
+              {p.priceFrom && <span className="lb-plan__renew">{ct("قیمت نهایی پس از برآورد دامنهٔ کار")}</span>}
             </div>
+            )}
 
             <ul className="lb-plan__list">
               {p.features.map((f) => {
@@ -81,7 +89,7 @@ export default function PricingPlans({ plans, freeFile, note, launchOffer = fals
                 {p.cta}
               </a>
             ) : p.id === 'custom' ? (
-              <Link href="/fa/#contact" className="lb-btn lb-btn--ink lb-btn--block" onClick={() => track('plan_selected', { plan: 'custom' })}>
+              <Link href={ct("/fa/#contact")} className="lb-btn lb-btn--ink lb-btn--block" onClick={() => track('plan_selected', { plan: 'custom' })}>
                 {p.cta}
               </Link>
             ) : (
@@ -97,7 +105,7 @@ export default function PricingPlans({ plans, freeFile, note, launchOffer = fals
         ))}
       </div>
       <p className="lb-pricing__note">
-        {!checkoutOpen ? 'پرداخت آنلاین به‌زودی فعال می‌شود؛ تا آن زمان برای خرید تماس بگیر. ' : null}
+        {!checkoutOpen && ct.isFa ? ct('پرداخت آنلاین به‌زودی فعال می‌شود؛ تا آن زمان برای خرید تماس بگیر. ') : null}
         {note}
       </p>
     </>

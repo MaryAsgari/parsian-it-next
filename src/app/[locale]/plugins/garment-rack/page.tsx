@@ -1,7 +1,8 @@
+import { ct, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check, ChevronDown, Eye, Film, Filter, Keyboard, LayoutGrid, RotateCw, SlidersHorizontal, Zap } from 'lucide-react';
-import { type Locale } from '@/lib/i18n';
+import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { flattenMessages } from '@/lib/messages-flat';
 import Navbar from '@/components/layout/Navbar';
@@ -48,32 +49,32 @@ const ICONS: Record<RackIcon, typeof Eye> = {
   filter: Filter,
 };
 
-const faDigits = (s: string) => s.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const faDigits = (s: string) => ct.digits(s);
 
 /** Re-rendered hourly so the launch offer and checkout switch follow the server's settings. */
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return [{ locale: 'fa' }];
+  return locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale !== 'fa') return {};
+  setContentLocale(locale);
   return {
-    title: { absolute: TITLE },
-    description: DESCRIPTION,
+    title: { absolute: ct.l(TITLE) },
+    description: ct.l(DESCRIPTION),
     alternates: { canonical: CANONICAL },
     openGraph: {
       type: 'website',
       url: CANONICAL,
       siteName: 'Parsian IT',
-      locale: 'fa_IR',
-      title: TITLE,
-      description: DESCRIPTION,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'رگال لباس سه‌بعدی با شش لباس نمونه' }],
+      locale: ct.og,
+      title: ct.l(TITLE),
+      description: ct.l(DESCRIPTION),
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: ct('رگال لباس سه‌بعدی با شش لباس نمونه') }],
     },
-    twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: ct.l(TITLE), description: ct.l(DESCRIPTION), images: [OG_IMAGE] },
   };
 }
 
@@ -82,39 +83,39 @@ function jsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
-      name: PRODUCT_NAME,
-      alternateName: PRODUCT_NAME_FA,
+      name: ct.l(PRODUCT_NAME),
+      alternateName: ct.l(PRODUCT_NAME_FA),
       softwareVersion: PLUGIN_VERSION,
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'WordPress plugin',
       operatingSystem: 'WordPress',
       url: CANONICAL,
       inLanguage: 'fa',
-      description: DESCRIPTION,
-      downloadUrl: `${SITE_URL}${PLUGIN_FILE}`,
+      description: ct.l(DESCRIPTION),
+      downloadUrl: `${SITE_URL}${ct.l(PLUGIN_FILE)}`,
       license: 'https://www.gnu.org/licenses/gpl-2.0.html',
       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
-      offers: ldOffers(PRODUCT_NAME, getLabsPricing('virtual-clothing-rack')),
+      offers: ldOffers(ct.l(PRODUCT_NAME), getLabsPricing('virtual-clothing-rack')),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'پارسیان آی‌تی', item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: PRODUCT_NAME_FA, item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: ct.l(FAQ).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 }
 
 export default async function GarmentRackPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
-  if (loc !== 'fa') notFound();
+  setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
   const version = faDigits(PLUGIN_VERSION);
@@ -123,9 +124,9 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="lb" dir="rtl" lang="fa">
+      <main className="lb" dir={ct.dir} lang={ct.lang}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
-        <LandingTracker product={PRODUCT_SLUG} />
+        <LandingTracker product={ct.l(PRODUCT_SLUG)} />
 
         {/* Hero: copy, then the live rack as the page's centrepiece */}
         <section className="lb-hero lb-gr__hero" aria-labelledby="gr-hero-title">
@@ -133,29 +134,29 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
             <div className="lb-gr__intro">
               <span className="lb-pill">
                 <span className="lb-dot" aria-hidden />
-                افزونهٔ رایگان وردپرس
+                {ct("افزونهٔ رایگان وردپرس")}
               </span>
               <h1 className="lb-hero__title" id="gr-hero-title">
-                ویترین فروشگاهت را روی رگال ببر
+                {ct("ویترین فروشگاهت را روی رگال ببر")}
               </h1>
               <p className="lb-hero__sub">
-                لباس‌ها مثل یک بوتیک واقعی روی رگال آویزان می‌شوند؛ با بردن نشانگر می‌چرخند و با کلیک، نمای روبه‌رو، پشت و قیمت باز می‌شود. همین پایین امتحانش کن.
+                {ct("لباس‌ها مثل یک بوتیک واقعی روی رگال آویزان می‌شوند؛ با بردن نشانگر می‌چرخند و با کلیک، نمای روبه‌رو، پشت و قیمت باز می‌شود. همین پایین امتحانش کن.")}
               </p>
               <div className="lb-hero__actions">
-                <DownloadPluginButton href={PLUGIN_FILE} label="دانلود رایگان افزونه" from="hero" product={PRODUCT_SLUG} />
+                <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct("دانلود رایگان افزونه")} from="hero" product={ct.l(PRODUCT_SLUG)} />
                 <a href="#pricing" className="lb-btn lb-btn--ghost">
-                  قیمت‌ها و نصب
+                  {ct("قیمت‌ها و نصب")}
                 </a>
               </div>
               <ul className="lb-hero__facts">
                 <li>
-                  <Check size={16} aria-hidden /> برای ووکامرس
+                  <Check size={16} aria-hidden />{ct(" برای ووکامرس")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> شورت‌کد و ابزارک المنتور
+                  <Check size={16} aria-hidden />{ct(" شورت‌کد و ابزارک المنتور")}
                 </li>
                 <li>
-                  <Check size={16} aria-hidden /> بدون ثبت‌نام
+                  <Check size={16} aria-hidden />{ct(" بدون ثبت‌نام")}
                 </li>
               </ul>
             </div>
@@ -170,14 +171,14 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="gr-video-title">
-                ویدیوی دمو
+                {ct("ویدیوی دمو")}
               </h2>
-              <p className="lb-lead">چرخش لباس‌ها، باز شدن جزئیات، نماهای مختلف و رفتن به لباس بعدی، در کمتر از یک دقیقه.</p>
+              <p className="lb-lead">{ct("چرخش لباس‌ها، باز شدن جزئیات، نماهای مختلف و رفتن به لباس بعدی، در کمتر از یک دقیقه.")}</p>
             </div>
             <div className="lb-tryon__video-wrap">
-              <DemoVideo {...DEMO_VIDEO} label="ویدیوی دموی رگال لباس سه‌بعدی پارسیان" product={PRODUCT_SLUG} />
+              <DemoVideo {...ct.l(DEMO_VIDEO)} label={ct("ویدیوی دموی رگال لباس سه‌بعدی پارسیان")} product={ct.l(PRODUCT_SLUG)} />
             </div>
-            <p className="lb-gr__note">ضبط‌شده از همین دموی زنده با لباس‌های نمونه.</p>
+            <p className="lb-gr__note">{ct("ضبط‌شده از همین دموی زنده با لباس‌های نمونه.")}</p>
           </div>
         </section>
 
@@ -186,29 +187,29 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="gr-how-title">
-                چطور کار می‌کند
+                {ct("چطور کار می‌کند")}
               </h2>
-              <p className="lb-lead">تجربهٔ مشتری، و چهار قدم برای راه‌اندازی.</p>
+              <p className="lb-lead">{ct("تجربهٔ مشتری، و چهار قدم برای راه‌اندازی.")}</p>
             </div>
             <div className="lb-tryon__cols">
               <div className="lb-tryon__col">
-                <h3>برای مشتری</h3>
+                <h3>{ct("برای مشتری")}</h3>
                 <ol className="lb-steps lb-steps--with">
-                  {STEPS_SHOPPER.map((s) => (
+                  {ct.l(STEPS_SHOPPER).map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
               </div>
               <div className="lb-tryon__col">
-                <h3>برای مدیر فروشگاه</h3>
+                <h3>{ct("برای مدیر فروشگاه")}</h3>
                 <ol className="lb-steps">
-                  {STEPS_OWNER.map((s) => (
+                  {ct.l(STEPS_OWNER).map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
-                <p className="lb-gr__code-label">نمونهٔ شورت‌کد</p>
+                <p className="lb-gr__code-label">{ct("نمونهٔ شورت‌کد")}</p>
                 <code className="lb-gr__code" dir="ltr">
-                  {SHORTCODE_EXAMPLE}
+                  {ct.l(SHORTCODE_EXAMPLE)}
                 </code>
               </div>
             </div>
@@ -220,12 +221,12 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
           <div className="lb-wrap">
             <div className="lb-head">
               <h2 className="lb-h2" id="gr-feat-title">
-                چه چیزهایی در افزونه هست
+                {ct("چه چیزهایی در افزونه هست")}
               </h2>
-              <p className="lb-lead">همهٔ موارد زیر در نسخهٔ {version} وجود دارد.</p>
+              <p className="lb-lead">{ct("همهٔ موارد زیر در نسخهٔ ")}{version}{ct(" وجود دارد.")}</p>
             </div>
             <ul className="lb-features">
-              {FEATURES.map((f) => {
+              {ct.l(FEATURES).map((f) => {
                 const Icon = ICONS[f.icon];
                 return (
                   <li key={f.title} className="lb-feature">
@@ -249,18 +250,18 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
             <div className="lb-free">
               <div>
                 <h2 className="lb-h2" id="gr-free-title">
-                  دانلود رایگان
+                  {ct("دانلود رایگان")}
                 </h2>
-                <p className="lb-lead">افزونهٔ آمادهٔ نصب، با مجوز GPL.</p>
+                <p className="lb-lead">{ct("افزونهٔ آمادهٔ نصب، با مجوز GPL.")}</p>
                 <div className="lb-free__actions">
-                  <DownloadPluginButton href={PLUGIN_FILE} label={`افزونه، نسخهٔ ${version}`} from="download" product={PRODUCT_SLUG} />
+                  <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct.t("افزونه، نسخهٔ ${version}", [version])} from="download" product={ct.l(PRODUCT_SLUG)} />
                 </div>
-                <p className="lb-free__meta">فایل ZIP، {sizeKb} کیلوبایت، بدون ثبت‌نام. نصب از «افزونه‌ها ← افزودن ← بارگذاری افزونه».</p>
+                <p className="lb-free__meta">{ct("فایل ZIP، ")}{sizeKb}{ct(" کیلوبایت، بدون ثبت‌نام. نصب از «افزونه‌ها ← افزودن ← بارگذاری افزونه».")}</p>
               </div>
               <div className="lb-tryon__req">
-                <h3>پیش‌نیازها</h3>
+                <h3>{ct("پیش‌نیازها")}</h3>
                 <ul>
-                  {REQUIREMENTS.map((r) => (
+                  {ct.l(REQUIREMENTS).map((r) => (
                     <li key={r}>
                       <Check size={16} aria-hidden /> {r}
                     </li>
@@ -276,22 +277,22 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
           <div className="lb-wrap">
             <div className="lb-head lb-head--center">
               <h2 className="lb-h2" id="gr-price-title">
-                قیمت‌ها
+                {ct("قیمت‌ها")}
               </h2>
-              <p className="lb-lead">نسخهٔ رایگان را خودت نصب کن، یا راه‌اندازی و پشتیبانی را به ما بسپار.</p>
+              <p className="lb-lead">{ct("نسخهٔ رایگان را خودت نصب کن، یا راه‌اندازی و پشتیبانی را به ما بسپار.")}</p>
             </div>
             <LabsPricingSection
-              product={PRODUCT_SLUG}
-              productName="رگال لباس سه‌بعدی"
+              product={ct.l(PRODUCT_SLUG)}
+              productName={ct("رگال لباس سه‌بعدی")}
               pricing={getLabsPricing('virtual-clothing-rack')}
               free={{
                 fullPluginVersion: version,
-                tagline: 'افزونهٔ آماده برای نصب و آزمایش توسط خودت.',
-                highlights: [`افزونهٔ نسخهٔ ${version}`, 'نصب و تنظیم با خودت', 'بدون پشتیبانی'],
-                action: <DownloadPluginButton href={PLUGIN_FILE} label="دانلود رایگان" variant="ghost" from="pricing" product={PRODUCT_SLUG} block />,
+                tagline: ct('افزونهٔ آماده برای نصب و آزمایش توسط خودت.'),
+                highlights: [ct.t("افزونهٔ نسخهٔ ${version}", [version]), ct('نصب و تنظیم با خودت'), ct('بدون پشتیبانی')],
+                action: <DownloadPluginButton href={ct.l(PLUGIN_FILE)} label={ct("دانلود رایگان")} variant="ghost" from="pricing" product={ct.l(PRODUCT_SLUG)} block />,
               }}
               basic={[]}
-              pro={['همهٔ امکانات نسخهٔ پایه']}
+              pro={[ct('همهٔ امکانات نسخهٔ پایه')]}
             />
           </div>
         </section>
@@ -302,15 +303,15 @@ export default async function GarmentRackPage({ params }: { params: Promise<{ lo
             <div className="lb-faq">
               <div className="lb-head" style={{ marginBottom: 0 }}>
                 <h2 className="lb-h2" id="gr-faq-title">
-                  سؤال‌های رایج
+                  {ct("سؤال‌های رایج")}
                 </h2>
-                <p className="lb-lead">برای نصب، آماده‌سازی عکس‌ها یا شخصی‌سازی روی فروشگاهت، درخواستت را بفرست.</p>
+                <p className="lb-lead">{ct("برای نصب، آماده‌سازی عکس‌ها یا شخصی‌سازی روی فروشگاهت، درخواستت را بفرست.")}</p>
                 <div style={{ marginTop: '1.25rem' }}>
-                  <SetupRequestButton label="خرید نصب و راه‌اندازی" />
+                  <SetupRequestButton label={ct("خرید نصب و راه‌اندازی")} />
                 </div>
               </div>
               <div className="lb-faq__list">
-                {FAQ.map((item, i) => (
+                {ct.l(FAQ).map((item, i) => (
                   <details key={item.q} open={i === 0}>
                     <summary>
                       <span>{item.q}</span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useRef, useState } from 'react';
 import { CircleAlert, CircleCheck, LoaderCircle, X } from 'lucide-react';
 import { getUtm, track } from '@/lib/analytics';
@@ -17,18 +18,23 @@ export interface InquiryDetail {
   intro?: string;
 }
 
+let inquiryOwner: symbol | null = null;
+
 type Errors = Partial<Record<'fullName' | 'contact' | 'websiteUrl' | 'consent', string>>;
 
 /** فرم درخواست نسخهٔ اختصاصی در دیالوگ بومی (قفل فوکوس و بستن با Escape) */
 export default function CustomInquiryForm({
   slug,
-  title = 'درخواست نسخهٔ اختصاصی',
-  intro = 'نیازت را بگو؛ دامنهٔ کار را بررسی می‌کنیم و پیش‌فاکتور اختصاصی می‌فرستیم.',
+  title: titleProp,
+  intro: introProp,
 }: {
   slug: string;
   title?: string;
   intro?: string;
 }) {
+  const ct = useCt();
+  const title = titleProp ?? ct('درخواست نسخهٔ اختصاصی');
+  const intro = introProp ?? ct('نیازت را بگو؛ دامنهٔ کار را بررسی می‌کنیم و پیش‌فاکتور اختصاصی می‌فرستیم.');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const firstRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
@@ -38,7 +44,11 @@ export default function CustomInquiryForm({
   /** پلنی که از کارت قیمت انتخاب شده؛ عنوان فرم و متن درخواست را مشخص می‌کند */
   const [plan, setPlan] = useState<InquiryDetail | null>(null);
 
+  // several pages mount more than one form; only the first one answers the open event
+  const [owner] = useState(() => Symbol('inquiry'));
   useEffect(() => {
+    if (inquiryOwner && inquiryOwner !== owner) return;
+    inquiryOwner = owner;
     const open = (ev: Event) => {
       setPlan((ev as CustomEvent<InquiryDetail | undefined>).detail ?? null);
       openerRef.current = document.activeElement as HTMLElement | null;
@@ -47,8 +57,11 @@ export default function CustomInquiryForm({
       requestAnimationFrame(() => firstRef.current?.focus());
     };
     window.addEventListener(OPEN_INQUIRY_EVENT, open);
-    return () => window.removeEventListener(OPEN_INQUIRY_EVENT, open);
-  }, [state]);
+    return () => {
+      window.removeEventListener(OPEN_INQUIRY_EVENT, open);
+      if (inquiryOwner === owner) inquiryOwner = null;
+    };
+  }, [state, owner]);
 
   const close = () => dialogRef.current?.close();
 
@@ -57,12 +70,12 @@ export default function CustomInquiryForm({
     const name = String(fd.get('fullName') ?? '').trim();
     const contact = String(fd.get('contact') ?? '').trim();
     const site = String(fd.get('websiteUrl') ?? '').trim();
-    if (name.length < 2) e.fullName = 'نام را وارد کن.';
+    if (name.length < 2) e.fullName = ct('نام را وارد کن.');
     const digits = contact.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/\D/g, '');
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    if (!isEmail && (digits.length < 10 || digits.length > 13)) e.contact = 'شمارهٔ موبایل یا ایمیل معتبر وارد کن.';
-    if (site && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(site)) e.websiteUrl = 'آدرس سایت درست نیست؛ مثلاً example.com';
-    if (!fd.get('consent')) e.consent = 'برای ارسال، این گزینه را تأیید کن.';
+    if (!isEmail && (digits.length < 10 || digits.length > 13)) e.contact = ct('شمارهٔ موبایل یا ایمیل معتبر وارد کن.');
+    if (site && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(site)) e.websiteUrl = ct('آدرس سایت درست نیست؛ مثلاً example.com');
+    if (!fd.get('consent')) e.consent = ct('برای ارسال، این گزینه را تأیید کن.');
     return e;
   };
 
@@ -90,7 +103,7 @@ export default function CustomInquiryForm({
           websiteUrl: fd.get('websiteUrl') ?? '',
           platform: fd.get('platform') ?? '',
           features: fd.getAll('features'),
-          description: [plan ? `پلن انتخابی: ${plan.label}` : '', String(fd.get('description') ?? '')].filter(Boolean).join('\n').slice(0, 3000),
+          description: [plan ? ct.t("پلن انتخابی: ${plan.label}", [plan.label]) : '', String(fd.get('description') ?? '')].filter(Boolean).join('\n').slice(0, 3000),
           consent: Boolean(fd.get('consent')),
           company: fd.get('company') ?? '',
           utm: getUtm(),
@@ -100,10 +113,10 @@ export default function CustomInquiryForm({
         setState('error');
         setServerError(
           res.status === 429
-            ? 'چند درخواست پشت‌سرهم ثبت شد. چند دقیقهٔ دیگر دوباره امتحان کن.'
+            ? ct('چند درخواست پشت‌سرهم ثبت شد. چند دقیقهٔ دیگر دوباره امتحان کن.')
             : res.status === 400
-              ? 'بعضی فیلدها درست پر نشده‌اند. دوباره بررسی کن.'
-              : 'درخواستت ثبت نشد.',
+              ? ct('بعضی فیلدها درست پر نشده‌اند. دوباره بررسی کن.')
+              : ct('درخواستت ثبت نشد.'),
         );
         return;
       }
@@ -112,7 +125,7 @@ export default function CustomInquiryForm({
       form.reset();
     } catch {
       setState('error');
-      setServerError('اتصال برقرار نشد و درخواستت ثبت نشد.');
+      setServerError(ct('اتصال برقرار نشد و درخواستت ثبت نشد.'));
     }
   };
 
@@ -131,7 +144,7 @@ export default function CustomInquiryForm({
           <h2 id="lb-inq-title">{plan?.title ?? title}</h2>
           <p>{plan?.intro ?? intro}</p>
         </div>
-        <button type="button" className="lb-iconbtn" onClick={close} aria-label="بستن فرم">
+        <button type="button" className="lb-iconbtn" onClick={close} aria-label={ct("بستن فرم")}>
           <X size={18} />
         </button>
       </div>
@@ -142,22 +155,22 @@ export default function CustomInquiryForm({
             <span className="lb-drawer__done-icon">
               <CircleCheck size={30} aria-hidden />
             </span>
-            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 800 }}>درخواستت ثبت شد</h3>
-            <p style={{ color: 'var(--lb-ink-3)', fontSize: '0.92rem' }}>تیم پارسیان آی‌تی برای بررسی نیازها با تو تماس می‌گیرد.</p>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 800 }}>{ct("درخواستت ثبت شد")}</h3>
+            <p style={{ color: 'var(--lb-ink-3)', fontSize: '0.92rem' }}>{ct("تیم پارسیان آی‌تی برای بررسی نیازها با تو تماس می‌گیرد.")}</p>
             <button type="button" className="lb-btn lb-btn--ink" style={{ marginTop: '1.25rem' }} onClick={close}>
-              بستن
+              {ct("بستن")}
             </button>
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
             <div className="lb-form-2">
               <div className="lb-field">
-                <label htmlFor="lb-inq-name">نام کامل</label>
+                <label htmlFor="lb-inq-name">{ct("نام کامل")}</label>
                 <input ref={firstRef} id="lb-inq-name" name="fullName" className="lb-input" autoComplete="name" aria-invalid={!!errors.fullName} aria-describedby={errors.fullName ? 'lb-inq-name-e' : undefined} />
                 {errors.fullName && <span id="lb-inq-name-e" className="lb-err">{errors.fullName}</span>}
               </div>
               <div className="lb-field">
-                <label htmlFor="lb-inq-contact">موبایل یا ایمیل</label>
+                <label htmlFor="lb-inq-contact">{ct("موبایل یا ایمیل")}</label>
                 <input id="lb-inq-contact" name="contact" className="lb-input lb-input--ltr" autoComplete="email" inputMode="email" aria-invalid={!!errors.contact} aria-describedby={errors.contact ? 'lb-inq-contact-e' : undefined} />
                 {errors.contact && <span id="lb-inq-contact-e" className="lb-err">{errors.contact}</span>}
               </div>
@@ -165,18 +178,18 @@ export default function CustomInquiryForm({
             <div className="lb-form-2">
               <div className="lb-field">
                 <label htmlFor="lb-inq-site">
-                  آدرس وب‌سایت <span className="lb-opt">(اختیاری)</span>
+                  {ct("آدرس وب‌سایت ")}<span className="lb-opt">{ct("(اختیاری)")}</span>
                 </label>
                 <input id="lb-inq-site" name="websiteUrl" className="lb-input lb-input--ltr" placeholder="example.com" autoComplete="url" aria-invalid={!!errors.websiteUrl} aria-describedby={errors.websiteUrl ? 'lb-inq-site-e' : undefined} />
                 {errors.websiteUrl && <span id="lb-inq-site-e" className="lb-err">{errors.websiteUrl}</span>}
               </div>
               <div className="lb-field">
-                <label htmlFor="lb-inq-platform">پلتفرم سایت</label>
+                <label htmlFor="lb-inq-platform">{ct("پلتفرم سایت")}</label>
                 <select id="lb-inq-platform" name="platform" className="lb-input" defaultValue="">
                   <option value="" disabled>
-                    انتخاب کن
+                    {ct("انتخاب کن")}
                   </option>
-                  {PLATFORMS.map((p) => (
+                  {ct.l(PLATFORMS).map((p) => (
                     <option key={p} value={p}>
                       {p}
                     </option>
@@ -185,9 +198,9 @@ export default function CustomInquiryForm({
               </div>
             </div>
             <fieldset className="lb-field" style={{ border: 0, padding: 0, margin: 0 }}>
-              <legend>قابلیت‌های موردنیاز</legend>
+              <legend>{ct("قابلیت‌های موردنیاز")}</legend>
               <div className="lb-chips">
-                {FEATURE_OPTIONS.map((f) => (
+                {ct.l(FEATURE_OPTIONS).map((f) => (
                   <label key={f} className="lb-chip">
                     <input type="checkbox" name="features" value={f} />
                     <span>{f}</span>
@@ -197,9 +210,9 @@ export default function CustomInquiryForm({
             </fieldset>
             <div className="lb-field">
               <label htmlFor="lb-inq-desc">
-                توضیحات بیشتر <span className="lb-opt">(اختیاری)</span>
+                {ct("توضیحات بیشتر ")}<span className="lb-opt">{ct("(اختیاری)")}</span>
               </label>
-              <textarea id="lb-inq-desc" name="description" className="lb-input" maxLength={3000} placeholder="مثلاً تعداد محصولات، زمان‌بندی یا نمونه‌ای که دوست داری." />
+              <textarea id="lb-inq-desc" name="description" className="lb-input" maxLength={3000} placeholder={ct("مثلاً تعداد محصولات، زمان‌بندی یا نمونه‌ای که دوست داری.")} />
             </div>
             <div className="lb-hp" aria-hidden>
               <label htmlFor="lb-inq-company">Company</label>
@@ -208,7 +221,7 @@ export default function CustomInquiryForm({
             <div className="lb-field">
               <label className="lb-check">
                 <input type="checkbox" name="consent" aria-invalid={!!errors.consent} aria-describedby={errors.consent ? 'lb-inq-consent-e' : undefined} />
-                <span>اطلاعاتم فقط برای پاسخ به همین درخواست استفاده شود. پارسیان آی‌تی آن را به اشخاص دیگر نمی‌دهد.</span>
+                <span>{ct("اطلاعاتم فقط برای پاسخ به همین درخواست استفاده شود. پارسیان آی‌تی آن را به اشخاص دیگر نمی‌دهد.")}</span>
               </label>
               {errors.consent && <span id="lb-inq-consent-e" className="lb-err">{errors.consent}</span>}
             </div>
@@ -218,15 +231,15 @@ export default function CustomInquiryForm({
                 <p className="lb-alert lb-alert--error">
                   <CircleAlert size={18} aria-hidden />
                   <span>
-                    {serverError} می‌توانی مستقیم به{' '}
-                    <a href={`mailto:${SITE.email}`} className="lb-latin" style={{ color: 'inherit', fontWeight: 700 }}>
-                      {SITE.email}
+                    {serverError}{ct(" می‌توانی مستقیم به")}{' '}
+                    <a href={`mailto:${ct.l(SITE).email}`} className="lb-latin" style={{ color: 'inherit', fontWeight: 700 }}>
+                      {ct.l(SITE).email}
                     </a>{' '}
-                    ایمیل بزنی یا با{' '}
-                    <a href={`tel:${SITE.phone1.replace(/\s/g, '')}`} className="lb-latin" style={{ color: 'inherit', fontWeight: 700 }}>
-                      {SITE.phone1}
+                    {ct("ایمیل بزنی یا با")}{' '}
+                    <a href={`tel:${ct.l(SITE).phone1.replace(/\s/g, '')}`} className="lb-latin" style={{ color: 'inherit', fontWeight: 700 }}>
+                      {ct.l(SITE).phone1}
                     </a>{' '}
-                    تماس بگیری.
+                    {ct("تماس بگیری.")}
                   </span>
                 </p>
               )}
@@ -234,7 +247,7 @@ export default function CustomInquiryForm({
 
             <button type="submit" className="lb-btn lb-btn--primary lb-btn--block" disabled={state === 'sending'}>
               {state === 'sending' && <LoaderCircle size={18} className="lb-spin" aria-hidden />}
-              {state === 'sending' ? 'در حال ارسال…' : 'ارسال درخواست'}
+              {state === 'sending' ? ct('در حال ارسال…') : ct('ارسال درخواست')}
             </button>
           </form>
         )}

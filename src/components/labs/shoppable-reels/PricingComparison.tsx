@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import { Check, Minus } from 'lucide-react';
 import type { Cell, ComparisonRow, Plan } from '@/config/products/shoppable-reels';
 
@@ -6,14 +7,14 @@ function CellView({ value }: { value: Cell }) {
     return (
       <span className="lb-yes">
         <Check size={18} aria-hidden />
-        <span className="lb-hp">دارد</span>
+        <span className="lb-hp">{ct("دارد")}</span>
       </span>
     );
   if (value === false)
     return (
       <span className="lb-no">
         <Minus size={18} aria-hidden />
-        <span className="lb-hp">ندارد</span>
+        <span className="lb-hp">{ct("ندارد")}</span>
       </span>
     );
   return <span className="lb-cell-text">{value}</span>;
@@ -21,12 +22,12 @@ function CellView({ value }: { value: Cell }) {
 
 export default function PricingComparison({ plans, rows }: { plans: Plan[]; rows: ComparisonRow[] }) {
   return (
-    <div className="lb-table-wrap" data-lenis-prevent role="region" aria-label="جدول مقایسهٔ نسخه‌ها" tabIndex={0}>
+    <div className="lb-table-wrap" data-lenis-prevent role="region" aria-label={ct("جدول مقایسهٔ نسخه‌ها")} tabIndex={0}>
       <table className="lb-table">
-        <caption>مقایسهٔ کامل نسخه‌ها</caption>
+        <caption>{ct("مقایسهٔ کامل نسخه‌ها")}</caption>
         <thead>
           <tr>
-            <th scope="col">قابلیت</th>
+            <th scope="col">{ct("قابلیت")}</th>
             {plans.map((p) => (
               <th key={p.id} scope="col" className={p.recommended ? 'lb-col-rec' : undefined}>
                 {p.name}

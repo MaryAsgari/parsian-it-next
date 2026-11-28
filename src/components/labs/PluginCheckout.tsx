@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useState } from 'react';
 import { ArrowRight, CircleAlert, LoaderCircle, Lock } from 'lucide-react';
 import { captureUtm, getUtm, track } from '@/lib/analytics';
@@ -19,6 +20,7 @@ const toLatinDigits = (s: string) => s.replace(/[۰-۹]/g, (d) => String('۰۱۲
 
 /** فرم پرداخت پلن‌های پولی — قابل استفاده برای همهٔ محصولات Labs */
 export default function PluginCheckout({ product, plan, paymentFailed, paymentConfigured, checkoutOpen = true }: Props) {
+  const ct = useCt();
   const [values, setValues] = useState({ name: '', email: '', mobile: '', site: '', terms: false });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle');
@@ -35,12 +37,12 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
 
   const validate = () => {
     const e: Partial<Record<Field, string>> = {};
-    if (values.name.trim().length < 2) e.name = 'نام و نام خانوادگی را وارد کن.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) e.email = 'ایمیل معتبر وارد کن؛ لینک دانلود به این ایمیل فرستاده می‌شود.';
+    if (values.name.trim().length < 2) e.name = ct('نام و نام خانوادگی را وارد کن.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) e.email = ct('ایمیل معتبر وارد کن؛ لینک دانلود به این ایمیل فرستاده می‌شود.');
     const m = toLatinDigits(values.mobile).replace(/\D/g, '');
-    if (m.length < 10 || m.length > 13) e.mobile = 'شمارهٔ موبایل معتبر وارد کن؛ مثلاً ۰۹۱۲۱۲۳۴۵۶۷';
-    if (values.site.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(values.site.trim())) e.site = 'دامنه درست نیست؛ مثلاً mystore.ir';
-    if (!values.terms) e.terms = 'برای ادامه، شرایط مجوز را بپذیر.';
+    if (m.length < 10 || m.length > 13) e.mobile = ct('شمارهٔ موبایل معتبر وارد کن؛ مثلاً ۰۹۱۲۱۲۳۴۵۶۷');
+    if (values.site.trim() && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}/i.test(values.site.trim())) e.site = ct('دامنه درست نیست؛ مثلاً mystore.ir');
+    if (!values.terms) e.terms = ct('برای ادامه، شرایط مجوز را بپذیر.');
     return e;
   };
 
@@ -74,35 +76,35 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
         setState('error');
         setServerError(
           res.status === 503
-            ? 'درگاه پرداخت هنوز فعال نشده است. لطفاً بعداً تلاش کن یا با ما تماس بگیر.'
+            ? ct('درگاه پرداخت هنوز فعال نشده است. لطفاً بعداً تلاش کن یا با ما تماس بگیر.')
             : res.status === 429
-              ? 'تعداد تلاش‌ها زیاد بود. چند دقیقهٔ دیگر دوباره امتحان کن.'
+              ? ct('تعداد تلاش‌ها زیاد بود. چند دقیقهٔ دیگر دوباره امتحان کن.')
               : res.status === 400
-                ? 'اطلاعات وارد‌شده کامل نیست. فیلدها را بررسی کن.'
-                : 'اتصال به درگاه پرداخت برقرار نشد. چند لحظهٔ دیگر دوباره امتحان کن.',
+                ? ct('اطلاعات وارد‌شده کامل نیست. فیلدها را بررسی کن.')
+                : ct('اتصال به درگاه پرداخت برقرار نشد. چند لحظهٔ دیگر دوباره امتحان کن.'),
         );
         return;
       }
       window.location.href = data.paymentUrl;
     } catch {
       setState('error');
-      setServerError('اتصال اینترنت برقرار نیست. دوباره امتحان کن.');
+      setServerError(ct('اتصال اینترنت برقرار نیست. دوباره امتحان کن.'));
     }
   };
 
-  const fa = (n: number) => n.toLocaleString('fa-IR');
+  const fa = (n: number) => n.toLocaleString(ct.num);
 
   return (
     <>
       <a href={`${product.path}#pricing`} className="lb-back">
         <ArrowRight size={16} aria-hidden />
-        بازگشت به مقایسهٔ نسخه‌ها
+        {ct("بازگشت به مقایسهٔ نسخه‌ها")}
       </a>
 
       {paymentFailed && (
         <p className="lb-alert lb-alert--error" role="alert" style={{ marginBottom: '1.5rem' }}>
           <CircleAlert size={18} aria-hidden />
-          پرداخت انجام نشد یا تأیید نشد. اگر مبلغی از حسابت کم شده، طبق قوانین شاپرک حداکثر تا ۷۲ ساعت برمی‌گردد. می‌توانی دوباره پرداخت کنی.
+          {ct("پرداخت انجام نشد یا تأیید نشد. اگر مبلغی از حسابت کم شده، طبق قوانین شاپرک حداکثر تا ۷۲ ساعت برمی‌گردد. می‌توانی دوباره پرداخت کنی.")}
         </p>
       )}
 
@@ -113,37 +115,37 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
             <span className="lb-latin">{product.name}</span>
           </span>
           <h1 className="lb-h2" id="lb-co-sum" style={{ marginTop: '1rem', fontSize: 'clamp(1.5rem,3vw,2rem)' }}>
-            نسخهٔ {plan.name}
+            {ct("نسخهٔ ")}{plan.name}
           </h1>
           <div style={{ marginTop: '1.25rem' }}>
             {plan.listPriceToman && plan.listPriceToman > plan.priceToman ? (
               <div className="lb-co__row">
-                <span>قیمت نسخه</span>
-                <s className="lb-num" style={{ color: 'var(--lb-ink-3)' }}>{fa(plan.listPriceToman)} تومان</s>
+                <span>{ct("قیمت نسخه")}</span>
+                <s className="lb-num" style={{ color: 'var(--lb-ink-3)' }}>{fa(plan.listPriceToman)}{ct(" تومان")}</s>
               </div>
             ) : null}
             {plan.discountPercent ? (
               <div className="lb-co__row">
-                <span>تخفیف آغاز فروش</span>
-                <strong className="lb-num" style={{ color: 'var(--lb-teal-ink)' }}>{fa(plan.discountPercent)}٪</strong>
+                <span>{ct("تخفیف آغاز فروش")}</span>
+                <strong className="lb-num" style={{ color: 'var(--lb-teal-ink)' }}>{fa(plan.discountPercent)}{ct("٪")}</strong>
               </div>
             ) : null}
             <div className="lb-co__row">
-              <span>مبلغ قابل پرداخت</span>
-              <strong className="lb-num">{fa(plan.priceToman)} تومان</strong>
+              <span>{ct("مبلغ قابل پرداخت")}</span>
+              <strong className="lb-num">{fa(plan.priceToman)}{ct(" تومان")}</strong>
             </div>
             <div className="lb-co__row">
-              <span>مجوز</span>
-              <strong>یک وب‌سایت</strong>
+              <span>{ct("مجوز")}</span>
+              <strong>{ct("یک وب‌سایت")}</strong>
             </div>
             <div className="lb-co__row">
-              <span>به‌روزرسانی</span>
-              <strong className="lb-num">{fa(plan.updateMonths)} ماه</strong>
+              <span>{ct("به‌روزرسانی")}</span>
+              <strong className="lb-num">{fa(plan.updateMonths)}{ct(" ماه")}</strong>
             </div>
             <div className="lb-co__row">
-              <span>پشتیبانی</span>
+              <span>{ct("پشتیبانی")}</span>
               <strong className="lb-num">
-                {fa(plan.supportMonths)} ماه{plan.supportHours ? `، تا ${fa(plan.supportHours)} ساعت راهنمایی` : ''}
+                {fa(plan.supportMonths)}{ct(" ماه")}{plan.supportHours ? ct.t("، تا ${fa(plan.supportHours)} ساعت راهنمایی", [fa(plan.supportHours)]) : ''}
               </strong>
             </div>
           </div>
@@ -159,23 +161,23 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
 
         <form className="lb-co__form" onSubmit={submit} noValidate aria-labelledby="lb-co-form-title">
           <h2 id="lb-co-form-title" style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>
-            مشخصات خریدار
+            {ct("مشخصات خریدار")}
           </h2>
           <p style={{ fontSize: '0.86rem', color: 'var(--lb-ink-3)', marginTop: '-0.5rem' }}>
-            بعد از پرداخت، لینک دانلود و کلید مجوز همین‌جا نمایش داده و به ایمیلت فرستاده می‌شود.
+            {ct("بعد از پرداخت، لینک دانلود و کلید مجوز همین‌جا نمایش داده و به ایمیلت فرستاده می‌شود.")}
           </p>
 
           {(
             [
-              { k: 'name', label: 'نام و نام خانوادگی', type: 'text', auto: 'name', ltr: false },
-              { k: 'email', label: 'ایمیل', type: 'email', auto: 'email', ltr: true },
-              { k: 'mobile', label: 'موبایل', type: 'tel', auto: 'tel', ltr: true, ph: '09121234567' },
-              { k: 'site', label: 'دامنهٔ سایتی که افزونه روی آن نصب می‌شود', type: 'text', auto: 'url', ltr: true, ph: 'mystore.ir', optional: true },
+              { k: 'name', label: ct('نام و نام خانوادگی'), type: 'text', auto: 'name', ltr: false },
+              { k: 'email', label: ct('ایمیل'), type: 'email', auto: 'email', ltr: true },
+              { k: 'mobile', label: ct('موبایل'), type: 'tel', auto: 'tel', ltr: true, ph: '09121234567' },
+              { k: 'site', label: ct('دامنهٔ سایتی که افزونه روی آن نصب می‌شود'), type: 'text', auto: 'url', ltr: true, ph: 'mystore.ir', optional: true },
             ] as const
           ).map((f) => (
             <div className="lb-field" key={f.k}>
               <label htmlFor={`lb-co-${f.k}`}>
-                {f.label} {'optional' in f && f.optional && <span className="lb-opt">(اختیاری، بعداً هم قابل ثبت است)</span>}
+                {f.label} {'optional' in f && f.optional && <span className="lb-opt">{ct("(اختیاری، بعداً هم قابل ثبت است)")}</span>}
               </label>
               <input
                 id={`lb-co-${f.k}`}
@@ -201,7 +203,7 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
             <label className="lb-check">
               <input id="lb-co-terms" type="checkbox" checked={values.terms} onChange={(e) => set('terms', e.target.checked)} aria-invalid={!!errors.terms} aria-describedby={errors.terms ? 'lb-co-terms-e' : undefined} />
               <span>
-                می‌دانم مجوز برای یک وب‌سایت است و به‌روزرسانی و پشتیبانی پس از پایان دورهٔ نسخه، با تمدید ادامه پیدا می‌کند.
+                {ct("می‌دانم مجوز برای یک وب‌سایت است و به‌روزرسانی و پشتیبانی پس از پایان دورهٔ نسخه، با تمدید ادامه پیدا می‌کند.")}
               </span>
             </label>
             {errors.terms && (
@@ -216,15 +218,14 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
               <p className="lb-alert lb-alert--info">
                 <CircleAlert size={18} aria-hidden />
                 <span>
-                  پرداخت آنلاین این نسخه به‌زودی فعال می‌شود. تا آن زمان درخواست خرید را ثبت کن؛ برای پرداخت و تحویل با تو تماس
-                  می‌گیریم.
+                  {ct("پرداخت آنلاین این نسخه به‌زودی فعال می‌شود. تا آن زمان درخواست خرید را ثبت کن؛ برای پرداخت و تحویل با تو تماس می‌گیریم.")}
                 </span>
               </p>
             )}
             {checkoutOpen && !paymentConfigured && (
               <p className="lb-alert lb-alert--info">
                 <CircleAlert size={18} aria-hidden />
-                درگاه پرداخت در این محیط تنظیم نشده است.
+                {ct("درگاه پرداخت در این محیط تنظیم نشده است.")}
               </p>
             )}
             {state === 'error' && (
@@ -238,11 +239,11 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
           {checkoutOpen ? (
             <button type="submit" className="lb-btn lb-btn--primary lb-btn--block" disabled={state === 'loading'}>
               {state === 'loading' ? <LoaderCircle size={18} className="lb-spin" aria-hidden /> : <Lock size={16} aria-hidden />}
-              {state === 'loading' ? 'در حال انتقال به درگاه…' : `پرداخت ${fa(plan.priceToman)} تومان`}
+              {state === 'loading' ? ct('در حال انتقال به درگاه…') : ct.t("پرداخت ${fa(plan.priceToman)} تومان", [fa(plan.priceToman)])}
             </button>
           ) : (
             <a href={`${product.path}#pricing`} className="lb-btn lb-btn--primary lb-btn--block">
-              ثبت درخواست خرید
+              {ct("ثبت درخواست خرید")}
             </a>
           )}
         </form>

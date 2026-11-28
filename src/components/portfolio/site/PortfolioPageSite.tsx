@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import Link from 'next/link';
@@ -36,9 +37,9 @@ export default function PortfolioPageSite({ locale, messages, categories }: { lo
   const dir = localeConfig[locale].dir;
   const rtl = dir === 'rtl';
   const Arrow = rtl ? ArrowLeft : ArrowRight;
-  const projects = getPortfolioProjects(locale);
+  const projects = ct.l(getPortfolioProjects(locale));
   const t = (k: string, f = '') => messages[`portfolioPage.${k}`] ?? f;
-  const groups = GROUP_LABELS[locale];
+  const groups = ct.l(GROUP_LABELS)[locale];
   const clientItems: CaseItem[] = projects.map((p) => ({
     id: p.id,
     group: 'projects',
@@ -81,11 +82,11 @@ export default function PortfolioPageSite({ locale, messages, categories }: { lo
     all: categories.All ?? 'All',
     stack: t('techStack', 'Stack'),
     visit: messages['portfolio.visitSite'] ?? 'Visit site',
-    count: locale === 'fa' ? '{n} نمونه‌کار' : locale === 'ar' ? '{n} عملًا' : '{n} works',
+    count: locale === 'fa' ? ct('{n} نمونه‌کار') : locale === 'ar' ? ct('{n} عملًا') : '{n} works',
     empty: t('noResults', 'No projects in this category.'),
     groups,
-    groupsLabel: locale === 'fa' ? 'نوع نمونه‌کار' : locale === 'ar' ? 'نوع العمل' : 'Type of work',
-    catsLabel: locale === 'fa' ? 'حوزهٔ پروژه' : locale === 'ar' ? 'مجال المشروع' : 'Project field',
+    groupsLabel: locale === 'fa' ? ct('نوع نمونه‌کار') : locale === 'ar' ? ct('نوع العمل') : 'Type of work',
+    catsLabel: locale === 'fa' ? ct('حوزهٔ پروژه') : locale === 'ar' ? ct('مجال المشروع') : 'Project field',
   };
 
   return (
