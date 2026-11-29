@@ -9,7 +9,6 @@ import { cn } from '@/lib/utils';
 import { useCt } from '@/lib/content-i18n/client';
 
 /** Persian names in Arabic letters for the ar page (ی→ي، ک→ك) */
-const arName = (s: string) => s.replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/\u200c/g, ' ');
 import SectionTitle from '@/components/ui/SectionTitle';
 
 type TeamMember = (typeof TEAM)[number];
@@ -49,7 +48,7 @@ interface Props {
 
 export default function TeamSection({ locale, messages, members }: Props) {
   const ct = useCt();
-  const nameOf = (m: { fa: string; en: string }) => (locale === 'en' ? m.en : locale === 'ar' ? arName(m.fa) : m.fa);
+  const nameOf = (m: { fa: string; en: string }) => (locale === 'fa' ? m.fa : m.en);
   const roleOf = (m: { role_fa: string; role_en: string }) => (locale === 'en' ? m.role_en : locale === 'ar' ? ct(m.role_fa) : m.role_fa);
   const [activeFilter, setActiveFilter] = useState<TeamFilter>('all');
 

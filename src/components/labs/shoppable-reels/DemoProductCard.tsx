@@ -50,8 +50,17 @@ export default function DemoProductCard({ reel, onAdd, panelRef }: Props) {
       </div>
 
       <div className="lb-panel__price">
-        <strong className="lb-num">{reel.priceToman.toLocaleString(ct.num)}</strong>
-        <span>{ct("تومان، قیمت نمونه")}</span>
+        {ct.lang === 'fa' ? (
+          <>
+            <strong className="lb-num">{reel.priceToman.toLocaleString(ct.num)}</strong>
+            <span>{ct("تومان، قیمت نمونه")}</span>
+          </>
+        ) : (
+          <>
+            <strong className="lb-num">${Math.round(reel.priceToman / 100000).toLocaleString(ct.num)}</strong>
+            <span>{ct.lang === 'ar' ? 'دولار، سعر تجريبي' : 'USD, sample price'}</span>
+          </>
+        )}
       </div>
 
       {reel.options?.length ? (

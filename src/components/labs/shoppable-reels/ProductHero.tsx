@@ -97,7 +97,7 @@ export default function ProductHero({ reels }: Props) {
                   <ProductThumb reel={reel} className="lb-reel__chip-thumb" />
                   <span className="lb-reel__chip-text">
                     <span className="lb-reel__chip-name">{reel.product}</span>
-                    <span className="lb-reel__chip-price lb-num">{ct.l(formatTomanFa(reel.priceToman))}</span>
+                    <span className="lb-reel__chip-price lb-num">{ct.isFa ? ct.l(formatTomanFa(reel.priceToman)) : `$${Math.round(reel.priceToman / 100000).toLocaleString(ct.num)}`}</span>
                   </span>
                   <span className="lb-reel__chip-add" aria-hidden>
                     <Plus size={18} />

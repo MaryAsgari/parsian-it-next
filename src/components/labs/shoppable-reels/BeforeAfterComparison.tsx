@@ -102,7 +102,7 @@ export default function BeforeAfterComparison({ reels }: { reels: DemoReel[] }) 
                           <ProductThumb reel={r} className="lb-reel__chip-thumb" />
                           <span className="lb-reel__chip-text">
                             <span className="lb-reel__chip-name" style={{ fontSize: '0.66rem' }}>{r.product}</span>
-                            <span className="lb-reel__chip-price lb-num" style={{ fontSize: '0.62rem' }}>{ct.l(formatTomanFa(r.priceToman))}</span>
+                            <span className="lb-reel__chip-price lb-num" style={{ fontSize: '0.62rem' }}>{ct.isFa ? ct.l(formatTomanFa(r.priceToman)) : `$${Math.round(r.priceToman / 100000).toLocaleString(ct.num)}`}</span>
                           </span>
                           <span className="lb-reel__chip-add" style={{ width: 26, height: 26, borderRadius: 8 }}>
                             <Plus size={14} />

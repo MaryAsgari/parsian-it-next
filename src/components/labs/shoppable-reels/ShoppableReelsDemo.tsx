@@ -29,6 +29,7 @@ export const DEMO_SELECT_EVENT = 'labs:demo-select';
  */
 export default function ShoppableReelsDemo({ reels }: Props) {
   const ct = useCt();
+  const money = (toman: number) => (ct.isFa ? ct.l(formatTomanFa(toman)) : `$${Math.round(toman / 100000).toLocaleString(ct.num)}`);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -380,12 +381,12 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                             className="lb-reel__chip"
                             onClick={selectProduct}
                             tabIndex={active ? 0 : -1}
-                            aria-label={ct.t("مشاهدهٔ محصول: ${r.product}، ${formatTomanFa(r.priceToman)}", [r.product, formatTomanFa(r.priceToman)])}
+                            aria-label={ct.t("مشاهدهٔ محصول: ${r.product}، ${formatTomanFa(r.priceToman)}", [r.product, ct.isFa ? formatTomanFa(r.priceToman) : money(r.priceToman)])}
                           >
                             <ProductThumb reel={r} className="lb-reel__chip-thumb" />
                             <span className="lb-reel__chip-text">
                               <span className="lb-reel__chip-name">{r.product}</span>
-                              <span className="lb-reel__chip-price lb-num">{ct.l(formatTomanFa(r.priceToman))}</span>
+                              <span className="lb-reel__chip-price lb-num">{money(r.priceToman)}</span>
                             </span>
                             <span className="lb-reel__chip-add" aria-hidden>
                               <Plus size={18} />
@@ -510,7 +511,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                           <div className="lb-line__name">{r.product}</div>
                           <div className="lb-line__meta lb-num">
                             {l.option ? ct.t("سایز ${l.option}، ", [l.option]) : ''}
-                            {ct.l(formatTomanFa(r.priceToman * l.qty))}
+                            {money(r.priceToman * l.qty)}
                           </div>
                         </div>
                         <div className="lb-qty" role="group" aria-label={ct.t("تعداد ${r.product}", [r.product])}>
@@ -556,7 +557,7 @@ export default function ShoppableReelsDemo({ reels }: Props) {
                 <>
                   <div className="lb-drawer__total">
                     <span>{ct("جمع نمونه")}</span>
-                    <span className="lb-num">{ct.l(formatTomanFa(total))}</span>
+                    <span className="lb-num">{money(total)}</span>
                   </div>
                   <button type="button" className="lb-btn lb-btn--ink lb-btn--block" disabled={cart.length === 0} onClick={submitDemoOrder}>
                     {ct("ثبت سفارش آزمایشی")}

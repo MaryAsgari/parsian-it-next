@@ -116,7 +116,8 @@ export default async function ShoppableReelsPage({ params }: { params: Promise<{
   setContentLocale(loc);
   const locale = loc as Locale;
   const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
-  const fromPrice = ct.l(formatTomanFa(Math.min(...ct.l(PLANS).filter((p) => p.priceToman > 0).map((p) => p.priceToman))));
+  const minToman = Math.min(...ct.l(PLANS).filter((p) => p.priceToman > 0).map((p) => p.priceToman));
+  const fromPrice = ct.isFa ? ct.l(formatTomanFa(minToman)) : `$${Math.round(minToman / 100000).toLocaleString(ct.num)}`;
 
   return (
     <>
