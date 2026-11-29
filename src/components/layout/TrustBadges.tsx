@@ -13,8 +13,10 @@ export default function TrustBadges({ locale = 'fa' }: { locale?: string }) {
         <img
           referrerPolicy="origin"
           src="https://trustseal.enamad.ir/logo.aspx?id=6487725&Code=CsakfWhgsUVDvQRWtcIAi5yVJlYFnJ4y"
-          alt=""
-          style={{ cursor: 'pointer' }}
+          alt={ct("نماد اعتماد الکترونیکی")}
+          width={110}
+          height={110}
+          style={{ cursor: 'pointer', height: 'auto' }}
           {...{ code: 'CsakfWhgsUVDvQRWtcIAi5yVJlYFnJ4y' }}
         />
       </a>

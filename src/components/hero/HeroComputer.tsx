@@ -11,6 +11,8 @@ type Mode = 'poster' | 'loading' | 'live';
 function canRender3D(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  // Phones and touch devices get the SVG poster: the 3D bundle is large and costly on mobile CPUs.
+  if (window.matchMedia('(max-width: 820px), (pointer: coarse)').matches) return false;
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
   if (nav.connection?.saveData) return false;
   if (nav.connection?.effectiveType && /(^|-)2g$/.test(nav.connection.effectiveType)) return false;
