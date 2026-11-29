@@ -118,7 +118,7 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
     {
       slug: 'scrolling-trends',
       href: `/${locale}/web-design/#scrolling-trends`,
-      label: { fa: 'Scrolling Trends', en: 'Scrolling Trends', ar: 'Scrolling Trends' },
+      label: { fa: 'Scrolling Trends', en: 'Scrolling Trends', ar: 'تريندات التمرير' },
       note: { fa: 'سایت‌های روایی با اسکرول', en: 'Story sites driven by scroll', ar: 'مواقع قصصية تتحرك بالتمرير' },
     },
   ];

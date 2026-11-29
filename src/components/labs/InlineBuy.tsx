@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, LoaderCircle, Lock, TriangleAlert } from 'lucide-react';
 import { track } from '@/lib/analytics';
 import { SITE } from '@/config/site';
+import { waUrl } from '@/lib/whatsapp';
 import LabsPlanButton from './LabsPlanButton';
 import CustomInquiryForm from './shoppable-reels/CustomInquiryForm';
 
@@ -50,6 +51,8 @@ export default function InlineBuy({
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    window.open(waUrl(`سلام، می‌خواهم ${planName} را خریداری کنم.\nقیمت: ${faNum(payableToman)} تومان`), '_blank', 'noopener');
+    return;
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get('name') ?? '').trim();
     const mobile = toLatin(String(fd.get('mobile') ?? '')).replace(/[\s-]/g, '');
@@ -163,9 +166,9 @@ export default function InlineBuy({
 
       <button type="submit" className={`lb-btn lb-btn--block lb-btn--${variant}`} disabled={state === 'loading'}>
         {state === 'loading' ? <LoaderCircle size={18} className="lb-spin" aria-hidden /> : <Lock size={16} aria-hidden />}
-        {state === 'loading' ? ct('در حال انتقال به درگاه…') : ct.t("پرداخت ${faNum(payableToman)} تومان", [faNum(payableToman)])}
+        {state === 'loading' ? ct('در حال انتقال به درگاه…') : ct('خرید از واتس‌اپ')}
       </button>
-      <p className="lb-ibuy__note">{ct("پرداخت امن با درگاه زیبال؛ رسید و جزئیات به ایمیلت فرستاده می‌شود.")}</p>
+      <p className="lb-ibuy__note">{ct("خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.")}</p>
     </form>
   );
 }

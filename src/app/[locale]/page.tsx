@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     .replace('{team}', localizeDigits(String(TEAM.length), locale as Locale));
   const title = titles[locale] ?? titles.fa;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: `/${locale}/`,

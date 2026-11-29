@@ -10,6 +10,7 @@ import Footer from '@/components/layout/Footer';
 import {
   DEMO_PATH,
   DEMO_POSTER,
+  DEMO_VIDEO,
   EDITIONS,
   FAQ,
   FEATURES,
@@ -146,13 +147,16 @@ export default async function LipStudioPage({ params }: { params: Promise<{ loca
           <div className="lb-wrap lb-bl__stage">
             <figure className="lb-bl__frame">
               <a href={ct.l(DEMO_PATH)} target="_blank" rel="noopener" aria-label={ct("باز کردن دموی زندهٔ امتحان رنگ رژ")}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={ct.l(DEMO_POSTER)}
-                  alt={ct("ویجت امتحان رنگ رژ: دسته‌های رنگ، پوشش، شدت رنگ و جای عکس مشتری")}
+                <video
+                  src={DEMO_VIDEO}
+                  poster={DEMO_POSTER}
+                  aria-label={ct("ویجت امتحان رنگ رژ: دسته‌های رنگ، پوشش، شدت رنگ و جای عکس مشتری")}
                   width={1180}
                   height={1010}
-                  loading="eager"
+                  muted
+                  autoPlay
+                  loop
+                  playsInline
                   style={{ display: 'block', width: '100%', height: 'auto' }}
                 />
               </a>

@@ -1,5 +1,5 @@
 import { ct } from '@/lib/content-i18n/server';
-export default function TrustBadges() {
+export default function TrustBadges({ locale = 'fa' }: { locale?: string }) {
   return (
     <div className="footer-trust-badges" aria-label="Trust seals">
       {/* eNamad trust seal — official snippet */}
@@ -18,6 +18,7 @@ export default function TrustBadges() {
           {...{ code: 'CsakfWhgsUVDvQRWtcIAi5yVJlYFnJ4y' }}
         />
       </a>
+      {locale === 'fa' && (<>
       {/* Zibal trust seal — official plain-HTML snippet (no third-party script) */}
       <a
         href="https://gateway.zibal.ir/trustMe/parsianitco.com"
@@ -33,6 +34,7 @@ export default function TrustBadges() {
           style={{ maxWidth: 110, height: 'auto', cursor: 'pointer' }}
         />
       </a>
+      </>)}
     </div>
   );
 }

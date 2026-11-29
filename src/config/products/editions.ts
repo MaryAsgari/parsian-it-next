@@ -43,7 +43,7 @@ export interface EditionProduct {
   features: { icon: EditionIcon; title: string; body: string; pro?: boolean }[];
   stepsOwner: string[];
   requirements: string[];
-  demo: { video: string; poster: string; seconds: number; note: string };
+  demo: { video: string; poster: string; seconds: number; aspect?: string; note: string };
   faq: { q: string; a: string }[];
 }
 
@@ -210,7 +210,7 @@ export const EDITION_PRODUCTS: EditionProduct[] = [
       'شورت‌کد را در یک برگه بگذار.',
     ],
     requirements: ['وردپرس ۶ یا بالاتر و PHP ۷٫۴ یا بالاتر', 'ووکامرس', 'محصولات ساده (نسخهٔ رایگان)'],
-    demo: { video: '/labs/gift-box/demo.mp4', poster: '/labs/gift-box/demo-poster.jpg', seconds: 38, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
+    demo: { video: '/labs/gift-box/demo.mp4', poster: '/labs/gift-box/demo-poster.jpg', seconds: 44, aspect: '960 / 455', note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
     faq: [
       { q: 'محصول متغیر (سایز یا رنگ) را می‌شود داخل جعبه گذاشت؟', a: 'خیر. در هر دو نسخه فقط محصولات ساده داخل خانه‌های جعبه قرار می‌گیرند.' },
       PRO_FAQ_INSTALL,
@@ -316,7 +316,7 @@ export const EDITION_PRODUCTS: EditionProduct[] = [
       'شورت‌کد را در یک برگه بگذار.',
     ],
     requirements: ['وردپرس ۶ یا بالاتر و PHP ۷٫۴ یا بالاتر', 'ووکامرس'],
-    demo: { video: '/labs/smart-bundle/demo.mp4', poster: '/labs/smart-bundle/demo-poster.jpg', seconds: 33, note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
+    demo: { video: '/labs/smart-bundle/demo.mp4', poster: '/labs/smart-bundle/demo-poster.jpg', seconds: 43, aspect: '960 / 455', note: 'ضبط‌شده از افزونه با محصولات نمونه.' },
     faq: [
       { q: 'با افزونه‌های تخفیف دیگر تداخل دارد؟', a: 'ممکن است. اگر افزونهٔ تخفیف دیگری روی قیمت سبد کار می‌کند، پیش از استفاده روی سایت اصلی تست کن؛ در Basic و Pro این بررسی را ما انجام می‌دهیم.' },
       PRO_FAQ_INSTALL,

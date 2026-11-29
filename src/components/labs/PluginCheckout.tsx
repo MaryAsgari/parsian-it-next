@@ -4,6 +4,7 @@ import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useState } from 'react';
 import { ArrowRight, CircleAlert, LoaderCircle, Lock } from 'lucide-react';
 import { captureUtm, getUtm, track } from '@/lib/analytics';
+import { waUrl } from '@/lib/whatsapp';
 
 interface Props {
   product: { slug: string; name: string; path: string };
@@ -48,6 +49,8 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    window.open(waUrl(`سلام، می‌خواهم پلن ${plan.id} ${product.name} را خریداری کنم.\nقیمت: ${fa(plan.priceToman)} تومان`), '_blank', 'noopener');
+    return;
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {

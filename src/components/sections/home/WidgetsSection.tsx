@@ -14,6 +14,14 @@ const META: Record<string, { key: string; Icon: typeof Sparkles }> = {
   'garment-rack': { key: 'virtual-clothing-rack', Icon: Layers },
 };
 
+/** قیمت دلاری «شروع از» برای en/ar */
+const USD_FROM: Record<string, number> = {
+  'outfit-adviser': 29,
+  'shoppable-reels': 39,
+  'ai-try-on': 49,
+  'garment-rack': 29,
+};
+
 const COPY: Record<Locale, { title: string; sub: string; free: string; from: (m: string) => string; all: string; more: string }> = {
   fa: {
     title: 'ویجت‌های آماده برای فروشگاه آنلاین',
@@ -60,6 +68,12 @@ export default function WidgetsSection({ locale }: { locale: Locale }) {
             const meta = META[w.slug];
             const Icon = meta?.Icon ?? Sparkles;
             const basic = meta ? getLabsPricing(meta.key).basic / 1_000_000 : 0;
+            const usd = USD_FROM[w.slug];
+            const priceText = locale === 'fa'
+              ? (basic ? c.from(localizeDigits(String(basic), locale).replace('.', '٫')) : null)
+              : usd
+                ? (locale === 'ar' ? `الأساسية من ${localizeDigits(`$${usd}`, locale)}` : `Basic from $${usd}`)
+                : null;
             return (
               <li key={w.slug}>
                 <Link href={w.href} className="widget-mini glass">
@@ -68,7 +82,7 @@ export default function WidgetsSection({ locale }: { locale: Locale }) {
                   <span className="widget-mini__note">{w.note[locale]}</span>
                   <span className="widget-mini__meta">
                     <span className="widget-mini__free">{c.free}</span>
-                    {basic ? <span>{c.from(localizeDigits(String(basic), locale).replace('.', locale === 'en' ? '.' : '٫'))}</span> : null}
+                    {priceText ? <span>{priceText}</span> : null}
                   </span>
                   <span className="widget-mini__go" aria-hidden="true"><Go size={16} /></span>
                   <span className="sr-only">{c.all}</span>

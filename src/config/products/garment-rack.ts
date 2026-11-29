@@ -140,7 +140,7 @@ export function formatTomanFa(n: number): string {
 /** ویدیوی دمو (ضبط از همین دموی زنده با لباس‌های نمونه) */
 export const DEMO_VIDEO = {
   src: '/labs/garment-rack/demo.mp4',
-  poster: '/labs/garment-rack/demo-poster.webp',
+  poster: '/labs/garment-rack/demo-poster.jpg',
   width: 1280,
   height: 720,
 };

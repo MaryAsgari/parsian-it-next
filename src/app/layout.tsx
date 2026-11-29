@@ -54,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: localeInit }} />
       </head>
       <body suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', '@id': 'https://parsianitco.com/#org', name: 'Parsian IT', alternateName: ['پارسیان آی‌تی', 'بارسيان IT'], url: 'https://parsianitco.com', email: 'info@parsianitco.com', foundingDate: '2019', address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' }, knowsLanguage: ['fa', 'en', 'ar'] }, { '@type': 'WebSite', '@id': 'https://parsianitco.com/#website', url: 'https://parsianitco.com', name: 'Parsian IT', publisher: { '@id': 'https://parsianitco.com/#org' }, inLanguage: ['fa', 'en', 'ar'] } ] }) }} />
         {children}
       </body>
     </html>

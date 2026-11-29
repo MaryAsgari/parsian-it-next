@@ -33,7 +33,7 @@ export default function OrderAccessForm({ slug }: { slug: string }) {
           ? ct('سفارش پرداخت‌شده‌ای با این شماره و ایمیل پیدا نشد. شمارهٔ سفارش در ایمیل خرید آمده است.')
           : res.status === 429
             ? ct('تعداد تلاش‌ها زیاد بود. چند دقیقهٔ دیگر دوباره امتحان کن.')
-            : ct('الان امکان بررسی سفارش نیست. با parsian.it.comp@gmail.com تماس بگیر.'),
+            : ct('الان امکان بررسی سفارش نیست. با info@parsianitco.com تماس بگیر.'),
       );
     } catch {
       setState('error');

@@ -1,7 +1,7 @@
 import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
-import { Globe, Heart, Mail, Network } from 'lucide-react';
+import { Camera, Globe, Heart, Mail, MessageCircle, Network } from 'lucide-react';
 import { type Locale, locales } from '@/lib/i18n';
 import { SITE } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -20,6 +20,8 @@ const SERVICE_LABELS: Record<Locale, string[]> = {
 };
 
 const SOCIAL_LINKS = [
+  { Icon: MessageCircle, href: 'https://wa.me/989122518754', label: 'WhatsApp' },
+  { Icon: Camera, href: 'https://instagram.com/masgari.parsianit', label: 'Instagram' },
   { Icon: Network, href: SITE.linkedin, label: 'LinkedIn' },
   { Icon: Mail, href: `mailto:${SITE.email}`, label: 'Email' },
   { Icon: Globe, href: SITE.url, label: 'Website' },
@@ -63,7 +65,7 @@ export default function Footer({ locale, messages }: Props) {
                 </a>
               ))}
             </div>
-            <TrustBadges />
+            <TrustBadges locale={locale} />
           </div>
 
           <div className="footer-nav">

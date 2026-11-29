@@ -12,7 +12,8 @@ export const PRODUCT_NAME_FA = 'امتحان مجازی رنگ رژ';
 export const PRODUCT_PATH = `/fa/plugins/${PRODUCT_SLUG}/`;
 export const PLUGIN_VERSION = '1.0.0';
 export const DEMO_PATH = '/labs/lip-studio/index.html';
-export const DEMO_POSTER = '/labs/lip-studio/demo-poster.webp';
+export const DEMO_POSTER = '/labs/lip-studio/demo-poster.jpg';
+export const DEMO_VIDEO = '/labs/lip-studio/demo.mp4';
 
 export type LipIcon = 'photo' | 'lipstick' | 'shades' | 'finish' | 'suggest' | 'cart';
 

@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpLeft, Search } from 'lucide-react';
 import type { LabsPricing } from '@/config/products/pricing-data';
+import type { UsdPricing } from '@/config/products/pricing-usd';
 
 interface Item extends LabsPricing {
   fa: string;
@@ -13,10 +14,12 @@ interface Item extends LabsPricing {
 
 
 /** Searchable catalogue of every Labs product with its three tiers. */
-export default function PricingCatalog({ items, launch, launchPercent }: { items: Item[]; launch: boolean; launchPercent: number }) {
+export default function PricingCatalog({ items, launch, launchPercent, usd }: { items: Item[]; launch: boolean; launchPercent: number; usd?: Record<string, UsdPricing> }) {
   const ct = useCt();
   const fa = (n: number) => n.toLocaleString(ct.num);
   const mil = (n: number) => ct.t("${(n / 1_000_000).toLocaleString('fa-IR')} میلیون", [(n / 1_000_000).toLocaleString(ct.num)]);
+  const priceOf = (p: Item) => (usd ? usd[p.key] : { basic: p.basic, pro: p.pro, customFrom: p.customFrom, customTo: p.customTo });
+  const money = (n: number) => (usd ? `$${fa(n)}` : `${fa(n)} ${ct('تومان')}`);
   const [q, setQ] = useState('');
   const [onlyPages, setOnlyPages] = useState(false);
   const shown = useMemo(() => {
@@ -68,15 +71,15 @@ export default function PricingCatalog({ items, launch, launchPercent }: { items
               <dl className="pc-card__tiers">
                 {(
                   [
-                    ['basic', ct('پایه'), p.basic, p.scope.basic],
-                    ['pro', ct('حرفه‌ای'), p.pro, p.scope.pro],
+                    ['basic', ct('پایه'), priceOf(p)!.basic, p.scope.basic],
+                    ['pro', ct('حرفه‌ای'), priceOf(p)!.pro, p.scope.pro],
                   ] as const
                 ).map(([id, label, price, scope]) => (
                   <div key={id} className={`pc-tier pc-tier--${id}`}>
                     <dt>
                       <span className="pc-tier__label">{label}</span>
-                      <span className="pc-tier__price lb-num">{fa(price)} <small>{ct("تومان")}</small></span>
-                      {launch ? <span className="pc-tier__launch">{ct("آغاز فروش: ")}{fa(launchOf(price))}</span> : null}
+                      <span className="pc-tier__price lb-num">{usd ? money(price) : <>{fa(price)} <small>{ct("تومان")}</small></>}</span>
+                      {launch ? <span className="pc-tier__launch">{ct("آغاز فروش: ")}{money(launchOf(price))}</span> : null}
                     </dt>
                     <dd>{scope}</dd>
                   </div>
@@ -85,7 +88,7 @@ export default function PricingCatalog({ items, launch, launchPercent }: { items
                   <dt>
                     <span className="pc-tier__label">{ct("اختصاصی")}</span>
                     <span className="pc-tier__price">
-                      {mil(p.customFrom)}{ct(" تا ")}{mil(p.customTo)} <small>{ct("تومان")}</small>
+                      {usd ? `${money(usd[p.key].customFrom)} – ${money(usd[p.key].customTo)}` : <>{mil(p.customFrom)}{ct(" تا ")}{mil(p.customTo)} <small>{ct("تومان")}</small></>}
                     </span>
                   </dt>
                   <dd>{p.scope.custom}</dd>

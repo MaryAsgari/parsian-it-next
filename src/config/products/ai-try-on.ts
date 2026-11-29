@@ -34,7 +34,7 @@ export const PREVIEW_IMAGE = {
 /** ویدیوی دمو (MP4/H.264) با پوستر. null یعنی هنوز آماده نیست و بخش ویدیو نمایش داده نمی‌شود. */
 export const DEMO_VIDEO: { src: string; poster: string; width: number; height: number } | null = {
   src: '/labs/ai-try-on/demo.mp4',
-  poster: '/labs/ai-try-on/demo-poster.webp',
+  poster: '/labs/ai-try-on/demo-poster.jpg',
   width: 1280,
   height: 648,
 };
