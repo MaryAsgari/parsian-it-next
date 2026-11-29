@@ -14,7 +14,7 @@ import ThemeToggle from './ThemeToggle';
 import { useTheme } from './ThemeProvider';
 import WidgetsMenu from './WidgetsMenu';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
-import { WIDGETS_LABEL, WIDGETS_NAV, WEB_DESIGN_LABEL, webDesignNav, isCurrentNav } from '@/config/widgets-nav';
+import { WIDGETS_LABEL, WIDGETS_NAV, WEB_DESIGN_LABEL, webDesignNav, isCurrentNav, localizeNavHref } from '@/config/widgets-nav';
 
 interface Props {
   locale: Locale;
@@ -269,8 +269,8 @@ export default function Navbar({ locale, messages }: Props) {
                   {g.items.map((w) => (
                     <li key={w.slug}>
                       <Link
-                        href={w.href}
-                        className={cn('navbar-mobile__sublink', isCurrentNav(pathname, w.href) && 'navbar-mobile__link--active')}
+                        href={localizeNavHref(w.href, locale)}
+                        className={cn('navbar-mobile__sublink', isCurrentNav(pathname, localizeNavHref(w.href, locale)) && 'navbar-mobile__link--active')}
                         onClick={() => setOpen(false)}
                       >
                         {w.label[locale]}

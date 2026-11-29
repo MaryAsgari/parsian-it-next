@@ -125,6 +125,11 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
 }
 
 /** Is this menu item the current page? Hash links (sections of a page) only match their page exactly. */
+/** Nav links are written with /fa/; on other locales point them at the same locale's page. */
+export function localizeNavHref(href: string, locale: string): string {
+  return href.replace(/^\/fa\//, `/${locale}/`);
+}
+
 export function isCurrentNav(pathname: string, href: string): boolean {
   const base = href.replace(/#.*$/, '').replace(/\/$/, '');
   const path = pathname.replace(/\/$/, '');

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
-import { WIDGETS_LABEL, WIDGETS_NAV, isCurrentNav, type WidgetNavItem } from '@/config/widgets-nav';
+import { WIDGETS_LABEL, WIDGETS_NAV, isCurrentNav, localizeNavHref, type WidgetNavItem } from '@/config/widgets-nav';
 
 /**
  * Desktop dropdown («ویجت‌ها» by default; pass label/items/activePrefix for other menus). Opens on click or hover, closes on Escape,
@@ -101,9 +101,9 @@ export default function WidgetsMenu({ locale, pathname, label, items: list = WID
           {list.map((w) => (
             <li key={w.slug}>
               <Link
-                href={w.href}
-                className={cn('widgets-menu__item', isCurrentNav(pathname, w.href) && 'is-current')}
-                aria-current={isCurrentNav(pathname, w.href) ? 'page' : undefined}
+                href={localizeNavHref(w.href, locale)}
+                className={cn('widgets-menu__item', isCurrentNav(pathname, localizeNavHref(w.href, locale)) && 'is-current')}
+                aria-current={isCurrentNav(pathname, localizeNavHref(w.href, locale)) ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span className="widgets-menu__name">{w.label[locale]}</span>

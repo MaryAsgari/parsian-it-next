@@ -2,7 +2,7 @@ import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { ArrowUpLeft, ArrowUpRight, Clapperboard, Layers, Shirt, Sparkles } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
-import { WIDGETS_LABEL, WIDGETS_NAV } from '@/config/widgets-nav';
+import { WIDGETS_LABEL, WIDGETS_NAV, localizeNavHref } from '@/config/widgets-nav';
 import { getLabsPricing } from '@/config/products/pricing';
 import { localizeDigits } from '@/lib/numerals';
 
@@ -76,7 +76,7 @@ export default function WidgetsSection({ locale }: { locale: Locale }) {
                 : null;
             return (
               <li key={w.slug}>
-                <Link href={w.href} className="widget-mini glass">
+                <Link href={localizeNavHref(w.href, locale)} className="widget-mini glass">
                   <span className="widget-mini__icon" aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></span>
                   <span className="widget-mini__name">{w.label[locale]}</span>
                   <span className="widget-mini__note">{w.note[locale]}</span>
