@@ -24,7 +24,7 @@ export default function ThemeToggle({ className }: Props) {
       type="button"
       onClick={toggleTheme}
       className={cn(
-        'p-2 rounded-lg border border-[var(--border)] transition-all',
+        'theme-toggle p-2 rounded-lg border border-[var(--border)] transition-all',
         'bg-[var(--surface)] text-[var(--text)] hover:border-[var(--primary)] hover:text-[var(--primary)]',
         className,
       )}

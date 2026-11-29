@@ -174,7 +174,7 @@ body::before {
   background: color-mix(in srgb, var(--bg) 72%, transparent);
 }
 .navbar__link {
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.6rem;
   border-radius: 999px;
   color: var(--text2);
   transition: color 0.2s ease, background-color 0.2s ease;
@@ -770,7 +770,10 @@ html.light .sec-eyebrow-proto::before {
   align-items: center;
   gap: 0.3rem;
   border: 0;
-  font: inherit;
+  /* keep the navbar__link font-size; `font: inherit` made this trigger larger than the other links */
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   cursor: pointer;
 }
 /* Only clear the button background when inactive: on a widget page the
@@ -969,3 +972,26 @@ html.light .navbar-mobile__link--active {
 @keyframes site-unavail-fade { from { opacity: 0; } }
 @keyframes site-unavail-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .site-unavail, .site-unavail__card { animation: none; } }
+
+/* ── navbar theme toggle: glass circle that shows its icon on the dark bar ── */
+.navbar .theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  cursor: pointer;
+}
+.navbar .theme-toggle:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text);
+  border-color: var(--glass-border-hover);
+}
+.navbar .theme-toggle:focus-visible {
+  outline: 2px solid var(--fold-focus);
+  outline-offset: 2px;
+}
