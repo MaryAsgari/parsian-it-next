@@ -97,6 +97,7 @@ function jsonLd() {
       name: ct.l(PRODUCT_NAME_FA),
       alternateName: ct.l(PRODUCT_NAME),
       url: CANONICAL,
+      image: OG_IMAGE,
       description: ct.l(DESCRIPTION),
       brand: { '@type': 'Brand', name: 'Parsian IT' },
       offers: ldOffers(ct.l(PRODUCT_NAME), getLabsPricing(ct.l(PRICING_KEY))),

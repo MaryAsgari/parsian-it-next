@@ -103,7 +103,7 @@ function jsonLd() {
       description: ct('انتخاب سلیقه، ست پیشنهادی از محصولات فروشگاه، افزودن به سبد و پرو مجازی (با محصولات و پاسخ نمونه).'),
       thumbnailUrl: `${SITE_URL}${ct.l(DEMO_VIDEO).poster}`,
       contentUrl: `${SITE_URL}${ct.l(DEMO_VIDEO).src}`,
-      uploadDate: '2026-10-24',
+      uploadDate: '2026-10-24T00:00:00+03:30',
       duration: 'PT1M1S',
       inLanguage: 'fa',
     },
