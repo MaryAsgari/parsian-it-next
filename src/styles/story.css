@@ -722,3 +722,8 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .about-page .about-point p { margin: 0; font-weight: 600; }
 .about-page__cta { margin-top: clamp(2rem, 5vw, 3rem); }
 @media (max-width: 800px) { .about-page .about-grid { grid-template-columns: 1fr; } }
+
+/* Shop page (standalone route) */
+.shop-page { padding-top: clamp(7rem, 12vw, 9rem); min-height: 70vh; }
+.shop-page__title { margin-block: 0.5rem 0.75rem; }
+.shop-page .shop-section-proto__grid { margin-top: clamp(2rem, 5vw, 3rem); }
