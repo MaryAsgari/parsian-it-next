@@ -101,19 +101,8 @@ export default function ScrollStory() {
           });
         }
 
-        // 4: the statement fills in as it is read
-        document.querySelectorAll<HTMLElement>('.about-statement__title, .section-title-proto, .widgets-mini__title, .story-process__head h2').forEach((el) => {
-          el.classList.add('story-fill');
-          gsap.fromTo(
-            el,
-            { '--story-fill': '0%' },
-            {
-              '--story-fill': '100%',
-              ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 38%', scrub: true },
-            },
-          );
-        });
+        // 4: the statement fill is CSS-driven (view timeline in story.css); no DOM writes here,
+        // so titles inside Suspense boundaries still match their server HTML at hydration.
 
         // 6: every section arrives its own way, from its own direction.
         // Entrances fire from an IntersectionObserver, not from measured scroll
