@@ -19,34 +19,28 @@ const DEMOS: Demo[] = [
 ];
 
 /** Widgets offered together with a web-design project (promotional pages, Persian). */
-const ADDONS: Record<Locale, { title: string; sub: string; name: string; desc: string; open: string }> = {
+const ADDONS: Record<Locale, { title: string; sub: string; open: string }> = {
   fa: {
     title: 'ویجت‌های همراه طراحی سایت',
     sub: 'این ویجت‌ها جداگانه فروخته نمی‌شوند؛ همراه پروژهٔ طراحی وبسایت روی سایت شما راه‌اندازی می‌شوند.',
-    name: 'نقشه شعب',
-    desc: 'نزدیک‌ترین شعبه، وضعیت باز و بسته و مسیریابی، روی یک نقشهٔ زنده.',
     open: 'مشاهده',
   },
   en: {
     title: 'Widgets that come with web design',
     sub: 'Not sold separately: we set them up on your site as part of a web-design project.',
-    name: 'Branch Locator',
-    desc: 'Nearest branch, live open/closed status and directions on a live map.',
-    open: 'View (Persian)',
+    open: 'View',
   },
   ar: {
     title: 'إضافات مع تصميم الموقع',
     sub: 'لا تُباع منفصلة؛ نجهّزها على موقعك ضمن مشروع تصميم الموقع.',
-    name: 'خريطة الفروع',
-    desc: 'أقرب فرع، حالة الفتح والإغلاق والاتجاهات على خريطة حية.',
-    open: 'عرض (بالفارسية)',
+    open: 'عرض',
   },
 };
 
 /** The widgets themselves; their pages are in Persian. */
-const ADDON_ITEMS: { href: string; poster: string; name: Record<Locale, string>; desc: Record<Locale, string> }[] = [
+const ADDON_ITEMS: { slug: string; poster: string; name: Record<Locale, string>; desc: Record<Locale, string> }[] = [
   {
-    href: '/fa/plugins/branch-locator/',
+    slug: 'branch-locator',
     poster: '/labs/branch-locator/demo-poster.webp',
     name: { fa: 'نقشه شعب', en: 'Branch Locator', ar: 'خريطة الفروع' },
     desc: {
@@ -56,7 +50,7 @@ const ADDON_ITEMS: { href: string; poster: string; name: Record<Locale, string>;
     },
   },
   {
-    href: '/fa/plugins/pizza-builder/',
+    slug: 'pizza-builder',
     poster: '/labs/pizza-builder/demo-poster.webp',
     name: { fa: 'پیتزا ساز', en: 'Pizza Builder', ar: 'صانع البيتزا' },
     desc: {
@@ -129,8 +123,8 @@ export default function ScrollingTrends({ locale, messages: m }: Props) {
         <p className="wd-trends__sub">{ct.l(ADDONS)[locale].sub}</p>
         <ul className="wd-trends__grid">
           {ct.l(ADDON_ITEMS).map((a) => (
-            <li key={a.href} className="wd-card">
-              <Link href={a.href} className="wd-card__link">
+            <li key={a.slug} className="wd-card">
+              <Link href={`/${locale}/plugins/${a.slug}/`} className="wd-card__link">
                 <div className="wd-card__media">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={a.poster} alt="" loading="lazy" />
