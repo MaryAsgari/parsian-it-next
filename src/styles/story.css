@@ -706,3 +706,9 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Project cards: size each frame to its screenshot, not to the tallest card in the row. */
+.home-project-gallery__frame { aspect-ratio: auto !important; height: auto !important; flex: none; }
+.home-project-gallery__screen { flex: none; height: auto; }
+.home-project-gallery__screen img { display: block; width: 100%; height: auto; }
+.home-project-card { height: auto; align-self: start; }
