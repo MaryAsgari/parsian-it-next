@@ -3073,7 +3073,7 @@ a.trust-strip__brand:hover { color: var(--brand-purple); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   width: 100%;
-  align-items: start;
+  align-items: stretch;
 }
 
 .home-project-gallery__frame {
