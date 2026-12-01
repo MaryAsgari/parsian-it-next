@@ -1,11 +1,11 @@
 'use client';
 
+import { waUrl } from '@/lib/whatsapp';
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatToman, type BookProduct } from '@/config/books';
 import { type Locale, localeConfig } from '@/lib/i18n';
-import NextPayTrustBadge from '@/components/shop/NextPayTrustBadge';
 
 interface Props {
   locale: Locale;
@@ -27,6 +27,8 @@ export default function BookCheckout({ locale, messages, book, paymentFailed }: 
     book[field][locale as keyof typeof book.title] ?? book[field].fa;
 
   const handleCheckout = async () => {
+    window.open(waUrl(`سلام، می‌خواهم کتاب «${bookText('title')}» را خریداری کنم.`), '_blank', 'noopener');
+    return;
     if (!name.trim() || !email.trim() || !mobile.trim()) {
       setError(t('shop.error.fields'));
       return;
@@ -133,7 +135,6 @@ export default function BookCheckout({ locale, messages, book, paymentFailed }: 
               {loading ? t('shop.paying') : t('shop.pay')}
             </button>
 
-            <NextPayTrustBadge />
           </div>
         </div>
       </div>

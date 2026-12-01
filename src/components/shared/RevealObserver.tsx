@@ -8,14 +8,16 @@ export default function RevealObserver() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > 0) {
+            // Scrolled back up past the element: undo the reveal so it replays in reverse.
+            entry.target.classList.remove('visible');
           }
         });
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    const elements = document.querySelectorAll('.reveal:not(.visible)');
+    const elements = document.querySelectorAll('.reveal');
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();

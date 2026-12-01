@@ -56,9 +56,12 @@ export default function TestimonialsSectionView({
   messages,
   locale,
 }: Props) {
-  const emptyText = messages['reviews.empty'] ?? 'هنوز نظری ثبت نشده است.';
   const direction = localeConfig[locale].dir;
   const loop = reviews.length < 4 ? [...reviews, ...reviews] : reviews;
+
+  // No published reviews yet: leave the section out rather than show an
+  // empty box to visitors. (The review-request flow is unaffected.)
+  if (reviews.length === 0) return null;
 
   return (
     <section id="testimonials" className="section section-alt testimonials-section">
@@ -68,22 +71,16 @@ export default function TestimonialsSectionView({
           <SectionTitle title={messages['testimonials.title'] ?? ''} />
         </div>
 
-        {reviews.length === 0 ? (
-          <div className="testimonials-empty">
-            <p>{emptyText}</p>
-          </div>
-        ) : (
-          <div className="testimonials-marquee-wrap">
-            <InfiniteMarquee
-              direction={direction}
-              duration={56}
-              className="testimonials-marquee"
-              duplicate={renderCards(loop, 'dup-')}
-            >
-              {renderCards(loop)}
-            </InfiniteMarquee>
-          </div>
-        )}
+        <div className="testimonials-marquee-wrap">
+          <InfiniteMarquee
+            direction={direction}
+            duration={56}
+            className="testimonials-marquee"
+            duplicate={renderCards(loop, 'dup-')}
+          >
+            {renderCards(loop)}
+          </InfiniteMarquee>
+        </div>
       </div>
     </section>
   );

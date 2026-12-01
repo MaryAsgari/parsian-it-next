@@ -20,6 +20,7 @@ export default function SmoothScroll() {
     });
 
     lenis.on('scroll', ScrollTrigger.update);
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     const onTick = (time: number) => {
       lenis.raf(time * 1000);
@@ -30,6 +31,7 @@ export default function SmoothScroll() {
     return () => {
       gsap.ticker.remove(onTick);
       lenis.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, []);
 

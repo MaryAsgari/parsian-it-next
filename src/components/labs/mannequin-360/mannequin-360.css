@@ -1,0 +1,126 @@
+.mannequin360 {
+  --m360-ink: #242620;
+  --m360-muted: #77786f;
+  --m360-line: rgba(36, 38, 32, .12);
+  --m360-paper: #f8f5ef;
+  direction: rtl;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--m360-line);
+  border-radius: 28px;
+  background: #eeebe4;
+  color: var(--m360-ink);
+  box-shadow: 0 30px 80px rgba(31, 32, 27, .13);
+  font-family: inherit;
+}
+
+.mannequin360__toolbar,
+.mannequin360__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, .5);
+}
+
+.mannequin360__toolbar { border-bottom: 1px solid var(--m360-line); }
+.mannequin360__toolbar h3 { margin: 3px 0 0; font-size: clamp(18px, 2vw, 25px); font-weight: 500; letter-spacing: -.03em; }
+.mannequin360__eyebrow,
+.mannequin360__detail-label { color: var(--m360-muted); font-size: 9px; letter-spacing: .22em; direction: ltr; }
+.mannequin360__angle { color: var(--m360-muted); font-size: 12px; white-space: nowrap; }
+
+.mannequin360__looks { display: flex; gap: 8px; padding: 14px 24px 0; overflow-x: auto; }
+.mannequin360__looks button,
+.mannequin360__angle-buttons button,
+.mannequin360__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid var(--m360-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .56);
+  color: var(--m360-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: .2s ease;
+  white-space: nowrap;
+}
+.mannequin360__looks button { padding: 0 14px; }
+.mannequin360__looks button span { width: 8px; height: 8px; border-radius: 50%; }
+.mannequin360__looks button:hover,
+.mannequin360__looks button.is-active,
+.mannequin360__angle-buttons button:hover,
+.mannequin360__angle-buttons button.is-active,
+.mannequin360__actions button:hover,
+.mannequin360__actions button.is-active { border-color: var(--m360-ink); background: var(--m360-ink); color: white; }
+
+.mannequin360__workspace { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .65fr); min-height: 540px; margin-top: 14px; }
+.mannequin360__stage { position: relative; min-height: 540px; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 50% 43%, color-mix(in srgb, var(--m360-accent) 17%, transparent), transparent 29%), linear-gradient(145deg, #e5e0d7 0%, #f5f1e9 48%, #e3dfd5 100%); cursor: grab; outline: none; touch-action: pan-y; user-select: none; }
+.mannequin360__stage:active { cursor: grabbing; }
+.mannequin360__stage:focus-visible { box-shadow: inset 0 0 0 3px var(--m360-accent); }
+.mannequin360__glow { position: absolute; top: 10%; left: 50%; width: 46%; height: 64%; transform: translateX(-50%); border-radius: 50%; background: color-mix(in srgb, var(--m360-accent) 25%, transparent); filter: blur(50px); opacity: .65; }
+.mannequin360__floor { position: absolute; right: 18%; bottom: 8%; left: 18%; height: 25px; border-radius: 50%; background: rgba(55, 56, 49, .19); filter: blur(16px); }
+
+.mannequin360__figure { position: absolute; top: 46px; left: 50%; width: 260px; height: 450px; transform-origin: 50% 50%; transform-style: preserve-3d; transition: transform .18s linear; will-change: transform; }
+.mannequin360__head { position: absolute; top: 0; left: 50%; width: 66px; height: 82px; transform: translateX(-50%); border-radius: 48% 48% 45% 45%; background: linear-gradient(90deg, #c7aa93, #e3c8b2 48%, #af907a); box-shadow: inset -11px 0 16px rgba(81, 57, 44, .17); }
+.mannequin360__head::after { content: ''; position: absolute; top: -7px; left: -5px; width: 76px; height: 48px; border-radius: 50% 50% 18% 18%; background: #4b3931; opacity: .9; }
+.mannequin360__neck { position: absolute; top: 70px; left: 50%; width: 30px; height: 44px; transform: translateX(-50%); background: #d4b39b; }
+.mannequin360__arm { position: absolute; top: 120px; width: 25px; height: 245px; border-radius: 22px; background: linear-gradient(90deg, #ad8a73, #e1c1a8 50%, #b28e77); box-shadow: inset -7px 0 9px rgba(81, 57, 44, .16); }
+.mannequin360__arm--left { left: 34px; transform: rotate(5deg); }
+.mannequin360__arm--right { right: 34px; transform: rotate(-5deg); }
+.mannequin360__garment { position: absolute; top: 100px; left: 50%; width: 190px; height: 300px; transform: translateX(-50%); background: var(--m360-garment); box-shadow: inset 18px 0 24px rgba(0, 0, 0, .16), inset -12px 0 18px rgba(255,255,255,.12), 0 20px 22px rgba(39, 32, 29, .17); }
+.mannequin360__garment::before,
+.mannequin360__garment::after { content: ''; position: absolute; }
+.mannequin360__figure--dress .mannequin360__garment { top: 96px; width: 205px; height: 335px; clip-path: polygon(23% 0, 77% 0, 86% 22%, 100% 100%, 0 100%, 14% 22%); border-radius: 42% 42% 8% 8%; }
+.mannequin360__figure--dress .mannequin360__garment::before { top: 0; left: 50%; width: 22px; height: 100%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--m360-detail), transparent); opacity: .33; }
+.mannequin360__figure--dress .mannequin360__garment::after { right: 10%; bottom: 18%; left: 10%; height: 1px; background: var(--m360-detail); box-shadow: 0 28px 0 color-mix(in srgb, var(--m360-detail) 55%, transparent); opacity: .65; }
+.mannequin360__figure--suit .mannequin360__garment { top: 99px; width: 170px; height: 246px; border-radius: 14px 14px 8px 8px; }
+.mannequin360__figure--suit .mannequin360__garment::before { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); background: var(--m360-detail); opacity: .6; }
+.mannequin360__figure--suit .mannequin360__garment::after { top: 9px; left: 50%; width: 72px; height: 90px; transform: translateX(-50%); border-right: 1px solid var(--m360-detail); border-bottom: 1px solid var(--m360-detail); opacity: .7; }
+.mannequin360__figure--suit .mannequin360__legs { position: absolute; top: 320px; left: 50%; width: 112px; height: 116px; transform: translateX(-50%); background: linear-gradient(90deg, var(--m360-garment) 0 47%, transparent 47% 53%, var(--m360-garment) 53%); }
+.mannequin360__figure--bridal .mannequin360__garment { top: 96px; width: 220px; height: 340px; clip-path: polygon(30% 0, 70% 0, 80% 23%, 100% 100%, 0 100%, 20% 23%); border-radius: 45% 45% 12% 12%; background: radial-gradient(circle at 50% 30%, var(--m360-detail) 0 2px, transparent 3px) 0 0 / 19px 19px, linear-gradient(120deg, #fffefa, var(--m360-garment) 46%, #d8d0c2); }
+.mannequin360__figure--bridal .mannequin360__garment::before { top: 0; left: 50%; width: 42px; height: 78px; transform: translateX(-50%); border: 1px solid var(--m360-detail); border-top: 0; border-radius: 0 0 50% 50%; }
+.mannequin360__figure--bridal .mannequin360__garment::after { right: -26px; bottom: -4px; width: 272px; height: 86px; border-radius: 50%; background: rgba(255, 255, 255, .34); filter: blur(3px); }
+.mannequin360__figure--bridal .mannequin360__legs { position: absolute; top: 410px; left: 50%; width: 74px; height: 24px; transform: translateX(-50%); border-radius: 50%; background: rgba(117, 99, 80, .5); }
+.mannequin360__legs { position: absolute; top: 380px; left: 50%; width: 80px; height: 60px; transform: translateX(-50%); background: linear-gradient(90deg, #b39179 0 45%, transparent 45% 55%, #b39179 55%); }
+
+.mannequin360__drag-hint,
+.mannequin360__view-badge { position: absolute; bottom: 22px; z-index: 2; border: 1px solid rgba(36,38,32,.1); border-radius: 99px; padding: 7px 12px; background: rgba(255,255,255,.58); color: var(--m360-muted); font-size: 11px; backdrop-filter: blur(8px); }
+.mannequin360__drag-hint { right: 22px; }
+.mannequin360__view-badge { left: 22px; direction: rtl; }
+.mannequin360__details { display: flex; flex-direction: column; justify-content: end; gap: 12px; padding: 30px 26px; background: var(--m360-paper); }
+.mannequin360__details h4 { margin: 0; font-size: clamp(21px, 2.2vw, 31px); font-weight: 500; letter-spacing: -.04em; }
+.mannequin360__details p { margin: 0 0 auto; color: var(--m360-muted); font-size: 13px; line-height: 1.9; }
+.mannequin360__detail-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--m360-line); color: var(--m360-muted); font-size: 12px; }
+.mannequin360__detail-row strong { color: var(--m360-ink); font-weight: 500; }
+.mannequin360__swatch { display: inline-flex; align-items: center; gap: 7px; color: var(--m360-ink); }
+.mannequin360__swatch i { width: 12px; height: 12px; display: inline-block; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+.mannequin360__product-link { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; margin-top: 10px; border: 0; border-radius: 9px; background: var(--m360-ink); color: white; cursor: pointer; font: inherit; font-size: 12px; }
+.mannequin360__product-link:hover { background: #45483f; }
+
+.mannequin360__controls { border-top: 1px solid var(--m360-line); }
+.mannequin360__angle-buttons,
+.mannequin360__actions { display: flex; align-items: center; gap: 6px; }
+.mannequin360__angle-buttons button,
+.mannequin360__actions button { width: 38px; padding: 0; direction: ltr; }
+.mannequin360__actions button { width: 34px; border: 0; background: transparent; }
+.mannequin360__max-icon { margin-inline-start: 5px; color: var(--m360-muted); }
+.mannequin360__workspace.is-zoomed .mannequin360__figure { transform: scale(1.18) rotateY(var(--m360-angle, 0deg)) !important; }
+
+@media (max-width: 760px) {
+  .mannequin360__toolbar, .mannequin360__controls { padding: 16px; }
+  .mannequin360__looks { padding-inline: 16px; }
+  .mannequin360__workspace { grid-template-columns: 1fr; min-height: 0; }
+  .mannequin360__stage { min-height: 500px; }
+  .mannequin360__details { min-height: 270px; padding: 24px 20px; }
+  .mannequin360__controls { flex-wrap: wrap; }
+  .mannequin360__actions { margin-inline-start: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mannequin360__figure { transition: none; }
+}

@@ -1,6 +1,8 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { GripHorizontal } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
 import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
@@ -19,7 +21,10 @@ interface Props {
   items: SvcItem[];
 }
 
+const MORE: Record<Locale, string> = { fa: 'جزئیات همهٔ خدمات', en: 'All services in detail', ar: 'تفاصيل كل الخدمات' };
+
 export default function ServicesSection({ locale, messages, items }: Props) {
+  const ct = useCt();
   const dir = localeConfig[locale].dir;
   const stripRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
@@ -85,7 +90,7 @@ export default function ServicesSection({ locale, messages, items }: Props) {
     dragRef.current.active = false;
   };
 
-  const dragHint = dir === 'rtl' ? 'بکشید برای کاوش' : 'Drag to explore';
+  const dragHint = dir === 'rtl' ? ct('بکشید برای کاوش') : 'Drag to explore';
 
   return (
     <section id="services" className="section section--proto">
@@ -120,10 +125,15 @@ export default function ServicesSection({ locale, messages, items }: Props) {
           })}
         </div>
 
-        <p className="drag-hint-proto">
-          <GripHorizontal size={14} aria-hidden />
-          <span>{dragHint}</span>
-        </p>
+        <div className="svc-home-foot">
+          <p className="drag-hint-proto">
+            <GripHorizontal size={14} aria-hidden />
+            <span>{dragHint}</span>
+          </p>
+          <Link href={`/${locale}/services/`} className="svc-home-more">
+            {ct.l(MORE)[locale]}
+          </Link>
+        </div>
       </div>
     </section>
   );

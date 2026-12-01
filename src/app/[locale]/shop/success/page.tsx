@@ -1,3 +1,4 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { type Locale } from '@/lib/i18n';
@@ -26,6 +27,7 @@ export default async function ShopSuccessPage({
   searchParams: Promise<{ token?: string }>;
 }) {
   const { locale: loc } = await params;
+  setContentLocale(loc);
   const { token } = await searchParams;
   const locale = loc as Locale;
 

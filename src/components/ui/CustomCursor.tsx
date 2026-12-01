@@ -19,7 +19,6 @@ export default function CustomCursor() {
     if (reduced || !fine || !desktop) return;
 
     setEnabled(true);
-    document.body.classList.add('custom-cursor-active');
 
     const onMove = (e: MouseEvent) => {
       x.set(e.clientX);
@@ -35,19 +34,19 @@ export default function CustomCursor() {
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', onMove);
-      document.body.classList.remove('custom-cursor-active');
     };
   }, [x, y]);
 
-  if (!enabled) return null;
+  // The native cursor stays visible; this ring only appears as a hover accent.
+  if (!enabled || !ring) return null;
 
   return (
     <motion.div
       className="custom-cursor"
       style={{ left: sx, top: sy }}
       animate={{
-        width: ring ? (label ? 72 : 40) : 8,
-        height: ring ? (label ? 32 : 40) : 8,
+        width: label ? 72 : 40,
+        height: label ? 32 : 40,
         borderRadius: label ? '999px' : '50%',
       }}
       transition={{ type: 'spring', stiffness: 400, damping: 28 }}

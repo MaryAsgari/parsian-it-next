@@ -22,7 +22,14 @@ export default function PortfolioAmbient() {
     const camera = new THREE.PerspectiveCamera(55, w / h, 0.1, 1000);
     camera.position.z = 50;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 0);

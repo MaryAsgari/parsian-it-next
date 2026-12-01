@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
-const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');var d=t==='light'?'light':'dark';if(t!=='light'&&t!=='dark'){d='dark';try{localStorage.setItem('parsian-theme','dark');}catch(e){}}document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
+const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');var d=t==='dark'?'dark':'light';if(t!=='light'&&t!=='dark'){d='light';try{localStorage.setItem('parsian-theme','light');}catch(e){}}document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(d);document.documentElement.style.colorScheme=d;}catch(e){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}})();`;
 
 const localeInit = `(function(){var p=location.pathname.split('/').filter(Boolean);var l=['fa','en','ar'].includes(p[0])?p[0]:'fa';document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';})();`;
 
@@ -20,6 +20,7 @@ const orgJsonLd = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com'),
   title: { default: 'Parsian IT | پارسیان آی‌تی', template: '%s | Parsian IT' },
   description: 'ایده شما، محصول بعدی بازار — Parsian IT ایده‌های خام را به محصولات نرم‌افزاری مقیاس‌پذیر تبدیل می‌کند | Quality is our business plan',
   keywords: ['software company', 'mobile app', 'web development', 'AI', 'CRM', 'digital signage', 'پارسیان آی‌تی'],
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: localeInit }} />
       </head>
       <body suppressHydrationWarning>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', '@id': 'https://parsianitco.com/#org', name: 'Parsian IT', alternateName: ['پارسیان آی‌تی', 'بارسيان IT'], url: 'https://parsianitco.com', email: 'info@parsianitco.com', foundingDate: '2019', address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' }, knowsLanguage: ['fa', 'en', 'ar'] }, { '@type': 'WebSite', '@id': 'https://parsianitco.com/#website', url: 'https://parsianitco.com', name: 'Parsian IT', publisher: { '@id': 'https://parsianitco.com/#org' }, inLanguage: ['fa', 'en', 'ar'] } ] }) }} />
         {children}
       </body>
     </html>

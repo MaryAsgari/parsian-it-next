@@ -12,7 +12,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
     const initial = getInitialTheme();
@@ -53,5 +53,5 @@ export function useThemeSafe(): Theme {
   const ctx = useContext(ThemeContext);
   if (ctx) return ctx.theme;
   if (typeof window !== 'undefined') return getInitialTheme();
-  return 'dark';
+  return 'light';
 }

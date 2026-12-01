@@ -1,33 +1,41 @@
+import { setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
-import { TEAM, PORTFOLIO } from '@/config/site';
-import { ABOUT_STAT_IDS, buildStatItems } from '@/lib/stats';
+import { TEAM } from '@/config/site';
+import { localizeDigits } from '@/lib/numerals';
 import { buildJackPortfolioContent } from '@/lib/buildJackPortfolioContent';
 
 import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/sections/home/Hero';
-import MarqueeStrip from '@/components/sections/home/MarqueeStrip';
-import TrustStrip from '@/components/sections/home/TrustStrip';
 import ServicesSection from '@/components/sections/home/ServicesSection';
 import AboutSection from '@/components/sections/home/AboutSection';
 import TeamSection from '@/components/sections/home/TeamSection';
 import FaqSection from '@/components/sections/home/FaqSection';
 import ContactSection from '@/components/sections/home/ContactSection';
-import StatsSection from '@/components/sections/home/StatsSection';
 import CtaBanner from '@/components/sections/home/CtaBanner';
 import ShopSection from '@/components/sections/home/ShopSection';
+import { BOOK_SHOP_ENABLED } from '@/config/features';
 import ProcessSection from '@/components/sections/home/ProcessSection';
 import TechSection from '@/components/sections/home/TechSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 
 import RevealObserver from '@/components/shared/RevealObserver';
 import ScrollAnimations from '@/components/shared/ScrollAnimations';
+import ScrollStory from '@/components/shared/ScrollStory';
+import DriftLine from '@/components/sections/home/DriftLine';
+import WidgetsSection from '@/components/sections/home/WidgetsSection';
 import BackToTop from '@/components/ui/BackToTop';
 import CustomCursor from '@/components/ui/CustomCursor';
 import ProjectsSection from '@/components/portfolio/jack/sections/ProjectsSection';
+
+const SKIP_LABEL: Record<Locale, string> = {
+  fa: 'رفتن به محتوای اصلی',
+  en: 'Skip to main content',
+  ar: 'الانتقال إلى المحتوى الرئيسي',
+};
 
 export function generateStaticParams() {
   return locales.map(locale => ({ locale }));
@@ -45,14 +53,31 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     en: `Parsian IT | ${tagline}`,
     ar: `بارسيان IT | ${tagline}`,
   };
+  const hero = raw.hero as { lede?: string } | undefined;
+  const description = (hero?.lede ?? tagline)
+    .replace('{team}', localizeDigits(String(TEAM.length), locale as Locale));
+  const title = titles[locale] ?? titles.fa;
   return {
-    title: titles[locale] ?? titles.fa,
-    description: tagline,
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: `/${locale}/`,
+      languages: { fa: '/fa/', en: '/en/', ar: '/ar/', 'x-default': '/fa/' },
+    },
+    openGraph: {
+      type: 'website',
+      url: `/${locale}/`,
+      siteName: 'Parsian IT',
+      title,
+      description,
+      locale: { fa: 'fa_IR', en: 'en_US', ar: 'ar' }[locale as Locale],
+    },
   };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
+  setContentLocale(loc);
   const locale = loc as Locale;
   if (!locales.includes(locale)) notFound();
 
@@ -75,7 +100,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const svcOpts = (contactRaw?.services as string[]) ?? [];
   const companyOpts = (contactRaw?.companyTypes as string[]) ?? [];
 
-  const aboutStatItems = buildStatItems(messages, ABOUT_STAT_IDS, locale);
   const aboutPoints = ((rawMessages.about as Record<string, unknown>)?.points as string[]) ?? [];
 
   const faqRaw = rawMessages.faq as Record<string, unknown>;
@@ -88,30 +112,33 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <a href="#main" className="fold-skip">{SKIP_LABEL[locale]}</a>
       <CustomCursor />
       <Navbar locale={locale} messages={messages} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero locale={locale} messages={messages} />
-        <MarqueeStrip locale={locale} />
-        <TrustStrip locale={locale} messages={messages} />
 
         <ServicesSection locale={locale} messages={messages} items={svcItems} />
 
-        <StatsSection locale={locale} messages={messages} />
+        <WidgetsSection locale={locale} />
 
-        <ProjectsSection content={jackContent} variant="site" messages={messages} />
+        <ProjectsSection content={jackContent} variant="site" messages={messages} locale={locale} limit={6} allHref={`/${locale}/portfolio/`} />
+
+        <DriftLine words={svcItems.map((s) => s.title)} />
 
         <ProcessSection messages={messages} steps={processSteps} />
 
         <TechSection messages={messages} />
 
-        <AboutSection locale={locale} messages={messages} points={aboutPoints} statItems={aboutStatItems} />
+        <AboutSection locale={locale} messages={messages} points={aboutPoints} statItems={[]} />
 
         <TeamSection locale={locale} messages={messages} members={TEAM} />
 
-        <TestimonialsSection locale={locale} messages={messages} />
+        <div className="story-testimonials">
+          <TestimonialsSection locale={locale} messages={messages} />
+        </div>
 
-        <ShopSection locale={locale} messages={messages} />
+        {BOOK_SHOP_ENABLED && <ShopSection locale={locale} messages={messages} />}
 
         <FaqSection messages={messages} items={faqItems} />
 
@@ -124,6 +151,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <BackToTop />
       <RevealObserver />
       <ScrollAnimations />
+      <ScrollStory />
     </>
   );
 }

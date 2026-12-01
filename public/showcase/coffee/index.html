@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانه — داستان یک فنجان قهوه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+/* Vazirmatn served from this site (same files as the other story sites), so Persian text never waits on Google Fonts */
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:100 900;src:url(../pizza/assets/vazirmatn-arabic-wght-normal-Cafbb7Zc.woff2) format("woff2-variations");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-display:swap;font-weight:100 900;src:url(../pizza/assets/vazirmatn-latin-wght-normal-BFexNX-K.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+</style>
+<style>
+:root{
+  --ink:#0d0907;
+  --cream:#f3e9dc;
+  --dim:rgba(243,233,220,.66);
+  --crema:#c8925a;
+  --line:rgba(243,233,220,.16);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font-family:"Vazirmatn",system-ui,sans-serif;font-weight:300;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.latin{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-in{text-align:center}
+.loader b{display:block;font-size:44px;font-weight:900;letter-spacing:-.02em}
+.loader .latin{font-style:italic;color:var(--dim);font-size:18px}
+.loader .meter{width:180px;height:1px;background:var(--line);margin:28px auto 12px;overflow:hidden}
+.loader .meter i{display:block;height:100%;width:0;background:var(--crema);transition:width .3s}
+.loader small{font-size:12px;color:var(--dim);letter-spacing:.2em}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,4vw,56px);pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-weight:900;font-size:22px}
+.logo span{font-size:15px;font-style:italic;color:var(--dim)}
+.counter{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:12px;transition:opacity .5s}
+.counter .cur{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--cream);line-height:1;min-width:1.2em;text-align:center}
+.counter .name{min-width:90px}
+
+/* ---------- story track ---------- */
+#story{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.stage video:first-of-type{opacity:1}
+.grade{position:absolute;inset:0;pointer-events:none;z-index:15;
+  background:
+   radial-gradient(ellipse 120% 90% at 50% 50%,transparent 40%,rgba(13,9,7,.75) 100%),
+   linear-gradient(to top,rgba(13,9,7,.92) 0%,rgba(13,9,7,.35) 38%,transparent 60%),
+   linear-gradient(to bottom,rgba(13,9,7,.55),transparent 22%)}
+.dimmer{display:none}
+
+/* intro */
+.intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px;z-index:21;will-change:opacity,transform}
+.intro .eyebrow{display:block;font-size:13px;letter-spacing:.35em;color:var(--crema);margin-bottom:26px}
+.intro h1{font-weight:900;font-size:clamp(46px,9vw,128px);line-height:1.12;letter-spacing:-.025em}
+.intro h1 em{font-style:normal;font-weight:200;color:var(--dim)}
+.intro p{margin:26px auto 0;max-width:500px;font-size:clamp(15px,1.5vw,18px);color:var(--dim)}
+.cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:22;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.cue i{width:22px;height:36px;border:1px solid var(--dim);border-radius:12px;position:relative}
+.cue i::after{content:"";position:absolute;top:7px;left:50%;width:2px;height:7px;margin-left:-1px;border-radius:2px;background:var(--cream);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* beats */
+.beats{position:absolute;inset:0;z-index:20;pointer-events:none}
+.beat{position:absolute;opacity:0;will-change:opacity,transform,filter}
+.beat.title{bottom:clamp(150px,22vh,240px);right:clamp(24px,7vw,120px);max-width:min(820px,88vw)}
+.beat.title.l{right:auto;left:clamp(24px,7vw,120px);text-align:left}
+.beat.title .tag{display:flex;align-items:center;gap:14px;color:var(--crema);font-size:13px;letter-spacing:.25em;margin-bottom:14px}
+.beat.title.l .tag{justify-content:flex-start;flex-direction:row-reverse}
+.beat.title .tag .latin{font-size:40px;font-style:italic;letter-spacing:0;line-height:1}
+.beat.title .tag::after{content:"";width:46px;height:1px;background:var(--crema);opacity:.6}
+.beat.title h2{font-size:clamp(38px,6.4vw,92px);font-weight:900;line-height:1.15;letter-spacing:-.02em;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.beat.body{bottom:clamp(150px,22vh,240px);right:clamp(24px,7vw,120px);max-width:min(520px,86vw)}
+.beat.body.l{right:auto;left:clamp(24px,7vw,120px)}
+.beat.body p{font-size:clamp(19px,2.1vw,28px);font-weight:300;line-height:1.85;color:var(--cream);text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.beat.body p span{color:var(--crema);font-weight:600}
+.beat.end{inset:0;display:grid;place-items:center;text-align:center;padding:0 24px}
+.beat.end h2{font-size:clamp(40px,7.4vw,108px);font-weight:900;line-height:1.18;letter-spacing:-.02em}
+.beat.end h2 em{font-style:normal;color:var(--crema)}
+.beat.end p{margin-top:20px;color:var(--dim);font-size:18px}
+
+/* timeline */
+.timeline{position:absolute;inset:auto clamp(20px,4vw,56px) 32px;z-index:22;display:flex;gap:6px;direction:rtl;transition:opacity .5s}
+.timeline .seg{flex:1;cursor:pointer;padding-top:14px;position:relative}
+.timeline .seg i{display:block;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+.timeline .seg i b{display:block;height:100%;width:100%;background:var(--cream);transform:scaleX(0);transform-origin:right}
+.timeline .seg span{position:absolute;top:-10px;right:0;font-size:11px;color:var(--dim);white-space:nowrap;opacity:.0;transition:opacity .4s}
+.timeline .seg.on span{opacity:1;color:var(--cream)}
+.timeline:hover .seg span{opacity:1}
+
+/* ---------- after story ---------- */
+.endings{padding:120px clamp(16px,4vw,56px) 120px;background:var(--ink)}
+.endings-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;max-width:1400px;margin:0 auto 40px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.endings-head h3{font-size:clamp(30px,3.6vw,48px);font-weight:900}
+.endings-head p{color:var(--dim);max-width:420px}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);max-width:1400px;margin:0 auto}
+.cup{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:3/4;background:#1a130e}
+.cup video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cup:hover video{transform:scale(1.06)}
+.cup::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,9,7,.92),transparent 55%)}
+.cup .meta{position:absolute;inset:auto 0 0 0;padding:26px;z-index:2}
+.cup .meta .latin{font-style:italic;color:var(--crema);font-size:18px}
+.cup h4{font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.3}
+.cup .meta p{font-size:14px;color:var(--dim);margin-top:6px}
+.up{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.up.in{opacity:1;transform:none}
+.up.d1{transition-delay:.12s}.up.d2{transition-delay:.24s}
+
+.finale{text-align:center;padding:140px 24px;background:radial-gradient(ellipse at center,#2a1c12,var(--ink) 65%)}
+.finale h2{font-size:clamp(38px,6vw,84px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.finale p{margin:20px auto 38px;color:var(--dim);font-size:18px;max-width:460px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:16px 34px;border-radius:99px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid var(--cream);transition:transform .3s var(--ease),background .3s}
+.btn.primary{background:var(--cream);color:var(--ink)}
+.btn.primary:hover{background:var(--crema);border-color:var(--crema);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream)}
+.btn.ghost:hover{background:rgba(243,233,220,.08);transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:56px clamp(20px,4vw,56px);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;font-size:14px;color:var(--dim)}
+footer h5{color:var(--cream);font-size:14px;font-weight:600;margin-bottom:10px}
+footer .copy{grid-column:1/-1;padding-top:28px;border-top:1px solid var(--line);font-size:12px;display:flex;justify-content:space-between}
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,40px);opacity:0;background:var(--cream);color:var(--ink);padding:12px 22px;border-radius:99px;font-size:14px;font-weight:600;z-index:80;transition:.5s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:760px){
+  .beat.title,.beat.title.l,.beat.body,.beat.body.l{right:22px;left:22px;text-align:right;bottom:110px;max-width:none}
+  .beat.title.l .tag{flex-direction:row;justify-content:flex-start}
+  .timeline{bottom:22px;gap:4px}
+  .timeline .seg span{display:none}
+  .counter .name{display:none}
+  .cups{grid-template-columns:1fr}
+  .cup{aspect-ratio:4/5}
+  footer{grid-template-columns:1fr 1fr}
+  footer>div:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-in">
+    <b>دانه</b><span class="latin">Dâneh Coffee</span>
+    <div class="meter"><i id="meter"></i></div>
+    <small id="meterTxt">در حال دم کردن داستان…</small>
+  </div>
+</div>
+
+<header class="bar">
+  <a class="logo" href="#top"><b>دانه</b><span class="latin">Dâneh Coffee</span></a>
+  <div class="counter" id="counter"><span class="name" id="cName"></span><span class="cur" id="cNum">01</span><span>/ ۰۹</span></div>
+</header>
+
+<section id="story">
+  <div class="stage" id="stage">
+    <!-- videos are injected by script -->
+    <div class="grade"></div>
+    <div class="beats" id="beats"></div>
+    <div class="intro" id="intro">
+      <div>
+        <span class="eyebrow">از دانه تا فنجان</span>
+        <h1>هر فنجان<br><em>یک سفر است.</em></h1>
+        <p>اسکرول کنید تا این سفر را قدم‌به‌قدم ببینید؛ از یک دانه‌ی سبز تا آخرین قطره.</p>
+      </div>
+    </div>
+    <div class="cue" id="cue"><i></i><span>اسکرول کنید</span></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="dimmer" id="dimmer"></div>
+  </div>
+</section>
+
+<section class="endings" id="menu">
+  <div class="endings-head">
+    <h3 class="up">پایان‌های محبوب</h3>
+    <p class="up d1">همه با همان اسپرسوی دانه، همان روز رُست‌شده.</p>
+  </div>
+  <div class="cups">
+    <article class="cup up"><video data-src="v/espresso-pouring-into-shot-glass.mp4" poster="v/espresso-pouring-into-shot-glass.jpg" muted loop playsinline preload="none"></video>
+      <div class="meta"><span class="latin">Espresso</span><h4>اسپرسو</h4><p>بی‌واسطه و صادق؛ همان بیست‌وپنج ثانیه.</p></div></article>
+    <article class="cup up d1"><video data-src="v/pouring-espresso-into-chocolate.mp4" poster="v/pouring-espresso-into-chocolate.jpg" muted loop playsinline preload="none"></video>
+      <div class="meta"><span class="latin">Mocha</span><h4>موکا</h4><p>اسپرسو روی شکلات داغ، برای روزهای سرد.</p></div></article>
+    <article class="cup up d2"><video data-src="v/pouring-espresso-into-iced-milk.mp4" poster="v/pouring-espresso-into-iced-milk.jpg" muted loop playsinline preload="none"></video>
+      <div class="meta"><span class="latin">Iced Latte</span><h4>آیس لاته</h4><p>اسپرسو که آرام در شیر یخ‌زده حل می‌شود.</p></div></article>
+  </div>
+</section>
+
+<section class="finale" id="visit">
+  <h2 class="up">فنجان بعدی،<br>داستان شماست.</h2>
+  <p class="up d1">به کافه سر بزنید یا دانه‌های تازه‌رُست را برای خانه سفارش دهید.</p>
+  <div class="btns up d2">
+    <button class="btn primary" data-toast="به‌زودی: سفارش آنلاین دانه">سفارش دانه</button>
+    <a class="btn ghost" href="#top">دوباره از اول</a>
+  </div>
+</section>
+
+<footer>
+  <div><a class="logo" href="#top"><b>دانه</b><span class="latin">Dâneh Coffee</span></a>
+    <p style="margin-top:12px;max-width:300px">رُستری و کافه‌ی تخصصی. از دانه‌ی سبز تا فنجان شما.</p></div>
+  <div><h5>ساعت کاری</h5>هر روز<br>۸ صبح تا ۱۱ شب</div>
+  <div><h5>آدرس</h5>خیابان نمونه، پلاک ۱۲</div>
+  <div><h5>شبکه‌های اجتماعی</h5>اینستاگرام<br>تلگرام</div>
+  <div class="copy"><span>© ۱۴۰۵ دانه</span><span class="latin">From bean to cup.</span></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+/* ---------------- the story ---------------- */
+const CH = [
+ {v:'green-coffee-bean-on-wood',     name:'دانه‌ی سبز',
+  title:'پیش از آنکه قهوه باشد،<br>دانه‌ای سبز بود.',
+  body:'بی‌عطر، بی‌رنگ؛ <span>فقط یک وعده.</span> از مزرعه‌ای در ارتفاع بالا، دانه‌به‌دانه دست‌چین شده.'},
+ {v:'coffee-beans-roasting-in-drum', name:'آتش',
+  title:'بعد،<br>آتش آمد.',
+  body:'دانه‌ها در درام می‌چرخند؛ سبز، طلایی، قهوه‌ای. <span>شخصیت قهوه</span> همین‌جا، در همین چند دقیقه، شکل می‌گیرد.'},
+ {v:'coffee-beans-cooling-on-tray',  name:'سکوت',
+  title:'و بعد،<br>کمی سکوت.',
+  body:'دانه‌های داغ آرام می‌گیرند تا عطرشان در خودشان بماند. <span>عجله</span> در این لحظه یعنی از دست دادن نیمی از طعم.'},
+ {v:'coffee-beans-pouring-into-grinder', name:'آسیاب',
+  title:'درست پیش از دم،<br>آسیاب.',
+  body:'هیچ دانه‌ای از قبل آسیاب نمی‌شود. <span>فقط برای فنجان شما</span>، فقط همین حالا.'},
+ {v:'barista-tamping-coffee-grounds', name:'دست‌ها',
+  title:'دست‌هایی که<br>اندازه را می‌دانند.',
+  body:'یک فشار یکنواخت؛ نه بیشتر، نه کمتر. <span>هزار بار تمرین</span> شده تا هر فنجان مثل فنجان قبلی باشد.'},
+ {v:'espresso-pouring-into-shot-glass', name:'عصاره',
+  title:'بیست‌وپنج<br>ثانیه.',
+  body:'عصاره‌ای غلیظ با کرمای عسلی. <span>همه‌ی آن راه</span>، برای همین لحظه بود.'},
+ {v:'milk-pouring-into-glass', name:'ملایمت',
+  title:'گاهی،<br>کمی ملایمت.',
+  body:'شیر تازه و خنک؛ تلخی را نرم می‌کند، <span>بی‌آنکه صدایش را خاموش کند.</span>'},
+ {v:'pouring-espresso-into-chocolate', name:'شیرینی',
+  title:'یا کمی<br>شیرینی.',
+  body:'اسپرسو روی شکلات داغ. <span>موکا</span>؛ برای روزهای سرد و دل‌های گرم.'},
+ {v:'pouring-espresso-into-iced-milk', name:'پایان',
+  title:'و پایانی که<br>تماشایش هم طعم دارد.',
+  body:'اسپرسو که آرام‌آرام در شیر یخ‌زده حل می‌شود. <span>آیس لاته.</span>',
+  end:true}
+];
+const N = CH.length;
+const fa = s => String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const UNIT_VH = () => innerWidth < 760 ? 280 : 340;   // scroll length per chapter
+const FADE = 0.14;                                     // cross-fade overlap (in chapters)
+
+const stage = document.getElementById('stage');
+const beatsEl = document.getElementById('beats');
+const story = document.getElementById('story');
+const intro = document.getElementById('intro');
+const cue = document.getElementById('cue');
+const dimmer = document.getElementById('dimmer');
+const tl = document.getElementById('timeline');
+const cNum = document.getElementById('cNum'), cName = document.getElementById('cName'), counter=document.getElementById('counter');
+
+/* build videos, beats, timeline */
+const vids = CH.map((c,i)=>{
+  const v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  v.poster = 'v/'+c.v+'.jpg';
+  v.style.zIndex = i+1;
+  stage.insertBefore(v, stage.querySelector('.grade'));
+  return v;
+});
+const beats = [];
+CH.forEach((c,i)=>{
+  const side = i%2 ? ' l' : '';
+  const t = document.createElement('div');
+  t.className = 'beat title'+side;
+  t.innerHTML = '<div class="tag"><span class="latin">'+String(i+1).padStart(2,'0')+'</span><span>'+c.name+'</span></div><h2>'+c.title+'</h2>';
+  const b = document.createElement('div');
+  b.className = 'beat body'+side;
+  b.innerHTML = '<p>'+c.body+'</p>';
+  beatsEl.append(t,b);
+  // [chapter, start, end] in local progress 0..1
+  beats.push({el:t, i, a:.04, b: .46});
+  beats.push({el:b, i, a:.48, b: c.end ? .66 : .92});
+  if(c.end){
+    const e=document.createElement('div');
+    e.className='beat end';
+    e.innerHTML='<div><h2>داستان ما اینجا تمام می‌شود.<br><em>داستان شما شروع.</em></h2><p>پایان خودتان را انتخاب کنید ↓</p></div>';
+    beatsEl.append(e);
+    beats.push({el:e, i, a:.70, b: 9, hold:true});
+  }
+  const s=document.createElement('div'); s.className='seg';
+  s.innerHTML='<span>'+c.name+'</span><i><b></b></i>';
+  s.onclick=()=>scrollTo({top: story.offsetTop + (i+1+0.02)*unitPx(), behavior:'smooth'});
+  tl.appendChild(s);
+});
+const segs=[...tl.children].map(s=>({s, b:s.querySelector('b')}));
+
+/* layout: intro (1 unit) + N chapters + small tail */
+let unit=0;
+function unitPx(){ return unit; }
+function layout(){
+  unit = innerHeight * UNIT_VH()/100;
+  story.style.height = (unit*(N+1) + innerHeight*1.0) + 'px';
+}
+layout();
+
+/* ---------------- loading: fetch as blobs so scrubbing is instant ---------------- */
+const meter=document.getElementById('meter'), meterTxt=document.getElementById('meterTxt'), loader=document.getElementById('loader');
+let loaded=0;
+const fallback = new Set();   // clips that could not be scrubbed: they just play
+function setSrc(i,url){ vids[i].src=url; vids[i].load(); }
+function loadScript(src){
+  return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+}
+function b64ToBlob(b64){
+  const bin=atob(b64), len=bin.length, u8=new Uint8Array(len);
+  for(let k=0;k<len;k++) u8[k]=bin.charCodeAt(k);
+  return new Blob([u8],{type:'video/mp4'});
+}
+async function fetchVideo(i){
+  const name=CH[i].v;
+  try{
+    // the clip is fetched whole and becomes an in-memory blob:
+    // a blob is fully buffered, so every frame can be reached while scrolling
+    const r=await fetch('v/'+name+'.mp4');
+    if(!r.ok) throw new Error('http '+r.status);
+    setSrc(i, URL.createObjectURL(await r.blob()));
+  }catch(e){
+    fallback.add(i);
+    vids[i].loop=true;
+    setSrc(i,'v/'+name+'.mp4');
+  }
+  loaded++;
+  meter.style.width=(loaded/N*100)+'%';
+}
+(async()=>{
+  // first two chapters before revealing, rest stream in the background in order
+  await Promise.all([fetchVideo(0),fetchVideo(1)]);
+  hideLoader();
+  for(let i=2;i<N;i++) await fetchVideo(i);
+})();
+let hidden=false;
+function hideLoader(){ if(hidden) return; hidden=true; loader.classList.add('done'); }
+setTimeout(hideLoader, 9000); // never block the page for long
+
+/* iOS needs one play() before currentTime scrubbing paints */
+let unlocked=false;
+function unlock(){ if(unlocked) return; unlocked=true;
+  vids.forEach(v=>{ const p=v.play(); if(p) p.then(()=>v.pause()).catch(()=>{}); });
+}
+addEventListener('touchstart',unlock,{once:true,passive:true});
+addEventListener('pointerdown',unlock,{once:true});
+addEventListener('wheel',unlock,{once:true,passive:true});
+
+/* ---------------- scroll engine ---------------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+let target=0, cur=0;
+
+function readScroll(){
+  const y = scrollY - story.offsetTop;
+  target = clamp(y/unit, 0, N+1);          // 0..1 intro, 1..N+1 chapters
+}
+addEventListener('scroll',readScroll,{passive:true});
+addEventListener('resize',()=>{layout();readScroll();});
+readScroll(); cur=target;
+
+let lastIdx=-1;
+function frame(){
+  cur += (target-cur)*0.14;
+  if(Math.abs(target-cur)<0.0005) cur=target;
+
+  // intro
+  const ip = clamp(cur);
+  intro.style.opacity = 1-smooth(.05,.6,ip);
+  intro.style.transform = 'scale('+(1+ip*.12)+')';
+  intro.style.filter = 'blur('+(ip*10)+'px)';
+  cue.style.opacity = 1-smooth(0,.15,ip);
+  const showHud = cur>.7 && cur<N+.85;
+  tl.style.opacity = showHud?1:0; counter.style.opacity = cur>.7?1:0;
+
+  const g = cur-1; // chapter space: -1..N
+  // videos
+  vids.forEach((v,i)=>{
+    let op = i===0 ? 1 : smooth(i-FADE, i, g);
+    if(g > i+1+FADE) op = 0;                 // fully covered by next one
+    v.style.opacity = op;
+    v.style.visibility = op>0.001 ? 'visible':'hidden';
+    if(op>0.001){
+      const local = clamp((g-(i-FADE))/(1+FADE));
+      v.style.transform = 'scale('+(1.1-local*.1)+')';
+      if(fallback.has(i)){ if(v.paused){ const p=v.play(); if(p)p.catch(()=>{}); } }
+      else if(v.readyState>=1 && v.duration){
+        const t = local*(v.duration-0.05);
+        if(!v.seeking && Math.abs(v.currentTime-t)>0.015) v.currentTime=t;
+      }
+    }
+  });
+  // intro: dim + blur first frame
+  vids[0].style.filter = 'blur('+((1-smooth(.1,.9,ip))*14)+'px) brightness('+(0.55+0.45*smooth(.1,.9,ip))+')';
+
+  // beats
+  beats.forEach(o=>{
+    const l = g - o.i;
+    const f = .1;
+    let vis = o.hold ? smooth(o.a,o.a+f,l) : smooth(o.a,o.a+f,l)*(1-smooth(o.b-f,o.b,l));
+    const dir = l < (o.a+o.b)/2 ? 1 : -1;
+    o.el.style.opacity = vis;
+    o.el.style.transform = 'translateY('+((1-vis)*40*dir)+'px)';
+    o.el.style.filter = vis<.99 ? 'blur('+((1-vis)*10)+'px)' : 'none';
+  });
+
+  // timeline + counter
+  segs.forEach((s,i)=>{
+    s.b.style.transform='scaleX('+clamp(g-i)+')';
+    s.s.classList.toggle('on', g>=i && g<i+1);
+  });
+  const idx = clamp(Math.floor(g),0,N-1);
+  if(idx!==lastIdx){ lastIdx=idx; cNum.textContent=String(idx+1).padStart(2,'0'); cName.textContent=CH[idx].name; }
+
+  // fade stage to ink at the very end, so it hands over to the page below
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------------- below the story ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.2});
+document.querySelectorAll('.up').forEach(el=>io.observe(el));
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; const p=v.play(); if(p)p.catch(()=>{}); } else v.pause();
+}),{rootMargin:'30% 0px'});
+document.querySelectorAll('.cup video').forEach(v=>vo.observe(v));
+
+const toast=document.getElementById('toast'); let tt;
+document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>{
+  toast.textContent=b.dataset.toast; toast.classList.add('on');
+  clearTimeout(tt); tt=setTimeout(()=>toast.classList.remove('on'),2400);
+}));
+document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}));
+})();
+</script>
+</body>
+</html>

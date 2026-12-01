@@ -98,7 +98,14 @@ export default function PortfolioVideoScroll({ messages }: Props) {
     const w = window.innerWidth;
     const h = window.innerHeight;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    } catch {
+      return;
+    }
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x06050c, 1);

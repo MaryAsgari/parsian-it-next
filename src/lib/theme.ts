@@ -29,7 +29,7 @@ export function applyTheme(theme: Theme) {
 export function getInitialTheme(): Theme {
   const stored = getStoredTheme();
   if (stored) return stored;
-  return 'dark';
+  return 'light';
 }
 
 /** تم تیره / پس‌زمینه تیره → وردمارک روشن | تم روشن → وردمارک تیره */

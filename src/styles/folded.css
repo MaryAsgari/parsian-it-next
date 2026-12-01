@@ -1,0 +1,439 @@
+/*
+ * "Folded P" — home redesign layer.
+ * Visual idea: the three ribbons of the Parsian IT mark (teal, purple,
+ * orange) fold into one product. Ribbon colours mark structure (phases,
+ * proof, focus); everything else stays quiet. Builds on the Brand Kit v4
+ * tokens defined in globals.css (--brand-*, --bg, --text*, --border).
+ */
+
+:root {
+  --ribbon-teal: var(--brand-teal);
+  --ribbon-purple: var(--brand-purple);
+  --ribbon-orange: var(--brand-orange);
+  --ribbon-rule: linear-gradient(
+    90deg,
+    var(--ribbon-teal) 0 33.33%,
+    var(--ribbon-purple) 33.33% 66.66%,
+    var(--ribbon-orange) 66.66% 100%
+  );
+  --fold-ink: #0d0d1a;
+  --fold-focus: #f4f4f8;
+  --fold-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.light {
+  --fold-focus: #0d0d1a;
+}
+[dir='rtl'] {
+  --ribbon-rule: linear-gradient(
+    270deg,
+    var(--ribbon-teal) 0 33.33%,
+    var(--ribbon-purple) 33.33% 66.66%,
+    var(--ribbon-orange) 66.66% 100%
+  );
+}
+
+/* ── Buttons: a small folded corner at the inline-end top ── */
+.fold-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.fold-btn:focus-visible {
+  outline: 3px solid var(--fold-focus);
+  outline-offset: 3px;
+}
+.fold-btn--primary {
+  background: var(--ribbon-teal);
+  color: var(--fold-ink);
+}
+.fold-btn--primary::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: linear-gradient(225deg, var(--fold-corner-bg, var(--bg)) 50%, #00957d 50%);
+  border-start-end-radius: 3px;
+}
+[dir='rtl'] .fold-btn--primary::after {
+  background: linear-gradient(135deg, var(--fold-corner-bg, var(--bg)) 50%, #00957d 50%);
+}
+.fold-btn--primary:hover {
+  background: #2fdcbf;
+}
+.fold-btn--quiet {
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+}
+.fold-btn--quiet:hover {
+  border-color: var(--ribbon-teal);
+  color: var(--ribbon-teal);
+}
+html.light .fold-btn--quiet:hover {
+  border-color: var(--ribbon-purple);
+  color: var(--ribbon-purple);
+}
+
+/* ── Hero ── */
+.fold-hero {
+  position: relative;
+  background: var(--bg);
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+}
+.fold-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: min(38rem, calc(100svh - 4.375rem - 9rem));
+}
+.fold-hero__kicker {
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text3);
+}
+.fold-hero__title {
+  max-width: 15em;
+  font-size: clamp(2.05rem, 4.4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: var(--text);
+  text-wrap: balance;
+}
+[dir='ltr'] .fold-hero__title {
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.fold-hero__lede {
+  max-width: 34em;
+  margin-top: 1.5rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 2;
+  color: var(--text2);
+}
+[dir='ltr'] .fold-hero__lede {
+  line-height: 1.7;
+}
+.fold-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+
+.fold-hero__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.fold-hero__slogan {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text3);
+}
+
+/* proof row: a three-colour fold rule over four real figures */
+.fold-hero__proof {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding-top: 1.5rem;
+}
+.fold-hero__proof::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--ribbon-rule);
+}
+.fold-hero__fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.4rem;
+  padding-inline-end: 1rem;
+}
+.fold-hero__fact dt {
+  font-size: 0.9rem;
+  color: var(--text3);
+}
+.fold-hero__fact dd {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  color: var(--text);
+}
+
+/* ── Stage: SVG poster with the WebGL canvas over it ── */
+.folded-stage {
+  position: relative;
+  width: min(100%, 26rem);
+  aspect-ratio: 240 / 280;
+}
+.folded-stage__poster,
+.folded-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.folded-stage__poster {
+  transition: opacity 0.45s ease;
+}
+.folded-stage__canvas {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.folded-stage__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.folded-stage[data-mode='live'] .folded-stage__poster {
+  opacity: 0;
+}
+.folded-stage[data-mode='live'] .folded-stage__canvas {
+  opacity: 1;
+}
+
+.folded-mark {
+  display: block;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .fold-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 1.5rem;
+  }
+  .fold-hero__visual {
+    order: -1;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .folded-stage {
+    width: clamp(7.5rem, 30vw, 11rem);
+  }
+  .fold-hero__slogan {
+    padding-bottom: 0.5rem;
+  }
+}
+@media (max-width: 560px) {
+  .fold-hero__proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+  .fold-hero__actions .fold-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .fold-btn--primary::after,
+  .fold-hero__proof::before {
+    display: none;
+  }
+  .fold-hero__proof {
+    border-top: 2px solid CanvasText;
+  }
+}
+
+/* ── Projects preview footer ── */
+.fold-projects-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  text-align: center;
+}
+.fold-projects-more p {
+  color: var(--text3);
+  font-size: 0.95rem;
+}
+
+/* ── Contact form ── */
+.fold-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.fold-form__hint {
+  font-size: 0.85rem;
+  color: var(--text3);
+}
+.fold-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.fold-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.fold-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text2);
+}
+.fold-field label > span[aria-hidden='true'] {
+  color: var(--ribbon-orange);
+}
+.fold-field__opt {
+  font-weight: 400;
+  color: var(--text3);
+}
+.fold-field .input-field-proto {
+  font-size: 1rem; /* ≥16px: no zoom-on-focus on iOS */
+}
+.fold-field .input-field-proto:focus-visible {
+  border-color: var(--ribbon-teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ribbon-teal) 35%, transparent);
+}
+html.light .fold-field .input-field-proto:focus-visible {
+  border-color: var(--ribbon-purple);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ribbon-purple) 30%, transparent);
+}
+.fold-field .input-field-proto[aria-invalid='true'] {
+  border-color: var(--ribbon-orange);
+}
+.fold-field__error,
+.fold-form__error {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #ff8a5c;
+}
+html.light .fold-field__error,
+html.light .fold-form__error {
+  color: #b23a12;
+}
+.fold-form__error a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fold-form__submit {
+  width: 100%;
+  gap: 0.65rem;
+}
+.fold-form__submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+.fold-form__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fold-form-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  outline: none;
+}
+.fold-form-done__title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.fold-form-done__title::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  background: var(--ribbon-rule);
+}
+@media (max-width: 560px) {
+  .fold-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Process: each step carries the ribbon colour of its phase ── */
+.fold-phase {
+  position: relative;
+  overflow: hidden;
+}
+.fold-phase::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+}
+.fold-phase[data-phase='teal']::before { background: var(--ribbon-teal); }
+.fold-phase[data-phase='purple']::before { background: var(--ribbon-purple); }
+.fold-phase[data-phase='orange']::before { background: var(--ribbon-orange); }
+
+html .contact-form-card {
+  --fold-corner-bg: var(--card-bg);
+}
+/* was purple at 65% opacity on navy (≈1.6:1) */
+html .contact-form-card__label {
+  color: var(--text2);
+}
+/* language switch was 9px */
+html .lang-switch-item {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.5rem;
+}
+
+/* ── Keyboard focus & skip link ── */
+.fold-skip {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 3px;
+  background: var(--ribbon-teal);
+  color: var(--fold-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.fold-skip:focus {
+  top: 1rem;
+  outline: 3px solid var(--fold-focus);
+  outline-offset: 2px;
+}
+#main:focus {
+  outline: none;
+}
+html .navbar a:focus-visible,
+html .navbar button:focus-visible,
+html .site-shell a:focus-visible,
+html .site-shell button:focus-visible,
+html .site-shell select:focus-visible,
+html .site-shell summary:focus-visible {
+  outline: 2px solid var(--fold-focus);
+  outline-offset: 3px;
+}
+html .site-shell .fold-btn:focus-visible {
+  outline-width: 3px;
+}

@@ -1,3 +1,4 @@
+import { ct } from '@/lib/content-i18n/server';
 import { PORTFOLIO, SITE } from '@/config/site';
 import { getPortfolioProjects } from '@/config/portfolioProjects';
 import { type Locale, localeConfig } from '@/lib/i18n';
@@ -31,10 +32,18 @@ function resolvePublicPortfolioImages(projectId: string | undefined, img: string
     const folderName = PORTFOLIO_FOLDER_ALIASES[projectId] ?? projectId;
     const dirPath = path.join(publicDir, 'portfoliop', folderName);
     if (fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()) {
-      const files = fs
-        .readdirSync(dirPath)
-        .filter((f) => /\.(png|jpe?g|webp|gif)$/i.test(f))
-        .sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
+      // One entry per screenshot; prefer the optimised .webp copy made by
+      // scripts/optimize-portfolio-images.py when it sits next to the original.
+      const byBase = new Map<string, string>();
+      for (const f of fs.readdirSync(dirPath)) {
+        if (!/\.(png|jpe?g|webp|gif)$/i.test(f)) continue;
+        const base = f.replace(/\.[^.]+$/, '');
+        const current = byBase.get(base);
+        if (!current || /\.webp$/i.test(f)) byBase.set(base, f);
+      }
+      const files = Array.from(byBase.values()).sort((a, b) =>
+        a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }),
+      );
 
       const picked = files.slice(0, 3).map((f) => `/portfoliop/${folderName}/${f}`);
       if (picked.length) return picked;
@@ -83,7 +92,7 @@ export function buildJackPortfolioContent(
   const servicesRaw = rawMessages.services as { items?: ServiceItem[] } | undefined;
   const contactRaw = rawMessages.contact as Record<string, string> | undefined;
 
-  const projects = getPortfolioProjects(locale)
+  const projects = ct.l(getPortfolioProjects(locale))
     .slice()
     .sort((a, b) => Number.parseInt(a.num, 10) - Number.parseInt(b.num, 10))
     .map((p) => {
@@ -107,38 +116,38 @@ export function buildJackPortfolioContent(
   }
 
   const heroTitles: Record<Locale, string> = {
-    fa: 'پارسیان آی‌تی',
+    fa: ct('پارسیان آی‌تی'),
     en: 'PARSIAN IT',
-    ar: 'بارسيان IT',
+    ar: ct('بارسيان IT'),
   };
 
   const heroBadges: Record<Locale, string> = {
-    fa: `${PORTFOLIO.length} پروژه · از ۱۳۹۸`,
-    en: `${PORTFOLIO.length} projects · since 2019`,
-    ar: `${PORTFOLIO.length} مشروع · منذ ۲۰۱۹`,
+    fa: ct.t("${PORTFOLIO.length} پروژه · از ۱۳۹۸", [PORTFOLIO.length]),
+    en: `${ct.l(PORTFOLIO).length} projects · since 2019`,
+    ar: ct.t("${PORTFOLIO.length} مشروع · منذ ۲۰۱۹", [PORTFOLIO.length]),
   };
 
   const heroTaglines: Record<Locale, string> = {
-    fa: portfolio?.sub ?? 'راهکارهای دیجیتال از ایده تا محصول نهایی',
+    fa: portfolio?.sub ?? ct('راهکارهای دیجیتال از ایده تا محصول نهایی'),
     en: portfolio?.sub ?? 'Digital products built for global clients',
-    ar: portfolio?.sub ?? 'منتجات رقمية من طهران للعملاء حول العالم',
+    ar: portfolio?.sub ?? ct('منتجات رقمية من طهران للعملاء حول العالم'),
   };
 
   const aboutTitles: Record<Locale, string> = {
-    fa: 'درباره ما',
+    fa: ct('درباره ما'),
     en: 'About us',
-    ar: 'من نحن',
+    ar: ct('من نحن'),
   };
 
   const aboutText =
     pick(portfolioPage ?? {}, 'sub') ||
     (locale === 'fa'
-      ? 'پارسیان آی‌تی از سال ۱۳۹۸ محصولات دیجیتال، اپ موبایل، CRM و راهکارهای هوش مصنوعی می‌سازد. کیفیت، برنامه کسب‌وکار ماست.'
+      ? ct('پارسیان آی‌تی از سال ۱۳۹۸ محصولات دیجیتال، اپ موبایل، CRM و راهکارهای هوش مصنوعی می‌سازد. کیفیت، برنامه کسب‌وکار ماست.')
       : locale === 'ar'
-        ? 'بارسيان IT تبني منتجات رقمية وذكاء اصطناعي منذ ۲۰۱۹.'
-        : `${SITE.name} builds web, mobile, CRM, and AI products since 2019. ${SITE.slogan}.`);
+        ? ct('بارسيان IT تبني منتجات رقمية وذكاء اصطناعي منذ ۲۰۱۹.')
+        : `${ct.l(SITE).name} builds web, mobile, CRM, and AI products since 2019. ${ct.l(SITE).slogan}.`);
 
-  const imgs = PORTFOLIO.map((p) => p.img).filter(Boolean);
+  const imgs = ct.l(PORTFOLIO).map((p) => p.img).filter(Boolean);
   const decor: [string, string, string, string] = [
     imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
     imgs[1] ?? imgs[0] ?? PORTFOLIO_IMAGE_FALLBACK,
@@ -147,21 +156,21 @@ export function buildJackPortfolioContent(
   ];
 
   const servicesTitles: Record<Locale, string> = {
-    fa: 'خدمات',
+    fa: ct('خدمات'),
     en: 'Services',
-    ar: 'الخدمات',
+    ar: ct('الخدمات'),
   };
 
   const projectsTitles: Record<Locale, string> = {
-    fa: 'پروژه‌ها',
+    fa: ct('پروژه‌ها'),
     en: 'Projects',
-    ar: 'المشاريع',
+    ar: ct('المشاريع'),
   };
 
   return {
     locale,
     isRtl,
-    brand: SITE.name,
+    brand: ct.l(SITE).name,
     nav: [
       { href: '#about', label: nav?.about ?? 'About' },
       { href: '#services', label: nav?.services ?? 'Services' },
@@ -191,7 +200,7 @@ export function buildJackPortfolioContent(
     projectsTitle: projectsTitles[locale],
     projects,
     contact: {
-      email: SITE.email,
+      email: ct.l(SITE).email,
       contactLabel: nav?.contact ?? 'Contact',
       liveLabel: portfolio?.visitSite ?? 'Live Project',
     },

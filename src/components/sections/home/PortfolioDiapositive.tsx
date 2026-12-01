@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import SafeImage from '@/components/ui/SafeImage';
@@ -22,6 +23,7 @@ interface Props {
 }
 
 export default function PortfolioDiapositive({ locale, messages, items }: Props) {
+  const ct = useCt();
   const { dir } = localeConfig[locale];
   const isRtl = dir === 'rtl';
   const [active, setActive] = useState(0);
@@ -31,7 +33,7 @@ export default function PortfolioDiapositive({ locale, messages, items }: Props)
 
   const visitLabel = messages['portfolio.visit'] ?? messages['portfolio.visitSite'] ?? 'View';
   const label = messages['portfolio.diapositiveLabel'] ?? 'DIAPOSITIVE';
-  const hint = messages['portfolio.diapositiveHint'] ?? (isRtl ? 'بکشید یا فلش بزنید — هر اسلاید ~۲ ثانیه' : 'Drag or arrows — ~2s per slide');
+  const hint = messages['portfolio.diapositiveHint'] ?? (isRtl ? ct('بکشید یا فلش بزنید — هر اسلاید ~۲ ثانیه') : 'Drag or arrows — ~2s per slide');
 
   const NAV_COOLDOWN_MS = 1600;
 
