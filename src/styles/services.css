@@ -214,3 +214,6 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
 .svc-projects { align-items: stretch; }
 .svc-project { border-radius: var(--hs-radius); border: 1px solid var(--hs-border); height: 100%; }
 .svc-project__media { border-radius: 12px; }
+
+/* Services: projects without a live site show a quiet label instead of an arrow. */
+.svc-project__go--sample { font-size: 0.75rem; padding-inline: 0.65rem; color: var(--text3); border: 1px solid var(--glass-border); }

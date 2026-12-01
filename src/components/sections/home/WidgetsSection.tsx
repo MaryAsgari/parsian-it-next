@@ -74,7 +74,7 @@ const COPY: Record<Locale, { title: string; sub: string; free: string; from: (m:
 };
 
 /** A small strip of the Labs widgets, each linking straight to its page. */
-export default function WidgetsSection({ locale }: { locale: Locale }) {
+export default function WidgetsSection({ locale, limit }: { locale: Locale; limit?: number }) {
   const c = ct.l(COPY)[locale];
   const Go = localeConfig[locale].dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
   return (
@@ -88,7 +88,7 @@ export default function WidgetsSection({ locale }: { locale: Locale }) {
           <p className="section-desc-proto">{c.sub}</p>
         </div>
         <ul className="widgets-mini__grid">
-          {ct.l(WIDGETS_NAV).filter((w) => w.slug !== 'pricing').map((w) => {
+          {ct.l(WIDGETS_NAV).filter((w) => w.slug !== 'pricing').slice(0, limit).map((w) => {
             const meta = META[w.slug];
             const Icon = meta?.Icon ?? Sparkles;
             const basic = meta?.key ? getLabsPricing(meta.key).basic / 1_000_000 : 0;

@@ -22,12 +22,13 @@ interface Step {
 }
 type Project = (typeof PORTFOLIO)[number];
 
-const UI: Record<Locale, { eyebrow: string; related: string; stack: string; visit: string; jump: string; ctaTitle: string; ctaSub: string; portfolio: string }> = {
+const UI: Record<Locale, { eyebrow: string; related: string; stack: string; visit: string; sample: string; jump: string; ctaTitle: string; ctaSub: string; portfolio: string }> = {
   fa: {
     eyebrow: 'خدمات پارسیان آی‌تی',
     related: 'پروژه‌های مرتبط',
     stack: 'فناوری‌ها',
     visit: 'مشاهدهٔ سایت',
+    sample: 'نمونهٔ داخلی',
     jump: 'رفتن به',
     ctaTitle: 'پروژه‌ات را از کجا شروع کنیم؟',
     ctaSub: 'نیازت را بگو؛ در جلسهٔ اول مسیر، زمان‌بندی و هزینهٔ تقریبی را روشن می‌کنیم.',
@@ -38,6 +39,7 @@ const UI: Record<Locale, { eyebrow: string; related: string; stack: string; visi
     related: 'Related projects',
     stack: 'Stack',
     visit: 'Visit site',
+    sample: 'Internal sample',
     jump: 'Jump to',
     ctaTitle: 'Where should your project start?',
     ctaSub: 'Tell us what you need; in the first call we map the path, timeline and a rough budget.',
@@ -48,6 +50,7 @@ const UI: Record<Locale, { eyebrow: string; related: string; stack: string; visi
     related: 'مشاريع ذات صلة',
     stack: 'التقنيات',
     visit: 'زيارة الموقع',
+    sample: 'عينة داخلية',
     jump: 'انتقل إلى',
     ctaTitle: 'من أين نبدأ مشروعك؟',
     ctaSub: 'أخبرنا بما تحتاج؛ في الجلسة الأولى نحدد المسار والجدول الزمني والتكلفة التقريبية.',
@@ -103,13 +106,11 @@ export default function ServicesPageView({
           <span className="sec-eyebrow-proto">{ui.eyebrow}</span>
           <h1 id="svc-title" className="svc-hero__title">
             <span>{lead}</span> <span className="svc-hero__accent">{accent}</span>
-            <span className="svc-hero__star" aria-hidden="true">✳</span>
           </h1>
           <p className="svc-hero__sub">{messages['services.sub']}</p>
           <nav className="svc-hero__index" aria-label={ui.jump}>
             {items.map((s, i) => (
               <a key={i} href={`#svc-${i + 1}`} className="svc-chip">
-                <span className="svc-chip__num font-en">{num(i)}</span>
                 {s.title}
               </a>
             ))}
@@ -164,7 +165,11 @@ export default function ServicesPageView({
                               <span className="svc-project__name font-en" dir="ltr">{p.title}</span>
                               <span className="svc-project__desc">{desc}</span>
                             </span>
-                            {p.url ? <span className="svc-project__go" aria-hidden="true"><Go size={16} /></span> : null}
+                            {p.url ? (
+                              <span className="svc-project__go" aria-hidden="true"><Go size={16} /></span>
+                            ) : (
+                              <span className="svc-project__go svc-project__go--sample">{ui.sample}</span>
+                            )}
                           </>
                         );
                         return (
@@ -222,7 +227,7 @@ export default function ServicesPageView({
         </div>
       </section>
 
-      <WidgetsSection locale={locale} />
+      <WidgetsSection locale={locale} limit={6} />
 
       {/* call to action */}
       <section className="svc-cta" aria-labelledby="svc-cta-title">
