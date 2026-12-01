@@ -755,3 +755,16 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 @media (min-width: 1000px) { .blog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .blog-card__cover { width: 100%; height: auto; aspect-ratio: 500 / 320; border-radius: 12px; display: block; }
 .blog-post__cover { width: 100%; max-width: 40rem; height: auto; border-radius: var(--hs-radius); display: block; }
+
+/* Scroll fill for titles: driven by the scroll position in CSS, with no JS writes (avoids hydration mismatches) */
+@property --story-fill { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@keyframes story-fill-run { from { --story-fill: 0%; } to { --story-fill: 100%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .story-fill { animation: story-fill-run linear both; animation-timeline: view(); animation-range: entry 82% cover 62%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-fill { --story-fill: 100%; }
+}
+@supports not (animation-timeline: view()) {
+  .story-fill { --story-fill: 100%; }
+}

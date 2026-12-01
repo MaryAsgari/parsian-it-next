@@ -85,12 +85,6 @@ export default function Mannequin360Demo() {
     });
   }, [active.frames]);
 
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setRotation((value) => value + 0.9), 48);
-    return () => window.clearInterval(timer);
-  }, [playing]);
-
   const stopAnd = (next: number) => {
     setPlaying(false);
     setRotation(normalizeAngle(next));
@@ -182,6 +176,19 @@ export default function Mannequin360Demo() {
           <div className="mannequin360__floor" aria-hidden />
           <div className="mannequin360__model-window" aria-hidden>
             <span className="mannequin360__model-image" style={{ backgroundImage: `url(${modelFrame})` }} />
+            {playing && (
+              <video key={look} muted playsInline loop autoPlay
+                src={`/labs/mannequin-360/${look}-spin.mp4`}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                onLoadedMetadata={({ currentTarget: video }) => {
+                  video.currentTime = angle / 360 * video.duration;
+                  video.playbackRate = 0.8;
+                }}
+                onTimeUpdate={({ currentTarget: video }) => {
+                  if (video.duration) setRotation(video.currentTime / video.duration * 360);
+                }}
+              />
+            )}
           </div>
           <span className="mannequin360__drag-hint">برای چرخاندن بکش</span>
           <span className="mannequin360__view-badge">مدل فوتورئال · {view}</span>
