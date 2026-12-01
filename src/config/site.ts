@@ -8,7 +8,7 @@ export const SITE = {
   name: 'Parsian IT',
   slogan: 'Quality is our business plan',
   url: 'https://parsianitco.com',
-  email: 'parsian.it.comp@gmail.com',
+  email: 'info@parsianitco.com',
   phone1: '+98 912 251 8754',
   phone2: '+98 253 291 9269',
   linkedin: 'https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/',

@@ -1,83 +1,109 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { ArrowLeft, ArrowRight, Globe, Puzzle, Smartphone, Sparkles } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
-import HeroVideoBackground from '@/components/hero/HeroVideoBackground';
-import { cn } from '@/lib/utils';
+import { COMPANY_STATS, PORTFOLIO } from '@/config/site';
+import { localizeDigits } from '@/lib/numerals';
+import HeroComputer from '@/components/hero/HeroComputer';
 
 interface Props {
   locale: Locale;
   messages: Record<string, string>;
 }
 
-export default function Hero({ locale, messages }: Props) {
-  const reduceMotion = useReducedMotion();
-  const isEn = locale === 'en';
-  const dir = localeConfig[locale].dir;
-  const scrollLabel =
-    messages['hero.scroll'] ?? (locale === 'en' ? 'Scroll' : locale === 'ar' ? 'مرر' : 'اسکرول');
-  const slogan = messages['hero.slogan'] ?? 'Quality is our business plan';
-  const sloganLabel = messages['hero.sloganLabel'] ?? '';
+const STRIP = PORTFOLIO.slice(0, 6);
 
-  const anim = (delay?: 'delay' | 'delay-2') =>
-    cn(
-      !reduceMotion && 'animate-fade-rise',
-      !reduceMotion && delay === 'delay' && 'animate-fade-rise-delay',
-      !reduceMotion && delay === 'delay-2' && 'animate-fade-rise-delay-2',
-    );
+/**
+ * Home hero — "Dusk".
+ * A full-bleed evening sky in the three ribbon colours. A large, bold
+ * headline carries the message; a 3D computer (folded P on its screen)
+ * rises opposite it, with two glass cards holding real numbers. Copy and
+ * actions are plain server-rendered HTML; the 3D scene loads after them.
+ */
+export default function Hero({ locale, messages }: Props) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const dir = localeConfig[locale].dir;
+  const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+
+  const team = localizeDigits(String(COMPANY_STATS.team), locale);
+  const projects = localizeDigits(String(COMPANY_STATS.projects), locale);
+  const lede = (messages['hero.lede'] ?? messages['hero.sub'] ?? '').replace('{team}', team);
+  const proof = (messages['hero.proofLine'] ?? '')
+    .replace('{projects}', projects)
+    .replace('{team}', team);
 
   return (
-    <section id="hero" className="hero-cinematic" dir={dir}>
-      <div className="hero-cinematic__visual" aria-hidden>
-        <HeroVideoBackground />
+    <section id="hero" className="dusk-hero dusk-hero--bold" dir={dir} ref={sectionRef} aria-labelledby="hero-title">
+      <div className="dusk-hero__sky" aria-hidden="true">
+        <span className="dusk-hero__glow" />
+        <span className="dusk-hero__horizon" />
+        <span className="dusk-hero__ground" />
+        <span className="dusk-hero__grain" />
       </div>
 
-      <div className="hero-cinematic__main">
-        <div className="hero-cinematic__content">
-          <p className={cn('hero-cinematic__eyebrow', anim())}>
-            {messages['hero.locationBadge']}
-          </p>
+      <span className="dusk-hero__ghost" aria-hidden="true">BUILD</span>
+      <span className="dusk-hero__vertical" aria-hidden="true">PARSIAN IT</span>
 
-          <div className={cn('hero-cinematic__slogan-block', anim('delay'))}>
-            {sloganLabel ? (
-              <span className="hero-cinematic__slogan-label">{sloganLabel}</span>
-            ) : null}
-            <p className="hero-cinematic__slogan font-en">{slogan}</p>
-          </div>
+      <div className="dusk-hero__pane" aria-hidden="true">
+        <span className="dusk-hero__pane-bar">
+          <i /><i /><i />
+        </span>
+      </div>
 
-          <h1
-            className={cn(
-              'hero-cinematic__title',
-              isEn && 'hero-cinematic__title--serif',
-              anim('delay'),
-            )}
-          >
-            <span>{messages['hero.h1']}</span>
-            <br />
-            <em className="hero-cinematic__emphasis not-italic">{messages['hero.h1b']}</em>
-          </h1>
+      <div className="dusk-hero__subject">
+        <HeroComputer pointerTarget={sectionRef} dir={dir} />
+      </div>
 
-          <p className={cn('hero-cinematic__sub', anim('delay-2'))}>{messages['hero.sub']}</p>
-
-          <div className={cn('hero-cinematic__actions', anim('delay-2'))}>
-            <a href="#projects" className="liquid-glass hero-cinematic__cta">
-              {messages['hero.cta1']}
-            </a>
-            <a href="#contact" className="liquid-glass hero-cinematic__cta hero-cinematic__cta--secondary">
-              {messages['hero.cta2']}
-            </a>
-          </div>
-
-          <a
-            href="#trust"
-            className={cn('hero-cinematic__scroll', anim('delay-2'))}
-            aria-label={scrollLabel}
-          >
-            <span className="hero-cinematic__scroll-label font-en">{scrollLabel}</span>
-            <span className="hero-scroll-mouse-track">
-              <span className="hero-scroll-mouse-dot" />
+      <div className="dusk-hero__frame container-proto">
+        <div className="dusk-hero__copy">
+          <ul className="dusk-hero__chips" aria-hidden="true">
+            <li data-c="teal"><Globe size={16} strokeWidth={2} /></li>
+            <li data-c="plum"><Smartphone size={16} strokeWidth={2} /></li>
+            <li data-c="orange"><Sparkles size={16} strokeWidth={2} /></li>
+          </ul>
+          <h1 id="hero-title" className="dusk-hero__title">
+            <span className="dusk-hero__line">
+              {messages['hero.titleA']}
             </span>
+            <span className="dusk-hero__line dusk-hero__line--quiet">
+              {messages['hero.titleB']}
+            </span>
+          </h1>
+          <p className="dusk-hero__lede">{lede}</p>
+          <div className="dusk-hero__actions">
+            <a href="#contact" className="pill-btn pill-btn--solid">
+              <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+              <span>{messages['hero.pathCustom'] ?? messages['hero.ctaPrimary']}</span>
+            </a>
+            <a href="#widgets" className="pill-btn pill-btn--ghost dusk-hero__path-plugins">
+              <Puzzle size={16} strokeWidth={2} aria-hidden="true" />
+              <span>{messages['hero.pathPlugins'] ?? messages['hero.ctaSecondary']}</span>
+            </a>
+          </div>
+          <a href={`/${locale}/portfolio/`} className="dusk-hero__more">
+            {messages['hero.ctaSecondary']}
+            <Arrow size={14} strokeWidth={2.2} aria-hidden="true" />
           </a>
+          <ol className="dusk-hero__start" aria-label={({ fa: 'مسیر شروع', en: 'How to start', ar: 'كيف تبدأ' } as Record<Locale, string>)[locale]} dir={dir}>
+          {([
+            { fa: '۱. مشکل را بگویید', en: '1. Describe the problem', ar: '١. صف المشكلة' },
+            { fa: '۲. پیشنهاد و برآورد', en: '2. Proposal and estimate', ar: '٢. العرض والتقدير' },
+            { fa: '۳. شروع با تیم', en: '3. Start with the team', ar: '٣. ابدأ مع الفريق' },
+          ] as Record<Locale, string>[]).map((st) => (
+            <li key={st.en}>{st[locale]}</li>
+          ))}
+          </ol>
+
+        </div>
+
+        <div className="dusk-hero__foot">
+          <p className="dusk-hero__proof">{proof}</p>
+          <ul className="dusk-hero__strip" aria-label={messages['hero.stripLabel']}>
+            {STRIP.map((p) => (
+              <li key={p.id} className="font-en" dir="ltr">{p.title}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

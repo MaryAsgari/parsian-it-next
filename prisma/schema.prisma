@@ -50,3 +50,69 @@ model ReviewRequest {
   @@index([isPublished])
   @@index([submittedAt])
 }
+
+/// سفارش افزونه‌ها (Parsian Interactive Labs)
+enum PluginOrderStatus {
+  pending
+  paid
+  failed
+}
+
+model PluginOrder {
+  id            String            @id @default(auto()) @map("_id") @db.ObjectId
+  orderId       String            @unique
+  productSlug   String
+  planId        String
+  amountToman   Int
+  status        PluginOrderStatus @default(pending)
+  customerName  String
+  customerEmail String
+  customerPhone String
+  siteDomain    String?
+  transId       String?
+  shaparakRef   String?
+  licenseKey    String?           @unique
+  licenseSite   String?
+  updatesUntil  DateTime?
+  supportUntil  DateTime?
+  utm           Json?
+  paidAt        DateTime?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([customerEmail])
+  @@index([status])
+}
+
+/// درخواست نسخهٔ اختصاصی
+model PluginLead {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  productSlug String
+  fullName    String
+  contact     String
+  websiteUrl  String?
+  platform    String?
+  features    String[]
+  description String?
+  utm         Json?
+  emailSent   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([productSlug])
+}
+
+/// Funnel events of the Labs product pages (no personal data): landing → demo → plan → checkout → purchase
+model LabsEvent {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  event     String
+  product   String
+  plan      String?
+  channel   String
+  source    String?
+  medium    String?
+  campaign  String?
+  createdAt DateTime @default(now())
+
+  @@index([product, event, createdAt])
+  @@index([createdAt])
+}

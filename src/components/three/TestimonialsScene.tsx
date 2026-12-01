@@ -19,7 +19,14 @@ export default function TestimonialsScene() {
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
     camera.position.set(0, 0.2, 5.5);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !mobile });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !mobile });
+    } catch {
+      return;
+    }
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 

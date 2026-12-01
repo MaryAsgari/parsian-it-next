@@ -53,7 +53,7 @@ export default function StatsSection({ locale, messages }: Props) {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
-          toggleActions: 'play none none none',
+          toggleActions: 'play none none reverse',
         },
         onUpdate: () => {
           const vals = [counters.v0, counters.v1, counters.v2, counters.v3];

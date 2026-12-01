@@ -89,7 +89,7 @@ export async function nextpayVerifyPayment(params: {
   orderId: string;
   amountToman: number;
   transId: string;
-}): Promise<void> {
+}): Promise<{ shaparakRefId?: string }> {
   const json = await postForm<VerifyResponse>(VERIFY_URL, {
     api_key: apiKey(),
     order_id: params.orderId,
@@ -102,6 +102,8 @@ export async function nextpayVerifyPayment(params: {
     (err as Error & { code?: number }).code = Number(json.code);
     throw err;
   }
+
+  return { shaparakRefId: json.Shaparak_Ref_Id };
 }
 
 /** شماره سفارش عددی */

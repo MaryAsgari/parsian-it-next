@@ -1,0 +1,82 @@
+# Parsian IT website — CI/CD
+# Runner: "sahand-parsian4-shell" (shell executor, runs as parsian4 on the same
+# server as the live site, under PM2). push to main → build → deploy → health
+# check → automatic rollback if unhealthy. Runbook: docs/DEPLOY-CICD.md
+
+stages: [build, deploy, monitor]
+
+default:
+  tags: [sahand]
+  before_script:
+    - source ~/.nvm/nvm.sh >/dev/null 2>&1 || true
+    - node -v
+
+variables:
+  GIT_DEPTH: "10"
+  NEXT_TELEMETRY_DISABLED: "1"
+  NODE_OPTIONS: "--max-old-space-size=4096"
+  SITE_URL: "https://parsianitco.com"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# Branches / merge requests: prove it builds, deploy nothing.
+build-check:
+  stage: build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - nice -n 10 npm ci --no-audit --no-fund
+    - npm run lint || echo "⚠ lint warnings (non-blocking)"
+    - NEXT_PUBLIC_BUILD_SHA="$CI_COMMIT_SHORT_SHA" nice -n 10 npm run build:cpanel
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web)$/ && $ROLLBACK != "1"
+  environment:
+    name: production
+    url: https://parsianitco.com
+  resource_group: production
+  interruptible: false
+  script:
+    - nice -n 10 npm ci --no-audit --no-fund
+    - NEXT_PUBLIC_BUILD_SHA="$CI_COMMIT_SHORT_SHA" nice -n 10 npm run build:cpanel
+    - BUILD_SHA="$CI_COMMIT_SHORT_SHA" bash scripts/deploy/deploy-local.sh deploy cpanel-deploy
+  after_script:
+    - 'sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "deploy ${CI_COMMIT_SHORT_SHA} - ${CI_COMMIT_TITLE}"'
+
+# Manual: press ▶ on this job in any main pipeline, or Run pipeline with ROLLBACK=1.
+rollback:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" && $ROLLBACK == "1"
+    - if: $CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE =~ /^(push|web)$/
+      when: manual
+      allow_failure: true
+  resource_group: production
+  interruptible: false
+  script:
+    - bash scripts/deploy/deploy-local.sh rollback
+  after_script:
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "rollback"
+
+# CI/CD → Schedules: every 10 min on main → alerts when the site is down.
+uptime:
+  stage: monitor
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  before_script: []
+  script:
+    - |
+      for i in 1 2 3; do
+        if curl -fsS --max-time 20 "$SITE_URL/api/health/" | grep -q '"ok":true'; then echo UP; exit 0; fi
+        sleep 20
+      done
+      echo DOWN; pm2 restart parsianitco.com || true; exit 1
+  after_script:
+    - sh scripts/deploy/notify.sh "$CI_JOB_STATUS" "uptime check $SITE_URL"

@@ -30,7 +30,7 @@ export const BOOKS: BookProduct[] = [
       en: 'Keys to success in work and life',
       ar: 'مفاتيح النجاح في العمل والحياة',
     },
-    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'مريم عسگري' },
+    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'Maryam Askari' },
     description: {
       fa: 'راهنمایی عملی برای زنان حرفه‌ای در مدیریت، تصمیم‌گیری و رشد شخصی — تألیف مریم عسکری.',
       en: 'A practical guide for professional women in management, decision-making and personal growth.',
@@ -52,7 +52,7 @@ export const BOOKS: BookProduct[] = [
       en: 'Best strategies and techniques',
       ar: 'أفضل الاستراتيجيات والتقنيات',
     },
-    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'مريم عسگري' },
+    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'Maryam Askari' },
     description: {
       fa: 'ترجمه و تألیف مریم عسگری — کاربرد هوش مصنوعی در مدیریت پروژه، پیش‌بینی ریسک و بهینه‌سازی منابع.',
       en: 'Translated and authored by Maryam Askari — applying AI to project management, risk prediction and resource optimization.',
@@ -67,8 +67,7 @@ export function getBook(id: string): BookProduct | undefined {
 }
 
 export function formatToman(price: number, locale: string): string {
-  if (locale === 'fa' || locale === 'ar') {
-    return `${price.toLocaleString('fa-IR')} تومان`;
-  }
-  return `${price.toLocaleString('en-US')} Toman`;
+  if (locale === 'fa') return `${price.toLocaleString('fa-IR')} تومان`;
+  // English and Arabic pages show dollars; the Persian checkout keeps toman for Zibal.
+  return `$${Math.round(price / 25_000).toLocaleString('en-US')}`;
 }

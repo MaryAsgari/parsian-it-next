@@ -12,43 +12,15 @@ export default function ScrollAnimations() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.gsap-reveal').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 88%',
-              toggleActions: 'play none none none',
-            },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>('.gsap-stagger').forEach((wrap) => {
-        const items = wrap.querySelectorAll(':scope > *');
-        gsap.fromTo(
-          items,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: wrap,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          },
-        );
-      });
+      // Section entrances live in ScrollStory (each section has its own);
+      // this component keeps only the hero drift.
+      // hero: the copy drifts up and the subject sinks slightly as you scroll away
+      const hero = document.querySelector<HTMLElement>('.dusk-hero');
+      if (hero) {
+        const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+        gsap.to('.dusk-hero__copy', { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: st });
+        gsap.to('.dusk-hero__subject .folded-stage', { y: 60, ease: 'none', scrollTrigger: st });
+      }
 
       window.addEventListener('resize', () => ScrollTrigger.refresh());
     });

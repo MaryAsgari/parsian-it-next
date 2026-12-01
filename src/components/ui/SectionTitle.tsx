@@ -43,8 +43,9 @@ export default function SectionTitle({
     >
       {lead ? <span className="section-title-proto__lead">{lead}</span> : null}
       {accent.map((line) => (
-        <span key={line} className="section-title-proto__accent gradient-text">
-          {line}
+        <span key={line}>
+          {' '}
+          <span className="section-title-proto__accent gradient-text">{line}</span>
         </span>
       ))}
     </Tag>

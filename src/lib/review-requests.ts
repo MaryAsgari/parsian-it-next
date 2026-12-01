@@ -39,6 +39,17 @@ export async function getPublishedTestimonials(limit?: number): Promise<PublicTe
     return rows.map(toPublicTestimonial);
   } catch (err) {
     console.error('getPublishedTestimonials error:', err);
+    // Build machines without database access can bake a saved snapshot instead of an empty list.
+    const snapshot = process.env.TESTIMONIALS_SNAPSHOT;
+    if (snapshot) {
+      try {
+        const { readFileSync } = await import('node:fs');
+        const list = JSON.parse(readFileSync(snapshot, 'utf8')) as PublicTestimonial[];
+        return typeof limit === 'number' ? list.slice(0, limit) : list;
+      } catch {
+        /* fall through */
+      }
+    }
     return [];
   }
 }

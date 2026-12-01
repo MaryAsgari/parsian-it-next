@@ -1,0 +1,13 @@
+/*
+ * Estedad — Persian/Latin variable font (weights 100–900), self-hosted.
+ * Licence: SIL Open Font License 1.1 (public/fonts/Estedad/OFL.txt).
+ * Source: https://github.com/aminabedi68/Estedad (commit 0dbe689).
+ * Self-hosting avoids a third-party request that is often slow or blocked in Iran.
+ */
+@font-face {
+  font-family: 'Estedad';
+  src: url('/fonts/Estedad/Estedad-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

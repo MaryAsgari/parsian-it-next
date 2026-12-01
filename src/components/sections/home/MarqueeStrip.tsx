@@ -1,5 +1,6 @@
 'use client';
 
+import { useCt } from '@/lib/content-i18n/client';
 import { type Locale } from '@/lib/i18n';
 import { MarqueeDot } from '@/lib/it-icons';
 
@@ -20,7 +21,8 @@ interface Props {
 }
 
 export default function MarqueeStrip({ locale }: Props) {
-  const items = locale === 'fa' ? ITEMS_FA : locale === 'ar' ? ITEMS_AR : ITEMS_EN;
+  const ct = useCt();
+  const items = locale === 'fa' ? ct.l(ITEMS_FA) : locale === 'ar' ? ct.l(ITEMS_AR) : ITEMS_EN;
   const track = [...items, ...items];
 
   return (

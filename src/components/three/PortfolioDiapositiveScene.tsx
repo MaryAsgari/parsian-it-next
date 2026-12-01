@@ -88,7 +88,14 @@ export default function PortfolioDiapositiveScene({ items, active, dir, onActive
     const camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 200);
     camera.position.set(0, 0, 10.5);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // No WebGL (disabled GPU, blocklisted driver): skip the effect instead of
+    // throwing, which would take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return;
+    }
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x06050c, 1);
