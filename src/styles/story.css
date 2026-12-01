@@ -737,3 +737,4 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 
 /* Contact page (standalone route): the home contact section, below the fixed navbar */
 .contact-page { padding-top: clamp(5rem, 9vw, 7rem); }
+.contact-page .contact-title { --story-fill: 100% !important; }
