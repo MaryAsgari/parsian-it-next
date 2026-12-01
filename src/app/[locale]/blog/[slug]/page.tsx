@@ -35,6 +35,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <a href={`/${locale}/blog/`} className="blog-card__link">بازگشت به وبلاگ</a>
         <time className="blog-card__date">{post.date}</time>
         <SectionTitle as="h1" title={post.title} className="blog-page__title" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="blog-post__cover" src={post.cover} alt="" width={500} height={320} />
         {post.body.map((para, i) => (
           <p key={i} className="blog-post__para">{para}</p>
         ))}

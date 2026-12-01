@@ -753,3 +753,5 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 @media (max-width: 760px) { .blog-list { grid-template-columns: 1fr; } }
 .blog-page .blog-page__title { --story-fill: 100% !important; }
 @media (min-width: 1000px) { .blog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.blog-card__cover { width: 100%; height: auto; aspect-ratio: 500 / 320; border-radius: 12px; display: block; }
+.blog-post__cover { width: 100%; max-width: 40rem; height: auto; border-radius: var(--hs-radius); display: block; }

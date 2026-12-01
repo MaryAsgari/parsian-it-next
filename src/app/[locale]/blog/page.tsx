@@ -33,6 +33,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <ul className="blog-list">
           {BLOG_POSTS.map((post) => (
             <li key={post.slug} className="blog-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="blog-card__cover" src={post.cover} alt="" loading="lazy" width={500} height={320} />
               <time className="blog-card__date">{post.date}</time>
               <h2 className="blog-card__title">{post.title}</h2>
               <p className="blog-card__excerpt">{post.excerpt}</p>

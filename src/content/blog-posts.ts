@@ -4,12 +4,14 @@ export interface BlogPost {
   title: string;
   date: string;
   excerpt: string;
+  cover: string;
   body: string[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'why-software-projects-fail',
+    cover: '/blog/why-software-projects-fail.svg',
     title: 'چرا پروژه‌های نرم‌افزاری شکست می‌خورند؟',
     date: '۱۴۰۵/۰۹/۱۰',
     excerpt: 'بیشتر شکست‌ها از کد نیستند؛ از تعریف نشدن مسئله، تغییر مداوم هدف و نبود یک تصمیم‌گیرند.',
@@ -20,6 +22,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'ai-agents-in-real-products',
+    cover: '/blog/ai-agents-in-real-products.svg',
     title: 'عامل‌های هوش مصنوعی در محصولات واقعی',
     date: '۱۴۰۵/۰۹/۲۴',
     excerpt: 'وقتی یک عامل هوشمند را وارد محصول می‌کنید، باید مرز اختیارش، ثبت عملیات و راه بازگشت را از اول طراحی کنید.',
@@ -30,6 +33,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'mvp-before-the-full-system',
+    cover: '/blog/mvp-before-the-full-system.svg',
     title: 'نسخه‌ی اولیه‌ی محصول، قبل از سیستم کامل',
     date: '۱۴۰۵/۱۰/۰۲',
     excerpt: 'برای آزمودن یک ایده لازم نیست همه‌چیز ساخته شود؛ یک مسیر کامل و واقعی کافی است.',
@@ -40,6 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'headless-cms-or-classic-wordpress',
+    cover: '/blog/headless-cms-or-classic-wordpress.svg',
     title: 'وردپرس کلاسیک یا معماری جدا (Headless)؟',
     date: '۱۴۰۵/۱۰/۱۲',
     excerpt: 'انتخاب بین وردپرس و فرانت‌اند جدا به نیاز محتوا، سرعت و تیم بستگی دارد، نه به مد روز بودن.',
@@ -50,6 +55,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'writing-a-useful-product-spec',
+    cover: '/blog/writing-a-useful-product-spec.svg',
     title: 'یک سند محصول مفید چه باید داشته باشد؟',
     date: '۱۴۰۵/۱۰/۲۰',
     excerpt: 'سند محصول باید تصمیم‌ها را ثبت کند، نه فقط فهرست خواسته‌ها را؛ هدف، غیرهدف‌ها و معیار پذیرش کافی است.',
