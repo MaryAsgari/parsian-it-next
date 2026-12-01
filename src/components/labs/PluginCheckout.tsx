@@ -49,8 +49,10 @@ export default function PluginCheckout({ product, plan, paymentFailed, paymentCo
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    window.open(waUrl(`سلام، می‌خواهم پلن ${plan.id} ${product.name} را خریداری کنم.\nقیمت: ${fa(plan.priceToman)} تومان`), '_blank', 'noopener');
-    return;
+    if (!checkoutOpen) {
+      window.open(waUrl(`سلام، می‌خواهم پلن ${plan.id} ${product.name} را خریداری کنم.\nقیمت: ${fa(plan.priceToman)} تومان`), '_blank', 'noopener');
+      return;
+    }
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
