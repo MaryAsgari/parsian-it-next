@@ -113,6 +113,14 @@ export const WIDGETS_NAV: WidgetNavItem[] = [
 /** «طراحی وبسایت» menu: web-design showcases. Pages exist in every locale. */
 export const WEB_DESIGN_LABEL: Record<Locale, string> = { fa: 'طراحی وبسایت', en: 'Web Design', ar: 'تصميم المواقع' };
 
+/** Demo design concepts (not client work), shown under Web Design. Pages live in /public/showcase/demos/<slug>/. */
+export const DEMO_SITES = [
+  { slug: 'mira', name: 'Mira' },
+  { slug: 'vantre', name: 'Vantre' },
+  { slug: 'armanarch', name: 'Armanarch' },
+  { slug: 'esfera', name: 'Esfera' },
+];
+
 export function webDesignNav(locale: Locale): WidgetNavItem[] {
   return [
     {
@@ -121,6 +129,12 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
       label: { fa: 'Scrolling Trends', en: 'Scrolling Trends', ar: 'تريندات التمرير' },
       note: { fa: 'سایت‌های روایی با اسکرول', en: 'Story sites driven by scroll', ar: 'مواقع قصصية تتحرك بالتمرير' },
     },
+    ...DEMO_SITES.map((d) => ({
+      slug: `demo-${d.slug}`,
+      href: `/showcase/demos/${d.slug}/index.html`,
+      label: { fa: d.name, en: d.name, ar: d.name },
+      note: { fa: 'نمونه طراحی نمایشی', en: 'Demo design concept', ar: 'مفهوم تصميم تجريبي' },
+    })),
   ];
 }
 
