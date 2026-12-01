@@ -738,3 +738,16 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 /* Contact page (standalone route): the home contact section, below the fixed navbar */
 .contact-page { padding-top: clamp(5rem, 9vw, 7rem); }
 .contact-page .contact-title { --story-fill: 100% !important; }
+
+/* Blog index and posts */
+.blog-page { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); min-height: 70vh; }
+.blog-page__title { margin-block: 0.5rem 2rem; }
+.blog-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.blog-card { display: grid; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--hs-border); border-radius: var(--hs-radius); }
+.blog-card__date { font-size: 0.8rem; color: var(--text3); }
+.blog-card__title { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.5; }
+.blog-card__excerpt { margin: 0; color: var(--text2); line-height: 1.9; }
+.blog-card__link { justify-self: start; color: var(--hs-accent); font-weight: 700; text-decoration: none; }
+.blog-post { max-width: 46rem; display: grid; gap: 1rem; }
+.blog-post__para { margin: 0; line-height: 2; color: var(--text2); font-size: 1.02rem; }
+@media (max-width: 760px) { .blog-list { grid-template-columns: 1fr; } }
