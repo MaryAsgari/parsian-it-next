@@ -217,3 +217,10 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
 
 /* Services: projects without a live site show a quiet label instead of an arrow. */
 .svc-project__go--sample { font-size: 0.75rem; padding-inline: 0.65rem; color: var(--text3); border: 1px solid var(--glass-border); }
+
+/* Mobile: main screenshot full width, the rest as an even row below (no squeezed thumbnails) */
+@media (max-width: 560px) {
+  .pf-case__media { grid-template-columns: 1fr 1fr; grid-template-rows: auto; aspect-ratio: auto; gap: 0.5rem; }
+  .pf-case__media .pf-shot { grid-row: auto !important; aspect-ratio: 4 / 3; }
+  .pf-case__media .pf-shot--0 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+}
