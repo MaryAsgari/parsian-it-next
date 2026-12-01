@@ -751,3 +751,5 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .blog-post { max-width: 46rem; display: grid; gap: 1rem; }
 .blog-post__para { margin: 0; line-height: 2; color: var(--text2); font-size: 1.02rem; }
 @media (max-width: 760px) { .blog-list { grid-template-columns: 1fr; } }
+.blog-page .blog-page__title { --story-fill: 100% !important; }
+@media (min-width: 1000px) { .blog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
