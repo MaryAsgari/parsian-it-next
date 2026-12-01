@@ -15,8 +15,8 @@ export async function POST(request: Request) {
     const name = String(body.name ?? '').trim();
     const email = String(body.email ?? '').trim();
     const mobile = String(body.mobile ?? '').trim().replace(/\D/g, '');
-    const requestedLocale = String(body.locale ?? 'fa').trim();
-    const locale = (locales as readonly string[]).includes(requestedLocale) ? requestedLocale : 'fa';
+    const requestedLocale = String(body.locale ?? 'en').trim();
+    const locale = (locales as readonly string[]).includes(requestedLocale) ? requestedLocale : 'en';
 
     if (!bookId || !name || !email || !mobile) {
       return NextResponse.json({ error: 'missing_fields' }, { status: 400 });

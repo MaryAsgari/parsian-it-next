@@ -12,8 +12,8 @@ export async function GET(request: Request) {
   const orderId = cb.orderId;
 
   const bookId = searchParams.get('book');
-  const requestedLocale = searchParams.get('locale') ?? 'fa';
-  const locale: Locale = (locales as readonly string[]).includes(requestedLocale) ? (requestedLocale as Locale) : 'fa';
+  const requestedLocale = searchParams.get('locale') ?? 'en';
+  const locale: Locale = (locales as readonly string[]).includes(requestedLocale) ? (requestedLocale as Locale) : 'en';
 
   const failPath = bookId ? `/${locale}/shop/${bookId}` : `/${locale}/shop`;
   const failUrl = new URL(failPath, getSiteUrl());
