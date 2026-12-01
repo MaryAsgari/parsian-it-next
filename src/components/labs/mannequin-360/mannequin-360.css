@@ -65,28 +65,8 @@
 .mannequin360__glow { position: absolute; top: 10%; left: 50%; width: 46%; height: 64%; transform: translateX(-50%); border-radius: 50%; background: color-mix(in srgb, var(--m360-accent) 25%, transparent); filter: blur(50px); opacity: .65; }
 .mannequin360__floor { position: absolute; right: 18%; bottom: 8%; left: 18%; height: 25px; border-radius: 50%; background: rgba(55, 56, 49, .19); filter: blur(16px); }
 
-.mannequin360__figure { position: absolute; top: 46px; left: 50%; width: 260px; height: 450px; transform-origin: 50% 50%; transform-style: preserve-3d; transition: transform .18s linear; will-change: transform; }
-.mannequin360__head { position: absolute; top: 0; left: 50%; width: 66px; height: 82px; transform: translateX(-50%); border-radius: 48% 48% 45% 45%; background: linear-gradient(90deg, #c7aa93, #e3c8b2 48%, #af907a); box-shadow: inset -11px 0 16px rgba(81, 57, 44, .17); }
-.mannequin360__head::after { content: ''; position: absolute; top: -7px; left: -5px; width: 76px; height: 48px; border-radius: 50% 50% 18% 18%; background: #4b3931; opacity: .9; }
-.mannequin360__neck { position: absolute; top: 70px; left: 50%; width: 30px; height: 44px; transform: translateX(-50%); background: #d4b39b; }
-.mannequin360__arm { position: absolute; top: 120px; width: 25px; height: 245px; border-radius: 22px; background: linear-gradient(90deg, #ad8a73, #e1c1a8 50%, #b28e77); box-shadow: inset -7px 0 9px rgba(81, 57, 44, .16); }
-.mannequin360__arm--left { left: 34px; transform: rotate(5deg); }
-.mannequin360__arm--right { right: 34px; transform: rotate(-5deg); }
-.mannequin360__garment { position: absolute; top: 100px; left: 50%; width: 190px; height: 300px; transform: translateX(-50%); background: var(--m360-garment); box-shadow: inset 18px 0 24px rgba(0, 0, 0, .16), inset -12px 0 18px rgba(255,255,255,.12), 0 20px 22px rgba(39, 32, 29, .17); }
-.mannequin360__garment::before,
-.mannequin360__garment::after { content: ''; position: absolute; }
-.mannequin360__figure--dress .mannequin360__garment { top: 96px; width: 205px; height: 335px; clip-path: polygon(23% 0, 77% 0, 86% 22%, 100% 100%, 0 100%, 14% 22%); border-radius: 42% 42% 8% 8%; }
-.mannequin360__figure--dress .mannequin360__garment::before { top: 0; left: 50%; width: 22px; height: 100%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--m360-detail), transparent); opacity: .33; }
-.mannequin360__figure--dress .mannequin360__garment::after { right: 10%; bottom: 18%; left: 10%; height: 1px; background: var(--m360-detail); box-shadow: 0 28px 0 color-mix(in srgb, var(--m360-detail) 55%, transparent); opacity: .65; }
-.mannequin360__figure--suit .mannequin360__garment { top: 99px; width: 170px; height: 246px; border-radius: 14px 14px 8px 8px; }
-.mannequin360__figure--suit .mannequin360__garment::before { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); background: var(--m360-detail); opacity: .6; }
-.mannequin360__figure--suit .mannequin360__garment::after { top: 9px; left: 50%; width: 72px; height: 90px; transform: translateX(-50%); border-right: 1px solid var(--m360-detail); border-bottom: 1px solid var(--m360-detail); opacity: .7; }
-.mannequin360__figure--suit .mannequin360__legs { position: absolute; top: 320px; left: 50%; width: 112px; height: 116px; transform: translateX(-50%); background: linear-gradient(90deg, var(--m360-garment) 0 47%, transparent 47% 53%, var(--m360-garment) 53%); }
-.mannequin360__figure--bridal .mannequin360__garment { top: 96px; width: 220px; height: 340px; clip-path: polygon(30% 0, 70% 0, 80% 23%, 100% 100%, 0 100%, 20% 23%); border-radius: 45% 45% 12% 12%; background: radial-gradient(circle at 50% 30%, var(--m360-detail) 0 2px, transparent 3px) 0 0 / 19px 19px, linear-gradient(120deg, #fffefa, var(--m360-garment) 46%, #d8d0c2); }
-.mannequin360__figure--bridal .mannequin360__garment::before { top: 0; left: 50%; width: 42px; height: 78px; transform: translateX(-50%); border: 1px solid var(--m360-detail); border-top: 0; border-radius: 0 0 50% 50%; }
-.mannequin360__figure--bridal .mannequin360__garment::after { right: -26px; bottom: -4px; width: 272px; height: 86px; border-radius: 50%; background: rgba(255, 255, 255, .34); filter: blur(3px); }
-.mannequin360__figure--bridal .mannequin360__legs { position: absolute; top: 410px; left: 50%; width: 74px; height: 24px; transform: translateX(-50%); border-radius: 50%; background: rgba(117, 99, 80, .5); }
-.mannequin360__legs { position: absolute; top: 380px; left: 50%; width: 80px; height: 60px; transform: translateX(-50%); background: linear-gradient(90deg, #b39179 0 45%, transparent 45% 55%, #b39179 55%); }
+.mannequin360__model-window { position: absolute; top: 24px; left: 50%; width: auto; height: calc(100% - 58px); aspect-ratio: 271 / 724; transform: translateX(-50%); overflow: hidden; border-radius: 18px; background: #e2ddd4; box-shadow: 0 24px 38px rgba(39, 32, 29, .16); }
+.mannequin360__model-image { display: block; width: 100%; height: 100%; background-position: center; background-size: cover; background-repeat: no-repeat; user-select: none; }
 
 .mannequin360__drag-hint,
 .mannequin360__view-badge { position: absolute; bottom: 22px; z-index: 2; border: 1px solid rgba(36,38,32,.1); border-radius: 99px; padding: 7px 12px; background: rgba(255,255,255,.58); color: var(--m360-muted); font-size: 11px; backdrop-filter: blur(8px); }
@@ -109,18 +89,19 @@
 .mannequin360__actions button { width: 38px; padding: 0; direction: ltr; }
 .mannequin360__actions button { width: 34px; border: 0; background: transparent; }
 .mannequin360__max-icon { margin-inline-start: 5px; color: var(--m360-muted); }
-.mannequin360__workspace.is-zoomed .mannequin360__figure { transform: scale(1.18) rotateY(var(--m360-angle, 0deg)) !important; }
+.mannequin360__workspace.is-zoomed .mannequin360__model-window { transform: translateX(-50%) scale(1.18); }
 
 @media (max-width: 760px) {
   .mannequin360__toolbar, .mannequin360__controls { padding: 16px; }
   .mannequin360__looks { padding-inline: 16px; }
   .mannequin360__workspace { grid-template-columns: 1fr; min-height: 0; }
   .mannequin360__stage { min-height: 500px; }
+  .mannequin360__model-window { height: calc(100% - 60px); }
   .mannequin360__details { min-height: 270px; padding: 24px 20px; }
   .mannequin360__controls { flex-wrap: wrap; }
   .mannequin360__actions { margin-inline-start: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mannequin360__figure { transition: none; }
+  .mannequin360__model-image { transition: none; }
 }

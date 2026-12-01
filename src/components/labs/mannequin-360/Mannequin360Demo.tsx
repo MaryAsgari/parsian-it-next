@@ -6,51 +6,64 @@ import './mannequin-360.css';
 
 type LookId = 'dress' | 'suit' | 'bridal';
 
-const LOOKS: Record<LookId, { label: string; name: string; description: string; accent: string; garment: string; detail: string }> = {
+const FRAME_COUNT = 8;
+const ANGLE_BUTTONS = [0, 90, 180, 270];
+
+function framePaths(id: LookId) {
+  return Array.from({ length: FRAME_COUNT }, (_, index) => `/labs/mannequin-360/${id}-${index}.jpg`);
+}
+
+const LOOKS: Record<LookId, { label: string; name: string; description: string; accent: string; garment: string; detail: string; frames: string[]; colorLabel: string }> = {
   dress: {
     label: 'لباس مجلسی',
     name: 'لباس مجلسی ساتن',
-    description: 'نمایش درخشش پارچه، برش کمر و پشت لباس',
+    description: 'مدل فوتورئال با ساتن زرشکی، کمر فیت و زیپ پشت لباس',
     accent: '#d8899b',
     garment: '#9d385d',
     detail: '#f3c2c8',
+    frames: framePaths('dress'),
+    colorLabel: 'زرشکی',
   },
   suit: {
     label: 'کت‌وشلوار',
     name: 'کت‌وشلوار کلاسیک',
-    description: 'نمایش یقه، دکمه‌ها، جیب و فرم پشت کت',
+    description: 'مدل فوتورئال با یقه ساتن، دو دکمه و شلوار دوخت‌دار',
     accent: '#8e9baa',
     garment: '#26323e',
     detail: '#c9d2d9',
+    frames: framePaths('suit'),
+    colorLabel: 'ذغالی',
   },
   bridal: {
     label: 'لباس عروس',
     name: 'لباس عروس مرواریدی',
-    description: 'نمایش تور، دنباله و جزئیات پشت لباس',
+    description: 'مدل فوتورئال با تور بلند، پارچه مرواریدی و دنباله',
     accent: '#d9c6a6',
     garment: '#f2eee5',
     detail: '#c8a875',
+    frames: framePaths('bridal'),
+    colorLabel: 'شیری',
   },
 };
-
-const ANGLES = [0, 45, 90, 180];
 
 function normalizeAngle(angle: number) {
   return (angle + 360) % 360;
 }
 
 function nearestAngle(angle: number) {
-  return ANGLES.reduce((nearest, value) => (Math.abs(value - angle) < Math.abs(nearest - angle) ? value : nearest), 0);
+  return ANGLE_BUTTONS.reduce((nearest, value) => (Math.abs(value - angle) < Math.abs(nearest - angle) ? value : nearest), 0);
 }
 
 function viewLabel(angle: number) {
-  const normalized = normalizeAngle(angle);
-  if (normalized >= 337.5 || normalized < 22.5) return 'نمای جلو';
-  if (normalized < 67.5) return 'نمای ۴۵ درجه';
-  if (normalized < 112.5) return 'نمای نیم‌رخ';
-  if (normalized < 247.5) return 'نمای پشت';
-  if (normalized < 292.5) return 'نمای نیم‌رخ';
-  return 'نمای ۴۵ درجه';
+  const frame = Math.round(normalizeAngle(angle) / 45) % FRAME_COUNT;
+  return ['نمای جلو', 'سه‌رخ راست', 'نیم‌رخ راست', 'پشت راست', 'نمای پشت', 'پشت چپ', 'نیم‌رخ چپ', 'سه‌رخ چپ'][frame];
+}
+
+function turntableFrames(angle: number) {
+  const progress = (normalizeAngle(angle) / 360) * FRAME_COUNT;
+  return {
+    frame: Math.round(progress) % FRAME_COUNT,
+  };
 }
 
 export default function Mannequin360Demo() {
@@ -62,6 +75,15 @@ export default function Mannequin360Demo() {
   const active = LOOKS[look];
   const angle = normalizeAngle(rotation);
   const view = useMemo(() => viewLabel(angle), [angle]);
+  const frames = useMemo(() => turntableFrames(angle), [angle]);
+  const modelFrame = active.frames[frames.frame];
+
+  useEffect(() => {
+    active.frames.forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+  }, [active.frames]);
 
   useEffect(() => {
     if (!playing) return;
@@ -154,20 +176,15 @@ export default function Mannequin360Demo() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           onKeyDown={onKeyDown}
-          style={{ '--m360-angle': `${rotation}deg`, '--m360-accent': active.accent, '--m360-garment': active.garment, '--m360-detail': active.detail } as React.CSSProperties}
+          style={{ '--m360-accent': active.accent } as React.CSSProperties}
         >
           <div className="mannequin360__glow" aria-hidden />
           <div className="mannequin360__floor" aria-hidden />
-          <div className={`mannequin360__figure mannequin360__figure--${look}`} data-view={view} style={{ transform: `rotateY(${rotation}deg)` }} aria-hidden>
-            <div className="mannequin360__head" />
-            <div className="mannequin360__neck" />
-            <div className="mannequin360__arm mannequin360__arm--left" />
-            <div className="mannequin360__arm mannequin360__arm--right" />
-            <div className="mannequin360__garment" />
-            <div className="mannequin360__legs" />
+          <div className="mannequin360__model-window" aria-hidden>
+            <span className="mannequin360__model-image" style={{ backgroundImage: `url(${modelFrame})` }} />
           </div>
           <span className="mannequin360__drag-hint">برای چرخاندن بکش</span>
-          <span className="mannequin360__view-badge">{view}</span>
+          <span className="mannequin360__view-badge">مدل فوتورئال · {view}</span>
         </div>
 
         <aside className="mannequin360__details">
@@ -180,7 +197,11 @@ export default function Mannequin360Demo() {
           </div>
           <div className="mannequin360__detail-row">
             <span>رنگ نمونه</span>
-            <span className="mannequin360__swatch"><i style={{ background: active.garment }} />{look === 'dress' ? 'زرشکی' : look === 'suit' ? 'ذغالی' : 'شیری'}</span>
+            <span className="mannequin360__swatch"><i style={{ background: active.garment }} />{active.colorLabel}</span>
+          </div>
+          <div className="mannequin360__detail-row">
+            <span>منبع نمایش</span>
+            <strong>۸ نمای فوتورئال</strong>
           </div>
           <button type="button" className="mannequin360__product-link">مشاهدهٔ محصول <ChevronLeft size={16} aria-hidden /></button>
         </aside>
@@ -188,7 +209,7 @@ export default function Mannequin360Demo() {
 
       <div className="mannequin360__controls">
         <div className="mannequin360__angle-buttons" aria-label="زاویه‌های از پیش تعیین‌شده">
-          {ANGLES.map((value) => (
+          {ANGLE_BUTTONS.map((value) => (
             <button key={value} type="button" className={Math.abs(nearestAngle(angle) - value) < 1 ? 'is-active' : ''} onClick={() => stopAnd(value)}>
               {value}°
             </button>
