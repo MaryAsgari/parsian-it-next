@@ -710,3 +710,15 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 /* Home project cards: every card in a row shares one height; the screenshot fills its frame. */
 .home-project-gallery__screen { height: 100%; }
 .home-project-gallery__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+/* About page (standalone route) */
+.about-page { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); min-height: 70vh; }
+.about-page__head { display: grid; gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.about-page__title { margin: 0; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.2; font-weight: 800; }
+.about-page .about-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.about-page .about-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.about-page .about-point { display: flex; gap: 1rem; align-items: baseline; padding: 1.1rem 1.25rem; border: 1px solid var(--hs-border); border-radius: var(--hs-radius); }
+.about-page .about-point__num { font-size: 0.8rem; color: var(--hs-accent); font-variant-numeric: tabular-nums; }
+.about-page .about-point p { margin: 0; font-weight: 600; }
+.about-page__cta { margin-top: clamp(2rem, 5vw, 3rem); }
+@media (max-width: 800px) { .about-page .about-grid { grid-template-columns: 1fr; } }
