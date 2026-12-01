@@ -209,3 +209,8 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
 .wd-trends--intro .wd-trends__head { margin-bottom: 0; }
 .wd-trends--demos { padding-top: 2rem; padding-bottom: 1rem; }
 .wd-addons, .wd-trends__how { padding-bottom: 1rem; }
+
+/* Services refactor: one card system (shared radius and border) and equal-height project cards. */
+.svc-projects { align-items: stretch; }
+.svc-project { border-radius: var(--hs-radius); border: 1px solid var(--hs-border); height: 100%; }
+.svc-project__media { border-radius: 12px; }
