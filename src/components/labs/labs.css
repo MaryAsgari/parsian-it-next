@@ -1359,3 +1359,8 @@ html:not(.light) .lb .lb-free { border: 1px solid rgba(255, 255, 255, 0.08); }
 
 /* One setup card (plugin-catalog pages) */
 .lb-plans--1 { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+
+/* Pricing cards: solid action colour instead of the gradient CTA */
+.pc-card__actions .lb-btn--primary { background: var(--lb-ink); color: var(--lb-bg); box-shadow: none; border-radius: 12px; }
+.pc-card__actions .lb-btn--primary:hover:not(:disabled) { background: #1d1d33; box-shadow: none; transform: translateY(-1px); }
+.pc-tier__price { direction: ltr; text-align: end; font-feature-settings: "tnum" 1; }
