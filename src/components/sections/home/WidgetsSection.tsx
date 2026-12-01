@@ -74,6 +74,12 @@ const COPY: Record<Locale, { title: string; sub: string; free: string; from: (m:
 };
 
 /** A small strip of the Labs widgets, each linking straight to its page. */
+/** Full rows only: 8 items on 4 columns, 6 items on 3 columns, so no row is left half empty. */
+function WIDGET_COLS(limit?: number) {
+  if (!limit) return '';
+  return limit % 4 === 0 ? 'widgets-mini__grid--c4' : limit % 3 === 0 ? 'widgets-mini__grid--c3' : '';
+}
+
 export default function WidgetsSection({ locale, limit }: { locale: Locale; limit?: number }) {
   const c = ct.l(COPY)[locale];
   const Go = localeConfig[locale].dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
@@ -87,7 +93,7 @@ export default function WidgetsSection({ locale, limit }: { locale: Locale; limi
           </div>
           <p className="section-desc-proto">{c.sub}</p>
         </div>
-        <ul className="widgets-mini__grid">
+        <ul className={`widgets-mini__grid ${WIDGET_COLS(limit)}`}>
           {ct.l(WIDGETS_NAV).filter((w) => w.slug !== 'pricing').slice(0, limit).map((w) => {
             const meta = META[w.slug];
             const Icon = meta?.Icon ?? Sparkles;
