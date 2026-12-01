@@ -729,3 +729,8 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .shop-page .shop-section-proto__grid { margin-top: clamp(2rem, 5vw, 3rem); }
 .shop-page .shop-page__title { --story-fill: 100% !important; }
 .shop-page .shop-section-proto__sub { margin-top: 1.25rem; }
+
+/* Widget grids that always fill complete rows */
+.widgets-mini__grid--c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1080px) { .widgets-mini__grid--c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .widgets-mini__grid--c3 > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .widgets-mini__grid--c3 { grid-template-columns: 1fr; } }
