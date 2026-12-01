@@ -727,3 +727,5 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .shop-page { padding-top: clamp(7rem, 12vw, 9rem); min-height: 70vh; }
 .shop-page__title { margin-block: 0.5rem 0.75rem; }
 .shop-page .shop-section-proto__grid { margin-top: clamp(2rem, 5vw, 3rem); }
+.shop-page .shop-page__title { --story-fill: 100% !important; }
+.shop-page .shop-section-proto__sub { margin-top: 1.25rem; }
