@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSiteUrl } from '@/lib/site-url';
 import { getBook } from '@/config/books';
 import { readCallback, verifyPayment } from '@/lib/payment';
-import { recallOrder } from '@/lib/shop-orders';
+import { locales, type Locale } from '@/lib/i18n';
 import { createDownloadToken } from '@/lib/shop-token';
 
 export async function GET(request: Request) {
@@ -11,9 +11,9 @@ export async function GET(request: Request) {
   const transId = cb.ref;
   const orderId = cb.orderId;
 
-  const stored = orderId ? recallOrder(orderId) : null;
-  const bookId = searchParams.get('book') ?? stored?.bookId;
-  const locale = searchParams.get('locale') ?? stored?.locale ?? 'fa';
+  const bookId = searchParams.get('book');
+  const requestedLocale = searchParams.get('locale') ?? 'fa';
+  const locale: Locale = (locales as readonly string[]).includes(requestedLocale) ? (requestedLocale as Locale) : 'fa';
 
   const failPath = bookId ? `/${locale}/shop/${bookId}` : `/${locale}/shop`;
   const failUrl = new URL(failPath, getSiteUrl());
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
     return NextResponse.redirect(failUrl);
   }
 
-  const amountToman = stored?.amountToman ?? book.priceToman;
+  const amountToman = book.priceToman;
 
   try {
     await verifyPayment({ gateway: cb.gateway, orderId, ref: transId, amountToman });
