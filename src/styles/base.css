@@ -3016,7 +3016,7 @@ a.trust-strip__brand:hover { color: var(--brand-purple); }
 
 .home-project-card-wrap {
   position: relative;
-  min-height: 17rem;
+  min-height: 0;
   height: auto;
   padding-bottom: 1rem;
 }
@@ -3073,7 +3073,7 @@ a.trust-strip__brand:hover { color: var(--brand-purple); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.85rem;
   width: 100%;
-  align-items: stretch;
+  align-items: start;
 }
 
 .home-project-gallery__frame {
@@ -3118,7 +3118,7 @@ a.trust-strip__brand:hover { color: var(--brand-purple); }
 }
 
 .home-project-gallery--mobile .home-project-gallery__frame {
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 9 / 14;
 }
 
 .home-project-gallery--loading .home-project-gallery__frame {
