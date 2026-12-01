@@ -76,6 +76,7 @@ export const TECHS = [
   '⚛ React', '▲ Next.js', '⬡ Node.js', '🐍 Python', '💙 Flutter', 'TS TypeScript',
   '☁ AWS', '🐳 Docker', '🐘 PostgreSQL', '◆ GraphQL', '🧠 AI/LLM', '⚙ Kubernetes',
   '📱 React Native', '🍃 MongoDB', '🔴 Redis', '🔷 WordPress',
+  { id: 'haramnama', img: '/portfoliop/haramnama/dashboard.webp', title: 'Haram-Nama', cat: 'CRM', color: '#1F6B57', tags: ['CRM','Sales','Accounting','Customer Portal'], desc_fa: 'سامانه CRM و مدیریت فروش با پنل مشتری و دفتر حساب', desc_en: 'CRM and sales management with customer portal and ledger', hasCRM: true, hasApp: false },
 ];
 
 export const TRUST_BRANDS = PORTFOLIO.map((p) => p.title);
