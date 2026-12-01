@@ -437,3 +437,25 @@ html .site-shell summary:focus-visible {
 html .site-shell .fold-btn:focus-visible {
   outline-width: 3px;
 }
+
+/* Contact selects: custom chevron on the inline-end side, room for it, muted empty option. */
+.fold-field select.input-field-proto {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-inline-start: 1rem;
+  padding-inline-end: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23a8b3b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 1rem center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+.fold-field select.input-field-proto option[value=''] {
+  color: var(--text-muted, #7b8a90);
+}
+
+html.light .fold-field select.input-field-proto {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+}

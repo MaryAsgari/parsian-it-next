@@ -36,10 +36,11 @@ export default function SectionTitle({
     <Tag
       className={cn(
         'section-title-proto',
+        'story-fill',
         size === 'sm' && 'section-title-proto--sm',
         className,
       )}
-      style={style}
+      style={{ '--story-fill': '0%', ...style } as React.CSSProperties}
     >
       {lead ? <span className="section-title-proto__lead">{lead}</span> : null}
       {accent.map((line) => (
