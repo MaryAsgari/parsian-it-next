@@ -33,6 +33,7 @@ import type { CatalogIcon, CatalogPlugin } from '@/config/products/plugin-catalo
 import { getLabsPricing, payablePrice } from '@/config/products/pricing';
 import type { EditionCard } from '@/components/labs/EditionCards';
 import '@/components/labs/labs.css';
+import type { ReactNode } from 'react';
 
 const SITE_URL = 'https://parsianitco.com';
 
@@ -129,9 +130,10 @@ function editionsOf(p: CatalogPlugin): EditionCard[] {
 }
 
 /** Landing page for a Parsian plugin sold as a setup service (with a live demo when `p.demo` is set). */
-export default function CatalogPluginLanding({ p, locale, messages }: { p: CatalogPlugin; locale: Locale; messages: Record<string, string> }) {
+export default function CatalogPluginLanding({ p, locale, messages, liveDemo }: { p: CatalogPlugin; locale: Locale; messages: Record<string, string>; liveDemo?: ReactNode }) {
   p = ct.l(p);
   const id = `cp-${p.slug}`;
+  const hasDemo = Boolean(p.demo || liveDemo);
   return (
     <>
       <Navbar locale={locale} messages={messages} />
@@ -151,16 +153,16 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
               </h1>
               <p className="lb-hero__sub">{p.heroSub}</p>
               <div className="lb-hero__actions">
-                {p.demo ? (
+                {hasDemo ? (
                   <a
-                    href={p.demo.path ?? '#demo'}
+                    href={p.demo?.path ?? '#demo'}
                     className="lb-btn lb-btn--primary"
-                    {...(p.demo.path ? { target: '_blank', rel: 'noopener' } : {})}
+                    {...(p.demo?.path ? { target: '_blank', rel: 'noopener' } : {})}
                   >
-                    {p.demo.path ? ct('دمو را امتحان کن') : ct('دیدن دمو')}
+                    {p.demo?.path ? ct('دمو را امتحان کن') : ct('دیدن دمو')}
                   </a>
                 ) : null}
-                <a href="#pricing" className={p.demo ? 'lb-btn lb-btn--ghost' : 'lb-btn lb-btn--primary'}>
+                <a href="#pricing" className={hasDemo ? 'lb-btn lb-btn--ghost' : 'lb-btn lb-btn--primary'}>
                   {ct("درخواست نصب")}
                 </a>
                 <a href="#features" className="lb-btn lb-btn--ghost">
@@ -178,16 +180,16 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
           </div>
         </section>
 
-        {p.demo ? (
+        {hasDemo ? (
           <section id="demo" className="lb-sec" aria-labelledby={`${id}-demo`}>
             <div className="lb-wrap">
               <div className="lb-free" style={{ alignItems: 'center' }}>
                 <div>
                   <h2 className="lb-h2" id={`${id}-demo`}>
-                    {p.demo.path ? ct('دموی زنده') : ct('دموی ویدیویی')}
+                    {liveDemo || p.demo?.path ? ct('دموی زنده') : ct('دموی ویدیویی')}
                   </h2>
-                  <p className="lb-lead">{p.demo.note}</p>
-                  {p.demo.path ? (
+                  <p className="lb-lead">{p.demo?.note}</p>
+                  {p.demo?.path ? (
                     <div className="lb-hero__actions" style={{ marginTop: '1.25rem' }}>
                       <a href={p.demo.path} className="lb-btn lb-btn--primary" target="_blank" rel="noopener">
                         {ct("باز کردن دمو")}
@@ -195,7 +197,7 @@ export default function CatalogPluginLanding({ p, locale, messages }: { p: Catal
                     </div>
                   ) : null}
                 </div>
-                {p.demo.video ? (
+                {liveDemo ? liveDemo : p.demo?.video ? (
                   <video
                     src={p.demo.video}
                     poster={p.demo.poster}
