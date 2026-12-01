@@ -120,7 +120,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <ServicesSection locale={locale} messages={messages} items={svcItems} />
 
-        <WidgetsSection locale={locale} />
+        <WidgetsSection locale={locale} limit={8} />
 
         <ProjectsSection content={jackContent} variant="site" messages={messages} locale={locale} limit={6} allHref={`/${locale}/portfolio/`} />
 
