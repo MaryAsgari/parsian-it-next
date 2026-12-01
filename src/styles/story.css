@@ -734,3 +734,6 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .widgets-mini__grid--c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1080px) { .widgets-mini__grid--c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .widgets-mini__grid--c3 > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .widgets-mini__grid--c3 { grid-template-columns: 1fr; } }
+
+/* Contact page (standalone route): the home contact section, below the fixed navbar */
+.contact-page { padding-top: clamp(5rem, 9vw, 7rem); }
