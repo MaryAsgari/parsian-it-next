@@ -706,3 +706,7 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Home project cards: every card in a row shares one height; the screenshot fills its frame. */
+.home-project-gallery__screen { height: 100%; }
+.home-project-gallery__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
