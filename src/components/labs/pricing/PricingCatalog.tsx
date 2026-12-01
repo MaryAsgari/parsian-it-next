@@ -88,7 +88,7 @@ export default function PricingCatalog({ items, launch, launchPercent, usd }: { 
                   <dt>
                     <span className="pc-tier__label">{ct("اختصاصی")}</span>
                     <span className="pc-tier__price">
-                      {usd ? `${money(usd[p.key].customFrom)} – ${money(usd[p.key].customTo)}` : <>{mil(p.customFrom)}{ct(" تا ")}{mil(p.customTo)} <small>{ct("تومان")}</small></>}
+                      {usd ? `${money(usd[p.key].customFrom)} – ${money(usd[p.key].customTo)}` : <><span className="pc-tier__range">{mil(p.customFrom)}{ct(" تا ")}{mil(p.customTo)}</span> <small>{ct("تومان")}</small></>}
                     </span>
                   </dt>
                   <dd>{p.scope.custom}</dd>

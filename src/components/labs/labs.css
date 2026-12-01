@@ -1366,3 +1366,6 @@ html:not(.light) .lb .lb-free { border: 1px solid rgba(255, 255, 255, 0.08); }
 
 /* Price figures: Vazirmatn avoids the wide gaps around thousands separators */
 .pc-tier__price { font-family: Vazirmatn, sans-serif; letter-spacing: 0; }
+
+/* Keep a price range on one line so the unit never drops alone */
+.pc-tier__range { white-space: nowrap; }
