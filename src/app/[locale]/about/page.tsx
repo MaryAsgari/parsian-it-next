@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
 
         <a href={`/${locale}/#contact`} className="btn-primary about-page__cta">
-          {messages['contact.title'] ?? messages['nav.contact'] ?? 'Contact'}
+          {messages['nav.contact'] ?? 'Contact'}
         </a>
       </main>
       <Footer locale={locale} messages={messages} />
