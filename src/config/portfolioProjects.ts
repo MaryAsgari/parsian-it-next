@@ -244,6 +244,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       ar: { title: 'SadaTToys', logline: 'متجر ألعاب بووردبريس.', challenge: 'عرض فئات متنوعة بسرعة على الجوال.', approach: 'قالب WooCommerce مخصص.', outcome: 'اكتشاف منتجات أفضل.' },
     },
   },
+  {
+    id: 'haramnama', num: '19', year: '2026', cat: 'CRM', accent: '#1F6B57',
+    tags: ['crm', 'sales', 'accounting', 'customer-portal'],
+    tech: ['React', 'FastAPI'],
+    img: '/portfoliop/haramnama/dashboard.webp',
+    copy: {
+      en: { title: 'Haram-Nama', logline: 'A CRM and sales management system for tracking customers and suppliers, with a dedicated customer portal.', challenge: 'Bring invoices, pre-orders, products and prices into one panel, and make each party account status clear with a ledger, cheque tracking and payment reminders.', approach: 'A single admin panel with role-based staff access, and a separate customer panel to view account status and submit pre-orders.', outcome: 'Sales staff and customers see the same account status in one place, and access is set per role. Screens shown use sample data.' },
+      fa: { title: 'حرم‌نما', logline: 'سامانه CRM و مدیریت فروش برای پیگیری مشتریان و تأمین‌کنندگان، همراه با پنل اختصاصی مشتری.', challenge: 'جمع کردن فاکتورها، پیش‌سفارش‌ها، کالاها و قیمت‌ها در یک پنل، و روشن کردن وضعیت مالی هر طرف حساب با دفتر حساب، پیگیری چک و یادآور دریافت و پرداخت.', approach: 'یک پنل مدیریتی یکپارچه با دسترسی کارکنان بر اساس نقش، و پنل جداگانه برای مشتریان جهت دیدن وضعیت حساب و ثبت پیش‌سفارش.', outcome: 'کارکنان فروش و مشتریان وضعیت حساب را در یک جا می‌بینند و دسترسی‌ها بر اساس نقش تنظیم می‌شود. داده‌های نمایش‌داده‌شده در تصاویر نمونه هستند.' },
+      ar: { title: 'حرم‌نما', logline: 'نظام إدارة علاقات العملاء والمبيعات لتتبع العملاء والموردين، مع لوحة مخصصة للعملاء.', challenge: 'جمع الفواتير والطلبات المسبقة والمنتجات والأسعار في لوحة واحدة، وتوضيح الوضع المالي لكل طرف عبر دفتر الحساب وتتبع الشيكات وتذكيرات الاستلام والدفع.', approach: 'لوحة إدارية واحدة مع صلاحيات للموظفين حسب الدور، ولوحة منفصلة للعملاء لعرض وضع الحساب وتقديم الطلبات المسبقة.', outcome: 'يرى موظفو المبيعات والعملاء وضع الحساب نفسه في مكان واحد، وتُضبط الصلاحيات حسب الدور. البيانات المعروضة في الصور نموذجية.' },
+    },
+  },
 ];
 
 export function getLocalizedProject(project: PortfolioProject, locale: Locale) {
