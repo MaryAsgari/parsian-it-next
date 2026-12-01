@@ -1788,6 +1788,23 @@ html[dir="ltr"] .navbar__link {
   text-decoration: none;
   transition: all 0.2s;
 }
+/* Theme toggle sits inside the language capsule, same height and radius as its items */
+.lang-switch .theme-toggle.lang-switch__theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text3);
+}
+.lang-switch .theme-toggle.lang-switch__theme:hover {
+  color: var(--brand-purple);
+  border: 0;
+}
 .lang-switch-item--active {
   background: var(--brand-purple);
   color: #ffffff;

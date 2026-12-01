@@ -171,8 +171,8 @@ export default function Navbar({ locale, messages }: Props) {
           </nav>
 
           <div className="navbar__actions">
-            <ThemeToggle className="navbar__desktop-only" />
             <div className="lang-switch navbar__desktop-only" role="group" aria-label="Language">
+              <ThemeToggle className="lang-switch__theme" />
               {locales.map((l) => (
                 <Link
                   key={l}
