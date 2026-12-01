@@ -115,10 +115,10 @@ export const WEB_DESIGN_LABEL: Record<Locale, string> = { fa: 'طراحی وبس
 
 /** Demo design concepts (not client work), shown under Web Design. Pages live in /public/showcase/demos/<slug>/. */
 export const DEMO_SITES = [
-  { slug: 'mira', name: 'Mira' },
-  { slug: 'vantre', name: 'Vantre' },
-  { slug: 'armanarch', name: 'Armanarch' },
-  { slug: 'esfera', name: 'Esfera' },
+  { slug: 'mira', name: 'Mira', fa: 'جواهرات نفیس' },
+  { slug: 'vantre', name: 'Vantre', fa: 'نمایش خودروی لوکس' },
+  { slug: 'armanarch', name: 'Armanarch', fa: 'طراح ساختمان' },
+  { slug: 'esfera', name: 'Esfera', fa: 'نمای ۳۶۰ درجه برای املاک' },
 ];
 
 export function webDesignNav(locale: Locale): WidgetNavItem[] {
@@ -133,7 +133,7 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
       slug: `demo-${d.slug}`,
       href: `/showcase/demos/${d.slug}/index.html`,
       label: { fa: d.name, en: d.name, ar: d.name },
-      note: { fa: 'نمونه طراحی نمایشی', en: 'Demo design concept', ar: 'مفهوم تصميم تجريبي' },
+      note: { fa: d.fa, en: 'Demo design concept', ar: 'مفهوم تصميم تجريبي' },
     })),
   ];
 }
