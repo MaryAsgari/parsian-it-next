@@ -135,6 +135,18 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
       label: { fa: d.name, en: d.name, ar: d.name },
       note: { fa: d.fa, en: 'Demo design concept', ar: 'مفهوم تصميم تجريبي' },
     })),
+    {
+      slug: 'branch-locator',
+      href: '/fa/plugins/branch-locator/',
+      label: { fa: 'نقشه شعب', en: 'Branch Locator', ar: 'خريطة الفروع' },
+      note: { fa: 'نزدیک‌ترین شعبه روی نقشهٔ زنده', en: 'Nearest branch on a live map', ar: 'أقرب فرع على خريطة حية' },
+    },
+    {
+      slug: 'pizza-builder',
+      href: '/fa/plugins/pizza-builder/',
+      label: { fa: 'پیتزا ساز', en: 'Pizza Builder', ar: 'صانع البيتزا' },
+      note: { fa: 'مشتری پیتزایش را خودش می‌سازد', en: 'Shoppers build their own pizza', ar: 'يصنع العميل البيتزا بنفسه' },
+    },
   ];
 }
 
