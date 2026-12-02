@@ -205,7 +205,7 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
 .wd-trends__cta { display: inline-flex; }
 .wd-addons { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
 .wd-addons .wd-trends__sub { margin: 0 0 1.5rem; max-width: 46rem; }
-.wd-trends--intro { display: flex; align-items: flex-end; min-height: min(62vh, 34rem); padding-bottom: 1rem; }
+.wd-trends--intro { display: flex; align-items: flex-end; min-height: 0; padding-top: 0; padding-bottom: 1rem; }
 .wd-trends--intro .wd-trends__head { margin-bottom: 0; }
 .wd-trends--demos { padding-top: 2rem; padding-bottom: 1rem; }
 .wd-addons, .wd-trends__how { padding-bottom: 1rem; }
