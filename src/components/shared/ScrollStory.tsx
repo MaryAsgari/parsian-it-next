@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
  * Home-page scroll choreography (in the spirit of a scroll-told portfolio):
  *  1. the hero holds while the services panel slides up over it;
  *  2. a line of service names drifts sideways with the scroll;
- *  3. the process section pins and walks through its steps (desktop);
+ *  3. the process section is a static zig-zag timeline (no pin);
  *  4. the about statement fills in word-weight as it is read;
  *  5. the CTA holds while the contact panel slides over it;
  *  6. every other section arrives its own way and from its own direction
@@ -77,29 +77,7 @@ export default function ScrollStory() {
           );
         });
 
-        // 3: pinned process walk-through
-        const proc = document.querySelector<HTMLElement>('.story-process');
-        if (proc && desktop) {
-          const n = Number(proc.dataset.steps) || proc.querySelectorAll('.story-step').length;
-          proc.classList.add('is-pinned');
-          const setActive = (i: number) => {
-            if (proc.dataset.active === String(i)) return;
-            proc.dataset.active = String(i);
-          };
-          setActive(0);
-          ScrollTrigger.create({
-            trigger: proc,
-            start: 'top top',
-            end: () => `+=${Math.round(window.innerHeight * 0.7 * n)}`,
-            pin: true,
-            scrub: true,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              proc.style.setProperty('--story-p', self.progress.toFixed(4));
-              setActive(Math.min(n - 1, Math.floor(self.progress * n * 0.999)));
-            },
-          });
-        }
+        // 3: process is a static zig-zag timeline now (no pin)
 
         // 4: the statement fill is CSS-driven (view timeline in story.css); no DOM writes here,
         // so titles inside Suspense boundaries still match their server HTML at hydration.
@@ -280,7 +258,6 @@ export default function ScrollStory() {
           document.querySelectorAll('.story-under').forEach((e) => e.classList.remove('story-under'));
           document.querySelectorAll('.story-fill').forEach((e) => e.classList.remove('story-fill'));
           document.querySelector('#services')?.classList.remove('story-services');
-          proc?.classList.remove('is-pinned');
         };
       },
     );

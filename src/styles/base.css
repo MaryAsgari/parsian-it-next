@@ -1992,7 +1992,8 @@ html[dir="ltr"] .navbar__link {
     font-size: 0.72rem;
     padding: 0.3rem 0.35rem;
   }
-  .navbar__actions .lang-switch { display: none !important; }
+  .navbar__actions .lang-switch { gap: 0; }
+  .navbar__actions .lang-switch-item { padding: 0.2rem 0.3rem; font-size: 0.65rem; }
   .navbar__cta {
     font-size: 0.68rem !important;
     padding: 0.45rem 0.7rem !important;

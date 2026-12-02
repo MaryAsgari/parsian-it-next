@@ -19,9 +19,8 @@ interface Props {
 const phaseOf = (i: number, n: number) => (i < 2 ? PHASES[0] : i < n - 2 ? PHASES[1] : PHASES[2]);
 
 /**
- * Process — a pinned "story" on desktop: the section holds while scrolling
- * walks through the steps one by one (ScrollStory drives `data-active`).
- * Without JS, on small screens or with reduced motion it is a plain list.
+ * Process — a static zig-zag timeline: steps alternate sides, each one a
+ * numbered circle joined to a pill with its text (no pinning, fits any screen).
  */
 export default function ProcessSection({ messages, steps }: Props) {
   return (
@@ -34,18 +33,6 @@ export default function ProcessSection({ messages, steps }: Props) {
         </div>
 
         <div className="story-process__body">
-          <div className="story-process__stage" aria-hidden="true">
-            <svg className="story-process__ring" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" className="story-process__track" />
-              <circle cx="60" cy="60" r="54" className="story-process__meter" pathLength={1} />
-            </svg>
-            {steps.map((s, i) => (
-              <span key={i} className="story-process__num font-en" data-phase={phaseOf(i, steps.length)} data-i={i}>
-                {s.num}
-              </span>
-            ))}
-          </div>
-
           <ol className="story-process__steps">
             {steps.map((step, i) => (
               <li key={i} className="story-step fold-phase" data-phase={phaseOf(i, steps.length)} data-i={i}>
