@@ -192,6 +192,7 @@ export default function Navbar({ locale, messages }: Props) {
               </span>
               <span>{messages['nav.cta'] ?? "Let's Grow!"}</span>
             </Link>
+            <ThemeToggle className="navbar__theme-mobile navbar__mobile-only" />
             <button
               type="button"
               ref={menuBtnRef}

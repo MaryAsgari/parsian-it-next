@@ -1983,6 +1983,7 @@ html[dir="ltr"] .navbar__link {
   .navbar__desktop-only { display: flex !important; }
   .navbar__desktop-only.navbar__cta { display: inline-flex !important; }
   .navbar__mobile-only { display: none !important; }
+.navbar__theme-mobile { flex: none; }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
@@ -2910,14 +2911,15 @@ a.trust-strip__brand:hover { color: var(--brand-purple); }
   transform: translateY(-4px);
 }
 
+/* Compact team photos keep their proportion on every width, so a wide card on a small screen
+   no longer crops the person to a thin strip (object-position keeps the head in frame). */
 .team-card-proto__media--compact {
-  height: 11rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
 }
 
-@media (min-width: 768px) {
-  .team-card-proto__media--compact {
-    height: 10.5rem;
-  }
+.team-card-proto__media--compact .team-card-proto__img {
+  object-position: center 20%;
 }
 
 .team-card-proto__body--compact {

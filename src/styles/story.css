@@ -192,6 +192,10 @@ html.light.story-on .story-cover { box-shadow: 0 -24px 50px -26px rgba(40, 20, 7
   }
   .story-on .story-services .service-card-proto { min-width: 0; width: auto; }
   .story-on .story-services .drag-hint-proto { display: none; }
+  /* Shorter cards on small laptop/monitor heights, so the second row (items 4-6) fits on screen */
+  .story-on .story-services .service-strip { gap: 0.9rem; }
+  .story-on .story-services .service-card-proto { padding: clamp(1rem, 2.4vh, 1.75rem) clamp(1rem, 1.6vw, 1.5rem); }
+  .story-on .story-services .section-head-proto { margin-bottom: clamp(1.25rem, 3vh, 2.5rem); }
 }
 .story-on .story-services { overflow-x: clip; }
 .story-on #shop, .story-on #team, .story-on #contact { overflow-x: clip; }
@@ -767,4 +771,14 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 }
 @supports not (animation-timeline: view()) {
   .story-fill { --story-fill: 100%; }
+}
+
+/* ===== Process: fit all five steps on a short screen (small laptop/monitor heights) ===== */
+@media (min-width: 900px) {
+  .story-process.is-pinned { padding-block: clamp(1.5rem, 4vh, 4.5rem); }
+  .story-process__head { margin-bottom: clamp(1rem, 2.5vh, 3rem); }
+  .story-process__steps { gap: clamp(6px, 1.2vh, 12px); }
+  .story-process.is-pinned .story-step { padding: clamp(0.5rem, 1.3vh, 1.15rem) clamp(0.85rem, 1.2vw, 1.25rem); }
+  .story-step__title { font-size: clamp(0.95rem, 2vh, 1.12rem); margin-bottom: 0.15rem; }
+  .story-step__desc { font-size: clamp(0.82rem, 1.6vh, 0.92rem); line-height: 1.6; }
 }
