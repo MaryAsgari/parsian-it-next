@@ -28,6 +28,7 @@ const NAV_ITEMS: { id: string; key: string; page?: boolean }[] = [
   { id: 'about', key: 'about' },
   { id: 'pricing', key: 'pricing', page: true },
   ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : []),
+  { id: 'blog', key: 'blog', page: true },
   { id: 'contact', key: 'contact' },
 ];
 
@@ -40,6 +41,7 @@ const MENU_LABELS: Record<Locale, { open: string; close: string; nav: string }> 
 function navHref(locale: Locale, id: string, isPage?: boolean) {
   if (id === 'services') return `/${locale}/services/`;
   if (id === 'pricing') return `/${locale}/pricing/`;
+  if (id === 'blog') return `/${locale}/blog/`;
   if (isPage || id === 'shop') return `/${locale}/shop/`;
   return `/${locale}/#${id}`;
 }

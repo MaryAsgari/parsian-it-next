@@ -797,11 +797,12 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 
 /* ===== Process: static zig-zag timeline, one line per step, no overlap ===== */
 .story-process.is-pinned { min-height: 0; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.story-process__body { display: block !important; }
 .story-process__steps {
   display: flex;
   flex-direction: column;
   gap: clamp(0.75rem, 2vh, 1.1rem);
-  width: min(100%, 60rem);
+  width: min(100%, 90rem);
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -849,11 +850,12 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
   text-align: start;
 }
 .story-process .story-step__title { margin: 0; white-space: nowrap; }
-.story-process .story-step__desc { margin: 0; line-height: 1.6; }
+.story-process .story-step__desc { margin: 0; line-height: 1.6; white-space: nowrap; }
 @media (max-width: 640px) {
   .story-process__steps { gap: 0.75rem; }
   .story-process .story-step { gap: 0.75rem; }
   .story-process .story-step__num { width: 3.25rem; height: 3.25rem; font-size: 0.9rem; }
   .story-process .story-step > div { border-radius: 24px; padding: 0.8rem 1rem; }
-  .story-process .story-step__title { white-space: normal; }
+  .story-process .story-step__title,
+  .story-process .story-step__desc { white-space: normal; }
 }

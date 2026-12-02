@@ -1987,6 +1987,12 @@ html[dir="ltr"] .navbar__link {
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
+  /* keep the actions (language, theme, CTA) inside the bar on small monitors */
+  .navbar__inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.5rem; }
+  .navbar__nav { min-width: 0; max-width: 100%; }
+  .navbar__actions { flex-shrink: 0; min-width: max-content; gap: 0.3rem; }
+  .navbar__links { gap: 0.2rem; min-width: 0; }
+  .navbar__link { padding: 0.3rem 0.25rem; }
   .navbar__links { gap: 0.35rem; }
   .navbar__link {
     font-size: 0.72rem;
@@ -1996,7 +2002,8 @@ html[dir="ltr"] .navbar__link {
   .navbar__actions .lang-switch-item { padding: 0.2rem 0.3rem; font-size: 0.65rem; }
   .navbar__cta {
     font-size: 0.68rem !important;
-    padding: 0.45rem 0.7rem !important;
+    padding: 0.45rem 0.6rem !important;
+    white-space: nowrap;
   }
 }
 

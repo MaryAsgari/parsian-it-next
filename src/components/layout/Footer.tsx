@@ -36,6 +36,7 @@ export default function Footer({ locale, messages }: Props) {
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
     [t('nav.pricing'), ct('/fa/pricing/')],
     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
+    [t('nav.blog'), `/${locale}/blog/`],
     [t('nav.team'), `/${locale}/#team`],
     [locale === 'en' ? 'Contact' : locale === 'ar' ? ct('اتصل') : ct('تماس'), `/${locale}/#contact`],
   ];
