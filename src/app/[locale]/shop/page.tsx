@@ -1,4 +1,4 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     en: 'Books & Courses | Parsian IT',
     ar: 'الكتب والدورات | بارسيان IT',
   };
-  return { title: titles[locale] ?? titles.fa };
+  return { title: titles[locale] ?? titles.fa, alternates: pageAlternates(locale, 'shop/') };
 }
 
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {

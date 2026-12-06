@@ -1,5 +1,6 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { type Locale } from '@/lib/i18n';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -9,6 +10,23 @@ import { BLOG_POSTS, getBlogPost } from '@/content/blog-posts';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+}
+
+const BACK: Record<string, string> = { fa: 'بازگشت به وبلاگ', en: 'Back to the blog', ar: 'العودة إلى المدونة' };
+
+/** Posts are Persian only: the /fa/ URL is canonical, and the /en/ and /ar/ copies stay out of the index. */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) return {};
+  const canonical = pageAlternates('fa', `blog/${slug}/`).canonical;
+  return {
+    title: { absolute: `${post.title} | پارسیان آی‌تی` },
+    description: post.excerpt,
+    alternates: { canonical },
+    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: post.title, description: post.excerpt, locale: 'fa_IR' },
+    ...(locale === 'fa' ? {} : { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -31,8 +49,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="blog-page blog-post container-proto">
-        <a href={`/${locale}/blog/`} className="blog-card__link">بازگشت به وبلاگ</a>
+      <main className="blog-page blog-post container-proto" lang="fa" dir="rtl">
+        <a href={`/${locale}/blog/`} className="blog-card__link">{BACK[locale] ?? BACK.fa}</a>
         <time className="blog-card__date">{post.date}</time>
         <SectionTitle as="h1" title={post.title} className="blog-page__title" />
         {/* eslint-disable-next-line @next/next/no-img-element */}

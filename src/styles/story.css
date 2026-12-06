@@ -746,6 +746,7 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 /* Blog index and posts */
 .blog-page { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); min-height: 70vh; }
 .blog-page__title { margin-block: 0.5rem 2rem; }
+.blog-page__note { margin: -1rem 0 2rem; color: var(--text2); font-size: 0.95rem; }
 .blog-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .blog-card { display: grid; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--hs-border); border-radius: var(--hs-radius); }
 .blog-card__date { font-size: 0.8rem; color: var(--text3); }
@@ -858,4 +859,12 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
   .story-process .story-step > div { border-radius: 24px; padding: 0.8rem 1rem; }
   .story-process .story-step__title,
   .story-process .story-step__desc { white-space: normal; }
+}
+
+/* ===== Light theme: the scroll-story dim veil must not turn the page grey.
+   The dark veil (#05050c) at full dim washed out the intro heading; in light mode
+   use a soft lavender veil with reduced strength so the heading keeps contrast. */
+html.light.story-on .story-under::after {
+  background: #e6e3f0;
+  opacity: calc(var(--story-dim, 0) * 0.6);
 }

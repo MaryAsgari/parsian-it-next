@@ -5,6 +5,7 @@ import {
   Braces,
   Cloud,
   Code2,
+  Compass,
   Cpu,
   Database,
   GitBranch,
@@ -26,6 +27,7 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
   '📊': BarChart3,
   '🔍': Search,
   '📺': MonitorPlay,
+  '🧭': Compass,
 };
 
 export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [

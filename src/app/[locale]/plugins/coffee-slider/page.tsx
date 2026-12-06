@@ -1,4 +1,4 @@
-import { ct, setContentLocale } from '@/lib/content-i18n/server';
+import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -75,10 +75,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { absolute: ct.l(TITLE) },
     description: ct.l(DESCRIPTION),
-    alternates: { canonical: CANONICAL },
+    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
     openGraph: {
       type: 'website',
-      url: CANONICAL,
+      url: ct(CANONICAL),
       siteName: 'Parsian IT',
       locale: ct.og,
       title: ct.l(TITLE),
@@ -96,7 +96,7 @@ function jsonLd() {
       '@type': 'Product',
       name: ct.l(PRODUCT_NAME_FA),
       alternateName: ct.l(PRODUCT_NAME),
-      url: CANONICAL,
+      url: ct(CANONICAL),
       image: OG_IMAGE,
       description: ct.l(DESCRIPTION),
       brand: { '@type': 'Brand', name: 'Parsian IT' },
@@ -106,8 +106,8 @@ function jsonLd() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
       ],
     },
     {

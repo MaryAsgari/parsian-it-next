@@ -7,17 +7,13 @@ import { SITE } from '@/config/site';
 import { cn } from '@/lib/utils';
 import Logo from './Logo';
 import TrustBadges from './TrustBadges';
+import { SERVICES } from '@/content/services';
+import { PAGE_UI } from '@/lib/seo-pages';
 
 interface Props {
   locale: Locale;
   messages: Record<string, string>;
 }
-
-const SERVICE_LABELS: Record<Locale, string[]> = {
-  fa: ['توسعه وبسایت', 'اپلیکیشن موبایل', 'هوش مصنوعی', 'سیستم CRM', 'خدمات سئو', 'دیجیتال ساینیج'],
-  en: ['Web Development', 'Mobile Apps', 'AI Solutions', 'CRM Systems', 'SEO Services', 'Digital Signage'],
-  ar: ['تطوير المواقع', 'تطبيقات الجوال', 'حلول الذكاء الاصطناعي', 'أنظمة CRM', 'خدمات SEO', 'اللافتات الرقمية'],
-};
 
 const SOCIAL_LINKS = [
   { Icon: MessageCircle, href: 'https://wa.me/989122518754', label: 'WhatsApp' },
@@ -34,6 +30,7 @@ export default function Footer({ locale, messages }: Props) {
   const companyLinks: [string, string][] = [
     [locale === 'en' ? 'About' : locale === 'ar' ? ct('من نحن') : ct('درباره ما'), `/${locale}/#about`],
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
+    [PAGE_UI[locale].caseStudies, `/${locale}/case-studies/`],
     [t('nav.pricing'), ct('/fa/pricing/')],
     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.blog'), `/${locale}/blog/`],
@@ -73,10 +70,10 @@ export default function Footer({ locale, messages }: Props) {
             <div className="footer-col">
               <h4 className="footer-col-title">{t('nav.services')}</h4>
               <ul className="footer-links">
-                {ct.l(SERVICE_LABELS)[locale].map((label, i) => (
-                  <li key={label}>
-                    <Link href={`/${locale}/services/#svc-${i + 1}`} className="footer-link">
-                      {label}
+                {SERVICES.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/${locale}/services/${s.slug}/`} className="footer-link">
+                      {s.copy[locale].name}
                     </Link>
                   </li>
                 ))}

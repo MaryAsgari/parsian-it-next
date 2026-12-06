@@ -5,18 +5,47 @@ const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');v
 
 const localeInit = `(function(){var p=location.pathname.split('/').filter(Boolean);var l=['fa','en','ar'].includes(p[0])?p[0]:'fa';document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';})();`;
 
+/**
+ * One Organization (+ WebSite) node for the whole site. Pages point to it by @id (#org)
+ * from their Service, Article and Breadcrumb data.
+ */
 const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Parsian IT',
-  url: 'https://parsianitco.com',
-  logo: 'https://parsianitco.com/logo-horizontal-dark.png',
-  slogan: 'Quality is our business plan',
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+98-912-251-8754',
-    contactType: 'customer service',
-  },
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://parsianitco.com/#org',
+      name: 'Parsian IT',
+      legalName: 'Parsian IT Group',
+      alternateName: ['Parsian IT Group', 'پارسیان آی‌تی', 'بارسيان آي تي'],
+      url: 'https://parsianitco.com',
+      logo: 'https://parsianitco.com/logo-horizontal-dark.png',
+      slogan: 'Quality is our business plan',
+      description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
+      email: 'info@parsianitco.com',
+      foundingDate: '2019',
+      address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+98-912-251-8754',
+        email: 'info@parsianitco.com',
+        contactType: 'sales',
+        availableLanguage: ['English', 'Arabic', 'Persian'],
+      },
+      founder: { '@type': 'Person', name: 'Maryam Askari', jobTitle: 'CEO & Founder' },
+      sameAs: ['https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/'],
+      knowsLanguage: ['en', 'ar', 'fa'],
+      knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://parsianitco.com/#website',
+      url: 'https://parsianitco.com',
+      name: 'Parsian IT',
+      publisher: { '@id': 'https://parsianitco.com/#org' },
+      inLanguage: ['fa', 'en', 'ar'],
+    },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -54,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: localeInit }} />
       </head>
       <body suppressHydrationWarning>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', '@id': 'https://parsianitco.com/#org', name: 'Parsian IT', alternateName: ['پارسیان آی‌تی', 'بارسيان IT'], url: 'https://parsianitco.com', email: 'info@parsianitco.com', foundingDate: '2019', address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' }, knowsLanguage: ['fa', 'en', 'ar'] }, { '@type': 'WebSite', '@id': 'https://parsianitco.com/#website', url: 'https://parsianitco.com', name: 'Parsian IT', publisher: { '@id': 'https://parsianitco.com/#org' }, inLanguage: ['fa', 'en', 'ar'] } ] }) }} />
         {children}
       </body>
     </html>

@@ -8,6 +8,8 @@ import { PORTFOLIO } from '@/config/site';
 import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
 import { localizeDigits } from '@/lib/numerals';
 import WidgetsSection from '@/components/sections/home/WidgetsSection';
+import { getService, serviceSlugByLegacyIndex } from '@/content/services';
+import { PAGE_UI } from '@/lib/seo-pages';
 
 export interface ServiceItem {
   icon: string;
@@ -23,7 +25,7 @@ interface Step {
 type Project = (typeof PORTFOLIO)[number];
 
 /** Services-page process: how a project is run, based on the delivery model (stage-by-stage scope, agile, approved UI as acceptance). */
-const SVC_PROCESS: Record<Locale, { num: string; title: string; desc: string }[]> = {
+export const SVC_PROCESS: Record<Locale, { num: string; title: string; desc: string }[]> = {
   fa: [
     { num: '۰۱', title: 'تعریف محدوده به تفکیک مرحله', desc: 'هدف، کاربران و خروجی هر مرحله را می‌نویسیم و چیزی که در آن مرحله نیست را هم صریح ثبت می‌کنیم.' },
     { num: '۰۲', title: 'طراحی و تأیید رابط', desc: 'قبل از کدنویسی، طرح رابط کاربری را آماده و تأیید می‌کنیم. فایل تأییدشده معیار پذیرش همان مرحله است.' },
@@ -122,6 +124,8 @@ export default function ServicesPageView({
   const [lead, accent] = (messages['services.title'] ?? '').split('|');
   const num = (i: number) => localizeDigits(String(i + 1).padStart(2, '0'), locale);
   const used = new Set<string>();
+  const pm = getService('product-management-consulting');
+  const more = PAGE_UI[locale].learnMore;
 
   return (
     <div className="svc-page" dir={dir}>
@@ -139,6 +143,11 @@ export default function ServicesPageView({
                 {s.title}
               </a>
             ))}
+            {pm && (
+              <Link href={`/${locale}/services/${pm.slug}/`} className="svc-chip">
+                {pm.copy[locale].name}
+              </Link>
+            )}
           </nav>
         </div>
       </section>
@@ -146,6 +155,7 @@ export default function ServicesPageView({
       {/* one chapter per service */}
       {items.map((s, i) => {
         const Icon = SERVICE_ICON_BY_KEY[s.icon] ?? SERVICE_ICON_COMPONENTS[i] ?? SERVICE_ICON_COMPONENTS[0];
+        const slug = serviceSlugByLegacyIndex(i);
         const projects = ct.l(PORTFOLIO).filter((p) => MATCH[i]?.(p))
           .sort((a, b) => Number(used.has(a.id)) - Number(used.has(b.id)))
           .slice(0, 3);
@@ -157,8 +167,15 @@ export default function ServicesPageView({
                 <div className="svc-chapter__sticky">
                   <span className="svc-chapter__num font-en" aria-hidden="true">{num(i)}</span>
                   <span className="svc-chapter__icon" aria-hidden="true"><Icon size={26} strokeWidth={1.6} /></span>
-                  <h2 id={`svc-${i + 1}-title`} className="svc-chapter__title">{s.title}</h2>
+                  <h2 id={`svc-${i + 1}-title`} className="svc-chapter__title">
+                    {slug ? <Link href={`/${locale}/services/${slug}/`}>{s.title}</Link> : s.title}
+                  </h2>
                   <p className="svc-chapter__desc">{s.desc}</p>
+                  {slug && (
+                    <Link href={`/${locale}/services/${slug}/`} className="svc-home-more">
+                      {more}: {s.title}
+                    </Link>
+                  )}
                   <p className="svc-chapter__label">{ui.stack}</p>
                   <ul className="svc-chapter__stack">
                     {s.stack.split('·').map((t) => (

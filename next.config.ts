@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import type { Redirect } from 'next/dist/lib/load-custom-routes';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -6,12 +7,19 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const srcDir = path.join(projectRoot, 'src');
 
+const WWW = [{ type: 'host' as const, value: 'www.parsianitco.com' }];
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   images: { unoptimized: true },
   trailingSlash: true,
-  async redirects() {
+  async redirects(): Promise<Redirect[]> {
     return [
+      // SEO: one host only. www.parsianitco.com/* -> parsianitco.com/* in a single 301, so Google stops indexing both.
+      // Pages keep their trailing slash (no second redirect); files such as /logo.png do not get one.
+      { source: '/', has: WWW, destination: 'https://parsianitco.com/', statusCode: 301 },
+      { source: '/:path((?!.*\\.).+)', has: WWW, destination: 'https://parsianitco.com/:path/', statusCode: 301 },
+      { source: '/:path*', has: WWW, destination: 'https://parsianitco.com/:path*', statusCode: 301 },
       // Branch Locator moved from the web-design menu to the widgets menu.
       { source: '/:locale/web-design/branch-locator/', destination: '/:locale/plugins/branch-locator/', permanent: true },
       // static demos are folders with index.html; Next does not serve folder indexes
@@ -21,6 +29,14 @@ const nextConfig: NextConfig = {
       // Jewelry virtual try-on (3D rings, necklaces, bracelets) + short link
       { source: '/labs/jewelry-tryon/', destination: '/labs/jewelry-tryon/index.html', permanent: false },
       { source: '/tryon/', destination: '/labs/jewelry-tryon/index.html', permanent: false },
+    ];
+  },
+  // SEO: the static demos under /labs/ are embedded in the /{locale}/plugins/ pages. Keep the bare demo
+  // files out of Google's index so the plugin pages (in en/ar/fa) are the ones that rank.
+  async headers() {
+    return [
+      // only the demo pages (.html); images and og images under /labs/ stay indexable
+      { source: '/labs/:path(.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
     ];
   },
   experimental: {

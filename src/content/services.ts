@@ -1,0 +1,506 @@
+/**
+ * One page per service: /{locale}/services/<slug>/ (en / ar / fa).
+ * SEO copy written 2026-12. Arabic copy is a draft for review (Gulf readers: UAE, Oman, Qatar).
+ * Keep claims to what the portfolio shows; case study slugs live in ./case-studies.ts.
+ */
+import type { Locale } from '@/lib/i18n';
+
+export interface ServiceCopy {
+  /** short name, used in menus, chips and breadcrumbs */
+  name: string;
+  /** <title>, about 60 characters */
+  metaTitle: string;
+  /** meta description, about 155 characters */
+  metaDesc: string;
+  h1: string;
+  lede: string;
+  deliverables: { title: string; desc: string }[];
+  /** who it is for, one short paragraph */
+  fit: string;
+  faqs: { q: string; a: string }[];
+}
+
+export interface Service {
+  slug: string;
+  /** key in SERVICE_ICON_BY_KEY */
+  icon: string;
+  /** index of this service in messages.services.items (-1 when it is not on the old list) */
+  legacyIndex: number;
+  stack: string[];
+  cases: string[];
+  copy: Record<Locale, ServiceCopy>;
+}
+
+export const SERVICES: Service[] = [
+  {
+    slug: 'web-development',
+    icon: '🌐',
+    legacyIndex: 0,
+    stack: ['Next.js', 'React', 'Node.js', 'WordPress', 'WooCommerce', 'PostgreSQL'],
+    cases: ['usedconex', 'taskytalk'],
+    copy: {
+      en: {
+        name: 'Web development',
+        metaTitle: 'Custom Web Development Company | Next.js & React | Parsian IT',
+        metaDesc: 'Custom websites and web apps built with Next.js, React and WordPress: fast, multilingual (English, Arabic RTL, Persian) and ready to scale. Free first consultation.',
+        h1: 'Custom web development for products that need to scale',
+        lede: 'We design and build fast websites, web apps and online stores with Next.js, React and WordPress. One team covers discovery, UX, engineering and support, in English, Arabic (RTL) and Persian.',
+        deliverables: [
+          { title: 'Web apps and SaaS products', desc: 'Dashboards, portals and customer-facing apps with clean APIs, role-based access and a codebase your team can take over.' },
+          { title: 'Company and marketing websites', desc: 'Fast, SEO-ready sites with a CMS your team can edit, built for Core Web Vitals from day one.' },
+          { title: 'E-commerce', desc: 'WooCommerce or custom stores with local and international payment options, product filters and analytics.' },
+          { title: 'Multilingual and RTL', desc: 'English, Arabic and Persian versions with proper right-to-left layouts, hreflang and translated metadata.' },
+        ],
+        fit: 'For startups launching a first version, and companies replacing a slow or hard-to-change website or internal tool.',
+        faqs: [
+          { q: 'Which technologies do you use for web development?', a: 'Mostly Next.js and React on the front end, Node.js or Python on the back end, and WordPress or WooCommerce when the client needs to edit content and products themselves. We choose per project, not by habit.' },
+          { q: 'Can you build a website in English and Arabic?', a: 'Yes. We build multilingual sites with a proper right-to-left Arabic layout, separate URLs per language and hreflang, so each version can rank in its own market.' },
+          { q: 'How long does a custom web app take?', a: 'A focused first version usually takes 6 to 12 weeks. We scope the work stage by stage, so you see a working, reviewable version at the end of every short cycle.' },
+        ],
+      },
+      ar: {
+        name: 'تطوير المواقع',
+        metaTitle: 'شركة تطوير مواقع وتطبيقات ويب مخصصة | بارسيان آي تي',
+        metaDesc: 'نطوّر مواقع وتطبيقات ويب مخصصة باستخدام Next.js وReact وووردبريس: سريعة ومتعددة اللغات (عربي RTL وإنجليزي) وجاهزة للتوسع. الاستشارة الأولى مجانية.',
+        h1: 'تطوير مواقع وتطبيقات ويب مخصصة لمنتجات تنمو',
+        lede: 'نصمم ونطوّر مواقع وتطبيقات ويب ومتاجر إلكترونية سريعة باستخدام Next.js وReact وووردبريس. فريق واحد يتولى التحليل وتجربة المستخدم والتطوير والدعم، بالعربية والإنجليزية.',
+        deliverables: [
+          { title: 'تطبيقات الويب ومنتجات SaaS', desc: 'لوحات تحكم وبوابات وتطبيقات للعملاء بواجهات برمجية واضحة وصلاحيات حسب الدور وشيفرة يستطيع فريقك استلامها.' },
+          { title: 'مواقع الشركات والمواقع التسويقية', desc: 'مواقع سريعة جاهزة لمحركات البحث مع نظام إدارة محتوى يحرّره فريقك بسهولة.' },
+          { title: 'التجارة الإلكترونية', desc: 'متاجر WooCommerce أو متاجر مخصصة مع خيارات دفع محلية ودولية وفلاتر للمنتجات وتحليلات.' },
+          { title: 'تعدد اللغات ودعم RTL', desc: 'نسخ عربية وإنجليزية بتخطيط صحيح من اليمين إلى اليسار وروابط مستقلة لكل لغة.' },
+        ],
+        fit: 'للشركات الناشئة التي تطلق نسختها الأولى، وللشركات التي تريد استبدال موقع أو أداة داخلية بطيئة أو صعبة التعديل.',
+        faqs: [
+          { q: 'ما التقنيات التي تستخدمونها في تطوير المواقع؟', a: 'غالبًا Next.js وReact للواجهة، وNode.js أو Python للخادم، وووردبريس أو WooCommerce عندما يحتاج العميل إلى تعديل المحتوى والمنتجات بنفسه. نختار التقنية حسب المشروع.' },
+          { q: 'هل يمكنكم بناء موقع باللغتين العربية والإنجليزية؟', a: 'نعم. نبني مواقع متعددة اللغات بتخطيط عربي صحيح من اليمين إلى اليسار، وروابط مستقلة لكل لغة، حتى تظهر كل نسخة في سوقها.' },
+          { q: 'كم يستغرق تطوير تطبيق ويب مخصص؟', a: 'النسخة الأولى المركّزة تستغرق عادة من 6 إلى 12 أسبوعًا. نقسم العمل إلى مراحل، وتحصل على نسخة قابلة للمراجعة في نهاية كل دورة قصيرة.' },
+        ],
+      },
+      fa: {
+        name: 'طراحی سایت و وب‌اپ',
+        metaTitle: 'طراحی سایت اختصاصی و توسعه وب‌اپلیکیشن | پارسیان آی‌تی',
+        metaDesc: 'طراحی سایت اختصاصی، وب‌اپلیکیشن و فروشگاه اینترنتی با Next.js، React و وردپرس؛ سریع، چندزبانه و آمادهٔ رشد. مشاورهٔ اول رایگان است.',
+        h1: 'طراحی سایت اختصاصی و وب‌اپلیکیشن برای محصولی که قرار است رشد کند',
+        lede: 'وب‌سایت، وب‌اپلیکیشن و فروشگاه اینترنتی سریع را با Next.js، React و وردپرس طراحی و پیاده‌سازی می‌کنیم. یک تیم، از تحلیل نیاز و طراحی تجربهٔ کاربری تا توسعه و پشتیبانی، کنار شماست.',
+        deliverables: [
+          { title: 'وب‌اپلیکیشن و محصول SaaS', desc: 'داشبورد، پنل و اپلیکیشن مشتری با API تمیز، سطح دسترسی بر اساس نقش و کدی که تیم شما بتواند تحویل بگیرد.' },
+          { title: 'سایت شرکتی و معرفی', desc: 'سایت سریع و آماده برای سئو با پنل مدیریت محتوا که تیم خودتان ویرایشش می‌کند.' },
+          { title: 'فروشگاه اینترنتی', desc: 'فروشگاه ووکامرس یا اختصاصی با درگاه پرداخت، فیلتر محصولات و گزارش فروش.' },
+          { title: 'چندزبانه و راست‌به‌چپ', desc: 'نسخه‌های فارسی، انگلیسی و عربی با چیدمان درست راست‌به‌چپ و آدرس جدا برای هر زبان.' },
+        ],
+        fit: 'برای استارتاپ‌هایی که نسخهٔ اول را می‌سازند و شرکت‌هایی که می‌خواهند سایت یا ابزار داخلی کند و سخت‌تغییر را جایگزین کنند.',
+        faqs: [
+          { q: 'برای طراحی سایت از چه فناوری‌هایی استفاده می‌کنید؟', a: 'بیشتر Next.js و React برای رابط کاربری، Node.js یا Python برای سمت سرور، و وردپرس یا ووکامرس وقتی مشتری می‌خواهد محتوا و محصولات را خودش مدیریت کند. فناوری را بر اساس پروژه انتخاب می‌کنیم.' },
+          { q: 'سایت را چندزبانه هم می‌سازید؟', a: 'بله. سایت فارسی، انگلیسی و عربی را با چیدمان درست راست‌به‌چپ و آدرس جدا برای هر زبان می‌سازیم تا هر نسخه در بازار خودش دیده شود.' },
+          { q: 'ساخت یک وب‌اپلیکیشن اختصاصی چقدر زمان می‌برد؟', a: 'نسخهٔ اول متمرکز معمولاً ۶ تا ۱۲ هفته زمان می‌برد. کار مرحله‌به‌مرحله تعریف می‌شود و در پایان هر چرخهٔ کوتاه نسخهٔ قابل‌بازبینی می‌بینید.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'mobile-app-development',
+    icon: '📱',
+    legacyIndex: 1,
+    stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
+    cases: ['italfit', 'taskytalk'],
+    copy: {
+      en: {
+        name: 'Mobile app development',
+        metaTitle: 'Mobile App Development Company | iOS & Android | Parsian IT',
+        metaDesc: 'iOS and Android app development with React Native, Kotlin and Swift, from MVP to store launch: device integrations, real-time features and ongoing support.',
+        h1: 'iOS and Android app development, from MVP to the app stores',
+        lede: 'We build mobile apps that people keep using: cross-platform with React Native, or native with Kotlin and Swift when the app talks to hardware. Design, development, store release and support come from one team.',
+        deliverables: [
+          { title: 'Cross-platform apps', desc: 'One React Native codebase for iOS and Android, so features ship to both platforms at the same time.' },
+          { title: 'Native and hardware-connected apps', desc: 'Kotlin and Swift apps for Bluetooth devices, sensors and background tasks, as in our ItalFit EMS work.' },
+          { title: 'Real-time and collaboration features', desc: 'Chat, live updates, offline sync and push notifications that hold up with many users.' },
+          { title: 'Store release and maintenance', desc: 'App Store and Google Play submission, crash monitoring, OS updates and new versions.' },
+        ],
+        fit: 'For founders validating an app idea, and businesses that need a companion app for their service, devices or team.',
+        faqs: [
+          { q: 'Do you build native or cross-platform apps?', a: 'Both. React Native is our default because one codebase serves iOS and Android. We go native (Kotlin, Swift) when an app depends on hardware such as Bluetooth devices, or needs platform features React Native handles poorly.' },
+          { q: 'Can you publish the app to the App Store and Google Play?', a: 'Yes. We prepare store listings, handle the review process and set up crash reporting and analytics before launch.' },
+          { q: 'Do you support the app after launch?', a: 'Yes. We offer maintenance for OS updates, bug fixes and new features, agreed in advance as a monthly plan or per release.' },
+        ],
+      },
+      ar: {
+        name: 'تطوير تطبيقات الجوال',
+        metaTitle: 'شركة تطوير تطبيقات الجوال iOS وAndroid | بارسيان آي تي',
+        metaDesc: 'تطوير تطبيقات iOS وAndroid باستخدام React Native وKotlin وSwift، من النسخة الأولى حتى النشر في المتاجر، مع ربط الأجهزة والميزات الفورية والدعم المستمر.',
+        h1: 'تطوير تطبيقات iOS وAndroid من الفكرة حتى المتاجر',
+        lede: 'نبني تطبيقات جوال يستمر الناس في استخدامها: متعددة المنصات بـ React Native، أو أصلية بـ Kotlin وSwift عندما يتصل التطبيق بأجهزة. التصميم والتطوير والنشر والدعم من فريق واحد.',
+        deliverables: [
+          { title: 'تطبيقات متعددة المنصات', desc: 'شيفرة React Native واحدة لـ iOS وAndroid، فتصل الميزات إلى المنصتين في الوقت نفسه.' },
+          { title: 'تطبيقات أصلية مرتبطة بالأجهزة', desc: 'تطبيقات Kotlin وSwift لأجهزة البلوتوث والمستشعرات، كما في مشروع ItalFit.' },
+          { title: 'ميزات فورية وتعاونية', desc: 'محادثة وتحديثات مباشرة ومزامنة دون اتصال وإشعارات تعمل بكفاءة مع عدد كبير من المستخدمين.' },
+          { title: 'النشر في المتاجر والصيانة', desc: 'النشر على App Store وGoogle Play ومراقبة الأعطال وتحديثات أنظمة التشغيل.' },
+        ],
+        fit: 'لروّاد الأعمال الذين يختبرون فكرة تطبيق، وللشركات التي تحتاج تطبيقًا مرافقًا لخدماتها أو أجهزتها أو فريقها.',
+        faqs: [
+          { q: 'هل تطوّرون تطبيقات أصلية أم متعددة المنصات؟', a: 'كلاهما. نعتمد React Native غالبًا لأن شيفرة واحدة تخدم iOS وAndroid، ونلجأ إلى Kotlin وSwift عندما يعتمد التطبيق على أجهزة مثل البلوتوث.' },
+          { q: 'هل تنشرون التطبيق على App Store وGoogle Play؟', a: 'نعم. نجهّز صفحات المتجر ونتابع المراجعة ونضبط تقارير الأعطال والتحليلات قبل الإطلاق.' },
+          { q: 'هل تقدمون الدعم بعد الإطلاق؟', a: 'نعم. نقدم الصيانة لتحديثات الأنظمة وإصلاح الأخطاء والميزات الجديدة بخطة شهرية أو حسب كل إصدار.' },
+        ],
+      },
+      fa: {
+        name: 'طراحی اپلیکیشن موبایل',
+        metaTitle: 'طراحی اپلیکیشن موبایل iOS و اندروید | پارسیان آی‌تی',
+        metaDesc: 'طراحی و توسعهٔ اپلیکیشن iOS و اندروید با React Native، Kotlin و Swift؛ از نسخهٔ اول تا انتشار در استورها، با اتصال به دستگاه‌ها و پشتیبانی.',
+        h1: 'طراحی اپلیکیشن موبایل iOS و اندروید، از نسخهٔ اول تا استور',
+        lede: 'اپلیکیشنی می‌سازیم که کاربر نگهش می‌دارد: چندسکویی با React Native یا نیتیو با Kotlin و Swift وقتی اپ با سخت‌افزار کار می‌کند. طراحی، توسعه، انتشار و پشتیبانی با یک تیم.',
+        deliverables: [
+          { title: 'اپلیکیشن چندسکویی', desc: 'یک کد React Native برای iOS و اندروید تا امکانات جدید هم‌زمان به هر دو برسد.' },
+          { title: 'اپ نیتیو و متصل به دستگاه', desc: 'اپ Kotlin و Swift برای دستگاه‌های بلوتوثی و حسگرها، مثل پروژهٔ ItalFit.' },
+          { title: 'امکانات بلادرنگ و تیمی', desc: 'چت، به‌روزرسانی زنده، همگام‌سازی آفلاین و نوتیفیکیشن که با کاربران زیاد هم پایدار می‌ماند.' },
+          { title: 'انتشار و نگهداری', desc: 'انتشار در App Store و Google Play، پایش خطا و به‌روزرسانی برای نسخه‌های جدید سیستم‌عامل.' },
+        ],
+        fit: 'برای بنیان‌گذارانی که ایدهٔ اپ را می‌سنجند و کسب‌وکارهایی که برای خدمت، دستگاه یا تیمشان اپ همراه لازم دارند.',
+        faqs: [
+          { q: 'اپ را نیتیو می‌سازید یا چندسکویی؟', a: 'هر دو. پیش‌فرض ما React Native است چون یک کد برای iOS و اندروید کافی است. وقتی اپ به سخت‌افزاری مثل دستگاه بلوتوثی وابسته است، نیتیو با Kotlin و Swift می‌سازیم.' },
+          { q: 'انتشار در App Store و Google Play را هم انجام می‌دهید؟', a: 'بله. صفحهٔ استور، روند بررسی و گزارش خطا و آنالیتیکس را پیش از انتشار آماده می‌کنیم.' },
+          { q: 'بعد از انتشار پشتیبانی دارید؟', a: 'بله. نگهداری برای به‌روزرسانی سیستم‌عامل، رفع اشکال و امکانات جدید را به‌صورت ماهانه یا برای هر نسخه توافق می‌کنیم.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ai-agent-development',
+    icon: '🤖',
+    legacyIndex: 2,
+    stack: ['Python', 'LLM', 'RAG', 'Vertex AI', 'Google Cloud Run', 'React'],
+    cases: ['ai-agent-console', 'usedconex'],
+    copy: {
+      en: {
+        name: 'AI agents and solutions',
+        metaTitle: 'AI Agent Development Company | AI Sales Agents | Parsian IT',
+        metaDesc: 'Custom AI agents, chatbots and RAG systems that run in real products: AI sales agents, operator consoles and feedback loops. See the AI Agent Console case study.',
+        h1: 'AI agent development for real products, not demos',
+        lede: 'We build AI agents that answer customers, qualify leads and support your team, with the controls a business needs: an operator console, monitoring, clear limits and a way to learn from feedback.',
+        deliverables: [
+          { title: 'AI sales and support agents', desc: 'Agents that hold conversations on your website or Messenger, answer from your data and hand over to a person when needed.' },
+          { title: 'RAG and knowledge assistants', desc: 'Assistants that search your documents, products or tickets and answer with sources.' },
+          { title: 'Operator console', desc: 'Inspect conversations, edit templates, monitor live traffic and correct the agent, as in our AI Agent Console.' },
+          { title: 'Integration with your systems', desc: 'Connect the agent to your CRM, inventory or booking system so it can act, not only chat.' },
+        ],
+        fit: 'For companies with many repeated customer conversations, and product teams adding AI features that must be reliable.',
+        faqs: [
+          { q: 'What is an AI agent, compared with a chatbot?', a: 'A chatbot answers questions. An AI agent can also take steps: look up stock, create a lead in your CRM or book a call, within limits you define. We design those limits, the logging and the way back from the start.' },
+          { q: 'How do you keep an AI agent accurate?', a: 'We ground answers in your own data, log every conversation, and give operators a console to review and correct the agent. In our AI Agent Console project this feedback loop cut the AI error rate by 40% in the first month.' },
+          { q: 'Which AI models do you use?', a: 'We pick the model per task and budget, from hosted LLMs to Google Vertex AI, and keep the agent independent of one provider where we can.' },
+        ],
+      },
+      ar: {
+        name: 'وكلاء وحلول الذكاء الاصطناعي',
+        metaTitle: 'تطوير وكلاء الذكاء الاصطناعي ووكلاء المبيعات | بارسيان آي تي',
+        metaDesc: 'نطوّر وكلاء ذكاء اصطناعي وروبوتات محادثة وأنظمة RAG تعمل في منتجات حقيقية: وكلاء مبيعات، ولوحة تحكم للمشغلين، وحلقة تعلّم من الملاحظات.',
+        h1: 'تطوير وكلاء الذكاء الاصطناعي لمنتجات حقيقية',
+        lede: 'نبني وكلاء ذكاء اصطناعي يجيبون العملاء ويؤهلون العملاء المحتملين ويدعمون فريقك، مع أدوات التحكم التي تحتاجها الشركات: لوحة للمشغلين ومراقبة وحدود واضحة وتعلّم من الملاحظات.',
+        deliverables: [
+          { title: 'وكلاء مبيعات ودعم بالذكاء الاصطناعي', desc: 'وكلاء يحاورون العملاء على موقعك أو ماسنجر ويجيبون من بياناتك ويحوّلون المحادثة إلى موظف عند الحاجة.' },
+          { title: 'أنظمة RAG ومساعدو المعرفة', desc: 'مساعدون يبحثون في مستنداتك أو منتجاتك ويجيبون مع ذكر المصدر.' },
+          { title: 'لوحة تحكم للمشغلين', desc: 'مراجعة المحادثات وتعديل القوالب ومراقبة الحركة المباشرة وتصحيح الوكيل.' },
+          { title: 'الربط بأنظمتك', desc: 'ربط الوكيل بنظام CRM أو المخزون أو الحجوزات ليتخذ إجراءات فعلية.' },
+        ],
+        fit: 'للشركات التي تتكرر فيها محادثات العملاء، ولفرق المنتجات التي تضيف ميزات ذكاء اصطناعي يجب أن تكون موثوقة.',
+        faqs: [
+          { q: 'ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟', a: 'روبوت المحادثة يجيب عن الأسئلة، أما الوكيل فيستطيع أيضًا تنفيذ خطوات مثل التحقق من المخزون أو تسجيل عميل في CRM، ضمن حدود تحددها أنت.' },
+          { q: 'كيف تحافظون على دقة الوكيل؟', a: 'نبني الإجابات على بياناتك، ونسجّل كل محادثة، ونعطي المشغلين لوحة لمراجعة الوكيل وتصحيحه. في مشروع AI Agent Console خفّضت هذه الحلقة معدل أخطاء الذكاء الاصطناعي بنسبة 40% في الشهر الأول.' },
+          { q: 'ما النماذج التي تستخدمونها؟', a: 'نختار النموذج حسب المهمة والميزانية، من نماذج LLM المستضافة إلى Google Vertex AI، ونحرص على ألا يعتمد الوكيل على مزوّد واحد.' },
+        ],
+      },
+      fa: {
+        name: 'هوش مصنوعی و عامل هوشمند',
+        metaTitle: 'توسعه عامل هوش مصنوعی و چت‌بات فروش | پارسیان آی‌تی',
+        metaDesc: 'ساخت عامل هوش مصنوعی، چت‌بات و سیستم RAG برای محصول واقعی: عامل فروش هوشمند، کنسول اپراتور و چرخهٔ یادگیری از بازخورد.',
+        h1: 'توسعهٔ عامل هوش مصنوعی برای محصول واقعی، نه دموی نمایشی',
+        lede: 'عامل هوشمندی می‌سازیم که به مشتری جواب می‌دهد، سرنخ فروش را می‌سنجد و به تیم شما کمک می‌کند؛ همراه با ابزارهایی که کسب‌وکار لازم دارد: کنسول اپراتور، پایش، مرز اختیار روشن و یادگیری از بازخورد.',
+        deliverables: [
+          { title: 'عامل فروش و پشتیبانی', desc: 'عاملی که در سایت یا مسنجر گفتگو می‌کند، از داده‌های شما جواب می‌دهد و در صورت نیاز گفتگو را به اپراتور می‌سپارد.' },
+          { title: 'دستیار دانش و RAG', desc: 'دستیاری که در اسناد، محصولات یا تیکت‌ها جستجو می‌کند و با ذکر منبع جواب می‌دهد.' },
+          { title: 'کنسول اپراتور', desc: 'بازبینی گفتگوها، ویرایش قالب‌ها، پایش زنده و اصلاح عامل، مثل پروژهٔ AI Agent Console.' },
+          { title: 'اتصال به سیستم‌های شما', desc: 'اتصال عامل به CRM، انبار یا سیستم رزرو تا فقط حرف نزند و کار انجام دهد.' },
+        ],
+        fit: 'برای شرکت‌هایی که گفتگوهای تکراری زیادی با مشتری دارند و تیم‌های محصولی که امکانات هوش مصنوعی قابل‌اعتماد اضافه می‌کنند.',
+        faqs: [
+          { q: 'فرق عامل هوش مصنوعی با چت‌بات چیست؟', a: 'چت‌بات به سؤال جواب می‌دهد. عامل هوشمند می‌تواند کار هم انجام دهد، مثلاً موجودی را بررسی کند یا سرنخ را در CRM ثبت کند، در محدوده‌ای که شما تعیین می‌کنید.' },
+          { q: 'دقت عامل را چطور حفظ می‌کنید؟', a: 'جواب‌ها را به داده‌های خود شما متکی می‌کنیم، همهٔ گفتگوها را ثبت می‌کنیم و کنسولی برای بازبینی و اصلاح به اپراتور می‌دهیم. در پروژهٔ AI Agent Console این چرخه خطای هوش مصنوعی را در ماه اول ۴۰٪ کم کرد.' },
+          { q: 'از چه مدل‌هایی استفاده می‌کنید؟', a: 'مدل را بر اساس کار و بودجه انتخاب می‌کنیم، از LLMهای میزبانی‌شده تا Google Vertex AI، و تا جای ممکن عامل را به یک ارائه‌دهنده وابسته نمی‌کنیم.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'crm-development',
+    icon: '📊',
+    legacyIndex: 3,
+    stack: ['React', 'Node.js', 'PostgreSQL', 'REST APIs', 'Telephony integration', 'React Native'],
+    cases: ['usedconex', 'taskytalk'],
+    copy: {
+      en: {
+        name: 'Custom CRM development',
+        metaTitle: 'Custom CRM Development | CRM Built Around Your Sales | Parsian IT',
+        metaDesc: 'Custom CRM software built around how your team sells: pipelines, roles, inventory, calls and reports, on web and mobile. Replace spreadsheets and tools that do not fit.',
+        h1: 'Custom CRM development, built around how your team sells',
+        lede: 'When an off-the-shelf CRM forces your team into workarounds, we build one that fits: your pipeline, your roles, your products and your phone system, on web and mobile.',
+        deliverables: [
+          { title: 'Pipelines and roles', desc: 'Sales stages, lead routing and permissions that match your real process and team structure.' },
+          { title: 'Operations modules', desc: 'Inventory, logistics, quotes and order tracking connected to the same customer record.' },
+          { title: 'Calls, messages and automation', desc: 'Telephony and messaging integrations, reminders and automated follow-ups.' },
+          { title: 'Reports and mobile access', desc: 'Dashboards for managers and a mobile app for the team in the field.' },
+        ],
+        fit: 'For sales-led companies that have outgrown spreadsheets, or pay for a generic CRM that their team works around.',
+        faqs: [
+          { q: 'Why build a custom CRM instead of using an existing one?', a: 'When your process, products or integrations do not fit a generic CRM, teams end up with spreadsheets on the side. A custom CRM costs more upfront but removes those workarounds and the per-seat fees.' },
+          { q: 'Can you migrate our data from our current CRM?', a: 'Yes. We map and import customers, deals and history from your current CRM or spreadsheets, and run both systems side by side until your team is confident.' },
+          { q: 'Can the CRM connect to our phone system and website?', a: 'Yes. We connect telephony, messaging, website forms and AI agents, so every call and lead lands on the right customer record.' },
+        ],
+      },
+      ar: {
+        name: 'تطوير نظام CRM مخصص',
+        metaTitle: 'تطوير نظام CRM مخصص لفريق المبيعات | بارسيان آي تي',
+        metaDesc: 'نطوّر نظام CRM مخصصًا حسب طريقة بيع فريقك: مراحل البيع والصلاحيات والمخزون والمكالمات والتقارير، على الويب والجوال.',
+        h1: 'تطوير نظام CRM مخصص حسب طريقة بيع فريقك',
+        lede: 'عندما يجبر نظام CRM الجاهز فريقك على حلول التفافية، نبني نظامًا يناسبك: مراحل البيع والأدوار والمنتجات ونظام الهاتف، على الويب والجوال.',
+        deliverables: [
+          { title: 'مراحل البيع والصلاحيات', desc: 'مراحل وتوزيع للعملاء المحتملين وصلاحيات تطابق عملياتك الفعلية وهيكل فريقك.' },
+          { title: 'وحدات العمليات', desc: 'المخزون والشحن وعروض الأسعار وتتبع الطلبات مرتبطة بسجل العميل نفسه.' },
+          { title: 'المكالمات والرسائل والأتمتة', desc: 'ربط الهاتف والرسائل والتذكيرات والمتابعة الآلية.' },
+          { title: 'التقارير والوصول عبر الجوال', desc: 'لوحات للمديرين وتطبيق جوال لفريق العمل الميداني.' },
+        ],
+        fit: 'لشركات المبيعات التي تجاوزت جداول البيانات، أو تدفع لنظام CRM عام لا يناسب فريقها.',
+        faqs: [
+          { q: 'لماذا نبني CRM مخصصًا بدل استخدام نظام جاهز؟', a: 'عندما لا تناسب عملياتك أو منتجاتك نظامًا عامًا، يلجأ الفريق إلى جداول جانبية. النظام المخصص يكلّف أكثر في البداية لكنه يزيل هذه الحلول الالتفافية ورسوم المستخدمين.' },
+          { q: 'هل يمكنكم نقل بياناتنا من النظام الحالي؟', a: 'نعم. ننقل العملاء والصفقات والسجل من نظامك الحالي أو جداولك، ونشغّل النظامين معًا حتى يطمئن فريقك.' },
+          { q: 'هل يرتبط النظام بالهاتف والموقع؟', a: 'نعم. نربط الهاتف والرسائل ونماذج الموقع ووكلاء الذكاء الاصطناعي، فيصل كل اتصال وكل عميل محتمل إلى السجل الصحيح.' },
+        ],
+      },
+      fa: {
+        name: 'طراحی CRM اختصاصی',
+        metaTitle: 'طراحی و توسعه CRM اختصاصی | پارسیان آی‌تی',
+        metaDesc: 'نرم‌افزار CRM اختصاصی بر اساس روش فروش تیم شما: قیف فروش، نقش‌ها، انبار، تماس و گزارش، روی وب و موبایل.',
+        h1: 'طراحی CRM اختصاصی، بر اساس روشی که تیم شما می‌فروشد',
+        lede: 'وقتی CRM آماده تیم شما را به راه‌حل‌های دورزننده مجبور می‌کند، CRMی می‌سازیم که به کارتان بیاید: قیف فروش، نقش‌ها، محصولات و سیستم تلفن خودتان، روی وب و موبایل.',
+        deliverables: [
+          { title: 'قیف فروش و نقش‌ها', desc: 'مراحل فروش، تقسیم سرنخ‌ها و سطح دسترسی مطابق فرایند واقعی و ساختار تیم شما.' },
+          { title: 'ماژول‌های عملیات', desc: 'انبار، لجستیک، پیش‌فاکتور و پیگیری سفارش، متصل به همان پروندهٔ مشتری.' },
+          { title: 'تماس، پیام و اتوماسیون', desc: 'اتصال تلفن و پیام‌رسان، یادآوری و پیگیری خودکار.' },
+          { title: 'گزارش و دسترسی موبایل', desc: 'داشبورد برای مدیران و اپ موبایل برای تیم فروش در محل.' },
+        ],
+        fit: 'برای شرکت‌های فروش‌محوری که از اکسل جلوترند یا برای CRM عمومی پول می‌دهند که تیمشان دورش می‌زند.',
+        faqs: [
+          { q: 'چرا CRM اختصاصی به‌جای CRM آماده؟', a: 'وقتی فرایند، محصول یا اتصال‌های شما در CRM عمومی جا نمی‌شود، تیم کنارش اکسل نگه می‌دارد. CRM اختصاصی در شروع گران‌تر است ولی این دورزدن‌ها و هزینهٔ هر کاربر را حذف می‌کند.' },
+          { q: 'داده‌های CRM فعلی را منتقل می‌کنید؟', a: 'بله. مشتریان، معاملات و سوابق را از CRM یا اکسل فعلی منتقل می‌کنیم و تا اطمینان تیم، دو سیستم را کنار هم اجرا می‌کنیم.' },
+          { q: 'CRM به تلفن و سایت وصل می‌شود؟', a: 'بله. تلفن، پیام‌رسان، فرم‌های سایت و عامل هوشمند را وصل می‌کنیم تا هر تماس و سرنخ در پروندهٔ درست ثبت شود.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'seo-services',
+    icon: '🔍',
+    legacyIndex: 4,
+    stack: ['Technical SEO', 'hreflang', 'Schema.org', 'Core Web Vitals', 'Search Console', 'Content'],
+    cases: [],
+    copy: {
+      en: {
+        name: 'SEO services',
+        metaTitle: 'Technical & Multilingual SEO Services | Parsian IT',
+        metaDesc: 'Technical and multilingual SEO for English, Arabic and Persian websites: site audits, hreflang, schema, Core Web Vitals and content built on real search data.',
+        h1: 'Technical and multilingual SEO for English, Arabic and Persian sites',
+        lede: 'Because we build websites, we fix SEO where it starts: in the code. We audit, fix and grow sites in English, Arabic and Persian, with content planned from real search data.',
+        deliverables: [
+          { title: 'Technical SEO audit and fixes', desc: 'Indexing, canonicals, redirects, sitemaps, speed and Core Web Vitals, fixed in the code, not only reported.' },
+          { title: 'Multilingual and hreflang setup', desc: 'Language folders, hreflang and right-to-left pages so each language ranks in its own market.' },
+          { title: 'Structured data', desc: 'Organization, Service, FAQ, Product and Breadcrumb schema for richer search results.' },
+          { title: 'Keyword research and content plan', desc: 'Keyword maps per language and market, and pages written for what buyers actually search.' },
+        ],
+        fit: 'For companies whose site gets little organic traffic, and businesses entering Arabic or English-speaking markets.',
+        faqs: [
+          { q: 'Do you offer SEO for Arabic websites?', a: 'Yes. We handle Arabic keyword research, right-to-left page structure, hreflang between Arabic and English versions, and Arabic metadata and schema.' },
+          { q: 'How long does SEO take to show results?', a: 'Technical fixes are often picked up within weeks. Rankings for competitive terms usually take three to six months of steady work on content and links.' },
+          { q: 'Can you fix SEO on a site you did not build?', a: 'Yes, on most stacks, including Next.js, React and WordPress. We start with an audit and a prioritized list before touching any code.' },
+        ],
+      },
+      ar: {
+        name: 'خدمات تحسين محركات البحث SEO',
+        metaTitle: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية | بارسيان آي تي',
+        metaDesc: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية والإنجليزية: تدقيق الموقع وhreflang والبيانات المنظمة وسرعة الصفحات ومحتوى مبني على بيانات بحث حقيقية.',
+        h1: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية والإنجليزية',
+        lede: 'لأننا نبني المواقع، نصلح SEO من أساسه: في الشيفرة. ندقق المواقع ونصلحها ونطوّرها بالعربية والإنجليزية، مع خطة محتوى مبنية على بيانات بحث حقيقية.',
+        deliverables: [
+          { title: 'تدقيق SEO التقني والإصلاح', desc: 'الفهرسة والروابط الأساسية وإعادة التوجيه وخرائط الموقع والسرعة، تُصلح في الشيفرة لا في التقارير فقط.' },
+          { title: 'إعداد تعدد اللغات وhreflang', desc: 'مجلدات اللغات وhreflang وصفحات RTL لتظهر كل لغة في سوقها.' },
+          { title: 'البيانات المنظمة', desc: 'مخططات Organization وService وFAQ وBreadcrumb لنتائج بحث أغنى.' },
+          { title: 'بحث الكلمات المفتاحية وخطة المحتوى', desc: 'خرائط كلمات لكل لغة وسوق، وصفحات تُكتب لما يبحث عنه المشترون فعلًا.' },
+        ],
+        fit: 'للشركات التي يزورها عدد قليل من محركات البحث، وللشركات التي تدخل الأسواق العربية أو الناطقة بالإنجليزية.',
+        faqs: [
+          { q: 'هل تقدمون SEO للمواقع العربية؟', a: 'نعم. نتولى بحث الكلمات المفتاحية بالعربية، وبنية الصفحات من اليمين إلى اليسار، وhreflang بين النسختين العربية والإنجليزية، والبيانات الوصفية العربية.' },
+          { q: 'متى تظهر نتائج SEO؟', a: 'الإصلاحات التقنية تظهر غالبًا خلال أسابيع، أما الترتيب في الكلمات التنافسية فيحتاج عادة من ثلاثة إلى ستة أشهر من العمل المستمر.' },
+          { q: 'هل تصلحون SEO لموقع لم تبنوه؟', a: 'نعم، على معظم التقنيات مثل Next.js وReact وووردبريس. نبدأ بتدقيق وقائمة أولويات قبل تعديل أي شيفرة.' },
+        ],
+      },
+      fa: {
+        name: 'خدمات سئو',
+        metaTitle: 'خدمات سئو تکنیکال و سئو سایت چندزبانه | پارسیان آی‌تی',
+        metaDesc: 'سئو تکنیکال و چندزبانه برای سایت‌های فارسی، انگلیسی و عربی: بررسی فنی سایت، hreflang، اسکیما، سرعت صفحه و محتوا بر اساس دادهٔ واقعی جستجو.',
+        h1: 'خدمات سئو تکنیکال و سئو سایت چندزبانه',
+        lede: 'چون سایت می‌سازیم، سئو را از ریشه درست می‌کنیم: در کد. سایت‌های فارسی، انگلیسی و عربی را بررسی، اصلاح و رشد می‌دهیم و محتوا را بر اساس دادهٔ واقعی جستجو برنامه‌ریزی می‌کنیم.',
+        deliverables: [
+          { title: 'بررسی و اصلاح سئو تکنیکال', desc: 'ایندکس، canonical، ریدایرکت، نقشهٔ سایت و سرعت؛ اصلاح در کد، نه فقط گزارش.' },
+          { title: 'سئو چندزبانه و hreflang', desc: 'پوشهٔ جدا برای هر زبان، hreflang و صفحات راست‌به‌چپ تا هر زبان در بازار خودش رتبه بگیرد.' },
+          { title: 'دادهٔ ساختاریافته', desc: 'اسکیمای Organization، Service، FAQ و Breadcrumb برای نتایج جستجوی غنی‌تر.' },
+          { title: 'تحقیق کلمات کلیدی و برنامهٔ محتوا', desc: 'نقشهٔ کلمات برای هر زبان و بازار و صفحه‌هایی که برای جستجوی واقعی خریدار نوشته می‌شوند.' },
+        ],
+        fit: 'برای شرکت‌هایی که ورودی گوگل کمی دارند و کسب‌وکارهایی که وارد بازار عربی یا انگلیسی‌زبان می‌شوند.',
+        faqs: [
+          { q: 'سئو سایت عربی و انگلیسی هم انجام می‌دهید؟', a: 'بله. تحقیق کلمات کلیدی عربی و انگلیسی، ساختار راست‌به‌چپ، hreflang بین نسخه‌ها و متادیتای هر زبان را انجام می‌دهیم.' },
+          { q: 'نتیجهٔ سئو کی دیده می‌شود؟', a: 'اصلاحات فنی معمولاً در چند هفته دیده می‌شوند. رتبه در کلمات رقابتی معمولاً سه تا شش ماه کار پیوسته روی محتوا و لینک لازم دارد.' },
+          { q: 'سئو سایتی را که شما نساخته‌اید هم اصلاح می‌کنید؟', a: 'بله، روی بیشتر فناوری‌ها مثل Next.js، React و وردپرس. اول بررسی و فهرست اولویت‌ها را آماده می‌کنیم و بعد سراغ کد می‌رویم.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'digital-signage',
+    icon: '📺',
+    legacyIndex: 5,
+    stack: ['Cloud CMS', 'IoT', 'MQTT', 'React', 'Android players', 'Remote control'],
+    cases: [],
+    copy: {
+      en: {
+        name: 'Digital signage software',
+        metaTitle: 'Digital Signage Software Development | Cloud CMS | Parsian IT',
+        metaDesc: 'Custom digital signage software: a cloud CMS to schedule content on screens in stores, vehicles and offices, with remote control and live device monitoring.',
+        h1: 'Digital signage software with a cloud CMS and remote control',
+        lede: 'We build digital signage systems that run hundreds of screens from one dashboard: schedule content, control players remotely and see which screens are online, in stores, vehicles and offices.',
+        deliverables: [
+          { title: 'Cloud content management', desc: 'Upload, schedule and target content per screen, location or group from a web dashboard.' },
+          { title: 'Players and remote control', desc: 'Android or web players that update over the air and can be restarted or reconfigured remotely.' },
+          { title: 'Live monitoring', desc: 'See which screens are online, what they are playing and when they last checked in.' },
+          { title: 'Ads and data integration', desc: 'Show live data, campaigns and paid ad slots, with play reports for advertisers.' },
+        ],
+        fit: 'For retail chains, transport and fleet operators, and companies selling screen advertising.',
+        faqs: [
+          { q: 'Can digital signage screens be controlled remotely?', a: 'Yes. Players connect to the cloud dashboard over MQTT, so you can change content, restart a device or update settings without visiting the screen.' },
+          { q: 'Does it work in vehicles with unstable internet?', a: 'Yes. Players cache their content and schedule, keep playing offline and sync when the connection returns.' },
+          { q: 'Can we sell ad slots on our screens?', a: 'Yes. We can add campaign scheduling and proof-of-play reports, so advertisers see where and how often their ad ran.' },
+        ],
+      },
+      ar: {
+        name: 'برمجيات اللافتات الرقمية',
+        metaTitle: 'تطوير برمجيات اللافتات والشاشات الرقمية | بارسيان آي تي',
+        metaDesc: 'برمجيات لافتات رقمية مخصصة: نظام إدارة محتوى سحابي لجدولة المحتوى على الشاشات في المتاجر والمركبات والمكاتب مع تحكم عن بعد ومراقبة مباشرة.',
+        h1: 'برمجيات اللافتات الرقمية مع إدارة سحابية وتحكم عن بعد',
+        lede: 'نبني أنظمة لافتات رقمية تدير مئات الشاشات من لوحة واحدة: جدولة المحتوى والتحكم بالمشغلات عن بعد ومعرفة الشاشات المتصلة، في المتاجر والمركبات والمكاتب.',
+        deliverables: [
+          { title: 'إدارة محتوى سحابية', desc: 'رفع المحتوى وجدولته وتوجيهه لكل شاشة أو موقع أو مجموعة من لوحة ويب.' },
+          { title: 'مشغلات وتحكم عن بعد', desc: 'مشغلات Android أو ويب تتحدث تلقائيًا ويمكن إعادة تشغيلها وضبطها عن بعد.' },
+          { title: 'مراقبة مباشرة', desc: 'معرفة الشاشات المتصلة وما تعرضه وآخر اتصال لها.' },
+          { title: 'الإعلانات وربط البيانات', desc: 'عرض بيانات مباشرة وحملات ومساحات إعلانية مع تقارير عرض للمعلنين.' },
+        ],
+        fit: 'لسلاسل المتاجر وشركات النقل والأساطيل، والشركات التي تبيع الإعلان على الشاشات.',
+        faqs: [
+          { q: 'هل يمكن التحكم بالشاشات عن بعد؟', a: 'نعم. تتصل المشغلات باللوحة السحابية عبر MQTT، فتغيّر المحتوى أو تعيد تشغيل الجهاز دون زيارة الشاشة.' },
+          { q: 'هل يعمل النظام في المركبات مع إنترنت غير مستقر؟', a: 'نعم. تحتفظ المشغلات بالمحتوى والجدول وتواصل العرض دون اتصال ثم تتزامن عند عودة الاتصال.' },
+          { q: 'هل يمكننا بيع مساحات إعلانية على شاشاتنا؟', a: 'نعم. نضيف جدولة الحملات وتقارير إثبات العرض ليعرف المعلن أين ومتى عُرض إعلانه.' },
+        ],
+      },
+      fa: {
+        name: 'دیجیتال ساینیج',
+        metaTitle: 'نرم‌افزار دیجیتال ساینیج و تابلو دیجیتال | پارسیان آی‌تی',
+        metaDesc: 'نرم‌افزار دیجیتال ساینیج اختصاصی: مدیریت ابری محتوا برای نمایشگرهای فروشگاه، خودرو و دفتر، با کنترل از راه دور و پایش زندهٔ دستگاه‌ها.',
+        h1: 'نرم‌افزار دیجیتال ساینیج با مدیریت ابری و کنترل از راه دور',
+        lede: 'سامانهٔ دیجیتال ساینیجی می‌سازیم که صدها نمایشگر را از یک داشبورد اداره می‌کند: زمان‌بندی محتوا، کنترل پخش‌کننده از راه دور و دیدن نمایشگرهای آنلاین، در فروشگاه، خودرو و دفتر.',
+        deliverables: [
+          { title: 'مدیریت ابری محتوا', desc: 'بارگذاری، زمان‌بندی و هدف‌گیری محتوا برای هر نمایشگر، مکان یا گروه از داشبورد وب.' },
+          { title: 'پخش‌کننده و کنترل از راه دور', desc: 'پخش‌کنندهٔ اندرویدی یا وب که خودکار به‌روز می‌شود و از راه دور قابل تنظیم است.' },
+          { title: 'پایش زنده', desc: 'دیدن نمایشگرهای آنلاین، محتوای در حال پخش و آخرین اتصال.' },
+          { title: 'تبلیغات و اتصال داده', desc: 'نمایش دادهٔ زنده، کمپین و جایگاه تبلیغاتی با گزارش پخش برای تبلیغ‌دهنده.' },
+        ],
+        fit: 'برای فروشگاه‌های زنجیره‌ای، ناوگان حمل‌ونقل و شرکت‌هایی که روی نمایشگر تبلیغ می‌فروشند.',
+        faqs: [
+          { q: 'نمایشگرها از راه دور کنترل می‌شوند؟', a: 'بله. پخش‌کننده‌ها از طریق MQTT به داشبورد ابری وصل‌اند و بدون رفتن سر دستگاه می‌توانید محتوا را عوض یا دستگاه را ری‌استارت کنید.' },
+          { q: 'در خودرو با اینترنت ناپایدار کار می‌کند؟', a: 'بله. پخش‌کننده محتوا و برنامه را ذخیره می‌کند، آفلاین ادامه می‌دهد و با برگشت اینترنت همگام می‌شود.' },
+          { q: 'می‌توانیم روی نمایشگرها تبلیغ بفروشیم؟', a: 'بله. زمان‌بندی کمپین و گزارش پخش اضافه می‌کنیم تا تبلیغ‌دهنده ببیند آگهی‌اش کجا و چند بار پخش شده.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'product-management-consulting',
+    icon: '🧭',
+    legacyIndex: -1,
+    stack: ['Product discovery', 'Roadmapping', 'MVP scoping', 'Product specs', 'Delivery management', 'AI product strategy'],
+    cases: ['usedconex', 'ai-agent-console'],
+    copy: {
+      en: {
+        name: 'Product management consulting',
+        metaTitle: 'Product Management Consulting for Software Products | Parsian IT',
+        metaDesc: 'Product management consulting for software and AI products: discovery, MVP scope, roadmap, specs and rescue of stalled projects, from a team that also builds.',
+        h1: 'Product management consulting: find the way to build your product',
+        lede: 'Most software projects fail before the first line of code: an unclear problem, a moving goal, no one deciding. We help you define the product, cut the first version to what matters and keep delivery on track.',
+        deliverables: [
+          { title: 'Product discovery', desc: 'Interviews, problem definition and success metrics, so the team builds the right thing first.' },
+          { title: 'MVP scope and roadmap', desc: 'A first version that tests the idea with one complete, real flow, and a roadmap for what comes next.' },
+          { title: 'Specs your developers can use', desc: 'Clear product specs and acceptance criteria, written stage by stage.' },
+          { title: 'Project rescue', desc: 'For stalled or over-budget projects: an honest review, a re-plan and hands-on delivery management.' },
+        ],
+        fit: 'For founders and companies starting a software or AI product, and teams whose project has stalled or lost direction.',
+        faqs: [
+          { q: 'What does a product management consultant do?', a: 'We work with founders and teams to decide what to build and in what order: define the problem, set success metrics, scope the MVP, write specs and keep delivery aligned with the goal.' },
+          { q: 'Can you work with our own developers?', a: 'Yes. We can act as your product manager alongside an in-house or outsourced team, or bring our own engineers when you need the whole team.' },
+          { q: 'Can you rescue a software project that is late or over budget?', a: 'Yes. We start with a short review of goals, scope, code and team, then propose a re-plan with clear decisions, and can manage delivery until it is back on track.' },
+        ],
+      },
+      ar: {
+        name: 'استشارات إدارة المنتجات',
+        metaTitle: 'استشارات إدارة المنتجات الرقمية والبرمجية | بارسيان آي تي',
+        metaDesc: 'استشارات إدارة المنتجات البرمجية ومنتجات الذكاء الاصطناعي: اكتشاف المنتج وتحديد النسخة الأولى وخارطة الطريق والمواصفات وإنقاذ المشاريع المتعثرة.',
+        h1: 'استشارات إدارة المنتجات: نجد معك طريق بناء منتجك',
+        lede: 'تفشل معظم المشاريع البرمجية قبل كتابة أول سطر: مشكلة غير واضحة وهدف متغير وغياب صاحب القرار. نساعدك على تعريف المنتج وتحديد نسخته الأولى بما يهم، ونحافظ على سير التنفيذ.',
+        deliverables: [
+          { title: 'اكتشاف المنتج', desc: 'مقابلات وتعريف المشكلة ومؤشرات النجاح، حتى يبني الفريق الشيء الصحيح أولًا.' },
+          { title: 'النسخة الأولى وخارطة الطريق', desc: 'نسخة أولى تختبر الفكرة بمسار حقيقي كامل، وخارطة لما بعدها.' },
+          { title: 'مواصفات يستخدمها المطورون', desc: 'مواصفات منتج ومعايير قبول واضحة، مرحلة بمرحلة.' },
+          { title: 'إنقاذ المشاريع', desc: 'للمشاريع المتعثرة أو التي تجاوزت الميزانية: مراجعة صريحة وخطة جديدة وإدارة للتنفيذ.' },
+        ],
+        fit: 'لروّاد الأعمال والشركات التي تبدأ منتجًا برمجيًا أو منتج ذكاء اصطناعي، وللفرق التي تعثر مشروعها.',
+        faqs: [
+          { q: 'ماذا يفعل مستشار إدارة المنتجات؟', a: 'نعمل مع المؤسسين والفرق لتحديد ما يُبنى وبأي ترتيب: تعريف المشكلة ومؤشرات النجاح وتحديد النسخة الأولى وكتابة المواصفات ومتابعة التنفيذ.' },
+          { q: 'هل يمكنكم العمل مع مطورينا؟', a: 'نعم. نعمل مدير منتج إلى جانب فريقك الداخلي أو الخارجي، أو نوفر مهندسينا عند الحاجة إلى فريق كامل.' },
+          { q: 'هل تنقذون مشروعًا متأخرًا أو تجاوز الميزانية؟', a: 'نعم. نبدأ بمراجعة قصيرة للأهداف والنطاق والشيفرة والفريق، ثم نقترح خطة جديدة بقرارات واضحة، ويمكننا إدارة التنفيذ حتى يستقر المشروع.' },
+        ],
+      },
+      fa: {
+        name: 'مشاوره مدیریت محصول',
+        metaTitle: 'مشاوره مدیریت محصول نرم‌افزاری و هوش مصنوعی | پارسیان آی‌تی',
+        metaDesc: 'مشاورهٔ مدیریت محصول برای محصولات نرم‌افزاری و هوش مصنوعی: کشف محصول، تعریف MVP، نقشهٔ راه، سند نیازمندی و نجات پروژه‌های متوقف.',
+        h1: 'مشاورهٔ مدیریت محصول: راه ساختن محصولتان را پیدا می‌کنیم',
+        lede: 'بیشتر پروژه‌های نرم‌افزاری قبل از اولین خط کد شکست می‌خورند: مسئلهٔ تعریف‌نشده، هدف متغیر و نبود تصمیم‌گیرنده. کمک می‌کنیم محصول را تعریف کنید، نسخهٔ اول را به چیزهای مهم محدود کنید و اجرا را در مسیر نگه دارید.',
+        deliverables: [
+          { title: 'کشف محصول', desc: 'مصاحبه، تعریف مسئله و شاخص موفقیت تا تیم اول چیز درست را بسازد.' },
+          { title: 'MVP و نقشهٔ راه', desc: 'نسخهٔ اولی که ایده را با یک مسیر کامل و واقعی می‌آزماید، و نقشهٔ مراحل بعد.' },
+          { title: 'سند نیازمندی قابل‌استفاده', desc: 'سند محصول و معیار پذیرش روشن، مرحله‌به‌مرحله.' },
+          { title: 'نجات پروژه', desc: 'برای پروژه‌های متوقف یا فراتر از بودجه: بررسی صادقانه، برنامهٔ تازه و مدیریت اجرا.' },
+        ],
+        fit: 'برای بنیان‌گذاران و شرکت‌هایی که محصول نرم‌افزاری یا هوش مصنوعی را شروع می‌کنند و تیم‌هایی که پروژه‌شان مسیرش را گم کرده.',
+        faqs: [
+          { q: 'مشاور مدیریت محصول چه کار می‌کند؟', a: 'با بنیان‌گذار و تیم تصمیم می‌گیریم چه چیزی و به چه ترتیبی ساخته شود: تعریف مسئله، شاخص موفقیت، تعریف MVP، نوشتن سند نیازمندی و هم‌راستا نگه داشتن اجرا با هدف.' },
+          { q: 'با برنامه‌نویسان خودمان هم کار می‌کنید؟', a: 'بله. می‌توانیم مدیر محصول کنار تیم داخلی یا برون‌سپاری شما باشیم یا اگر لازم است تیم فنی خودمان را هم بیاوریم.' },
+          { q: 'پروژهٔ عقب‌افتاده یا فراتر از بودجه را نجات می‌دهید؟', a: 'بله. با بررسی کوتاه هدف، محدوده، کد و تیم شروع می‌کنیم، برنامهٔ تازه با تصمیم‌های روشن پیشنهاد می‌دهیم و می‌توانیم اجرا را تا پایداری پروژه مدیریت کنیم.' },
+        ],
+      },
+    },
+  },
+];
+
+export function getService(slug: string): Service | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+/** slug of the detail page for an item of messages.services.items, by its index */
+export function serviceSlugByLegacyIndex(i: number): string | undefined {
+  return SERVICES.find((s) => s.legacyIndex === i)?.slug;
+}

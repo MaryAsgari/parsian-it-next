@@ -1,4 +1,4 @@
-import { ct, setContentLocale } from '@/lib/content-i18n/server';
+import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BarChart3, Camera, Check, ChevronDown, Minus, Palette, ShieldCheck, Shirt, ShoppingCart, Sparkles, Store } from 'lucide-react';
@@ -63,10 +63,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: ct.l(TITLE) },
     description: ct.l(DESCRIPTION),
     keywords: [ct('افزونه ووکامرس'), ct('مشاور استایل'), ct('هوش مصنوعی فروشگاه لباس'), ct('پرو مجازی')],
-    alternates: { canonical: CANONICAL },
+    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
     openGraph: {
       type: 'website',
-      url: CANONICAL,
+      url: ct(CANONICAL),
       siteName: 'Parsian IT',
       locale: ct.og,
       title: ct.l(TITLE),
@@ -89,8 +89,8 @@ function jsonLd() {
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'WordPress plugin',
       operatingSystem: 'WordPress',
-      url: CANONICAL,
-      inLanguage: 'fa',
+      url: ct(CANONICAL),
+      inLanguage: ct.lang,
       description: ct.l(DESCRIPTION),
       downloadUrl: `${SITE_URL}${ct.l(FREE_FILE)}`,
       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
@@ -105,14 +105,14 @@ function jsonLd() {
       contentUrl: `${SITE_URL}${ct.l(DEMO_VIDEO).src}`,
       uploadDate: '2026-10-24T00:00:00+03:30',
       duration: 'PT1M1S',
-      inLanguage: 'fa',
+      inLanguage: ct.lang,
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
+        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
+        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
       ],
     },
     {

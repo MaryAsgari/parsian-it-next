@@ -1,4 +1,4 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -26,10 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { absolute: TITLES[locale as Locale] },
     description,
-    alternates: {
-      canonical: `/${locale}/services/`,
-      languages: { fa: '/fa/services/', en: '/en/services/', ar: '/ar/services/', 'x-default': '/fa/services/' },
-    },
+    alternates: pageAlternates(locale, 'services/'),
     openGraph: { type: 'website', url: `/${locale}/services/`, siteName: 'Parsian IT', title: TITLES[locale as Locale], description },
   };
 }

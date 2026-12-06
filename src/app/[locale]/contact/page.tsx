@@ -1,9 +1,33 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+import type { Metadata } from 'next';
 import { type Locale } from '@/lib/i18n';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ContactSection from '@/components/sections/home/ContactSection';
 import { getMessages } from '@/lib/messages';
+
+const TITLES: Record<string, string> = {
+  fa: 'تماس با پارسیان آی‌تی | مشاوره اولیه رایگان',
+  en: 'Contact Parsian IT | Free Initial Consultation',
+  ar: 'تواصل مع بارسيان آي تي | استشارة أولية مجانية',
+};
+const DESCRIPTIONS: Record<string, string> = {
+  fa: 'درباره پروژه نرم‌افزار، اپلیکیشن یا هوش مصنوعی خود بنویسید. مشاوره اول رایگان است و به فارسی، انگلیسی یا عربی پاسخ می‌دهیم.',
+  en: 'Tell us about your software, app or AI project. The first consultation is free, and we reply in English, Arabic or Persian.',
+  ar: 'أخبرنا عن مشروعك البرمجي أو تطبيقك أو حل الذكاء الاصطناعي. الاستشارة الأولى مجانية، ونرد بالعربية أو الإنجليزية أو الفارسية.',
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const title = TITLES[locale] ?? TITLES.fa;
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.fa;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: pageAlternates(locale, 'contact/'),
+    openGraph: { type: 'website', url: pageAlternates(locale, 'contact/').canonical, siteName: 'Parsian IT', title, description },
+  };
+}
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;

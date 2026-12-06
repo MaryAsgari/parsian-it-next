@@ -1,5 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { locales } from '@/lib/i18n';
+import { BLOG_POSTS } from '@/content/blog-posts';
+import { BOOK_SHOP_ENABLED } from '@/config/features';
+import { SERVICES } from '@/content/services';
+import { CASE_STUDIES } from '@/content/case-studies';
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com';
 
@@ -8,28 +12,43 @@ const STATIC_PATHS = [
   '', 'about', 'blog', 'contact', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
   'plugins/ai-product-finder', 'plugins/ai-try-on', 'plugins/branch-locator', 'plugins/coffee-slider',
   'plugins/fabric-gallery', 'plugins/fit-tryon', 'plugins/garment-rack', 'plugins/gift-box',
-  'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio',
+  'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio', 'plugins/mannequin-360',
   'plugins/outfit-adviser', 'plugins/pizza-builder', 'plugins/product-configurator', 'plugins/product-finder',
   'plugins/ramp-slider', 'plugins/shoppable-reels', 'plugins/skin-routine-advisor', 'plugins/smart-bundle',
   'plugins/smart-compare', 'plugins/smart-size-finder', 'plugins/sofa-studio',
+  'case-studies',
+  ...SERVICES.map((s) => `services/${s.slug}`),
+  ...CASE_STUDIES.map((c) => `case-studies/${c.slug}`),
 ];
+
+/** Pages whose content exists in Persian only for now: listed once, at /fa/, with no hreflang. */
+const FA_ONLY = new Set(['blog']);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
   for (const path of STATIC_PATHS) {
+    if (path === 'shop' && !BOOK_SHOP_ENABLED) continue;
+    if (FA_ONLY.has(path)) {
+      entries.push({ url: `${BASE}/fa/${path}/`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
+      continue;
+    }
     const languages: Record<string, string> = {};
     for (const l of locales) languages[l] = `${BASE}/${l}/${path ? path + '/' : ''}`;
-    languages['x-default'] = `${BASE}/fa/${path ? path + '/' : ''}`;
+    // x-default = English, for visitors whose language is not fa/en/ar
+    languages['x-default'] = `${BASE}/en/${path ? path + '/' : ''}`;
     for (const l of locales) {
       entries.push({
         url: `${BASE}/${l}/${path ? path + '/' : ''}`,
         lastModified: now,
         changeFrequency: path === '' ? 'weekly' : 'monthly',
-        priority: path === '' ? 1 : 0.7,
+        priority: path === '' ? 1 : path.startsWith('services/') ? 0.9 : path.startsWith('case-studies/') ? 0.8 : 0.7,
         alternates: { languages },
       });
     }
+  }
+  for (const post of BLOG_POSTS) {
+    entries.push({ url: `${BASE}/fa/blog/${post.slug}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
   }
   return entries;
 }

@@ -224,3 +224,37 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
   .pf-case__media .pf-shot { grid-row: auto !important; aspect-ratio: 4 / 3; }
   .pf-case__media .pf-shot--0 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 }
+
+/* ---------- service detail + case study pages (SEO, 2026-12) ---------- */
+.seo-crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--text3); }
+.seo-crumbs a { color: var(--text2); text-decoration: none; }
+.seo-crumbs a:hover { color: var(--brand-teal); }
+.svc-detail__title { max-width: 22ch; margin-top: 1rem; }
+.svc-detail__lede { max-width: 44rem; }
+.svc-detail__actions { justify-content: flex-start; }
+.seo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.seo-card { padding: 1.5rem; border: 1px solid var(--glass-border); border-radius: 20px; }
+.seo-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; }
+.seo-card p { margin: 0; font-size: 0.93rem; line-height: 1.9; color: var(--text2); }
+.seo-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+.seo-case-grid { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin-top: 2rem; }
+.seo-faq-wrap { max-width: 52rem; }
+.seo-faq { margin-top: 1.5rem; border-top: 1px solid var(--glass-border); }
+.seo-faq__item { border-bottom: 1px solid var(--glass-border); padding: 1.1rem 0; }
+.seo-faq__item summary { cursor: pointer; font-weight: 800; font-size: 1.02rem; list-style-position: inside; }
+.seo-faq__item p { margin: 0.75rem 0 0; line-height: 1.95; color: var(--text2); }
+.seo-results { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.seo-results li { display: flex; flex-direction: column; gap: 0.25rem; min-width: 11rem; padding: 1.1rem 1.3rem; border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass-bg); }
+.seo-results strong { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; color: var(--brand-teal); text-align: start; }
+.seo-results span { font-size: 0.88rem; line-height: 1.7; color: var(--text2); max-width: 16rem; }
+.seo-list { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; line-height: 1.95; color: var(--text2); }
+.seo-list li + li { margin-top: 0.5rem; }
+.seo-gap { margin-top: 2rem; }
+.seo-gallery { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.seo-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--glass-border); }
+@media (max-width: 760px) {
+  .seo-cards, .seo-split { grid-template-columns: 1fr; }
+}
+.svc-chapter__title a { color: inherit; text-decoration: none; }
+.svc-chapter__title a:hover { color: var(--brand-teal); }
+.svc-chapter__desc + .svc-home-more { display: inline-block; margin-top: 0.75rem; }

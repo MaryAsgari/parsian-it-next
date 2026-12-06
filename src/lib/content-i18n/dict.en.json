@@ -1284,7 +1284,7 @@
   "نصب چطور انجام می‌شود؟": "How is it installed?",
   "نقشه دوبعدی یک ساختمان تا ۳۰ واحد": "2D plan of one building, up to 30 units",
   "نقشه شعب": "Branch Locator",
-  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "Branch Locator | Find the nearest branch on a live map",
+  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "Store Locator for WordPress & Elementor | Parsian IT",
   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، با شعبه‌ها، ساعات کاری و رنگ‌های برند شما تنظیم و روی سایت راه‌اندازی می‌شود.": "The branch locator isn't sold as a downloadable file. It's delivered with a website design project, set up on your site with your branches, opening hours and brand colours.",
   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، نصب و تنظیم‌شده روی سایت شما تحویل می‌شود. برای خرید پیام بدهید تا شرایط و هزینه را بگوییم.": "The branch locator isn't sold as a downloadable file. It's delivered installed and set up on your site as part of a website design project. Message us to buy and we'll tell you the terms and cost.",
   "نقشه مشتری؛ رندر معماری، مدل‌سازی و داده زنده جدا.": "Plans from the customer; architectural rendering, modelling and live data are separate.",
@@ -1459,7 +1459,7 @@
   "ویجت را در صفحهٔ دلخواه المنتور می‌گذاریم.": "We place the widget on any Elementor page you choose.",
   "ویجت سایت کافه و رستوران": "Café and restaurant website widget",
   "ویجت نقشه شعب با لیست شعبه‌ها کنار نقشه": "Branch-locator widget with the list of branches beside the map",
-  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "A branch-locator widget for multi-branch businesses: at a glance, customers see the nearest branch, whether it's open or closed and how to get there. Delivered with a Parsian IT website design.",
+  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "Store and branch locator for WordPress and Elementor: \"near me\" search, live open/closed hours, OpenStreetMap or Google Maps, and one-tap directions.",
   "ویجت همراه طراحی وبسایت": "A widget delivered with your website design",
   "ویجت همراه طراحی وبسایت رستوران": "A widget delivered with your restaurant website design",
   "ویجت و تجربهٔ تعاملی برای فروشگاه آنلاین، هرکدام در سه سطح: پایه، حرفه‌ای و اختصاصی. پایه از": "widgets and interactive experiences for online stores, each in three tiers: Basic, Pro and Custom. Basic from",
@@ -1775,5 +1775,6 @@
   "۶ ساعت": "6 hours",
   "— نسخهٔ ${found.plan.name}": "— ${found.plan.name} edition",
   "خرید از واتس‌اپ": "Buy via WhatsApp",
-  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "Purchase is completed via WhatsApp; your invoice and payment link are sent there."
+  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "Purchase is completed via WhatsApp; your invoice and payment link are sent there.",
+  "نماد اعتماد الکترونیکی": "eNamad e-commerce trust seal"
 }

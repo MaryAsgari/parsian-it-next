@@ -1,4 +1,4 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     en: 'Web Design | Parsian IT',
     ar: 'تصميم المواقع | Parsian IT',
   };
-  return { title: titles[locale] ?? titles.fa };
+  return { title: titles[locale] ?? titles.fa, alternates: pageAlternates(locale, 'web-design/') };
 }
 
 function flatten(o: Record<string, unknown>, out: Record<string, string>, p = '') {

@@ -1,9 +1,33 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+import type { Metadata } from 'next';
 import { type Locale } from '@/lib/i18n';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { getMessages } from '@/lib/messages';
+
+const TITLES: Record<string, string> = {
+  fa: 'درباره پارسیان آی‌تی | شرکت توسعه نرم‌افزار و محصول',
+  en: 'About Parsian IT | Software & Product Development Company',
+  ar: 'عن بارسيان آي تي | شركة تطوير برمجيات ومنتجات رقمية',
+};
+const DESCRIPTIONS: Record<string, string> = {
+  fa: 'پارسیان آی‌تی از سال ۱۳۹۸ ایده‌های محصول را به وب‌سایت، اپلیکیشن موبایل، راهکار هوش مصنوعی و CRM مقیاس‌پذیر تبدیل می‌کند.',
+  en: 'Parsian IT is a software and product development company, founded in 2019. We turn product ideas into scalable websites, mobile apps, AI solutions and CRMs.',
+  ar: 'بارسيان آي تي شركة لتطوير البرمجيات والمنتجات الرقمية منذ 2019. نحوّل أفكار المنتجات إلى مواقع وتطبيقات جوال وحلول ذكاء اصطناعي وأنظمة CRM قابلة للتوسع.',
+};
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const title = TITLES[locale] ?? TITLES.fa;
+  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.fa;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: pageAlternates(locale, 'about/'),
+    openGraph: { type: 'website', url: pageAlternates(locale, 'about/').canonical, siteName: 'Parsian IT', title, description },
+  };
+}
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;

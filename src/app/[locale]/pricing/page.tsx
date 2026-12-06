@@ -1,4 +1,4 @@
-import { ct, setContentLocale } from '@/lib/content-i18n/server';
+import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { absolute: ct.l(TITLE) },
     description: ct.l(DESCRIPTION),
-    alternates: { canonical: ct.l(CANONICAL) },
+    alternates: { canonical: ct.l(CANONICAL), languages: languageAlternates('/fa/pricing/') },
     openGraph: { type: 'website', url: ct.l(CANONICAL), siteName: 'Parsian IT', locale: ct.og, title: ct.l(TITLE), description: ct.l(DESCRIPTION) },
   };
 }

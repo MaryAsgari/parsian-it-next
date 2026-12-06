@@ -1,0 +1,161 @@
+import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { type Locale, localeConfig } from '@/lib/i18n';
+import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
+import { SERVICES, type Service } from '@/content/services';
+import { getCaseStudy } from '@/content/case-studies';
+import { SVC_PROCESS } from '@/components/services/ServicesPageView';
+import { PAGE_UI } from '@/lib/seo-pages';
+
+/** One service: hero, deliverables, fit, process, related case studies, FAQ, CTA. */
+export default function ServiceDetailView({ service, locale }: { service: Service; locale: Locale }) {
+  const c = service.copy[locale];
+  const ui = PAGE_UI[locale];
+  const dir = localeConfig[locale].dir;
+  const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
+  const Icon = SERVICE_ICON_BY_KEY[service.icon] ?? SERVICE_ICON_COMPONENTS[0];
+  const cases = service.cases.map(getCaseStudy).filter((x) => x !== undefined);
+  const others = SERVICES.filter((s) => s.slug !== service.slug);
+
+  return (
+    <div className="svc-page svc-detail" dir={dir}>
+      <section className="svc-hero" aria-labelledby="svc-title">
+        <div className="container-proto">
+          <nav className="seo-crumbs" aria-label="Breadcrumb">
+            <Link href={`/${locale}/`}>{ui.home}</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={`/${locale}/services/`}>{ui.services}</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{c.name}</span>
+          </nav>
+          <span className="svc-chapter__icon" aria-hidden="true"><Icon size={26} strokeWidth={1.6} /></span>
+          <h1 id="svc-title" className="svc-hero__title svc-detail__title">{c.h1}</h1>
+          <p className="svc-hero__sub svc-detail__lede">{c.lede}</p>
+          <div className="svc-cta__actions svc-detail__actions">
+            <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
+              <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+              <span>{ui.cta}</span>
+            </Link>
+            {cases[0] && (
+              <Link href={`/${locale}/case-studies/${cases[0].slug}/`} className="pill-btn pill-btn--ghost">
+                {ui.readCase}: {cases[0].copy[locale].name}
+              </Link>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="svc-chapter" aria-labelledby="svc-deliver-title">
+        <div className="container-proto">
+          <h2 id="svc-deliver-title" className="svc-section-title">{ui.deliver}</h2>
+          <ul className="seo-cards">
+            {c.deliverables.map((d) => (
+              <li key={d.title} className="seo-card glass">
+                <h3>{d.title}</h3>
+                <p>{d.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="seo-split">
+            <div>
+              <h2 className="svc-chapter__label">{ui.fit}</h2>
+              <p className="svc-chapter__desc">{c.fit}</p>
+            </div>
+            <div>
+              <h2 className="svc-chapter__label">{ui.stack}</h2>
+              <ul className="svc-chapter__stack">
+                {service.stack.map((t) => (
+                  <li key={t} className="font-en" dir="ltr">{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="svc-process" aria-labelledby="svc-process-title">
+        <div className="container-proto">
+          <h2 id="svc-process-title" className="svc-section-title">{ui.process}</h2>
+          <ol className="svc-timeline">
+            {SVC_PROCESS[locale].map((st) => (
+              <li key={st.num} className="svc-timeline__step">
+                <span className="svc-timeline__num font-en">{st.num}</span>
+                <h3>{st.title}</h3>
+                <p>{st.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {cases.length > 0 && (
+        <section className="svc-chapter" aria-labelledby="svc-cases-title">
+          <div className="container-proto">
+            <h2 id="svc-cases-title" className="svc-section-title">{ui.related}</h2>
+            <ul className="svc-projects seo-case-grid">
+              {cases.map((cs) => {
+                const cc = cs.copy[locale];
+                return (
+                  <li key={cs.slug}>
+                    <Link className="svc-project glass" href={`/${locale}/case-studies/${cs.slug}/`}>
+                      <span className="svc-project__media">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={cs.images[0]} alt={cc.name} loading="lazy" decoding="async" width={1200} height={750} />
+                      </span>
+                      <span className="svc-project__meta">
+                        <span className="svc-project__cat">{cc.client}</span>
+                        <span className="svc-project__name">{cc.h1}</span>
+                        <span className="svc-project__desc">{cc.results[0]?.value} {cc.results[0]?.label}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section className="svc-chapter" aria-labelledby="svc-faq-title">
+        <div className="container-proto seo-faq-wrap">
+          <h2 id="svc-faq-title" className="svc-section-title">{ui.faq}</h2>
+          <div className="seo-faq">
+            {c.faqs.map((f) => (
+              <details key={f.q} className="seo-faq__item">
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="svc-chapter" aria-labelledby="svc-other-title">
+        <div className="container-proto">
+          <h2 id="svc-other-title" className="svc-chapter__label">{ui.otherServices}</h2>
+          <nav className="svc-hero__index">
+            {others.map((s) => (
+              <Link key={s.slug} href={`/${locale}/services/${s.slug}/`} className="svc-chip">{s.copy[locale].name}</Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <section className="svc-cta" aria-labelledby="svc-cta-title">
+        <div className="container-proto">
+          <div className="svc-cta__card">
+            <h2 id="svc-cta-title">{ui.ctaTitle}</h2>
+            <p>{ui.ctaSub}</p>
+            <div className="svc-cta__actions">
+              <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
+                <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+                <span>{ui.cta}</span>
+              </Link>
+              <Link href={`/${locale}/services/`} className="pill-btn pill-btn--ghost">{ui.allServices}</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

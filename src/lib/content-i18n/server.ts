@@ -47,8 +47,21 @@ export async function clientDict(locale: unknown): Promise<Dict | null> {
   return null;
 }
 
-/** hreflang links for a page that lives at /fa/..., /en/... and /ar/... */
+/**
+ * hreflang links for a page that lives at /fa/..., /en/... and /ar/...
+ * x-default is English: visitors whose language is none of the three (the international market) land on /en/.
+ */
 export function languageAlternates(faPath: string, site = 'https://parsianitco.com') {
   const p = faPath.replace(/^\/(fa|en|ar)(?=\/|$)/, '');
-  return { fa: `${site}/fa${p}`, en: `${site}/en${p}`, ar: `${site}/ar${p}`, 'x-default': `${site}/fa${p}` };
+  return { fa: `${site}/fa${p}`, en: `${site}/en${p}`, ar: `${site}/ar${p}`, 'x-default': `${site}/en${p}` };
+}
+
+/**
+ * canonical (this locale's own URL) + hreflang for a page at /{locale}/<path>.
+ * Use in generateMetadata: `alternates: pageAlternates(locale, 'services/')`.
+ */
+export function pageAlternates(locale: string, path = '', site = 'https://parsianitco.com') {
+  const l = normalizeLocale(locale);
+  const p = `/${path.replace(/^\/+/, '')}`.replace(/\/?$/, '/').replace(/^\/\/$/, '/');
+  return { canonical: `${site}/${l}${p}`, languages: languageAlternates(p, site) };
 }
