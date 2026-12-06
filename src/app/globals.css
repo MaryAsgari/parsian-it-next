@@ -8,6 +8,7 @@
  *  4. story.css   — home scroll story (pins, covers, fills); scoped to html.story-on
  */
 @import "../styles/fonts.css";
+@import "../styles/fonts-web.css";
 @import "../styles/folded.css";
 @import "../styles/base.css";
 @import "../styles/glass.css";

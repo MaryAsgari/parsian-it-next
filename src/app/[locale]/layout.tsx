@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { preload } from 'react-dom';
 import { locales, type Locale } from '@/lib/i18n';
 import LocaleRoot from '@/components/layout/LocaleRoot';
 import { clientDict, ctFor, setContentLocale } from '@/lib/content-i18n/server';
@@ -31,6 +32,9 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   setContentLocale(locale);
+  // Performance: Persian pages render in Estedad. Preloading it lets the first paint use the right font,
+  // instead of painting a fallback and shifting the layout when the font arrives (CLS).
+  if (locale === 'fa') preload('/fonts/Estedad/Estedad-wght.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
 
   return (
     <LocaleRoot locale={locale as Locale} contentDict={await clientDict(locale)}>

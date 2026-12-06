@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { type Locale } from '@/lib/i18n';
 import { SITE } from '@/config/site';
@@ -8,6 +9,34 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import ContactForm from './ContactForm';
 
 const ContactSphere = dynamic(() => import('@/components/three/ContactSphere'), { ssr: false });
+
+/**
+ * Performance: the sphere is decoration, and three.js is the largest script on the page.
+ * Load it only on larger screens with a fine pointer, and only when the section comes near the viewport,
+ * so phones (most of the PageSpeed score) never download or run it.
+ */
+function LazySphere() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mq = window.matchMedia('(max-width: 820px), (pointer: coarse), (prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShow(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className="contact-section__sphere-slot">{show ? <ContactSphere /> : null}</div>;
+}
 
 interface Props {
   locale: Locale;
@@ -20,7 +49,7 @@ export default function ContactSection({ messages, serviceOptions, companyOption
   return (
     <section id="contact" className="section section--proto contact-section">
       <div className="contact-section__bg" aria-hidden>
-        <ContactSphere />
+        <LazySphere />
       </div>
 
       <div className="container-proto contact-section__inner">

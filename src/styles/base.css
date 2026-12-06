@@ -5787,3 +5787,6 @@ html.light .input-field-proto::placeholder {
     grid-template-columns: 1fr;
   }
 }
+
+/* wrapper that lazy-loads the decorative 3D sphere (ContactSection) */
+.contact-section__sphere-slot { position: absolute; inset: 0; }
