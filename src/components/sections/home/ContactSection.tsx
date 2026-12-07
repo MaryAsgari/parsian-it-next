@@ -43,9 +43,11 @@ interface Props {
   messages: Record<string, string>;
   serviceOptions: string[];
   companyOptions: string[];
+  /** h1 on the standalone /contact/ page; h2 (default) inside the home page */
+  headingAs?: 'h1' | 'h2';
 }
 
-export default function ContactSection({ messages, serviceOptions, companyOptions }: Props) {
+export default function ContactSection({ messages, serviceOptions, companyOptions, headingAs }: Props) {
   return (
     <section id="contact" className="section section--proto contact-section">
       <div className="contact-section__bg" aria-hidden>
@@ -59,6 +61,7 @@ export default function ContactSection({ messages, serviceOptions, companyOption
             <SectionTitle
               title={messages['contact.title'] ?? "Let's Talk|Your Next Project"}
               className="contact-title"
+              {...(headingAs ? { as: headingAs } : {})}
             />
             <p className="contact-sub">{messages['contact.sub']}</p>
 

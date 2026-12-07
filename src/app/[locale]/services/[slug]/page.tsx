@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer';
 import ServiceDetailView from '@/components/services/ServiceDetailView';
 import { SERVICES, getService } from '@/content/services';
 import { AREA_SERVED, BRAND, ORG_ID, PAGE_UI, SITE, breadcrumbLd, faqLd, ldJson } from '@/lib/seo-pages';
+import { seoTitle } from '@/lib/seo-pages';
 
 export const dynamicParams = false;
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = service.copy[locale as Locale];
   const alt = pageAlternates(locale, `services/${slug}/`);
   return {
-    title: { absolute: c.metaTitle },
+    title: { absolute: seoTitle(c.metaTitle) },
     description: c.metaDesc,
     alternates: alt,
     openGraph: { type: 'website', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc },

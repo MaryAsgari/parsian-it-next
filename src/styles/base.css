@@ -5790,3 +5790,19 @@ html.light .input-field-proto::placeholder {
 
 /* wrapper that lazy-loads the decorative 3D sphere (ContactSection) */
 .contact-section__sphere-slot { position: absolute; inset: 0; }
+
+/* About page: long-form sections */
+.about-more { display: grid; gap: 2rem; margin-block: 3rem 2rem; max-width: 52rem; }
+.about-more__intro { font-size: 1.15rem; line-height: 1.9; color: var(--text2); margin: 0; }
+.about-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.about-facts li { display: grid; gap: 0.25rem; padding: 1.1rem; border: 1px solid var(--glass-border); border-radius: 16px; }
+.about-facts strong { font-size: 1.6rem; font-weight: 800; color: var(--brand-teal); }
+.about-facts span { font-size: 0.9rem; color: var(--text2); }
+.about-more__sec { display: grid; gap: 0.75rem; }
+.about-more__sec h2 { margin: 0; font-size: 1.5rem; font-weight: 800; }
+.about-more__sec p, .about-more__list { margin: 0; line-height: 1.9; color: var(--text2); }
+.about-more__list { padding-inline-start: 1.3rem; display: grid; gap: 0.5rem; }
+.about-more__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.about-more__links a { display: inline-block; padding: 0.45rem 0.9rem; border: 1px solid var(--glass-border); border-radius: 999px; text-decoration: none; color: inherit; font-weight: 600; }
+.about-more__sec a { color: var(--brand-teal); }
+@media (max-width: 760px) { .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

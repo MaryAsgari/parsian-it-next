@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer';
 import CaseStudiesIndex from '@/components/case-studies/CaseStudiesIndex';
 import { CASE_STUDIES } from '@/content/case-studies';
 import { BRAND, PAGE_UI, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
+import { seoTitle } from '@/lib/seo-pages';
 
 const TITLES: Record<Locale, string> = {
   en: 'Case Studies: Software, AI and App Projects | Parsian IT',
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!locales.includes(locale as Locale)) return {};
   const l = locale as Locale;
   return {
-    title: { absolute: TITLES[l] },
+    title: { absolute: seoTitle(TITLES[l]) },
     description: PAGE_UI[l].casesSub,
     alternates: pageAlternates(locale, 'case-studies/'),
   };

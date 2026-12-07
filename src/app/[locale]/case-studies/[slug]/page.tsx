@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer';
 import CaseStudyView from '@/components/case-studies/CaseStudyView';
 import { CASE_STUDIES, getCaseStudy } from '@/content/case-studies';
 import { BRAND, ORG_ID, PAGE_UI, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
+import { seoTitle } from '@/lib/seo-pages';
 
 export const dynamicParams = false;
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const alt = pageAlternates(locale, `case-studies/${slug}/`);
   const image = `${SITE}${cs.images[0]}`;
   return {
-    title: { absolute: c.metaTitle },
+    title: { absolute: seoTitle(c.metaTitle) },
     description: c.metaDesc,
     alternates: alt,
     openGraph: { type: 'article', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc, images: [{ url: image }] },

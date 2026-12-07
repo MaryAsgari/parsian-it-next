@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   images: { unoptimized: true },
   trailingSlash: true,
+  // /llms.txt is built by src/app/llms-txt/route.ts (a folder named llms.txt clashes with the [locale] route).
+  async rewrites() {
+    return [{ source: '/llms.txt', destination: '/llms-txt' }];
+  },
   async redirects(): Promise<Redirect[]> {
     return [
       // SEO: one host only. www.parsianitco.com/* -> parsianitco.com/* in a single 301, so Google stops indexing both.

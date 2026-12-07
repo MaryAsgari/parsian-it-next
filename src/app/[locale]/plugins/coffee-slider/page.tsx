@@ -41,6 +41,7 @@ import BuyMessageButton from '@/components/labs/branch-locator/BuyMessageButton'
 import LabsPricingSection from '@/components/labs/LabsPricingSection';
 import { getLabsPricing, ldOffers } from '@/config/products/pricing';
 import '@/components/labs/labs.css';
+import { seoTitle } from '@/lib/seo-pages';
 
 const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}${PRODUCT_PATH}`;
@@ -73,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setContentLocale(locale);
   return {
-    title: { absolute: ct.l(TITLE) },
+    title: { absolute: seoTitle(ct.l(TITLE)) },
     description: ct.l(DESCRIPTION),
     alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
     openGraph: {

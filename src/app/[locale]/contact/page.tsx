@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <Navbar locale={locale} messages={messages} />
       <main className="contact-page">
-        <ContactSection locale={locale} messages={messages} serviceOptions={serviceOptions} companyOptions={companyOptions} />
+        <ContactSection locale={locale} messages={messages} serviceOptions={serviceOptions} companyOptions={companyOptions} headingAs="h1" />
       </main>
       <Footer locale={locale} messages={messages} />
     </>

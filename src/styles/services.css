@@ -261,3 +261,10 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color: 
 
 /* Case studies with tall phone screenshots: three across */
 .seo-gallery--phones { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+/* Service pages: related articles */
+.svc-articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.svc-article { display: grid; gap: 0.4rem; padding: 1.25rem; border-radius: 16px; text-decoration: none; color: inherit; height: 100%; }
+.svc-article__title { font-weight: 800; font-size: 1.05rem; line-height: 1.5; }
+.svc-article__desc { color: var(--text2); line-height: 1.7; font-size: 0.95rem; }
+@media (max-width: 760px) { .svc-articles { grid-template-columns: 1fr; } }

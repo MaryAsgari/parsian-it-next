@@ -26,6 +26,158 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "ai-sales-agent-facebook-messenger",
+    "cover": "/blog/ai-sales-agent-facebook-messenger.svg",
+    "date": "2026-12-07",
+    "copy": {
+      "en": {
+        "title": "How to build an AI sales agent for Facebook Messenger",
+        "metaTitle": "How to Build an AI Sales Agent for Facebook Messenger",
+        "excerpt": "What it takes to put an AI sales agent on Facebook Messenger that answers buyers 24/7, quotes from live data and hands off cleanly: architecture, policy and the console your team needs.",
+        "body": [
+          "Many buyers would rather send a message than fill in a form or wait for a call back. An AI sales agent on Facebook Messenger can answer them at any hour, quote from your live prices and pass serious buyers to your CRM. We built one for UsedConex, a US shipping container marketplace, and this guide covers what such an agent needs to work in production.",
+          "## The parts of a Messenger sales agent",
+          "- A Facebook Page connected to the Messenger Platform, with a webhook that receives every incoming message.",
+          "- The agent service itself: a language model with your product knowledge, rules and tone, running on a server you control (we used Python on Google Cloud Run).",
+          "- Tools the agent can call: live prices, stock and delivery areas, so answers come from data instead of the model's memory.",
+          "- A CRM connection, so every conversation and lead lands on a customer record.",
+          "- An operator console where people watch conversations, inspect decisions and correct the agent.",
+          "## Play by Meta's messaging rules",
+          "Messenger has a standard messaging window: after a person messages your Page, you can reply freely for 24 hours. Outside that window, messages are limited to specific approved cases. Design follow-ups around this from day one, and read Meta's current Messenger Platform policy before launch, because the rules change.",
+          "## Ground every answer in data",
+          "Prices, availability and delivery dates must come from your systems, not from the model. Give the agent tools that look them up, and instruct it to say when it doesn't know. Wrong prices cost more than slow answers.",
+          "## Decide what the agent may do alone",
+          "Answering questions and sending quotes can be automatic. Discounts, refunds and changes to an order usually need a person. Write the list down, enforce it in code, and log every action so you can audit it later.",
+          "## Give operators a console",
+          "The agent will make mistakes, especially early. A console with a live view of conversations, an inspector for single decisions, editable answer templates and a feedback button turns those mistakes into improvements in days instead of months. For UsedConex this console is what let the agent handle standard inquiries without human handoff.",
+          "## Measure what matters",
+          "Track response time, the share of conversations the agent completes on its own, leads created in the CRM, and the conversations operators had to correct. Those four numbers tell you whether to widen the agent's job or fix what it already does.",
+          "## Where to start",
+          "Start with your most common buyer questions and one clear outcome, such as a quote request in the CRM. Launch it to a share of traffic, review conversations daily, then expand. If you want help scoping it, we are happy to talk."
+        ],
+        "links": [
+          {
+            "href": "/en/services/ai-agent-development/",
+            "label": "AI agent development"
+          },
+          {
+            "href": "/en/case-studies/usedconex/",
+            "label": "UsedConex case study"
+          },
+          {
+            "href": "/en/case-studies/ai-agent-console/",
+            "label": "AI Agent Console case study"
+          },
+          {
+            "href": "/en/blog/ai-agents-in-real-products/",
+            "label": "AI agents in real products"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "custom-crm-vs-salesforce-hubspot",
+    "cover": "/blog/custom-crm-vs-salesforce-hubspot.svg",
+    "date": "2026-12-07",
+    "copy": {
+      "en": {
+        "title": "Custom CRM vs Salesforce or HubSpot: when to build your own",
+        "metaTitle": "Custom CRM vs Salesforce or HubSpot: When to Build Your Own",
+        "excerpt": "Off-the-shelf CRMs win for standard sales pipelines. A custom CRM wins when your quotes, inventory or workflows are your edge. A practical way to decide.",
+        "body": [
+          "Salesforce and HubSpot are excellent products, and for many companies they are the right answer. But we regularly meet teams that pay for a big CRM and still run their real process in spreadsheets. The question isn't which CRM is best. It is whether your sales process is standard or part of what makes you competitive.",
+          "## When an off-the-shelf CRM is the right choice",
+          "- Your process is a standard pipeline: lead, qualified, proposal, won or lost.",
+          "- You need email, marketing automation and reporting more than custom workflows.",
+          "- Your team is small, and nobody wants to own software.",
+          "- You need it running in weeks, with a large ecosystem of integrations.",
+          "## When a custom CRM pays for itself",
+          "- Quotes are calculations from live data: inventory, distance, configurations or pricing rules.",
+          "- The deal doesn't end at \"won\": delivery, installation or service are part of the customer record.",
+          "- You need roles that a standard CRM can't express, such as partners, dispatchers or customers with their own portal.",
+          "- You need Arabic or Persian right-to-left interfaces and local calendars that feel native, not translated.",
+          "- Per-seat licences for a large team cost more each year than building and running your own system.",
+          "## The middle path",
+          "You don't always have to choose. A custom layer on top of an existing CRM, or a custom operations app that syncs with HubSpot or Salesforce, often gives you the workflow you need while keeping the tools your marketing team already uses.",
+          "## What a custom CRM really costs",
+          "Building is only part of it. Budget for hosting, security updates, backups and a team that keeps improving it. In return you own the system, pay no per-seat fees and can change it whenever your process changes.",
+          "## A simple test",
+          "List the five things your sales team does every day. If an off-the-shelf CRM handles all five without workarounds, buy it. If two or more live in spreadsheets or phone notes, a custom CRM, or a custom layer, is worth scoping. Our case studies for UsedConex, Haram-Nama and Mehr App show what that looks like in practice."
+        ],
+        "links": [
+          {
+            "href": "/en/services/crm-development/",
+            "label": "Custom CRM development"
+          },
+          {
+            "href": "/en/case-studies/usedconex/",
+            "label": "UsedConex case study"
+          },
+          {
+            "href": "/en/case-studies/haram-nama/",
+            "label": "Haram-Nama case study"
+          },
+          {
+            "href": "/en/blog/crm-for-logistics-companies/",
+            "label": "CRM for logistics companies"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "custom-crm-arabic-gulf-companies",
+    "cover": "/blog/custom-crm-arabic-gulf-companies.svg",
+    "date": "2026-12-07",
+    "copy": {
+      "ar": {
+        "title": "نظام CRM مخصص للشركات في الخليج: ماذا تحتاج قبل أن تبدأ؟",
+        "metaTitle": "نظام CRM مخصص للشركات في الإمارات والخليج: دليل عملي",
+        "excerpt": "متى تحتاج شركتك في الإمارات أو عُمان أو قطر إلى نظام CRM مخصص يدعم العربية من اليمين إلى اليسار، وما الذي يجب بناؤه أولًا.",
+        "body": [
+          "تعتمد شركات كثيرة في الخليج على أنظمة CRM عالمية، ثم تكتشف أن فريق المبيعات ما زال يعمل على جداول Excel ومجموعات واتساب. السبب غالبًا ليس النظام نفسه، بل أن طريقة البيع في الشركة لا تشبه المسار القياسي الذي صُمم له النظام.",
+          "## متى يكون النظام الجاهز كافيًا؟",
+          "- مسار المبيعات بسيط: عميل محتمل، ثم عرض سعر، ثم صفقة رابحة أو خاسرة.",
+          "- الفريق صغير ويتعامل بالإنجليزية في الغالب.",
+          "- تحتاج إلى تشغيل سريع خلال أسابيع.",
+          "## متى يستحق CRM مخصص؟",
+          "- عرض السعر يُحسب من بيانات حية: المخزون والمسافة والمواصفات.",
+          "- الصفقة لا تنتهي عند البيع: التوصيل والتركيب والخدمة جزء من سجل العميل.",
+          "- تحتاج إلى أدوار خاصة مثل الشركاء أو المندوبين أو بوابة للعملاء.",
+          "- تريد واجهة عربية حقيقية من اليمين إلى اليسار، لا ترجمة ناقصة لواجهة إنجليزية.",
+          "## ما الذي نبنيه أولًا؟",
+          "- سجل عميل واحد تصل إليه كل القنوات: الهاتف والموقع وواتساب وماسنجر.",
+          "- عروض أسعار مبنية على البيانات الحية بدل البحث اليدوي.",
+          "- صلاحيات حسب الدور لكل موظف.",
+          "- تقارير بسيطة للإدارة: العملاء الجدد والصفقات المفتوحة والمتأخرة.",
+          "## العربية من اليوم الأول",
+          "دعم العربية لا يعني ترجمة النصوص فقط. يعني اتجاهًا من اليمين إلى اليسار في كل شاشة، وأرقامًا وتواريخ تُعرض بشكل صحيح، وبحثًا يفهم الأسماء العربية بأشكال كتابتها المختلفة. هذه أمور يجب تصميمها من البداية، فإضافتها لاحقًا مكلفة.",
+          "## كيف نعمل معكم",
+          "نبدأ بجلسة اكتشاف قصيرة لفهم طريقة البيع الحالية، ثم نبني مسارًا واحدًا كاملًا يجربه فريقكم خلال أسابيع، ونطوره من ملاحظاتهم. بنينا أنظمة CRM لشركات في الولايات المتحدة وإيران، ونعمل بالعربية والإنجليزية. الاستشارة الأولى مجانية."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/crm-development/",
+            "label": "تطوير أنظمة CRM مخصصة"
+          },
+          {
+            "href": "/ar/case-studies/usedconex/",
+            "label": "دراسة حالة UsedConex"
+          },
+          {
+            "href": "/ar/case-studies/haram-nama/",
+            "label": "دراسة حالة حرم‌نما"
+          },
+          {
+            "href": "/ar/contact/",
+            "label": "تواصل معنا"
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "crm-for-logistics-companies",
     "cover": "/blog/crm-for-logistics-companies.svg",
     "date": "2026-12-07",
@@ -175,8 +327,29 @@ export const BLOG_POSTS: BlogPost[] = [
         "title": "چرا پروژه‌های نرم‌افزاری شکست می‌خورند؟",
         "excerpt": "بیشتر شکست‌ها از کد نیستند؛ از تعریف نشدن مسئله، تغییر مداوم هدف و نبود یک تصمیم‌گیرند.",
         "body": [
-          "وقتی پروژه‌ای شکست می‌خورد، معمولاً اولین توضیح این است که تیم فنی ضعیف بوده است. در تجربه‌ی من، ریشه‌ی بیشتر این شکست‌ها چیز دیگری است: مسئله‌ای که هیچ‌وقت به‌درستی تعریف نشده، هدفی که هر چند هفته عوض می‌شود و نبود فردی که بتواند درباره‌ی اولویت‌ها تصمیم بگیرد.",
-          "پیشنهاد عملی این است که قبل از شروع کد، سه پرسش را روشن کنید: کاربر دقیقاً چه مشکلی را حل می‌کند، معیار موفقیت چیست و چه چیزی عمداً در این نسخه نیست. این سه جواب ساده، بیشتر بازنویسی‌ها و کارهای نیمه‌تمام را جلوگیری می‌کنند."
+          "وقتی پروژه‌ای شکست می‌خورد، معمولاً اولین توضیح این است که تیم فنی ضعیف بوده است. در تجربه‌ی ما، ریشه‌ی بیشتر این شکست‌ها چیز دیگری است: مسئله‌ای که هیچ‌وقت به‌درستی تعریف نشده، هدفی که هر چند هفته عوض می‌شود و نبود فردی که بتواند درباره‌ی اولویت‌ها تصمیم بگیرد.",
+          "## سه علت واقعی",
+          "- مسئله تعریف نشده است. تیم امکانات می‌سازد، اما کسی نمی‌تواند در یک جمله بگوید کاربر می‌خواهد چه کاری انجام دهد.",
+          "- هدف مدام جابه‌جا می‌شود. هر ایده‌ی تازه به نسخه‌ی فعلی اضافه می‌شود و هیچ چیز کامل منتشر نمی‌شود.",
+          "- کسی صاحب تصمیم نیست. وقتی دو نفر از ذی‌نفعان اختلاف دارند، تیم منتظر می‌ماند یا بی‌سروصدا هر دو را می‌سازد.",
+          "## سه پرسش پیش از نوشتن کد",
+          "قبل از اولین خط کد، برای این سه پرسش جواب مکتوب بگیرید:",
+          "- کاربر دقیقاً چه مشکلی را با این محصول حل می‌کند؟",
+          "- از کجا می‌فهمیم موفق شده‌ایم؟ یک معیار موفقیت انتخاب کنید.",
+          "- چه چیزی عمداً در این نسخه نیست؟",
+          "این سه جواب ساده جلوی بیشتر بازنویسی‌ها و کارهای نیمه‌تمام را می‌گیرد. به تیم هم راهی می‌دهد که بدون بحث طولانی به درخواست تازه «نه» بگوید: اگر به مسئله یا معیار موفقیت کمکی نمی‌کند، منتظر می‌ماند.",
+          "## صاحب این جواب‌ها کیست؟",
+          "یک نفر، معمولاً مدیر محصول یا بنیان‌گذار، باید صاحب این جواب‌ها باشد و وقتی زیر سؤال می‌روند تصمیم بگیرد. مهارت فنی مهم است، اما تیم قوی با هدف متحرک هم شکست می‌خورد؛ در عوض هدف روشن، یک تیم معمولی را اثربخش می‌کند."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/product-management-consulting/",
+            "label": "مشاوره مدیریت محصول"
+          },
+          {
+            "href": "/fa/blog/writing-a-useful-product-spec/",
+            "label": "یک سند محصول مفید چه باید داشته باشد؟"
+          }
         ]
       },
       "en": {
@@ -252,7 +425,24 @@ export const BLOG_POSTS: BlogPost[] = [
         "excerpt": "وقتی یک عامل هوشمند را وارد محصول می‌کنید، باید مرز اختیارش، ثبت عملیات و راه بازگشت را از اول طراحی کنید.",
         "body": [
           "عامل هوش مصنوعی فقط یک مدل زبانی نیست که پاسخ می‌دهد؛ گاهی داده‌ها را تغییر می‌دهد، پیام می‌فرستد یا سفارش ثبت می‌کند. به همین دلیل، پیش از افزودن هر قابلیت باید مشخص شود که عامل چه کارهایی را بدون تأیید انسان انجام می‌دهد.",
-          "در عمل، سه چیز را از ابتدا لازم می‌دانم: فهرست روشن از اقدام‌های مجاز، ثبت کامل هر تصمیم و راهی ساده برای برگرداندن تغییر. عامل خوب عامل محدودی است که اشتباهش قابل جبران باشد."
+          "## سه چیزی که از اول باید طراحی شود",
+          "- فهرست روشن اقدام‌های مجاز. هر چیزی خارج از این فهرست، دست‌کم در ابتدا، به تأیید انسان نیاز دارد.",
+          "- ثبت کامل هر تصمیم: عامل چه دید، چه تصمیمی گرفت و چه کرد.",
+          "- راهی ساده برای برگرداندن تغییر. اقدامی که برگشت‌پذیر نیست، نباید خودکار باشد.",
+          "## از کار کوچک شروع کنید",
+          "به عامل یک کار کوچک بدهید که خوب انجامش دهد، مثل پاسخ به پرسش‌های رایج فروش، و بگذارید تیم گفتگوهایش را مرور کند. بازخورد اپراتورها نشان می‌دهد کجا اشتباه می‌کند و همین بازخورد، مواد نسخه‌ی بعدی است. فقط وقتی گزارش‌ها نشان دادند آماده است، اختیارش را بیشتر کنید.",
+          "## عامل خوب، عامل محدود است",
+          "مفیدترین عامل‌ها آن‌هایی نیستند که هر کاری می‌کنند؛ آن‌هایی هستند که اشتباهشان راحت دیده می‌شود و ارزان جبران می‌شود. اپراتورها به کنسولی نیاز دارند که گفتگوها را زنده ببینند، هر تصمیم را بررسی کنند و قالب‌های عامل را بدون انتظار برای برنامه‌نویس اصلاح کنند. عامل فروش و کنسول مدیریت UsedConex را همین‌طور ساختیم."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/ai-agent-development/",
+            "label": "ساخت عامل هوش مصنوعی"
+          },
+          {
+            "href": "/fa/case-studies/usedconex/",
+            "label": "نمونه‌کار UsedConex"
+          }
         ]
       },
       "en": {
@@ -324,7 +514,24 @@ export const BLOG_POSTS: BlogPost[] = [
         "excerpt": "برای آزمودن یک ایده لازم نیست همه‌چیز ساخته شود؛ یک مسیر کامل و واقعی کافی است.",
         "body": [
           "بسیاری از تیم‌ها سال‌ها روی سیستمی بزرگ کار می‌کنند و هنوز نمی‌دانند کاربر آن را می‌خواهد یا نه. نسخه‌ی اولیه‌ی محصول یعنی ساخت کوچک‌ترین مسیری که یک کار واقعی را از ابتدا تا انتها انجام می‌دهد.",
-          "انتخاب این مسیر مهم است. یک جریان کامل مثل ثبت سفارش یا ارسال درخواست، بهتر از ده صفحه‌ی ناقص است. بعد از استفاده‌ی واقعی، همان مسیر را گسترش دهید."
+          "## یک مسیر کامل انتخاب کنید",
+          "انتخاب این مسیر مهم است. یک جریان کامل مثل ثبت سفارش یا ارسال درخواست، بهتر از ده صفحه‌ی ناقص است. کاربر نمی‌تواند از روی صفحه‌هایی که به هم وصل نیستند درباره‌ی محصول قضاوت کند، اما می‌تواند بگوید یک مسیر کارا مشکلش را حل می‌کند یا نه.",
+          "## «کامل» یعنی چه؟",
+          "- یک کاربر واقعی بتواند کار را بدون کمک شروع کند و تمام کند.",
+          "- داده ذخیره شود و به دست کسی برسد که باید رویش اقدام کند.",
+          "- بتوانید بسنجید مردم واقعاً از آن استفاده می‌کنند یا نه.",
+          "## با استفاده‌ی واقعی رشدش دهید",
+          "بعد از استفاده‌ی واقعی، همان مسیر را گسترش دهید: قدم بعدی را که مردم می‌خواهند اضافه کنید، جایی را که رها می‌کنند درست کنید و فقط بعد از آن سراغ مسیر دوم بروید. هر افزوده به جای حدس، پشتوانه‌ی شواهد دارد و سیستم کامل را آدم‌هایی شکل می‌دهند که از آن استفاده می‌کنند."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/product-management-consulting/",
+            "label": "مشاوره مدیریت محصول"
+          },
+          {
+            "href": "/fa/services/web-development/",
+            "label": "طراحی سایت و وب‌اپ"
+          }
         ]
       },
       "en": {
@@ -391,8 +598,27 @@ export const BLOG_POSTS: BlogPost[] = [
         "title": "وردپرس کلاسیک یا معماری جدا (Headless)؟",
         "excerpt": "انتخاب بین وردپرس و فرانت‌اند جدا به نیاز محتوا، سرعت و تیم بستگی دارد، نه به مد روز بودن.",
         "body": [
-          "وردپرس برای سایت‌های محتوایی و فروشگاهی با افزونه‌های آماده گزینه‌ی سریعی است و بیشتر تیم‌ها آن را می‌شناسند. اگر سایت باید تجربه‌ی تعاملی سنگین و عملکرد بالا داشته باشد، معماری جدا با فرانت‌اند مستقل می‌تواند مناسب‌تر باشد.",
-          "پیش از تصمیم، این پرسش‌ها را بپرسید: چه کسی محتوا را منتشر می‌کند، چه افزونه‌هایی واقعاً لازم است و تیم توسعه چه ابزارهایی را بلد است. پاسخ این‌ها بیشتر از هر ترند فنی به شما می‌گوید که کدام مسیر درست است."
+          "وردپرس برای سایت‌های محتوایی و فروشگاهی با افزونه‌های آماده گزینه‌ی سریعی است و بیشتر تیم‌ها آن را می‌شناسند. اگر سایت باید تجربه‌ی تعاملی سنگین و عملکرد بالا داشته باشد، معماری جدا (Headless) با فرانت‌اند مستقل، مثلاً Next.js که محتوا را از یک CMS می‌خواند، می‌تواند مناسب‌تر باشد.",
+          "## کِی وردپرس کلاسیک انتخاب درستی است؟",
+          "- تیم بازاریابی یا تحریریه زیاد منتشر می‌کند و ویرایشگر آشنا می‌خواهد.",
+          "- بیشتر امکانات به شکل افزونه‌های معتبر وجود دارند: فرم، سئو، ووکامرس.",
+          "- بودجه و زمان محدود است.",
+          "## کِی معماری جدا می‌ارزد؟",
+          "- سایت مثل یک اپلیکیشن رفتار می‌کند، با داشبورد، پیکربند محصول یا داده‌ی لحظه‌ای.",
+          "- سرعت و شاخص‌های Core Web Vitals یک نیاز کسب‌وکاری است.",
+          "- همان محتوا باید به وب‌سایت، اپ موبایل و کانال‌های دیگر برسد.",
+          "## پرسش‌هایی پیش از تصمیم",
+          "چه کسی محتوا را منتشر می‌کند؟ کدام افزونه‌ها واقعاً لازم است؟ تیم توسعه با چه ابزارهایی مسلط است؟ پاسخ این‌ها بیشتر از هر ترند فنی به شما می‌گوید کدام مسیر درست است. سایت Headless که تیم نتواند نگهداری‌اش کند، از یک سایت وردپرسی خوش‌ساخت بدتر است."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/web-development/",
+            "label": "طراحی سایت و وب‌اپ"
+          },
+          {
+            "href": "/fa/web-design/",
+            "label": "طراحی وب‌سایت"
+          }
         ]
       },
       "en": {
@@ -464,7 +690,24 @@ export const BLOG_POSTS: BlogPost[] = [
         "excerpt": "سند محصول باید تصمیم‌ها را ثبت کند، نه فقط فهرست خواسته‌ها را؛ هدف، غیرهدف‌ها و معیار پذیرش کافی است.",
         "body": [
           "سندی که فقط فهرستی طولانی از امکانات است، به تیم کمک نمی‌کند تصمیم بگیرد. یک سند خوب سه بخش دارد: هدفی که قرار است به آن برسیم، آنچه عمداً انجام نمی‌دهیم و معیاری که با آن می‌فهمیم کار تمام شده است.",
-          "بخش غیرهدف‌ها را جدی بگیرید. وقتی بنویسید چه چیزی در این نسخه نیست، جلوی درخواست‌های ناگهانی را می‌گیرید و تیم را در مسیر نگه می‌دارید."
+          "## ۱. هدف",
+          "یک یا دو جمله درباره‌ی مشکل کاربر و نتیجه‌ای که انتظار داریم. اگر تیم نتواند هدف را از حفظ تکرار کند، هدف زیادی طولانی است.",
+          "## ۲. غیرهدف‌ها",
+          "این بخش را جدی بگیرید. وقتی بنویسید چه چیزی در این نسخه نیست، جلوی درخواست‌های ناگهانی را می‌گیرید و تیم را در مسیر نگه می‌دارید. غیرهدف‌ها جای ثبت مصالحه‌های سخت هم هستند، تا کسی سه ماه بعد دوباره کشفشان نکند.",
+          "## ۳. معیار پذیرش",
+          "جمله‌های مشخص و قابل آزمون: کاربر می‌تواند فلان کار را انجام دهد، صفحه در کمتر از چند ثانیه باز می‌شود، گزارش فلان داده را نشان می‌دهد. برنامه‌نویس بر اساس آن می‌سازد، تست بر اساس آن انجام می‌شود و کسب‌وکار بر اساس آن تأیید می‌کند.",
+          "## سند را زنده نگه دارید",
+          "سند محصول، دفتر تصمیم‌هاست. وقتی تصمیمی عوض می‌شود، سند را به‌روز کنید و دلیلش را بنویسید. این‌طور سند همیشه تنها جایی می‌ماند که همه می‌بینند چه می‌سازیم و چه چیزی را آگاهانه نساختیم."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/product-management-consulting/",
+            "label": "مشاوره مدیریت محصول"
+          },
+          {
+            "href": "/fa/blog/why-software-projects-fail/",
+            "label": "چرا پروژه‌های نرم‌افزاری شکست می‌خورند؟"
+          }
         ]
       },
       "en": {

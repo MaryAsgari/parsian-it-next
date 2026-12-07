@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
 import { getMessages } from '@/lib/messages';
 import { TEAM } from '@/config/site';
-import { localizeDigits } from '@/lib/numerals';
 import { buildJackPortfolioContent } from '@/lib/buildJackPortfolioContent';
 
 import Footer from '@/components/layout/Footer';
@@ -46,16 +45,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!locales.includes(locale as Locale)) {
     return { title: 'Parsian IT' };
   }
-  const raw = await getMessages(locale as Locale);
-  const tagline = (raw.hero as { tagline?: string })?.tagline ?? '';
+  // SEO: keyword-led titles and descriptions (the hero tagline is a slogan, not a search term).
   const titles: Record<string, string> = {
-    fa: `پارسیان آی‌تی | ${tagline}`,
-    en: `Parsian IT | ${tagline}`,
-    ar: `بارسيان IT | ${tagline}`,
+    fa: 'طراحی سایت، اپلیکیشن، CRM و هوش مصنوعی | پارسیان آی‌تی',
+    en: 'Custom Software, CRM & AI Agent Development | Parsian IT',
+    ar: 'تطوير البرمجيات وأنظمة CRM والذكاء الاصطناعي | بارسيان آي تي',
   };
-  const hero = raw.hero as { lede?: string } | undefined;
-  const description = (hero?.lede ?? tagline)
-    .replace('{team}', localizeDigits(String(TEAM.length), locale as Locale));
+  const descriptions: Record<string, string> = {
+    fa: 'پارسیان آی‌تی طراحی سایت، اپلیکیشن موبایل، CRM اختصاصی و عامل هوش مصنوعی می‌سازد؛ با مدیریت محصول، از ایده تا انتشار. مشاوره اول رایگان است.',
+    en: 'Parsian IT builds custom CRMs, AI sales agents, websites and mobile apps for companies in the US, Europe and the Gulf, from first idea to launch.',
+    ar: 'تبني بارسيان آي تي أنظمة CRM مخصصة ووكلاء مبيعات بالذكاء الاصطناعي ومواقع وتطبيقات جوال لشركات الخليج وأوروبا وأمريكا، من الفكرة حتى الإطلاق.',
+  };
+  const description = descriptions[locale] ?? descriptions.fa;
   const title = titles[locale] ?? titles.fa;
   return {
     title: { absolute: title },

@@ -10,6 +10,7 @@ import SectionTitle from '@/components/ui/SectionTitle';
 import { getMessages } from '@/lib/messages';
 import { BLOG_POSTS, getBlogPost, postLocales, type BlogPost, type PostCopy } from '@/content/blog-posts';
 import { BRAND, ORG_ID, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
+import { seoTitle } from '@/lib/seo-pages';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   languages['x-default'] = url(langs.includes('en') ? 'en' : langs[0], slug);
   const canonical = url(lang, slug);
   return {
-    title: { absolute: `${copy.metaTitle ?? copy.title} | ${BRAND[lang]}` },
+    title: { absolute: seoTitle(`${copy.metaTitle ?? copy.title} | ${BRAND[lang]}`) },
     description: copy.excerpt,
     alternates: { canonical, languages },
     openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: copy.title, description: copy.excerpt, locale: UI[lang].ogLocale, publishedTime: post.date, images: [`${SITE}${post.cover}`] },

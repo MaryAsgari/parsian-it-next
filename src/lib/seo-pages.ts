@@ -74,3 +74,10 @@ export const AREA_SERVED = [
 export function ldJson(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+/** Google shows about 60 characters of a title: past that, drop the trailing " | Brand" so the keywords stay visible. */
+export function seoTitle(title: string, max = 60): string {
+  if (title.length <= max) return title;
+  const i = title.lastIndexOf(' | ');
+  return i > 0 ? title.slice(0, i) : title;
+}

@@ -1,3 +1,4 @@
+import { seoTitle } from '@/lib/seo-pages';
 import { ct, languageAlternates } from '@/lib/content-i18n/server';
 import {
   Check,
@@ -69,7 +70,7 @@ export function catalogMetadata(p: CatalogPlugin) {
   const canonical = `${SITE_URL}${catalogPath(p)}`;
   const og = `${SITE_URL}/labs/${p.slug}/og.png`;
   return {
-    title: { absolute: p.title },
+    title: { absolute: seoTitle(p.title) },
     description: p.description,
     alternates: { canonical, languages },
     openGraph: {

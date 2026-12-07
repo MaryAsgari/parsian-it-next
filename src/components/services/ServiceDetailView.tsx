@@ -4,6 +4,7 @@ import { type Locale, localeConfig } from '@/lib/i18n';
 import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
 import { SERVICES, type Service } from '@/content/services';
 import { getCaseStudy } from '@/content/case-studies';
+import { BLOG_POSTS } from '@/content/blog-posts';
 import { SVC_PROCESS } from '@/components/services/ServicesPageView';
 import { PAGE_UI } from '@/lib/seo-pages';
 
@@ -16,6 +17,10 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
   const Icon = SERVICE_ICON_BY_KEY[service.icon] ?? SERVICE_ICON_COMPONENTS[0];
   const cases = service.cases.map(getCaseStudy).filter((x) => x !== undefined);
   const others = SERVICES.filter((s) => s.slug !== service.slug);
+  // Internal links: articles in this language that link to this service.
+  const svcHref = `/${locale}/services/${service.slug}/`;
+  const articles = BLOG_POSTS.filter((p) => p.copy[locale]?.links?.some((l) => l.href === svcHref)).slice(0, 4);
+  const ARTICLES_TITLE: Record<Locale, string> = { en: 'Articles on this topic', ar: 'مقالات حول هذا الموضوع', fa: 'مقاله‌های مرتبط' };
 
   return (
     <div className="svc-page svc-detail" dir={dir}>
@@ -111,6 +116,24 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
                   </li>
                 );
               })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {articles.length > 0 && (
+        <section className="svc-chapter" aria-labelledby="svc-articles-title">
+          <div className="container-proto">
+            <h2 id="svc-articles-title" className="svc-section-title">{ARTICLES_TITLE[locale]}</h2>
+            <ul className="svc-articles">
+              {articles.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${locale}/blog/${p.slug}/`} className="svc-article glass">
+                    <span className="svc-article__title">{p.copy[locale]!.title}</span>
+                    <span className="svc-article__desc">{p.copy[locale]!.excerpt}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
