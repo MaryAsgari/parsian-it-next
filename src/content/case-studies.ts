@@ -24,6 +24,8 @@ export interface CaseStudy {
   year: string;
   url?: string;
   images: string[];
+  /** true when the screenshots are tall phone screens (shown three across instead of stacked) */
+  phoneShots?: boolean;
   tech: string[];
   services: string[];
   copy: Record<Locale, CaseCopy>;
@@ -298,6 +300,458 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     },
   },
+  {
+    slug: 'haram-nama',
+    year: '2026',
+    images: ['/portfoliop/haramnama/dashboard.webp', '/portfoliop/haramnama/customer-panel.webp', '/portfoliop/haramnama/menu.webp'],
+    phoneShots: true,
+    tech: ['React', 'FastAPI'],
+    services: ['crm-development', 'web-development', 'product-management-consulting'],
+    copy: {
+      en: {
+        name: 'Haram-Nama',
+        metaTitle: 'Haram-Nama Case Study: CRM with Customer Portal and Ledger | Parsian IT',
+        metaDesc: 'How Parsian IT built Haram-Nama, a CRM and sales management system with invoices, pre-orders, a customer ledger, cheque tracking, role-based access and a customer portal.',
+        h1: 'Haram-Nama: a CRM and sales system with its own customer portal',
+        client: 'Sales teams that work with many customers and suppliers',
+        summary: 'Haram-Nama is a CRM and sales management system for tracking customers and suppliers. Staff manage invoices, pre-orders, products and prices in one admin panel, and customers get their own portal to check their account and place pre-orders.',
+        challenge: 'Invoices, pre-orders, product lists and prices lived in different places, and nobody could see at a glance where each account stood. The business needed one panel for all of it, with a clear ledger for every customer and supplier, cheque tracking and reminders for incoming and outgoing payments.',
+        approach: [
+          'One admin panel for invoices, pre-orders, products and prices, built with React on a FastAPI backend.',
+          'A ledger for every account, with cheque tracking and reminders for payments due in and out.',
+          'Role-based access, so each staff member sees and edits only what their role allows.',
+          'A separate customer portal where customers see their own account status and submit pre-orders.',
+        ],
+        results: [
+          { value: '2', label: 'panels: one for staff, one for customers' },
+          { value: '1', label: 'ledger per customer and supplier, with cheque tracking' },
+        ],
+        outcome: 'Sales staff and customers see the same account status in one place, and access is set per role. Screens shown use sample data.',
+      },
+      ar: {
+        name: 'حرم‌نما',
+        metaTitle: 'دراسة حالة حرم‌نما: نظام CRM مع بوابة عملاء ودفتر حسابات | بارسيان آي تي',
+        metaDesc: 'كيف بنت بارسيان آي تي نظام حرم‌نما لإدارة علاقات العملاء والمبيعات: فواتير وطلبات مسبقة ودفتر حساب وتتبع الشيكات وصلاحيات حسب الدور وبوابة للعملاء.',
+        h1: 'حرم‌نما: نظام CRM ومبيعات مع بوابة خاصة للعملاء',
+        client: 'فرق المبيعات التي تتعامل مع عملاء وموردين كثيرين',
+        summary: 'حرم‌نما نظام لإدارة علاقات العملاء والمبيعات يتتبع العملاء والموردين. يدير الموظفون الفواتير والطلبات المسبقة والمنتجات والأسعار من لوحة إدارة واحدة، ولدى العملاء بوابة خاصة لمتابعة حساباتهم وتقديم الطلبات المسبقة.',
+        challenge: 'كانت الفواتير والطلبات المسبقة وقوائم المنتجات والأسعار موزعة في أماكن مختلفة، ولم يكن أحد يرى وضع كل حساب بسرعة. احتاج العمل إلى لوحة واحدة لكل ذلك، مع دفتر حساب واضح لكل عميل ومورد، وتتبع للشيكات وتذكيرات للمقبوضات والمدفوعات.',
+        approach: [
+          'لوحة إدارة واحدة للفواتير والطلبات المسبقة والمنتجات والأسعار، مبنية بـ React على خادم FastAPI.',
+          'دفتر حساب لكل طرف، مع تتبع الشيكات وتذكيرات بالمبالغ المستحقة قبضًا ودفعًا.',
+          'صلاحيات حسب الدور، فيرى كل موظف ويعدّل ما يسمح به دوره فقط.',
+          'بوابة منفصلة يرى فيها العملاء وضع حساباتهم ويقدمون طلباتهم المسبقة.',
+        ],
+        results: [
+          { value: '2', label: 'لوحتان: واحدة للموظفين وأخرى للعملاء' },
+          { value: '1', label: 'دفتر حساب لكل عميل ومورد مع تتبع الشيكات' },
+        ],
+        outcome: 'يرى موظفو المبيعات والعملاء وضع الحساب نفسه في مكان واحد، وتُضبط الصلاحيات حسب الدور. البيانات المعروضة في الصور نموذجية.',
+      },
+      fa: {
+        name: 'حرم‌نما',
+        metaTitle: 'نمونه‌کار حرم‌نما: CRM با پنل مشتری و دفتر حساب | پارسیان آی‌تی',
+        metaDesc: 'پارسیان آی‌تی سامانه CRM و مدیریت فروش حرم‌نما را ساخت: فاکتور، پیش‌سفارش، دفتر حساب، پیگیری چک، دسترسی بر اساس نقش و پنل اختصاصی مشتری.',
+        h1: 'حرم‌نما: سامانه CRM و فروش با پنل اختصاصی مشتری',
+        client: 'تیم‌های فروشی که با مشتریان و تأمین‌کنندگان زیادی کار می‌کنند',
+        summary: 'حرم‌نما سامانه CRM و مدیریت فروش برای پیگیری مشتریان و تأمین‌کنندگان است. کارکنان فاکتورها، پیش‌سفارش‌ها، کالاها و قیمت‌ها را در یک پنل مدیریتی اداره می‌کنند و مشتریان پنل خودشان را برای دیدن وضعیت حساب و ثبت پیش‌سفارش دارند.',
+        challenge: 'فاکتورها، پیش‌سفارش‌ها، فهرست کالاها و قیمت‌ها در جاهای مختلف بود و کسی نمی‌توانست وضعیت هر طرف حساب را سریع ببیند. کسب‌وکار به یک پنل برای همه‌ی این‌ها نیاز داشت، با دفتر حساب روشن برای هر مشتری و تأمین‌کننده، پیگیری چک و یادآور دریافت و پرداخت.',
+        approach: [
+          'یک پنل مدیریتی برای فاکتور، پیش‌سفارش، کالا و قیمت، ساخته‌شده با React روی بک‌اند FastAPI.',
+          'دفتر حساب برای هر طرف حساب، با پیگیری چک و یادآور مبالغ دریافتنی و پرداختنی.',
+          'دسترسی بر اساس نقش، تا هر کارمند فقط آنچه نقشش اجازه می‌دهد را ببیند و ویرایش کند.',
+          'پنل جداگانه‌ی مشتری برای دیدن وضعیت حساب و ثبت پیش‌سفارش.',
+        ],
+        results: [
+          { value: '۲', label: 'پنل: یکی برای کارکنان، یکی برای مشتریان' },
+          { value: '۱', label: 'دفتر حساب برای هر مشتری و تأمین‌کننده، با پیگیری چک' },
+        ],
+        outcome: 'کارکنان فروش و مشتریان وضعیت حساب را در یک جا می‌بینند و دسترسی‌ها بر اساس نقش تنظیم می‌شود. داده‌های نمایش‌داده‌شده در تصاویر نمونه هستند.',
+      },
+    },
+  },
+    {
+      "slug": "mehr-app",
+      "year": "2023",
+      "images": [
+        "/portfoliop/mehr/meh1.webp",
+        "/portfoliop/mehr/meh2.webp",
+        "/portfoliop/mehr/meh3.webp"
+      ],
+      "phoneShots": true,
+      "tech": [
+        "React Native",
+        "Next.js"
+      ],
+      "services": [
+        "crm-development",
+        "mobile-app-development"
+      ],
+      "copy": {
+        "en": {
+          "name": "Mehr App",
+          "metaTitle": "Mehr App Case Study: B2B CRM and Subscription App | Parsian IT",
+          "metaDesc": "How Parsian IT built Mehr App: a custom B2B CRM admin panel and a React Native subscription app with gold, silver and bronze plans, adopted by 3 enterprise clients.",
+          "h1": "Mehr App: a B2B CRM with a subscription app for customers",
+          "client": "B2B companies selling subscription plans",
+          "summary": "Mehr App combines a custom CRM for B2B sales teams with a mobile app where customers subscribe to gold, silver and bronze plans. Staff manage customers and plans in a web panel, and customers manage their subscription in the app.",
+          "challenge": "Global CRMs are built for left-to-right languages and US dollars. The teams needed a right-to-left, Persian-first CRM that followed their own sales pipeline and connected directly to the subscription plans their customers buy.",
+          "approach": [
+            "A web admin panel built with Next.js: customers, pipeline and subscription plans in one place.",
+            "A React Native app for customers to choose a gold, silver or bronze plan and manage their subscription.",
+            "A right-to-left interface with the Jalali calendar, built for the way the teams actually sell."
+          ],
+          "results": [
+            {
+              "value": "3",
+              "label": "enterprise clients adopted the CRM"
+            },
+            {
+              "value": "2",
+              "label": "products: a web panel for staff and an app for customers"
+            }
+          ],
+          "outcome": "Sales teams run their pipeline and subscription customers from one system, and customers manage their plans from their phones."
+        },
+        "ar": {
+          "name": "Mehr App",
+          "metaTitle": "دراسة حالة Mehr App: نظام CRM للشركات وتطبيق اشتراكات | بارسيان آي تي",
+          "metaDesc": "كيف بنت بارسيان آي تي Mehr App: لوحة CRM مخصصة لشركات B2B وتطبيق React Native للاشتراكات بباقات ذهبية وفضية وبرونزية، اعتمدها 3 عملاء مؤسسيين.",
+          "h1": "Mehr App: نظام CRM للشركات مع تطبيق اشتراكات للعملاء",
+          "client": "شركات B2B تبيع باقات اشتراك",
+          "summary": "يجمع Mehr App بين نظام CRM مخصص لفرق مبيعات الشركات وتطبيق جوال يشترك فيه العملاء بباقات ذهبية وفضية وبرونزية. يدير الموظفون العملاء والباقات من لوحة ويب، ويدير العملاء اشتراكاتهم من التطبيق.",
+          "challenge": "أنظمة CRM العالمية مصممة للغات من اليسار إلى اليمين وللدولار الأمريكي. احتاجت الفرق إلى نظام يدعم الكتابة من اليمين إلى اليسار ويتبع مسار مبيعاتها، ويرتبط مباشرة بباقات الاشتراك التي يشتريها العملاء.",
+          "approach": [
+            "لوحة إدارة ويب مبنية بـ Next.js: العملاء ومسار المبيعات وباقات الاشتراك في مكان واحد.",
+            "تطبيق React Native يختار فيه العميل الباقة الذهبية أو الفضية أو البرونزية ويدير اشتراكه.",
+            "واجهة من اليمين إلى اليسار مع التقويم الهجري الشمسي، مبنية على طريقة عمل الفرق في البيع."
+          ],
+          "results": [
+            {
+              "value": "3",
+              "label": "عملاء مؤسسيين اعتمدوا النظام"
+            },
+            {
+              "value": "2",
+              "label": "منتجان: لوحة ويب للموظفين وتطبيق للعملاء"
+            }
+          ],
+          "outcome": "تدير فرق المبيعات مسارها وعملاء الاشتراكات من نظام واحد، ويدير العملاء باقاتهم من هواتفهم."
+        },
+        "fa": {
+          "name": "Mehr App",
+          "metaTitle": "نمونه‌کار Mehr App: CRM سازمانی و اپ اشتراک | پارسیان آی‌تی",
+          "metaDesc": "پارسیان آی‌تی Mehr App را ساخت: پنل CRM اختصاصی B2B و اپ React Native اشتراک با پلن‌های طلایی، نقره‌ای و برنزی که ۳ مشتری سازمانی از آن استفاده می‌کنند.",
+          "h1": "Mehr App: CRM سازمانی همراه اپ اشتراک برای مشتریان",
+          "client": "شرکت‌های B2B که پلن اشتراکی می‌فروشند",
+          "summary": "Mehr App یک CRM اختصاصی برای تیم‌های فروش B2B را با اپ موبایلی ترکیب می‌کند که مشتریان در آن پلن طلایی، نقره‌ای یا برنزی می‌خرند. کارکنان مشتریان و پلن‌ها را در پنل وب مدیریت می‌کنند و مشتریان اشتراکشان را در اپ.",
+          "challenge": "CRMهای جهانی چپ‌به‌راست و دلاری هستند. تیم‌ها به CRM فارسی‌محور و راست‌به‌چپ نیاز داشتند که مسیر فروش خودشان را دنبال کند و مستقیم به پلن‌های اشتراکی مشتریان وصل باشد.",
+          "approach": [
+            "پنل مدیریتی وب با Next.js: مشتریان، مسیر فروش و پلن‌های اشتراک در یک جا.",
+            "اپ React Native برای انتخاب پلن طلایی، نقره‌ای یا برنزی و مدیریت اشتراک.",
+            "رابط راست‌به‌چپ با تقویم جلالی، مطابق روش واقعی فروش تیم‌ها."
+          ],
+          "results": [
+            {
+              "value": "۳",
+              "label": "مشتری سازمانی از CRM استفاده می‌کنند"
+            },
+            {
+              "value": "۲",
+              "label": "محصول: پنل وب برای کارکنان و اپ برای مشتریان"
+            }
+          ],
+          "outcome": "تیم‌های فروش مسیر فروش و مشتریان اشتراکی را از یک سیستم اداره می‌کنند و مشتریان پلنشان را از گوشی مدیریت می‌کنند."
+        }
+      }
+    },
+    {
+      "slug": "avaedugroup",
+      "year": "2024",
+      "images": [
+        "/portfoliop/ava/ava1.webp",
+        "/portfoliop/ava/ava2.webp",
+        "/portfoliop/ava/ava3.webp"
+      ],
+      "phoneShots": true,
+      "tech": [
+        "React.js",
+        "React Native"
+      ],
+      "services": [
+        "web-development",
+        "mobile-app-development"
+      ],
+      "copy": {
+        "en": {
+          "name": "AvaEduGroup",
+          "metaTitle": "AvaEduGroup Case Study: LMS and Learning App for 12,000 Students | Parsian IT",
+          "metaDesc": "How Parsian IT built the AvaEduGroup learning platform: an LMS for a chain of educational institutes with 12,000 students, plus online courses and podcasts on web and mobile.",
+          "h1": "AvaEduGroup: one learning platform for a chain of institutes",
+          "client": "A chain of educational institutes",
+          "summary": "AvaEduGroup runs a chain of educational institutes and offers online learning, including psychology courses and podcasts. We built the learning platform that serves its students on the web and in a mobile app.",
+          "challenge": "The institutes needed one platform for about 12,000 students across their branches, where students could take courses, listen to podcasts and follow their progress, instead of a mix of separate tools.",
+          "approach": [
+            "A learning management system for courses, students and branches, built with React.js.",
+            "A React Native app so students can take courses and listen to podcasts on their phones.",
+            "Online courses, including psychology courses, and a podcast library in the same account."
+          ],
+          "results": [
+            {
+              "value": "12,000",
+              "label": "students on one platform"
+            },
+            {
+              "value": "Web + app",
+              "label": "learning on desktop and mobile"
+            }
+          ],
+          "outcome": "Students across the chain learn on one platform, on the web or in the app, and the institutes manage courses in one place."
+        },
+        "ar": {
+          "name": "AvaEduGroup",
+          "metaTitle": "دراسة حالة AvaEduGroup: منصة تعلم لـ 12,000 طالب | بارسيان آي تي",
+          "metaDesc": "كيف بنت بارسيان آي تي منصة AvaEduGroup: نظام إدارة تعلم لسلسلة معاهد تعليمية تضم 12,000 طالب، مع دورات وبودكاست على الويب والجوال.",
+          "h1": "AvaEduGroup: منصة تعلم واحدة لسلسلة معاهد",
+          "client": "سلسلة معاهد تعليمية",
+          "summary": "تدير AvaEduGroup سلسلة معاهد تعليمية وتقدم تعلمًا عبر الإنترنت يشمل دورات في علم النفس وبودكاست. بنينا منصة التعلم التي تخدم طلابها على الويب وفي تطبيق الجوال.",
+          "challenge": "احتاجت المعاهد إلى منصة واحدة لنحو 12,000 طالب في فروعها، يتابع فيها الطلاب الدورات ويستمعون إلى البودكاست ويتابعون تقدمهم، بدلًا من أدوات متفرقة.",
+          "approach": [
+            "نظام إدارة تعلم للدورات والطلاب والفروع، مبني بـ React.js.",
+            "تطبيق React Native ليتابع الطلاب الدورات ويستمعوا إلى البودكاست من هواتفهم.",
+            "دورات عبر الإنترنت منها دورات علم النفس، ومكتبة بودكاست في الحساب نفسه."
+          ],
+          "results": [
+            {
+              "value": "12,000",
+              "label": "طالب على منصة واحدة"
+            },
+            {
+              "value": "ويب + تطبيق",
+              "label": "تعلم على الحاسوب والجوال"
+            }
+          ],
+          "outcome": "يتعلم الطلاب في كل فروع السلسلة على منصة واحدة، على الويب أو في التطبيق، وتدير المعاهد الدورات من مكان واحد."
+        },
+        "fa": {
+          "name": "AvaEduGroup",
+          "metaTitle": "نمونه‌کار AvaEduGroup: سامانه آموزشی برای ۱۲ هزار دانشجو | پارسیان آی‌تی",
+          "metaDesc": "پارسیان آی‌تی پلتفرم آموزشی AvaEduGroup را ساخت: LMS برای زنجیره مؤسسات آموزشی با ۱۲ هزار دانشجو، همراه دوره‌های آنلاین و پادکست در وب و موبایل.",
+          "h1": "AvaEduGroup: یک پلتفرم آموزشی برای زنجیره مؤسسات",
+          "client": "زنجیره مؤسسات آموزشی",
+          "summary": "AvaEduGroup زنجیره‌ای از مؤسسات آموزشی را اداره می‌کند و آموزش آنلاین، از جمله دوره‌های روانشناسی و پادکست، ارائه می‌دهد. پلتفرم آموزشی را ساختیم که در وب و اپ موبایل به دانشجویانش خدمت می‌دهد.",
+          "challenge": "مؤسسه‌ها برای حدود ۱۲ هزار دانشجو در شعب مختلف به یک پلتفرم نیاز داشتند تا دانشجو دوره ببیند، پادکست گوش کند و پیشرفتش را دنبال کند، نه مجموعه‌ای از ابزارهای جدا.",
+          "approach": [
+            "سامانه مدیریت یادگیری برای دوره‌ها، دانشجویان و شعب، با React.js.",
+            "اپ React Native برای دیدن دوره‌ها و گوش دادن به پادکست روی گوشی.",
+            "دوره‌های آنلاین، از جمله روانشناسی، و کتابخانه پادکست در همان حساب کاربری."
+          ],
+          "results": [
+            {
+              "value": "۱۲٬۰۰۰",
+              "label": "دانشجو روی یک پلتفرم"
+            },
+            {
+              "value": "وب + اپ",
+              "label": "یادگیری روی دسکتاپ و موبایل"
+            }
+          ],
+          "outcome": "دانشجویان همه شعب روی یک پلتفرم، در وب یا اپ، یاد می‌گیرند و مؤسسه‌ها دوره‌ها را از یک جا مدیریت می‌کنند."
+        }
+      }
+    },
+    {
+      "slug": "hel3y",
+      "year": "2023",
+      "url": "https://www.hel3y.com",
+      "images": [
+        "/portfoliop/hel3y/hel3y1.webp",
+        "/portfoliop/hel3y/hel3y2.webp",
+        "/portfoliop/hel3y/hel3y3.webp"
+      ],
+      "phoneShots": true,
+      "tech": [
+        "React.js",
+        "React Native"
+      ],
+      "services": [
+        "mobile-app-development",
+        "web-development"
+      ],
+      "copy": {
+        "en": {
+          "name": "Hel3y",
+          "metaTitle": "Hel3y Case Study: Home Medical Services App and Website | Parsian IT",
+          "metaDesc": "How Parsian IT built Hel3y, a home medical services platform: a website and a React Native app where patients request care from medical professionals at home.",
+          "h1": "Hel3y: home medical services, booked from an app",
+          "client": "Home healthcare services",
+          "summary": "Hel3y connects patients with medical professionals who provide care at home. We built the website and the mobile app where patients find and request services.",
+          "challenge": "Patients need to trust a service before they let it into their home. The product had to look professional and calm, make each service easy to understand, and make requesting care simple on a phone.",
+          "approach": [
+            "A website built with React.js that explains each home medical service clearly.",
+            "A React Native app where patients browse services and request care.",
+            "A calm, professional design system with a clear hierarchy, built for trust."
+          ],
+          "results": [
+            {
+              "value": "Web + app",
+              "label": "for patients to find and request care"
+            },
+            {
+              "value": "Home",
+              "label": "medical services delivered where the patient is"
+            }
+          ],
+          "outcome": "Patients can understand and request home medical services from their phone, on a product designed to earn their trust."
+        },
+        "ar": {
+          "name": "Hel3y",
+          "metaTitle": "دراسة حالة Hel3y: تطبيق وموقع للخدمات الطبية المنزلية | بارسيان آي تي",
+          "metaDesc": "كيف بنت بارسيان آي تي منصة Hel3y للخدمات الطبية المنزلية: موقع وتطبيق React Native يطلب منه المرضى الرعاية في المنزل.",
+          "h1": "Hel3y: خدمات طبية منزلية تُطلب من التطبيق",
+          "client": "خدمات الرعاية الصحية المنزلية",
+          "summary": "تربط Hel3y المرضى بمختصين طبيين يقدمون الرعاية في المنزل. بنينا الموقع وتطبيق الجوال اللذين يجد فيهما المرضى الخدمات ويطلبونها.",
+          "challenge": "يحتاج المريض إلى الثقة بالخدمة قبل أن يسمح لها بدخول منزله. كان على المنتج أن يبدو احترافيًا وهادئًا، وأن يشرح كل خدمة بوضوح، وأن يجعل طلب الرعاية سهلًا من الهاتف.",
+          "approach": [
+            "موقع مبني بـ React.js يشرح كل خدمة طبية منزلية بوضوح.",
+            "تطبيق React Native يتصفح فيه المرضى الخدمات ويطلبون الرعاية.",
+            "نظام تصميم هادئ واحترافي بتسلسل واضح يبني الثقة."
+          ],
+          "results": [
+            {
+              "value": "ويب + تطبيق",
+              "label": "ليجد المرضى الرعاية ويطلبوها"
+            },
+            {
+              "value": "المنزل",
+              "label": "خدمات طبية تصل إلى مكان المريض"
+            }
+          ],
+          "outcome": "يفهم المرضى الخدمات الطبية المنزلية ويطلبونها من هواتفهم، في منتج مصمم لكسب ثقتهم."
+        },
+        "fa": {
+          "name": "Hel3y",
+          "metaTitle": "نمونه‌کار Hel3y: اپ و سایت خدمات پزشکی در منزل | پارسیان آی‌تی",
+          "metaDesc": "پارسیان آی‌تی پلتفرم خدمات پزشکی در منزل Hel3y را ساخت: وب‌سایت و اپ React Native که بیمار از آن خدمات درمانی در منزل درخواست می‌کند.",
+          "h1": "Hel3y: خدمات پزشکی در منزل، با درخواست از اپ",
+          "client": "خدمات درمانی در منزل",
+          "summary": "Hel3y بیماران را به کادر درمانی‌ای وصل می‌کند که در منزل خدمات می‌دهند. وب‌سایت و اپ موبایلی را ساختیم که بیماران در آن خدمات را پیدا و درخواست می‌کنند.",
+          "challenge": "بیمار باید پیش از اینکه خدمتی را به خانه‌اش راه بدهد به آن اعتماد کند. محصول باید حرفه‌ای و آرام به نظر می‌رسید، هر خدمت را روشن توضیح می‌داد و درخواست خدمت را روی گوشی ساده می‌کرد.",
+          "approach": [
+            "وب‌سایت با React.js که هر خدمت پزشکی در منزل را روشن توضیح می‌دهد.",
+            "اپ React Native برای مرور خدمات و ثبت درخواست.",
+            "سیستم طراحی آرام و حرفه‌ای با سلسله‌مراتب روشن، برای جلب اعتماد."
+          ],
+          "results": [
+            {
+              "value": "وب + اپ",
+              "label": "برای پیدا کردن و درخواست خدمت"
+            },
+            {
+              "value": "منزل",
+              "label": "خدمات پزشکی در محل بیمار"
+            }
+          ],
+          "outcome": "بیماران خدمات پزشکی در منزل را از گوشی‌شان می‌فهمند و درخواست می‌کنند، در محصولی که برای جلب اعتماد طراحی شده است."
+        }
+      }
+    },
+    {
+      "slug": "shindokht",
+      "year": "2024",
+      "url": "https://www.shiindokht.com",
+      "images": [
+        "/portfoliop/shiindokht/shindokht1.webp",
+        "/portfoliop/shiindokht/shindokht2.webp",
+        "/portfoliop/shiindokht/shindokht3.webp"
+      ],
+      "tech": [
+        "WordPress",
+        "WooCommerce",
+        "RTL"
+      ],
+      "services": [
+        "web-development",
+        "seo-services"
+      ],
+      "copy": {
+        "en": {
+          "name": "Shindokht",
+          "metaTitle": "Shindokht Case Study: Premium Women's Fashion WooCommerce Store | Parsian IT",
+          "metaDesc": "How Parsian IT built Shindokht, a premium women's fashion store on WordPress and WooCommerce: a curated, fast, right-to-left shopping experience with local payments.",
+          "h1": "Shindokht: a premium women's fashion store on WooCommerce",
+          "client": "Women's fashion brand",
+          "summary": "Shindokht sells women's clothing online. We built its store on WordPress and WooCommerce, designed to feel like a premium fashion brand rather than a crowded marketplace.",
+          "challenge": "The brand wanted shoppers to feel the quality of the clothes online: clean product pages, easy filtering and a smooth checkout, all in a right-to-left layout and with local payment gateways.",
+          "approach": [
+            "A custom WooCommerce store with a clean, curated design that puts the products first.",
+            "Product filters and collection pages that make browsing fast on mobile and desktop.",
+            "A right-to-left layout and local payment gateways for a smooth checkout."
+          ],
+          "results": [
+            {
+              "value": "Mobile + desktop",
+              "label": "fast browsing and checkout on every screen"
+            },
+            {
+              "value": "RTL",
+              "label": "shopping experience built for Persian-speaking customers"
+            }
+          ],
+          "outcome": "A premium online store that reflects the brand, from browsing collections to checkout."
+        },
+        "ar": {
+          "name": "Shindokht",
+          "metaTitle": "دراسة حالة Shindokht: متجر أزياء نسائية فاخر على WooCommerce | بارسيان آي تي",
+          "metaDesc": "كيف بنت بارسيان آي تي متجر Shindokht للأزياء النسائية على ووردبريس وWooCommerce: تجربة تسوق منسقة وسريعة من اليمين إلى اليسار مع بوابات دفع محلية.",
+          "h1": "Shindokht: متجر أزياء نسائية فاخر على WooCommerce",
+          "client": "علامة أزياء نسائية",
+          "summary": "تبيع Shindokht الملابس النسائية عبر الإنترنت. بنينا متجرها على ووردبريس وWooCommerce بتصميم يعطي إحساس علامة أزياء فاخرة لا سوق مزدحم.",
+          "challenge": "أرادت العلامة أن يشعر المتسوق بجودة الملابس عبر الإنترنت: صفحات منتجات نظيفة وتصفية سهلة ودفع سلس، في تصميم من اليمين إلى اليسار مع بوابات دفع محلية.",
+          "approach": [
+            "متجر WooCommerce مخصص بتصميم نظيف ومنسق يضع المنتجات في المقدمة.",
+            "مرشحات المنتجات وصفحات المجموعات لتصفح سريع على الجوال والحاسوب.",
+            "تصميم من اليمين إلى اليسار وبوابات دفع محلية لدفع سلس."
+          ],
+          "results": [
+            {
+              "value": "الجوال + الحاسوب",
+              "label": "تصفح ودفع سريعان على كل شاشة"
+            },
+            {
+              "value": "RTL",
+              "label": "تجربة تسوق لعملاء يتحدثون الفارسية"
+            }
+          ],
+          "outcome": "متجر إلكتروني فاخر يعكس العلامة، من تصفح المجموعات حتى الدفع."
+        },
+        "fa": {
+          "name": "Shindokht",
+          "metaTitle": "نمونه‌کار شین‌دخت: فروشگاه پوشاک زنانه پریمیوم با ووکامرس | پارسیان آی‌تی",
+          "metaDesc": "پارسیان آی‌تی فروشگاه پوشاک زنانه شین‌دخت را روی وردپرس و ووکامرس ساخت: تجربه خرید شیک، سریع و راست‌به‌چپ با درگاه پرداخت داخلی.",
+          "h1": "شین‌دخت: فروشگاه پوشاک زنانه پریمیوم روی ووکامرس",
+          "client": "برند پوشاک زنانه",
+          "summary": "شین‌دخت پوشاک زنانه را آنلاین می‌فروشد. فروشگاهش را روی وردپرس و ووکامرس ساختیم، با طراحی‌ای که حس برند لوکس پوشاک بدهد، نه بازار شلوغ.",
+          "challenge": "برند می‌خواست خریدار کیفیت لباس‌ها را آنلاین حس کند: صفحه محصول تمیز، فیلتر ساده و پرداخت روان، با چیدمان راست‌به‌چپ و درگاه‌های پرداخت داخلی.",
+          "approach": [
+            "فروشگاه ووکامرس اختصاصی با طراحی تمیز و گزیده که محصول را در مرکز توجه می‌گذارد.",
+            "فیلتر محصولات و صفحه کالکشن‌ها برای مرور سریع در موبایل و دسکتاپ.",
+            "چیدمان راست‌به‌چپ و درگاه پرداخت داخلی برای پرداخت روان."
+          ],
+          "results": [
+            {
+              "value": "موبایل + دسکتاپ",
+              "label": "مرور و پرداخت سریع روی هر صفحه‌نمایش"
+            },
+            {
+              "value": "RTL",
+              "label": "تجربه خرید برای مشتریان فارسی‌زبان"
+            }
+          ],
+          "outcome": "یک فروشگاه آنلاین پریمیوم که هویت برند را نشان می‌دهد، از مرور کالکشن‌ها تا پرداخت."
+        }
+      }
+    },
 ];
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {

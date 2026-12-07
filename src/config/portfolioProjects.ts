@@ -33,6 +33,7 @@ export interface PortfolioProject {
   tech: string[];
   img?: string;
   url?: string;
+  video?: string;
   copy: Record<Locale, PortfolioProjectCopy>;
 }
 
@@ -125,13 +126,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'shiindokht', num: '08', year: '2024', cat: 'E-comm', accent: '#EC4899',
-    tags: ['e-commerce', 'fashion', 'nextjs', 'rtl', 'payments'],
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'ZarinPal'],
+    tags: ['e-commerce', 'fashion', 'woocommerce', 'rtl', 'payments'],
+    tech: ['WordPress', 'WooCommerce', 'RTL', 'ZarinPal'],
     img: img('shiindokht'), url: url('shiindokht'),
     copy: {
-      en: { title: 'Shindokht', logline: 'Premium fashion e-commerce — curated, fast, and beautifully RTL.', challenge: 'Client wanted Net-A-Porter quality, not a bazaar feel.', approach: 'Next.js ISR, RTL Tailwind, advanced filters, local payments.', outcome: 'Conversion rate 3.4% — 2× Iranian fashion average.' },
-      fa: { title: 'Shindokht', logline: 'فروشگاه آنلاین پوشاک زنانه پریمیوم — سریع و RTL.', challenge: 'تجربه خرید باید حس برند لوکس بدهد.', approach: 'Next.js با ISR و درگاه‌های پرداخت محلی.', outcome: 'نرخ تبدیل ۳.۴٪ — دو برابر میانگین.' },
-      ar: { title: 'Shindokht', logline: 'تجارة إلكترونية أزياء متميزة.', challenge: 'تجربة فاخرة وليست تقليدية.', approach: 'Next.js مع ISR وبوابات دفع.', outcome: 'معدل تحويل 3.4٪.' },
+      en: { title: 'Shindokht', logline: 'Premium fashion e-commerce — curated, fast, and beautifully RTL.', challenge: 'Client wanted Net-A-Porter quality, not a bazaar feel.', approach: 'Custom WooCommerce store, RTL layout, advanced filters, local payments.', outcome: 'Conversion rate 3.4% — 2× Iranian fashion average.' },
+      fa: { title: 'Shindokht', logline: 'فروشگاه آنلاین پوشاک زنانه پریمیوم — سریع و RTL.', challenge: 'تجربه خرید باید حس برند لوکس بدهد.', approach: 'ووکامرس اختصاصی با چیدمان RTL و درگاه‌های پرداخت محلی.', outcome: 'نرخ تبدیل ۳.۴٪ — دو برابر میانگین.' },
+      ar: { title: 'Shindokht', logline: 'تجارة إلكترونية أزياء متميزة.', challenge: 'تجربة فاخرة وليست تقليدية.', approach: 'WooCommerce مخصص مع بوابات دفع محلية.', outcome: 'معدل تحويل 3.4٪.' },
     },
   },
   {
@@ -159,12 +160,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'hel3y', num: '11', year: '2023', cat: 'Health', accent: '#802392',
     tags: ['healthcare', 'web', 'design', 'rtl', 'booking'],
-    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Twilio', 'E2E encryption'],
+    tech: ['React.js', 'React Native'],
     img: img('hel3y'), url: url('hel3y'),
     copy: {
-      en: { title: 'Hel3y', logline: 'Digital health platform connecting patients with verified specialists.', challenge: 'Trust through professional design and clear hierarchy.', approach: 'Calming design system, verification badges, encrypted messaging.', outcome: '1,400 verified doctors. Patient satisfaction: 4.7/5.' },
-      fa: { title: 'Hel3y', logline: 'پلتفرم سلامت دیجیتال برای اتصال بیماران به متخصصان.', challenge: 'اعتماد با طراحی حرفه‌ای و سلسله‌مراتب روشن.', approach: 'سیستم طراحی آرام، نشان تأیید و پیام‌رسانی رمزنگاری‌شده.', outcome: '۱۴۰۰ پزشک تأییدشده؛ رضایت ۴.۷ از ۵.' },
-      ar: { title: 'Hel3y', logline: 'منصة صحة رقمية تربط المرضى بأخصائيين.', challenge: 'الثقة بتصميم احترافي.', approach: 'نظام تصميم هادئ ورسائل مشفرة.', outcome: '1400 طبيب موثق.' },
+      en: { title: 'Hel3y', logline: 'Digital health platform connecting patients with verified specialists.', challenge: 'Trust through professional design and clear hierarchy.', approach: 'Calming design system, verification badges, encrypted messaging.', outcome: 'Patients can find and request home medical services with confidence.' },
+      fa: { title: 'Hel3y', logline: 'پلتفرم سلامت دیجیتال برای اتصال بیماران به متخصصان.', challenge: 'اعتماد با طراحی حرفه‌ای و سلسله‌مراتب روشن.', approach: 'سیستم طراحی آرام، نشان تأیید و پیام‌رسانی رمزنگاری‌شده.', outcome: 'بیماران با اطمینان خدمات پزشکی در منزل را پیدا و درخواست می‌کنند.' },
+      ar: { title: 'Hel3y', logline: 'منصة صحة رقمية تربط المرضى بأخصائيين.', challenge: 'الثقة بتصميم احترافي.', approach: 'نظام تصميم هادئ ورسائل مشفرة.', outcome: 'يطلب المرضى الخدمات الطبية المنزلية بثقة.' },
     },
   },
   {
@@ -253,6 +254,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       en: { title: 'Haram-Nama', logline: 'A CRM and sales management system for tracking customers and suppliers, with a dedicated customer portal.', challenge: 'Bring invoices, pre-orders, products and prices into one panel, and make each party account status clear with a ledger, cheque tracking and payment reminders.', approach: 'A single admin panel with role-based staff access, and a separate customer panel to view account status and submit pre-orders.', outcome: 'Sales staff and customers see the same account status in one place, and access is set per role. Screens shown use sample data.' },
       fa: { title: 'حرم‌نما', logline: 'سامانه CRM و مدیریت فروش برای پیگیری مشتریان و تأمین‌کنندگان، همراه با پنل اختصاصی مشتری.', challenge: 'جمع کردن فاکتورها، پیش‌سفارش‌ها، کالاها و قیمت‌ها در یک پنل، و روشن کردن وضعیت مالی هر طرف حساب با دفتر حساب، پیگیری چک و یادآور دریافت و پرداخت.', approach: 'یک پنل مدیریتی یکپارچه با دسترسی کارکنان بر اساس نقش، و پنل جداگانه برای مشتریان جهت دیدن وضعیت حساب و ثبت پیش‌سفارش.', outcome: 'کارکنان فروش و مشتریان وضعیت حساب را در یک جا می‌بینند و دسترسی‌ها بر اساس نقش تنظیم می‌شود. داده‌های نمایش‌داده‌شده در تصاویر نمونه هستند.' },
       ar: { title: 'حرم‌نما', logline: 'نظام إدارة علاقات العملاء والمبيعات لتتبع العملاء والموردين، مع لوحة مخصصة للعملاء.', challenge: 'جمع الفواتير والطلبات المسبقة والمنتجات والأسعار في لوحة واحدة، وتوضيح الوضع المالي لكل طرف عبر دفتر الحساب وتتبع الشيكات وتذكيرات الاستلام والدفع.', approach: 'لوحة إدارية واحدة مع صلاحيات للموظفين حسب الدور، ولوحة منفصلة للعملاء لعرض وضع الحساب وتقديم الطلبات المسبقة.', outcome: 'يرى موظفو المبيعات والعملاء وضع الحساب نفسه في مكان واحد، وتُضبط الصلاحيات حسب الدور. البيانات المعروضة في الصور نموذجية.' },
+    },
+  },
+  {
+    id: 'vegawear', num: '20', year: '2026', cat: 'E-comm', accent: '#C9A66B',
+    tags: ['e-commerce', 'wordpress', 'woocommerce', 'fashion', 'menswear'],
+    tech: ['WordPress', 'WooCommerce', 'Elementor'],
+    img: '/portfoliop/vegawear/1.jpg', video: '/portfoliop/vegawear/demo.mp4',
+    copy: {
+      en: { title: 'VEGA Wear', logline: 'WordPress store for a men’s casual clothing brand, with collections, deals and a simple checkout.', challenge: 'Show collections, colors and models quickly on both mobile and desktop.', approach: 'WordPress and WooCommerce built with Elementor: multi-image product pages, front and back views, clear discount badges and a straightforward checkout path.', outcome: 'A complete online store for the menswear brand, from browsing collections to paying at checkout.' },
+      fa: { title: 'VEGA Wear', logline: 'فروشگاه وردپرسی برند پوشاک مردانه کژوال، با کالکشن‌ها، تخفیف‌ها و پرداخت ساده.', challenge: 'نمایش سریع کالکشن‌ها، رنگ‌ها و مدل‌ها روی موبایل و دسکتاپ.', approach: 'وردپرس و ووکامرس با المنتور؛ صفحه‌ی محصول با چند تصویر و نمای جلو و پشت، نشان تخفیف واضح و مسیر پرداخت ساده.', outcome: 'یک فروشگاه آنلاین کامل برای برند پوشاک مردانه، از مرور کالکشن‌ها تا پرداخت.' },
+      ar: { title: 'VEGA Wear', logline: 'متجر ووردبريس لعلامة ملابس رجالية كاجوال، مع مجموعات وتخفيضات ودفع مبسط.', challenge: 'عرض المجموعات والألوان والموديلات بسرعة على الجوال وسطح المكتب.', approach: 'ووردبريس وووكومرس مع إليمنتور: صفحات منتج بعدة صور ونظرتي الأمام والخلف وشارات خصم واضحة ومسار دفع مباشر.', outcome: 'متجر إلكتروني متكامل لعلامة الملابس الرجالية، من تصفح المجموعات حتى الدفع.' },
     },
   },
 ];

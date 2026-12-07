@@ -37,7 +37,7 @@ export const SERVICES: Service[] = [
     icon: '🌐',
     legacyIndex: 0,
     stack: ['Next.js', 'React', 'Node.js', 'WordPress', 'WooCommerce', 'PostgreSQL'],
-    cases: ['usedconex', 'taskytalk'],
+    cases: ['usedconex', 'shindokht', 'taskytalk'],
     copy: {
       en: {
         name: 'Web development',
@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
     icon: '📱',
     legacyIndex: 1,
     stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
-    cases: ['italfit', 'taskytalk'],
+    cases: ['italfit', 'hel3y', 'avaedugroup'],
     copy: {
       en: {
         name: 'Mobile app development',
@@ -235,7 +235,7 @@ export const SERVICES: Service[] = [
     icon: '📊',
     legacyIndex: 3,
     stack: ['React', 'Node.js', 'PostgreSQL', 'REST APIs', 'Telephony integration', 'React Native'],
-    cases: ['usedconex', 'taskytalk'],
+    cases: ['usedconex', 'haram-nama', 'mehr-app'],
     copy: {
       en: {
         name: 'Custom CRM development',

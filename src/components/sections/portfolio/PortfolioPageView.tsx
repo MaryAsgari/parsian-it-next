@@ -188,7 +188,9 @@ export default function PortfolioPageView({ locale, projects, ui, messages }: Pr
             </header>
 
             <div className="portfolio-page__case-hero portfolio-page__ani-up-d1" style={{ borderColor: `${active.accent}20` }}>
-              {active.img ? (
+              {active.video ? (
+                <video src={active.video} poster={active.img} autoPlay muted loop playsInline controls aria-label={active.title} className="portfolio-page__case-hero-img" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+              ) : active.img ? (
                 <SafeImage src={active.img} alt={active.title} fill className="portfolio-page__case-hero-img" sizes="(max-width: 1040px) 100vw, 1040px" priority />
               ) : (
                 <>

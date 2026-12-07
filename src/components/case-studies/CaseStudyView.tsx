@@ -62,11 +62,11 @@ export default function CaseStudyView({ cs, locale }: { cs: CaseStudy; locale: L
             )}
           </div>
           <div className="svc-chapter__aside">
-            <ul className="seo-gallery">
+            <ul className={cs.phoneShots ? 'seo-gallery seo-gallery--phones' : 'seo-gallery'}>
               {cs.images.map((src, i) => (
                 <li key={src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt={`${c.name} ${i + 1}`} loading={i ? 'lazy' : 'eager'} decoding="async" width={1200} height={750} />
+                  <img src={src} alt={`${c.name} ${i + 1}`} loading={i ? 'lazy' : 'eager'} decoding="async" width={cs.phoneShots ? 554 : 1200} height={cs.phoneShots ? 1200 : 750} />
                 </li>
               ))}
             </ul>
