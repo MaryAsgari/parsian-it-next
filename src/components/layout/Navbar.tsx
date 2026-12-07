@@ -32,6 +32,17 @@ const NAV_ITEMS: { id: string; key: string; page?: boolean }[] = [
   { id: 'contact', key: 'contact' },
 ];
 
+/** Same page in another language: swap only the leading /{locale}/ segment. */
+function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): string {
+  if (!pathname) return `/${to}/`;
+  const prefix = `/${from}`;
+  if (pathname === prefix || pathname.startsWith(`${prefix}/`)) {
+    const rest = pathname.slice(prefix.length) || '/';
+    return `/${to}${rest.endsWith('/') ? rest : `${rest}/`}`;
+  }
+  return `/${to}/`;
+}
+
 const MENU_LABELS: Record<Locale, { open: string; close: string; nav: string }> = {
   fa: { open: 'باز کردن منو', close: 'بستن منو', nav: 'منوی اصلی' },
   en: { open: 'Open menu', close: 'Close menu', nav: 'Main menu' },
@@ -178,7 +189,8 @@ export default function Navbar({ locale, messages }: Props) {
               {locales.map((l) => (
                 <Link
                   key={l}
-                  href={`/${l}/`}
+                  href={switchLocaleHref(pathname, locale, l)}
+                  hrefLang={l}
                   className={cn('lang-switch-item', l === locale && 'lang-switch-item--active')}
                 >
                   {l.toUpperCase()}
@@ -291,7 +303,8 @@ export default function Navbar({ locale, messages }: Props) {
                 {locales.map((l) => (
                   <Link
                     key={l}
-                    href={`/${l}/`}
+                    href={switchLocaleHref(pathname, locale, l)}
+                  hrefLang={l}
                     className={cn('lang-switch-item', l === locale && 'lang-switch-item--active')}
                     onClick={() => setOpen(false)}
                   >

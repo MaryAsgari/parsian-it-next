@@ -1,32 +1,91 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+import { Fragment } from 'react';
+import { setContentLocale } from '@/lib/content-i18n/server';
+import { normalizeLocale } from '@/lib/content-i18n/core';
 import { type Locale } from '@/lib/i18n';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { getMessages } from '@/lib/messages';
-import { BLOG_POSTS, getBlogPost } from '@/content/blog-posts';
+import { BLOG_POSTS, getBlogPost, postLocales, type BlogPost, type PostCopy } from '@/content/blog-posts';
+import { BRAND, ORG_ID, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
-const BACK: Record<string, string> = { fa: 'بازگشت به وبلاگ', en: 'Back to the blog', ar: 'العودة إلى المدونة' };
+const UI: Record<Locale, { back: string; blog: string; home: string; related: string; ogLocale: string; dir: 'rtl' | 'ltr'; onlyIn: string }> = {
+  fa: { back: 'بازگشت به وبلاگ', blog: 'وبلاگ', home: 'خانه', related: 'مطالب مرتبط', ogLocale: 'fa_IR', dir: 'rtl', onlyIn: 'این مطلب فعلاً فقط به زبان دیگری منتشر شده است.' },
+  en: { back: 'Back to the blog', blog: 'Blog', home: 'Home', related: 'Related', ogLocale: 'en_US', dir: 'ltr', onlyIn: 'This article is not available in English yet.' },
+  ar: { back: 'العودة إلى المدونة', blog: 'المدونة', home: 'الرئيسية', related: 'روابط ذات صلة', ogLocale: 'ar_AE', dir: 'rtl', onlyIn: 'هذه المقالة غير متوفرة بالعربية بعد.' },
+};
 
-/** Posts are Persian only: the /fa/ URL is canonical, and the /en/ and /ar/ copies stay out of the index. */
+const url = (l: Locale, slug: string) => `${SITE}/${l}/blog/${slug}/`;
+
+/** The copy to show: this locale's, or (for a URL in a language the post isn't written in) its first language. */
+function pick(post: BlogPost, locale: Locale): { copy: PostCopy; lang: Locale; native: boolean } {
+  const own = post.copy[locale];
+  if (own) return { copy: own, lang: locale, native: true };
+  const lang = postLocales(post)[0];
+  return { copy: post.copy[lang]!, lang, native: false };
+}
+
+function displayDate(post: BlogPost, lang: Locale) {
+  if (lang === 'fa' && post.faDate) return post.faDate;
+  return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-AE' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(post.date));
+}
+
+/**
+ * A post is indexed in each language it is written in, with hreflang between those versions only.
+ * URLs in other languages stay reachable (the language switcher links to them) but are noindex,
+ * with the canonical pointing to the post's first language.
+ */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale: loc, slug } = await params;
+  const locale = normalizeLocale(loc) as Locale;
   const post = getBlogPost(slug);
   if (!post) return {};
-  const canonical = pageAlternates('fa', `blog/${slug}/`).canonical;
+  const { copy, lang, native } = pick(post, locale);
+  const langs = postLocales(post);
+  const languages: Record<string, string> = Object.fromEntries(langs.map((l) => [l, url(l, slug)]));
+  languages['x-default'] = url(langs.includes('en') ? 'en' : langs[0], slug);
+  const canonical = url(lang, slug);
   return {
-    title: { absolute: `${post.title} | پارسیان آی‌تی` },
-    description: post.excerpt,
-    alternates: { canonical },
-    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: post.title, description: post.excerpt, locale: 'fa_IR' },
-    ...(locale === 'fa' ? {} : { robots: { index: false, follow: true } }),
+    title: { absolute: `${copy.metaTitle ?? copy.title} | ${BRAND[lang]}` },
+    description: copy.excerpt,
+    alternates: { canonical, languages },
+    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: copy.title, description: copy.excerpt, locale: UI[lang].ogLocale, publishedTime: post.date, images: [`${SITE}${post.cover}`] },
+    ...(native ? {} : { robots: { index: false, follow: true } }),
   };
+}
+
+/** Body strings: "## " subheading, "- " list item (consecutive items form one list), otherwise a paragraph. */
+function Body({ body }: { body: string[] }) {
+  const blocks: ({ t: 'h' | 'p'; s: string } | { t: 'ul'; items: string[] })[] = [];
+  for (const line of body) {
+    if (line.startsWith('- ')) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.t === 'ul') last.items.push(line.slice(2));
+      else blocks.push({ t: 'ul', items: [line.slice(2)] });
+    } else if (line.startsWith('## ')) blocks.push({ t: 'h', s: line.slice(3) });
+    else blocks.push({ t: 'p', s: line });
+  }
+  return (
+    <>
+      {blocks.map((b, i) => (
+        <Fragment key={i}>
+          {b.t === 'h' && <h2 className="blog-post__h2">{b.s}</h2>}
+          {b.t === 'p' && <p className="blog-post__para">{b.s}</p>}
+          {b.t === 'ul' && (
+            <ul className="blog-post__list">
+              {b.items.map((it, j) => <li key={j}>{it}</li>)}
+            </ul>
+          )}
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -35,6 +94,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const locale = loc as Locale;
   const post = getBlogPost(slug);
   if (!post) notFound();
+  const { copy, lang, native } = pick(post, locale);
   const raw = (await getMessages(locale)) as Record<string, unknown>;
   const messages: Record<string, string> = {};
   const flatten = (o: Record<string, unknown>, p = '') => {
@@ -45,19 +105,54 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     }
   };
   flatten(raw);
+  const ui = UI[locale] ?? UI.fa;
+  const words = UI[lang];
+
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: copy.title,
+    description: copy.excerpt,
+    inLanguage: lang,
+    datePublished: post.date,
+    image: `${SITE}${post.cover}`,
+    mainEntityOfPage: url(lang, slug),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+  };
+  const crumbs = breadcrumbLd([
+    { name: words.home, url: `${SITE}/${lang}/` },
+    { name: words.blog, url: `${SITE}/${lang}/blog/` },
+    { name: copy.title, url: url(lang, slug) },
+  ]);
 
   return (
     <>
       <Navbar locale={locale} messages={messages} />
-      <main className="blog-page blog-post container-proto" lang="fa" dir="rtl">
-        <a href={`/${locale}/blog/`} className="blog-card__link">{BACK[locale] ?? BACK.fa}</a>
-        <time className="blog-card__date">{post.date}</time>
-        <SectionTitle as="h1" title={post.title} className="blog-page__title" />
+      <main className="blog-page blog-post container-proto" lang={lang} dir={words.dir}>
+        {native && (
+          <>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(article) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs) }} />
+          </>
+        )}
+        <a href={`/${locale}/blog/`} className="blog-card__link" lang={locale} dir={ui.dir}>{ui.back}</a>
+        {!native && <p className="blog-page__note" lang={locale} dir={ui.dir}>{ui.onlyIn}</p>}
+        <time className="blog-card__date" dateTime={post.date}>{displayDate(post, lang)}</time>
+        <SectionTitle as="h1" title={copy.title} className="blog-page__title" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="blog-post__cover" src={post.cover} alt="" width={500} height={320} />
-        {post.body.map((para, i) => (
-          <p key={i} className="blog-post__para">{para}</p>
-        ))}
+        <Body body={copy.body} />
+        {copy.links && copy.links.length > 0 && (
+          <nav className="blog-post__related" aria-label={words.related}>
+            <h2 className="blog-post__h2">{words.related}</h2>
+            <ul className="blog-post__list">
+              {copy.links.map((l) => (
+                <li key={l.href}><a href={l.href}>{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </main>
       <Footer locale={locale} messages={messages} />
     </>

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { locales } from '@/lib/i18n';
-import { BLOG_POSTS } from '@/content/blog-posts';
+import { BLOG_POSTS, postLocales } from '@/content/blog-posts';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { SERVICES } from '@/content/services';
 import { CASE_STUDIES } from '@/content/case-studies';
@@ -22,7 +22,7 @@ const STATIC_PATHS = [
 ];
 
 /** Pages whose content exists in Persian only for now: listed once, at /fa/, with no hreflang. */
-const FA_ONLY = new Set(['blog']);
+const FA_ONLY = new Set<string>([]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -47,8 +47,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
   }
+  // Blog posts: only the languages each post is written in, with hreflang between them.
   for (const post of BLOG_POSTS) {
-    entries.push({ url: `${BASE}/fa/blog/${post.slug}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
+    const langs = postLocales(post);
+    const languages: Record<string, string> = {};
+    for (const l of langs) languages[l] = `${BASE}/${l}/blog/${post.slug}/`;
+    languages['x-default'] = languages.en ?? languages[langs[0]];
+    for (const l of langs) {
+      entries.push({
+        url: `${BASE}/${l}/blog/${post.slug}/`,
+        lastModified: new Date(post.date) > now ? now : new Date(post.date),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+        alternates: langs.length > 1 ? { languages } : undefined,
+      });
+    }
   }
   return entries;
 }

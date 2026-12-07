@@ -5,40 +5,40 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { getMessages } from '@/lib/messages';
-import { BLOG_POSTS } from '@/content/blog-posts';
+import { postsFor } from '@/content/blog-posts';
 
-/** UI text around the posts. The posts themselves are written in Persian only (for now). */
-const UI: Record<string, { title: string; eyebrow: string; heading: string; more: string; note?: string }> = {
-  fa: { title: 'وبلاگ | پارسیان آی‌تی', eyebrow: 'وبلاگ', heading: 'یادداشت‌های فنی و مدیریت محصول', more: 'ادامه مطلب' },
+/** Each blog index lists only the posts written in its own language. */
+const UI: Record<Locale, { title: string; description: string; eyebrow: string; heading: string; more: string; dateLocale: string }> = {
+  fa: {
+    title: 'وبلاگ | پارسیان آی‌تی',
+    description: 'یادداشت‌های پارسیان آی‌تی دربارهٔ مدیریت محصول، توسعهٔ نرم‌افزار و هوش مصنوعی در محصولات واقعی.',
+    eyebrow: 'وبلاگ',
+    heading: 'یادداشت‌های فنی و مدیریت محصول',
+    more: 'ادامه مطلب',
+    dateLocale: 'fa-IR',
+  },
   en: {
-    title: 'Blog | Parsian IT',
+    title: 'Blog: CRM, AI Agents & Product Management | Parsian IT',
+    description: 'Practical articles on custom CRM, AI agents, product management and software delivery from the Parsian IT team.',
     eyebrow: 'Blog',
     heading: 'Notes on software and product management',
-    more: 'Read (in Persian)',
-    note: 'Our articles are in Persian for now. English versions are on the way.',
+    more: 'Read article',
+    dateLocale: 'en-US',
   },
   ar: {
-    title: 'المدونة | بارسيان آي تي',
+    title: 'المدونة: البرمجيات وإدارة المنتجات | بارسيان آي تي',
+    description: 'مقالات عملية عن إدارة المنتجات وتطوير البرمجيات ووكلاء الذكاء الاصطناعي من فريق بارسيان آي تي.',
     eyebrow: 'المدونة',
     heading: 'ملاحظات في البرمجيات وإدارة المنتجات',
-    more: 'اقرأ (بالفارسية)',
-    note: 'مقالاتنا متاحة بالفارسية حاليًا، والنسخ العربية قيد الإعداد.',
+    more: 'اقرأ المقالة',
+    dateLocale: 'ar-AE',
   },
 };
 
-/**
- * SEO: until the posts are translated, /en/blog/ and /ar/blog/ would show Persian text to English and Arabic
- * readers. They stay usable, but are kept out of the index and point to the Persian page as canonical.
- */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const ui = UI[locale] ?? UI.fa;
-  if (locale === 'fa') return { title: { absolute: ui.title }, description: 'یادداشت‌های پارسیان آی‌تی دربارهٔ مدیریت محصول، توسعهٔ نرم‌افزار و هوش مصنوعی در محصولات واقعی.', alternates: { canonical: pageAlternates('fa', 'blog/').canonical } };
-  return {
-    title: { absolute: ui.title },
-    alternates: { canonical: pageAlternates('fa', 'blog/').canonical },
-    robots: { index: false, follow: true },
-  };
+  const ui = UI[locale as Locale] ?? UI.fa;
+  return { title: { absolute: ui.title }, description: ui.description, alternates: pageAlternates(locale, 'blog/') };
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -56,6 +56,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   };
   flatten(raw);
   const ui = UI[locale] ?? UI.fa;
+  const fmt = new Intl.DateTimeFormat(ui.dateLocale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
   return (
     <>
@@ -63,18 +64,22 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <main className="blog-page container-proto">
         <span className="sec-eyebrow-proto">{ui.eyebrow}</span>
         <SectionTitle as="h1" title={ui.heading} className="blog-page__title" />
-        {ui.note && <p className="blog-page__note">{ui.note}</p>}
         <ul className="blog-list">
-          {BLOG_POSTS.map((post) => (
-            <li key={post.slug} className="blog-card" lang={locale === 'fa' ? undefined : 'fa'} dir="rtl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="blog-card__cover" src={post.cover} alt="" loading="lazy" width={500} height={320} />
-              <time className="blog-card__date">{post.date}</time>
-              <h2 className="blog-card__title">{post.title}</h2>
-              <p className="blog-card__excerpt">{post.excerpt}</p>
-              <a href={`/${locale}/blog/${post.slug}/`} className="blog-card__link">{ui.more}</a>
-            </li>
-          ))}
+          {postsFor(locale).map((post) => {
+            const copy = post.copy[locale]!;
+            return (
+              <li key={post.slug} className="blog-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="blog-card__cover" src={post.cover} alt="" loading="lazy" width={500} height={320} />
+                <time className="blog-card__date" dateTime={post.date}>
+                  {locale === 'fa' && post.faDate ? post.faDate : fmt.format(new Date(post.date))}
+                </time>
+                <h2 className="blog-card__title">{copy.title}</h2>
+                <p className="blog-card__excerpt">{copy.excerpt}</p>
+                <a href={`/${locale}/blog/${post.slug}/`} className="blog-card__link">{ui.more}</a>
+              </li>
+            );
+          })}
         </ul>
       </main>
       <Footer locale={locale} messages={messages} />
