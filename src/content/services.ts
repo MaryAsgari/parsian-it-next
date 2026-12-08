@@ -169,7 +169,7 @@ export const SERVICES: Service[] = [
     icon: '🤖',
     legacyIndex: 2,
     stack: ['Python', 'LLM', 'RAG', 'Vertex AI', 'Google Cloud Run', 'React'],
-    cases: ['ai-agent-console', 'usedconex'],
+    cases: ['groundline', 'ai-agent-console', 'usedconex'],
     copy: {
       en: {
         name: 'AI agents and solutions',

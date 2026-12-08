@@ -65,6 +65,10 @@ export const BLOG_POSTS: BlogPost[] = [
             "label": "UsedConex case study"
           },
           {
+            "href": "/en/case-studies/groundline/",
+            "label": "Groundline: our AI sales agent for WhatsApp and Instagram"
+          },
+          {
             "href": "/en/case-studies/ai-agent-console/",
             "label": "AI Agent Console case study"
           },
