@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, RotateCcw, ZoomIn } from 'lucide-react';
+import { useCt } from '@/lib/content-i18n/client';
 import './mannequin-360.css';
 
 type LookId = 'dress' | 'suit' | 'bridal';
@@ -67,6 +68,7 @@ function turntableFrames(angle: number) {
 }
 
 export default function Mannequin360Demo() {
+  const ct = useCt();
   const [look, setLook] = useState<LookId>('dress');
   const [rotation, setRotation] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -74,7 +76,7 @@ export default function Mannequin360Demo() {
   const drag = useRef<{ x: number; rotation: number } | null>(null);
   const active = LOOKS[look];
   const angle = normalizeAngle(rotation);
-  const view = useMemo(() => viewLabel(angle), [angle]);
+  const view = useMemo(() => ct(viewLabel(angle)), [angle, ct]);
   const frames = useMemo(() => turntableFrames(angle), [angle]);
   const modelFrame = active.frames[frames.frame];
 
@@ -126,18 +128,18 @@ export default function Mannequin360Demo() {
   };
 
   return (
-    <section className="mannequin360" aria-label="دموی نمایش ۳۶۰ درجه لباس روی مانکن">
+    <section className="mannequin360" aria-label={ct('دموی نمایش ۳۶۰ درجه لباس روی مانکن')}>
       <div className="mannequin360__toolbar">
         <div>
           <span className="mannequin360__eyebrow">LIVE PRODUCT VIEWER</span>
-          <h3>یک لباس، تمام زاویه‌ها</h3>
+          <h3>{ct('یک لباس، تمام زاویه‌ها')}</h3>
         </div>
         <span className="mannequin360__angle" aria-live="polite">
           {Math.round(angle)}° · {view}
         </span>
       </div>
 
-      <div className="mannequin360__looks" role="tablist" aria-label="انتخاب نوع لباس">
+      <div className="mannequin360__looks" role="tablist" aria-label={ct('انتخاب نوع لباس')}>
         {(Object.keys(LOOKS) as LookId[]).map((id) => (
           <button
             key={id}
@@ -151,7 +153,7 @@ export default function Mannequin360Demo() {
             }}
           >
             <span style={{ background: LOOKS[id].accent }} aria-hidden />
-            {LOOKS[id].label}
+            {ct(LOOKS[id].label)}
           </button>
         ))}
       </div>
@@ -161,7 +163,7 @@ export default function Mannequin360Demo() {
           className="mannequin360__stage"
           tabIndex={0}
           role="slider"
-          aria-label="زاویهٔ چرخش مانکن"
+          aria-label={ct('زاویهٔ چرخش مانکن')}
           aria-valuemin={0}
           aria-valuemax={359}
           aria-valuenow={Math.round(angle)}
@@ -190,32 +192,32 @@ export default function Mannequin360Demo() {
               />
             )}
           </div>
-          <span className="mannequin360__drag-hint">برای چرخاندن بکش</span>
-          <span className="mannequin360__view-badge">مدل فوتورئال · {view}</span>
+          <span className="mannequin360__drag-hint">{ct('برای چرخاندن بکش')}</span>
+          <span className="mannequin360__view-badge">{ct('مدل فوتورئال')} · {view}</span>
         </div>
 
         <aside className="mannequin360__details">
           <span className="mannequin360__detail-label">CURRENT LOOK</span>
-          <h4>{active.name}</h4>
-          <p>{active.description}</p>
+          <h4>{ct(active.name)}</h4>
+          <p>{ct(active.description)}</p>
           <div className="mannequin360__detail-row">
-            <span>زاویهٔ مشاهده</span>
+            <span>{ct('زاویهٔ مشاهده')}</span>
             <strong>{view}</strong>
           </div>
           <div className="mannequin360__detail-row">
-            <span>رنگ نمونه</span>
-            <span className="mannequin360__swatch"><i style={{ background: active.garment }} />{active.colorLabel}</span>
+            <span>{ct('رنگ نمونه')}</span>
+            <span className="mannequin360__swatch"><i style={{ background: active.garment }} />{ct(active.colorLabel)}</span>
           </div>
           <div className="mannequin360__detail-row">
-            <span>منبع نمایش</span>
-            <strong>۸ نمای فوتورئال</strong>
+            <span>{ct('منبع نمایش')}</span>
+            <strong>{ct('۸ نمای فوتورئال')}</strong>
           </div>
-          <button type="button" className="mannequin360__product-link">مشاهدهٔ محصول <ChevronLeft size={16} aria-hidden /></button>
+          <button type="button" className="mannequin360__product-link">{ct('مشاهدهٔ محصول')} <ChevronLeft size={16} aria-hidden /></button>
         </aside>
       </div>
 
       <div className="mannequin360__controls">
-        <div className="mannequin360__angle-buttons" aria-label="زاویه‌های از پیش تعیین‌شده">
+        <div className="mannequin360__angle-buttons" aria-label={ct('زاویه‌های از پیش تعیین‌شده')}>
           {ANGLE_BUTTONS.map((value) => (
             <button key={value} type="button" className={Math.abs(nearestAngle(angle) - value) < 1 ? 'is-active' : ''} onClick={() => stopAnd(value)}>
               {value}°
@@ -223,11 +225,11 @@ export default function Mannequin360Demo() {
           ))}
         </div>
         <div className="mannequin360__actions">
-          <button type="button" aria-label="۱۵ درجه به چپ" onClick={() => stopAnd(rotation - 15)}><ChevronLeft size={18} aria-hidden /></button>
-          <button type="button" aria-label={playing ? 'توقف چرخش' : 'شروع چرخش'} onClick={() => setPlaying((value) => !value)}>{playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}</button>
-          <button type="button" aria-label="۱۵ درجه به راست" onClick={() => stopAnd(rotation + 15)}><ChevronRight size={18} aria-hidden /></button>
-          <button type="button" aria-label="بزرگ‌نمایی" className={zoomed ? 'is-active' : ''} onClick={() => setZoomed((value) => !value)}><ZoomIn size={16} aria-hidden /></button>
-          <button type="button" aria-label="بازگشت به نمای جلو" onClick={() => stopAnd(0)}><RotateCcw size={16} aria-hidden /></button>
+          <button type="button" aria-label={ct('۱۵ درجه به چپ')} onClick={() => stopAnd(rotation - 15)}><ChevronLeft size={18} aria-hidden /></button>
+          <button type="button" aria-label={ct(playing ? 'توقف چرخش' : 'شروع چرخش')} onClick={() => setPlaying((value) => !value)}>{playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}</button>
+          <button type="button" aria-label={ct('۱۵ درجه به راست')} onClick={() => stopAnd(rotation + 15)}><ChevronRight size={18} aria-hidden /></button>
+          <button type="button" aria-label={ct('بزرگ‌نمایی')} className={zoomed ? 'is-active' : ''} onClick={() => setZoomed((value) => !value)}><ZoomIn size={16} aria-hidden /></button>
+          <button type="button" aria-label={ct('بازگشت به نمای جلو')} onClick={() => stopAnd(0)}><RotateCcw size={16} aria-hidden /></button>
           <Maximize2 size={16} className="mannequin360__max-icon" aria-hidden />
         </div>
       </div>
