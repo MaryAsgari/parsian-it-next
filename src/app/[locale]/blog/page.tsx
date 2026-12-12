@@ -1,3 +1,4 @@
+import { ORG_ID, SITE, ldJson, pageBreadcrumbLd } from '@/lib/seo-pages';
 import type { Metadata } from 'next';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { type Locale } from '@/lib/i18n';
@@ -35,6 +36,25 @@ const UI: Record<Locale, { title: string; description: string; eyebrow: string; 
   },
 };
 
+/** Blog with the posts listed on this index (only posts written in this language). */
+function blogLd(locale: Locale, ui: { title: string; description: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    url: `${SITE}/${locale}/blog/`,
+    name: ui.title,
+    description: ui.description,
+    inLanguage: locale,
+    publisher: { '@id': ORG_ID },
+    blogPost: postsFor(locale).map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.copy[locale]!.title,
+      url: `${SITE}/${locale}/blog/${post.slug}/`,
+      datePublished: post.date,
+    })),
+  };
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const ui = UI[locale as Locale] ?? UI.fa;
@@ -62,6 +82,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <Navbar locale={locale} messages={messages} />
       <main className="blog-page container-proto">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([blogLd(locale, ui), pageBreadcrumbLd(locale, 'blog')]) }} />
         <span className="sec-eyebrow-proto">{ui.eyebrow}</span>
         <SectionTitle as="h1" title={ui.heading} className="blog-page__title" />
         <ul className="blog-list">

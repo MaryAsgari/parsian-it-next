@@ -1,3 +1,5 @@
+import { ORG_ID, SITE, ldJson, pageBreadcrumbLd } from '@/lib/seo-pages';
+import { defaultShareImage } from '@/lib/seo/og';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { type Locale } from '@/lib/i18n';
@@ -17,6 +19,19 @@ const DESCRIPTIONS: Record<string, string> = {
   ar: 'أخبرنا عن مشروعك البرمجي أو تطبيقك أو حل الذكاء الاصطناعي. الاستشارة الأولى مجانية، ونرد بالعربية أو الإنجليزية أو الفارسية.',
 };
 
+/** ContactPage pointing at the site-wide Organization node (contact details live there). */
+function contactPageLd(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    url: `${SITE}/${locale}/contact/`,
+    name: TITLES[locale] ?? TITLES.fa,
+    description: DESCRIPTIONS[locale] ?? DESCRIPTIONS.fa,
+    inLanguage: locale,
+    about: { '@id': ORG_ID },
+  };
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const title = TITLES[locale] ?? TITLES.fa;
@@ -25,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: title },
     description,
     alternates: pageAlternates(locale, 'contact/'),
-    openGraph: { type: 'website', url: pageAlternates(locale, 'contact/').canonical, siteName: 'Parsian IT', title, description },
+    openGraph: { type: 'website', url: pageAlternates(locale, 'contact/').canonical, siteName: 'Parsian IT', title, description, images: [defaultShareImage(locale)] },
   };
 }
 
@@ -51,6 +66,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <Navbar locale={locale} messages={messages} />
       <main className="contact-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([contactPageLd(locale), pageBreadcrumbLd(locale, 'contact')]) }} />
         <ContactSection locale={locale} messages={messages} serviceOptions={serviceOptions} companyOptions={companyOptions} headingAs="h1" />
       </main>
       <Footer locale={locale} messages={messages} />

@@ -1,3 +1,4 @@
+import { ldJson, pageBreadcrumbLd } from '@/lib/seo-pages';
 import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { defaultShareImage } from '@/lib/seo/og';
 import type { Metadata } from 'next';
@@ -58,6 +59,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     <>
       <Navbar locale={locale} messages={messages} />
       <main className="lb" dir={ct.dir} lang={ct.lang}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(pageBreadcrumbLd(locale, 'pricing')) }} />
         <LandingTracker product="labs-catalog" />
 
         <section className="lb-hero pc-hero" aria-labelledby="pc-title">

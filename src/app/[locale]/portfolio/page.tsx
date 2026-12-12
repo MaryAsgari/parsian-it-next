@@ -1,3 +1,4 @@
+import { ldJson, pageBreadcrumbLd } from '@/lib/seo-pages';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -41,6 +42,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
     <>
       <Navbar locale={locale} messages={messages} />
       <main id="main">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(pageBreadcrumbLd(locale, 'portfolio')) }} />
         <PortfolioPageSite locale={locale} messages={messages} categories={categories} />
       </main>
       <Footer locale={locale} messages={messages} />

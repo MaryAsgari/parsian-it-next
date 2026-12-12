@@ -1,3 +1,4 @@
+import { defaultShareImage } from '@/lib/seo/og';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import type { Metadata } from 'next';
 import { type Locale } from '@/lib/i18n';
@@ -8,7 +9,7 @@ import { getMessages } from '@/lib/messages';
 import { SERVICES } from '@/content/services';
 import { CASE_STUDIES } from '@/content/case-studies';
 import { TEAM } from '@/config/site';
-import { ORG_ID, SITE, ldJson } from '@/lib/seo-pages';
+import { ORG_ID, SITE, ldJson, pageBreadcrumbLd } from '@/lib/seo-pages';
 
 /** Long-form About copy: who we are, how we work, who leads, where we work. Drafts for review. */
 const ABOUT: Record<Locale, {
@@ -109,7 +110,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: title },
     description,
     alternates: pageAlternates(locale, 'about/'),
-    openGraph: { type: 'website', url: pageAlternates(locale, 'about/').canonical, siteName: 'Parsian IT', title, description },
+    openGraph: { type: 'website', url: pageAlternates(locale, 'about/').canonical, siteName: 'Parsian IT', title, description, images: [defaultShareImage(locale)] },
   };
 }
 
@@ -133,6 +134,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <>
       <Navbar locale={locale} messages={messages} />
       <main className="about-page container-proto">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(pageBreadcrumbLd(locale, 'about')) }} />
         <header className="about-page__head">
           <span className="sec-eyebrow-proto">{messages['about.label']}</span>
           <h1 className="about-page__title">{messages['about.title']}</h1>

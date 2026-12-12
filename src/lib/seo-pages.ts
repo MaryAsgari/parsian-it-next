@@ -81,3 +81,20 @@ export function seoTitle(title: string, max = 60): string {
   const i = title.lastIndexOf(' | ');
   return i > 0 ? title.slice(0, i) : title;
 }
+
+const PAGE_CRUMB: Record<'about' | 'contact' | 'portfolio' | 'pricing' | 'blog', Record<Locale, string>> = {
+  about: { fa: 'درباره ما', en: 'About', ar: 'من نحن' },
+  contact: { fa: 'تماس با ما', en: 'Contact', ar: 'تواصل معنا' },
+  portfolio: { fa: 'نمونه‌کارها', en: 'Portfolio', ar: 'أعمالنا' },
+  pricing: { fa: 'قیمت‌ها', en: 'Pricing', ar: 'الأسعار' },
+  blog: { fa: 'وبلاگ', en: 'Blog', ar: 'المدونة' },
+};
+
+/** Home › page BreadcrumbList for a top-level page such as /en/about/. */
+export function pageBreadcrumbLd(locale: Locale, page: keyof typeof PAGE_CRUMB) {
+  const ui = PAGE_UI[locale] ?? PAGE_UI.fa;
+  return breadcrumbLd([
+    { name: ui.home, url: `${SITE}/${locale}/` },
+    { name: PAGE_CRUMB[page][locale] ?? PAGE_CRUMB[page].fa, url: `${SITE}/${locale}/${page}/` },
+  ]);
+}
