@@ -1,4 +1,5 @@
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+import { defaultShareImage } from '@/lib/seo/og';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/lib/i18n';
@@ -69,6 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title,
       description,
       locale: { fa: 'fa_IR', en: 'en_US', ar: 'ar' }[locale as Locale],
+      images: [defaultShareImage(locale)],
     },
   };
 }

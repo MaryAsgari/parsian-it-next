@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com').replace(/\/$/, '');
+
+/** Shared by every root layout: base URL, manifest and icons. */
+export const baseMetadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon.png', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+};
+
+/**
+ * One Organization + WebSite graph for the whole site. Pages point to it by @id (#org)
+ * from their Service, Article and Breadcrumb data. Only facts already published on the site.
+ */
+export const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#org`,
+      name: 'Parsian IT',
+      legalName: 'Parsian IT Group',
+      alternateName: ['Parsian IT Group', 'پارسیان آی‌تی', 'بارسيان آي تي'],
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo-horizontal-dark.png`,
+      slogan: 'Quality is our business plan',
+      description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
+      email: 'info@parsianitco.com',
+      foundingDate: '2019',
+      address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+98-912-251-8754',
+        email: 'info@parsianitco.com',
+        contactType: 'sales',
+        availableLanguage: ['English', 'Arabic', 'Persian'],
+      },
+      founder: { '@type': 'Person', name: 'Maryam Askari', jobTitle: 'CEO & Founder' },
+      sameAs: ['https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/'],
+      knowsLanguage: ['en', 'ar', 'fa'],
+      knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: 'Parsian IT',
+      publisher: { '@id': `${SITE_URL}/#org` },
+      inLanguage: ['fa', 'en', 'ar'],
+    },
+  ],
+};
