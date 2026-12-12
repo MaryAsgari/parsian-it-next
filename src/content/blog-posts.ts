@@ -33,7 +33,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "en": {
         "title": "How to build an AI sales agent for Facebook Messenger",
         "metaTitle": "How to Build an AI Sales Agent for Facebook Messenger",
-        "excerpt": "What it takes to put an AI sales agent on Facebook Messenger that answers buyers 24/7, quotes from live data and hands off cleanly: architecture, policy and the console your team needs.",
+        "excerpt": "How to put an AI sales agent on Facebook Messenger that answers buyers 24/7, quotes from live data and hands off cleanly to your team.",
         "body": [
           "Many buyers would rather send a message than fill in a form or wait for a call back. An AI sales agent on Facebook Messenger can answer them at any hour, quote from your live prices and pass serious buyers to your CRM. We built one for UsedConex, a US shipping container marketplace, and this guide covers what such an agent needs to work in production.",
           "## The parts of a Messenger sales agent",
@@ -481,7 +481,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       "ar": {
         "title": "وكلاء الذكاء الاصطناعي في المنتجات الحقيقية",
-        "metaTitle": "وكلاء الذكاء الاصطناعي في المنتجات الحقيقية: الحدود والسجل والتراجع",
+        "metaTitle": "وكلاء الذكاء الاصطناعي في المنتجات: الحدود والسجل والتراجع",
         "excerpt": "عند إدخال وكيل ذكي إلى منتجك، صمّم حدود صلاحياته وسجل عملياته وطريقة التراجع عنها من اليوم الأول.",
         "body": [
           "وكيل الذكاء الاصطناعي ليس مجرد نموذج لغوي يجيب عن الأسئلة؛ فهو أحيانًا يغيّر البيانات أو يرسل الرسائل أو يسجل الطلبات. لذلك يجب أن تحدد قبل إضافة أي قدرة ما الأفعال التي يُسمح للوكيل بتنفيذها دون موافقة إنسان.",
@@ -567,7 +567,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "ar": {
         "title": "النسخة الأولى من المنتج قبل النظام الكامل",
         "metaTitle": "النسخة الأولى من المنتج (MVP) قبل النظام الكامل",
-        "excerpt": "لاختبار فكرة لا تحتاج إلى بناء كل شيء؛ يكفي مسار واحد كامل وحقيقي.",
+        "excerpt": "لاختبار فكرة لا تحتاج إلى بناء كل شيء؛ يكفي مسار واحد كامل وحقيقي يستخدمه الناس فعلًا، ثم توسّع المنتج بناءً على الاستخدام الحقيقي لا على التخمين.",
         "body": [
           "تقضي فرق كثيرة سنوات في بناء نظام كبير ثم لا تعرف بعد هل يريده المستخدمون أم لا. النسخة الأولى من المنتج تعني بناء أصغر مسار ينجز مهمة حقيقية واحدة من البداية إلى النهاية.",
           "## اختر مسارًا واحدًا كاملًا",
@@ -716,7 +716,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       "en": {
         "title": "What should a useful product spec contain?",
-        "metaTitle": "How to Write a Useful Product Spec: Goals, Non-Goals, Acceptance Criteria",
+        "metaTitle": "Product Spec Guide: Goals, Non-Goals and Acceptance Criteria",
         "excerpt": "A product spec should record decisions, not just a list of wishes. A goal, non-goals and acceptance criteria are enough.",
         "body": [
           "A document that is just a long list of features doesn't help the team decide anything. A good spec has three parts: the goal we are trying to reach, what we are deliberately not doing, and the criteria that tell us the work is done.",

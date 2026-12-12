@@ -28,7 +28,7 @@ const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}${PRODUCT_PATH}`;
 const TITLE = 'پیتزا ساز | مشتری پیتزایش را روی سایت خودش می‌سازد';
 const DESCRIPTION =
-  'ویجت پیتزا ساز برای پیتزافروشی و رستوران: مشتری مواد را روی پیتزا می‌کشد، اندازه و خمیر را انتخاب می‌کند و فاکتور همان لحظه به‌روز می‌شود. همراه طراحی وبسایت پارسیان آی‌تی.';
+  'ویجت پیتزا ساز برای پیتزافروشی و رستوران: مشتری مواد را روی پیتزا می‌کشد، اندازه و خمیر را انتخاب می‌کند و فاکتور همان لحظه به‌روز می‌شود.';
 const OG_IMAGE = `${SITE_URL}/labs/pizza-builder/og.jpg`;
 
 const ICONS: Record<PizzaIcon, typeof Hand> = {

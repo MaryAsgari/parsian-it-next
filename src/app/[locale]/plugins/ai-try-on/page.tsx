@@ -36,7 +36,7 @@ const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}${PRODUCT_PATH}`;
 const TITLE = 'پرو مجازی هوشمند برای ووکامرس | افزونهٔ رایگان پارسیان';
 const DESCRIPTION =
-  'افزونهٔ رایگان وردپرس برای پرو مجازی لباس با هوش مصنوعی: مشتری لباس را روی مانکن یا عکس خودش می‌بیند و ست کامل را یک‌جا به سبد ووکامرس اضافه می‌کند. با AvalAI، Gemini، FASHN، fal.ai و Replicate.';
+  'افزونهٔ رایگان وردپرس برای پرو مجازی لباس با هوش مصنوعی: مشتری لباس را روی مانکن یا عکس خودش می‌بیند و ست کامل را یک‌جا به سبد ووکامرس می‌برد.';
 const OG_IMAGE = `${SITE_URL}/og/ai-try-on.png`;
 
 const ICONS: Record<TryOnIcon, typeof Sparkles> = {

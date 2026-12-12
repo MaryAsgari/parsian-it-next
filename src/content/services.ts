@@ -240,7 +240,7 @@ export const SERVICES: Service[] = [
       en: {
         name: 'Custom CRM development',
         metaTitle: 'Custom CRM Development | CRM Built Around Your Sales | Parsian IT',
-        metaDesc: 'Custom CRM software built around how your team sells: pipelines, roles, inventory, calls and reports, on web and mobile. Replace spreadsheets and tools that do not fit.',
+        metaDesc: 'Custom CRM software built around how your team sells: pipelines, roles, inventory, calls and reports, on web and mobile, replacing tools that do not fit.',
         h1: 'Custom CRM development, built around how your team sells',
         lede: 'When an off-the-shelf CRM forces your team into workarounds, we build one that fits: your pipeline, your roles, your products and your phone system, on web and mobile.',
         deliverables: [

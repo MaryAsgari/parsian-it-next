@@ -42,7 +42,7 @@ const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}${PRODUCT_PATH}`;
 const TITLE = 'Parsian Shoppable Reels | ریلز قابل خرید برای فروشگاه آنلاین';
 const DESCRIPTION =
-  'افزونهٔ Parsian Shoppable Reels ویدئوهای محصول را روی سایت به تجربهٔ خرید تبدیل می‌کند: ریلز عمودی، کارت محصول و افزودن به سبد ووکامرس. دموی تعاملی را امتحان کن و نسخه‌ها را مقایسه کن.';
+  'افزونهٔ Parsian Shoppable Reels ویدئوهای محصول را به تجربهٔ خرید تبدیل می‌کند: ریلز عمودی، کارت محصول و افزودن به سبد ووکامرس. دمو را امتحان کن.';
 const OG_IMAGE = `${SITE_URL}/og/shoppable-reels.png`;
 
 /** Re-rendered hourly so the launch offer and checkout switch follow the server's settings. */

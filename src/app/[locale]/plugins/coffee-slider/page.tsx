@@ -47,7 +47,7 @@ const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}${PRODUCT_PATH}`;
 const TITLE = 'اسلایدر طعم قهوه | ویجت لوکس برای سایت کافه و رستوران';
 const DESCRIPTION =
-  'از سایت‌های تکراری خسته شدی؟ اسلایدر طعم قهوه هر نوشیدنی را با عکس، رنگ و داستان خودش نمایش می‌دهد؛ با جابه‌جایی سینمایی، انتخاب اندازه و تعداد، فارسی و موبایلی. ساخت پارسیان آی‌تی.';
+  'اسلایدر طعم قهوه هر نوشیدنی را با عکس، رنگ و داستان خودش نشان می‌دهد؛ با جابه‌جایی سینمایی، انتخاب اندازه و تعداد، فارسی و موبایلی. ساخت پارسیان آی‌تی.';
 const OG_IMAGE = `${SITE_URL}/labs/coffee-slider/og.jpg`;
 
 const ICONS: Record<CoffeeIcon, typeof Check> = {

@@ -43,7 +43,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: {
         name: 'Groundline',
         metaTitle: 'Groundline: AI Sales Agent for WhatsApp & Instagram',
-        metaDesc: 'Groundline is our AI sales agent for WhatsApp, Instagram and web chat. It answers leads in English and Arabic, quotes only from your price list and hands hot leads to your team.',
+        metaDesc: 'Groundline is our AI sales agent for WhatsApp, Instagram and web chat. It answers in English and Arabic, quotes only from your price list and hands off hot leads.',
         h1: 'Groundline: an AI sales agent that only quotes your real prices',
         client: 'Our own product, for retailers and agencies (white-label), live at groundline.parsianitco.com',
         summary: 'Groundline answers WhatsApp, Instagram and website leads in seconds, in English and Arabic. Every price, size and stock answer comes from the seller’s own price list, so the agent cannot invent a price, and a price change takes effect as soon as the sheet is updated.',
@@ -64,7 +64,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       ar: {
         name: 'Groundline',
         metaTitle: 'Groundline: وكيل مبيعات ذكي لواتساب وإنستغرام',
-        metaDesc: 'Groundline وكيل مبيعات بالذكاء الاصطناعي لواتساب وإنستغرام ودردشة الموقع. يرد على العملاء بالعربية والإنجليزية، ويعتمد على قائمة أسعارك فقط، ويحوّل العملاء الجادين إلى فريقك.',
+        metaDesc: 'Groundline وكيل مبيعات بالذكاء الاصطناعي لواتساب وإنستغرام ودردشة الموقع، يرد بالعربية والإنجليزية ويعتمد على قائمة أسعارك فقط ويحوّل العملاء الجادين لفريقك.',
         h1: 'Groundline: وكيل مبيعات ذكي لا يذكر إلا أسعارك الحقيقية',
         client: 'منتجنا الخاص، للمتاجر والوكالات (بعلامتك التجارية)، متاح على groundline.parsianitco.com',
         summary: 'يرد Groundline على عملاء واتساب وإنستغرام والموقع خلال ثوانٍ، بالعربية والإنجليزية. كل إجابة عن السعر والمقاس والمخزون مأخوذة من قائمة أسعار البائع نفسه، فلا يستطيع الوكيل اختراع سعر، ويُطبَّق أي تغيير في السعر فور تحديث الجدول.',
@@ -85,7 +85,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       fa: {
         name: 'Groundline',
         metaTitle: 'Groundline: عامل فروش هوشمند برای واتساپ و اینستاگرام',
-        metaDesc: 'Groundline عامل فروش هوش مصنوعی پارسیان آی‌تی برای واتساپ، اینستاگرام و چت سایت است. به انگلیسی و عربی جواب می‌دهد، فقط از لیست قیمت شما قیمت می‌دهد و مشتری داغ را به تیم فروش می‌سپارد.',
+        metaDesc: 'Groundline عامل فروش هوش مصنوعی پارسیان آی‌تی برای واتساپ، اینستاگرام و چت سایت است؛ به انگلیسی و عربی جواب می‌دهد و فقط از لیست قیمت شما قیمت می‌دهد.',
         h1: 'Groundline: عامل فروش هوشمندی که فقط قیمت واقعی شما را می‌گوید',
         client: 'محصول خودمان، برای فروشگاه‌ها و آژانس‌ها (با برند خودشان)، روی groundline.parsianitco.com',
         summary: 'Groundline در چند ثانیه به سرنخ‌های واتساپ، اینستاگرام و سایت جواب می‌دهد، به انگلیسی و عربی. هر جواب درباره قیمت، سایز و موجودی از لیست قیمت خود فروشنده می‌آید؛ پس عامل نمی‌تواند قیمت از خودش بسازد و هر تغییر قیمت همان لحظه که شیت به‌روز شود اعمال می‌شود.',
@@ -183,7 +183,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: {
         name: 'AI Agent Console',
         metaTitle: 'AI Agent Console Case Study: 40% Fewer AI Errors | Parsian IT',
-        metaDesc: 'An operations console to inspect, monitor and improve deployed AI sales agents. Live feeds, template studio and feedback classifier cut AI errors by 40% in month one.',
+        metaDesc: 'An operations console to inspect, monitor and improve AI sales agents. Live feeds, a template studio and a feedback classifier cut AI errors by 40% in month one.',
         h1: 'AI Agent Console: 40% fewer AI errors in the first month',
         client: 'AI sales agent platform (our own product, live at smartsales.parsianitco.com)',
         summary: 'Deploying an AI agent is the easy part; keeping it right is the work. AI Agent Console is the operations center we built to manage, inspect and improve AI sales agents in production.',
@@ -384,7 +384,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: {
         name: 'Haram-Nama',
         metaTitle: 'Haram-Nama Case Study: CRM with Customer Portal and Ledger | Parsian IT',
-        metaDesc: 'How Parsian IT built Haram-Nama, a CRM and sales management system with invoices, pre-orders, a customer ledger, cheque tracking, role-based access and a customer portal.',
+        metaDesc: 'How Parsian IT built Haram-Nama, a CRM and sales system with invoices, pre-orders, a customer ledger, cheque tracking, role-based access and a portal.',
         h1: 'Haram-Nama: a CRM and sales system with its own customer portal',
         client: 'Sales teams that work with many customers and suppliers',
         summary: 'Haram-Nama is a CRM and sales management system for tracking customers and suppliers. Staff manage invoices, pre-orders, products and prices in one admin panel, and customers get their own portal to check their account and place pre-orders.',
@@ -559,7 +559,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "en": {
           "name": "AvaEduGroup",
           "metaTitle": "AvaEduGroup Case Study: LMS and Learning App for 12,000 Students | Parsian IT",
-          "metaDesc": "How Parsian IT built the AvaEduGroup learning platform: an LMS for a chain of educational institutes with 12,000 students, plus online courses and podcasts on web and mobile.",
+          "metaDesc": "How Parsian IT built AvaEduGroup: an LMS for a chain of educational institutes with 12,000 students, plus online courses and podcasts on web and mobile.",
           "h1": "AvaEduGroup: one learning platform for a chain of institutes",
           "client": "A chain of educational institutes",
           "summary": "AvaEduGroup runs a chain of educational institutes and offers online learning, including psychology courses and podcasts. We built the learning platform that serves its students on the web and in a mobile app.",

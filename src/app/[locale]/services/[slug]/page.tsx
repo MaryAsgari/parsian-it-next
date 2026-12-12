@@ -1,3 +1,4 @@
+import { defaultShareImage } from '@/lib/seo/og';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: seoTitle(c.metaTitle) },
     description: c.metaDesc,
     alternates: alt,
-    openGraph: { type: 'website', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc },
+    openGraph: { type: 'website', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc, images: [defaultShareImage(locale)] },
   };
 }
 
