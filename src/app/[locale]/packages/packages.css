@@ -1,6 +1,8 @@
 /* /en/packages/: fixed-price packages, built on the Labs page system (labs.css). */
 
-.pk { font-family: 'Montserrat', 'Inter', system-ui, sans-serif; }
+.pk[lang='en'] { font-family: 'Montserrat', 'Inter', system-ui, sans-serif; }
+.pk[lang='ar'] { font-family: 'Cairo', Tahoma, sans-serif; }
+.pk[lang='ar'] .pk-card dt { letter-spacing: 0; }
 
 .pk-grid {
   display: grid;

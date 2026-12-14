@@ -1024,3 +1024,13 @@ html.light .navbar-mobile__link--active {
   .navbar__link { font-size: 0.68rem; padding: 0.35rem 0.25rem; }
   .navbar__logo-img { width: 120px !important; height: auto !important; }
 }
+
+/* The English and Arabic menus carry Packages (and Arabic labels run longer): a little less
+   padding from 1280px, and room to grow on wide screens, keep the pill off the buttons. */
+@media (min-width: 1280px) {
+  html[lang='en'] .navbar__link,
+  html[lang='ar'] .navbar__link { padding: 0.45rem 0.35rem; }
+}
+@media (min-width: 1440px) {
+  .navbar__nav { max-width: min(48rem, 100%); }
+}

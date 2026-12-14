@@ -27,14 +27,15 @@ const NAV_ITEMS: { id: string; key: string; page?: boolean; only?: Locale[] }[] 
   { id: 'team', key: 'team' },
   { id: 'about', key: 'about' },
   { id: 'pricing', key: 'pricing', page: true },
-  // the Packages page is written in English only for now
-  { id: 'packages', key: 'packages', page: true, only: ['en'] },
+  // the Packages page is written in English and Arabic only for now
+  { id: 'packages', key: 'packages', page: true, only: ['en', 'ar'] },
   ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : []),
   { id: 'blog', key: 'blog', page: true },
   { id: 'contact', key: 'contact' },
 ];
 
-const EN_ONLY_PATHS = ['/packages'];
+/** Pages that exist only in some languages: switching to another one goes to that language's home page. */
+const PARTIAL_PAGES: { path: string; locales: Locale[] }[] = [{ path: '/packages', locales: ['en', 'ar'] }];
 
 /** Same page in another language: swap only the leading /{locale}/ segment. */
 function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): string {
@@ -42,8 +43,8 @@ function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): st
   const prefix = `/${from}`;
   if (pathname === prefix || pathname.startsWith(`${prefix}/`)) {
     const rest = pathname.slice(prefix.length) || '/';
-    // English-only pages have no fa/ar version yet: send those visitors home.
-    if (to !== 'en' && EN_ONLY_PATHS.some((p) => rest === p || rest.startsWith(`${p}/`))) return `/${to}/`;
+    const partial = PARTIAL_PAGES.find((p) => rest === p.path || rest.startsWith(`${p.path}/`));
+    if (partial && !partial.locales.includes(to)) return `/${to}/`;
     return `/${to}${rest.endsWith('/') ? rest : `${rest}/`}`;
   }
   return `/${to}/`;

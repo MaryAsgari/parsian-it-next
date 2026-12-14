@@ -24,8 +24,8 @@ const STATIC_PATHS = [
 /** Pages whose content exists in Persian only for now: listed once, at /fa/, with no hreflang. */
 const FA_ONLY = new Set<string>([]);
 
-/** Pages written in English only for now: listed once, at /en/, with no hreflang. */
-const EN_ONLY = new Set<string>(['packages']);
+/** Pages written in only some languages: listed in those, with hreflang between them. */
+const PARTIAL_LOCALES: Record<string, readonly string[]> = { packages: ['en', 'ar'] };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -36,8 +36,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({ url: `${BASE}/fa/${path}/`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
       continue;
     }
-    if (EN_ONLY.has(path)) {
-      entries.push({ url: `${BASE}/en/${path}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 });
+    const partial = PARTIAL_LOCALES[path];
+    if (partial) {
+      const languages: Record<string, string> = {};
+      for (const l of partial) languages[l] = `${BASE}/${l}/${path}/`;
+      languages['x-default'] = languages.en ?? languages[partial[0]];
+      for (const l of partial) {
+        entries.push({ url: `${BASE}/${l}/${path}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages } });
+      }
       continue;
     }
     const languages: Record<string, string> = {};
