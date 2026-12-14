@@ -1,0 +1,2717 @@
+diff --git a/next.config.ts b/next.config.ts
+index d77f946..5de0428 100644
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -1,4 +1,5 @@
+ import type { NextConfig } from 'next';
++import type { Redirect } from 'next/dist/lib/load-custom-routes';
+ import path from 'path';
+ import { fileURLToPath } from 'url';
+ 
+@@ -6,12 +7,19 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+ 
+ const srcDir = path.join(projectRoot, 'src');
+ 
++const WWW = [{ type: 'host' as const, value: 'www.parsianitco.com' }];
++
+ const nextConfig: NextConfig = {
+   output: 'standalone',
+   images: { unoptimized: true },
+   trailingSlash: true,
+-  async redirects() {
++  async redirects(): Promise<Redirect[]> {
+     return [
++      // SEO: one host only. www.parsianitco.com/* -> parsianitco.com/* in a single 301, so Google stops indexing both.
++      // Pages keep their trailing slash (no second redirect); files such as /logo.png do not get one.
++      { source: '/', has: WWW, destination: 'https://parsianitco.com/', statusCode: 301 },
++      { source: '/:path((?!.*\\.).+)', has: WWW, destination: 'https://parsianitco.com/:path/', statusCode: 301 },
++      { source: '/:path*', has: WWW, destination: 'https://parsianitco.com/:path*', statusCode: 301 },
+       // Branch Locator moved from the web-design menu to the widgets menu.
+       { source: '/:locale/web-design/branch-locator/', destination: '/:locale/plugins/branch-locator/', permanent: true },
+       // static demos are folders with index.html; Next does not serve folder indexes
+@@ -23,6 +31,14 @@ const nextConfig: NextConfig = {
+       { source: '/tryon/', destination: '/labs/jewelry-tryon/index.html', permanent: false },
+     ];
+   },
++  // SEO: the static demos under /labs/ are embedded in the /{locale}/plugins/ pages. Keep the bare demo
++  // files out of Google's index so the plugin pages (in en/ar/fa) are the ones that rank.
++  async headers() {
++    return [
++      // only the demo pages (.html); images and og images under /labs/ stay indexable
++      { source: '/labs/:path(.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
++    ];
++  },
+   experimental: {
+     serverActions: {
+       // Avatar uploads allow up to 2MB; multipart adds overhead beyond raw file size.
+diff --git a/src/app/[locale]/about/page.tsx b/src/app/[locale]/about/page.tsx
+index 5d1cf42..e4b721b 100644
+--- a/src/app/[locale]/about/page.tsx
++++ b/src/app/[locale]/about/page.tsx
+@@ -1,10 +1,34 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
++import type { Metadata } from 'next';
+ import { type Locale } from '@/lib/i18n';
+ import Navbar from '@/components/layout/Navbar';
+ import Footer from '@/components/layout/Footer';
+ import SectionTitle from '@/components/ui/SectionTitle';
+ import { getMessages } from '@/lib/messages';
+ 
++const TITLES: Record<string, string> = {
++  fa: 'درباره پارسیان آی‌تی | شرکت توسعه نرم‌افزار و محصول',
++  en: 'About Parsian IT | Software & Product Development Company',
++  ar: 'عن بارسيان آي تي | شركة تطوير برمجيات ومنتجات رقمية',
++};
++const DESCRIPTIONS: Record<string, string> = {
++  fa: 'پارسیان آی‌تی از سال ۱۳۹۸ ایده‌های محصول را به وب‌سایت، اپلیکیشن موبایل، راهکار هوش مصنوعی و CRM مقیاس‌پذیر تبدیل می‌کند.',
++  en: 'Parsian IT is a software and product development company, founded in 2019. We turn product ideas into scalable websites, mobile apps, AI solutions and CRMs.',
++  ar: 'بارسيان آي تي شركة لتطوير البرمجيات والمنتجات الرقمية منذ 2019. نحوّل أفكار المنتجات إلى مواقع وتطبيقات جوال وحلول ذكاء اصطناعي وأنظمة CRM قابلة للتوسع.',
++};
++
++export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
++  const { locale } = await params;
++  const title = TITLES[locale] ?? TITLES.fa;
++  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.fa;
++  return {
++    title: { absolute: title },
++    description,
++    alternates: pageAlternates(locale, 'about/'),
++    openGraph: { type: 'website', url: pageAlternates(locale, 'about/').canonical, siteName: 'Parsian IT', title, description },
++  };
++}
++
+ export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+   const { locale: loc } = await params;
+   setContentLocale(loc);
+diff --git a/src/app/[locale]/blog/[slug]/page.tsx b/src/app/[locale]/blog/[slug]/page.tsx
+index de68a37..d6e1acc 100644
+--- a/src/app/[locale]/blog/[slug]/page.tsx
++++ b/src/app/[locale]/blog/[slug]/page.tsx
+@@ -1,5 +1,6 @@
++import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import { type Locale } from '@/lib/i18n';
+ import Navbar from '@/components/layout/Navbar';
+ import Footer from '@/components/layout/Footer';
+@@ -11,6 +12,23 @@ export function generateStaticParams() {
+   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+ }
+ 
++const BACK: Record<string, string> = { fa: 'بازگشت به وبلاگ', en: 'Back to the blog', ar: 'العودة إلى المدونة' };
++
++/** Posts are Persian only: the /fa/ URL is canonical, and the /en/ and /ar/ copies stay out of the index. */
++export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
++  const { locale, slug } = await params;
++  const post = getBlogPost(slug);
++  if (!post) return {};
++  const canonical = pageAlternates('fa', `blog/${slug}/`).canonical;
++  return {
++    title: { absolute: `${post.title} | پارسیان آی‌تی` },
++    description: post.excerpt,
++    alternates: { canonical },
++    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: post.title, description: post.excerpt, locale: 'fa_IR' },
++    ...(locale === 'fa' ? {} : { robots: { index: false, follow: true } }),
++  };
++}
++
+ export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+   const { locale: loc, slug } = await params;
+   setContentLocale(loc);
+@@ -31,8 +49,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
+   return (
+     <>
+       <Navbar locale={locale} messages={messages} />
+-      <main className="blog-page blog-post container-proto">
+-        <a href={`/${locale}/blog/`} className="blog-card__link">بازگشت به وبلاگ</a>
++      <main className="blog-page blog-post container-proto" lang="fa" dir="rtl">
++        <a href={`/${locale}/blog/`} className="blog-card__link">{BACK[locale] ?? BACK.fa}</a>
+         <time className="blog-card__date">{post.date}</time>
+         <SectionTitle as="h1" title={post.title} className="blog-page__title" />
+         {/* eslint-disable-next-line @next/next/no-img-element */}
+diff --git a/src/app/[locale]/blog/page.tsx b/src/app/[locale]/blog/page.tsx
+index 99c6a0a..d7443d2 100644
+--- a/src/app/[locale]/blog/page.tsx
++++ b/src/app/[locale]/blog/page.tsx
+@@ -1,5 +1,5 @@
+ import type { Metadata } from 'next';
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import { type Locale } from '@/lib/i18n';
+ import Navbar from '@/components/layout/Navbar';
+ import Footer from '@/components/layout/Footer';
+@@ -7,7 +7,39 @@ import SectionTitle from '@/components/ui/SectionTitle';
+ import { getMessages } from '@/lib/messages';
+ import { BLOG_POSTS } from '@/content/blog-posts';
+ 
+-export const metadata: Metadata = { title: 'وبلاگ | پارسیان آی‌تی' };
++/** UI text around the posts. The posts themselves are written in Persian only (for now). */
++const UI: Record<string, { title: string; eyebrow: string; heading: string; more: string; note?: string }> = {
++  fa: { title: 'وبلاگ | پارسیان آی‌تی', eyebrow: 'وبلاگ', heading: 'یادداشت‌های فنی و مدیریت محصول', more: 'ادامه مطلب' },
++  en: {
++    title: 'Blog | Parsian IT',
++    eyebrow: 'Blog',
++    heading: 'Notes on software and product management',
++    more: 'Read (in Persian)',
++    note: 'Our articles are in Persian for now. English versions are on the way.',
++  },
++  ar: {
++    title: 'المدونة | بارسيان آي تي',
++    eyebrow: 'المدونة',
++    heading: 'ملاحظات في البرمجيات وإدارة المنتجات',
++    more: 'اقرأ (بالفارسية)',
++    note: 'مقالاتنا متاحة بالفارسية حاليًا، والنسخ العربية قيد الإعداد.',
++  },
++};
++
++/**
++ * SEO: until the posts are translated, /en/blog/ and /ar/blog/ would show Persian text to English and Arabic
++ * readers. They stay usable, but are kept out of the index and point to the Persian page as canonical.
++ */
++export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
++  const { locale } = await params;
++  const ui = UI[locale] ?? UI.fa;
++  if (locale === 'fa') return { title: { absolute: ui.title }, description: 'یادداشت‌های پارسیان آی‌تی دربارهٔ مدیریت محصول، توسعهٔ نرم‌افزار و هوش مصنوعی در محصولات واقعی.', alternates: { canonical: pageAlternates('fa', 'blog/').canonical } };
++  return {
++    title: { absolute: ui.title },
++    alternates: { canonical: pageAlternates('fa', 'blog/').canonical },
++    robots: { index: false, follow: true },
++  };
++}
+ 
+ export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+   const { locale: loc } = await params;
+@@ -23,22 +55,24 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
+     }
+   };
+   flatten(raw);
++  const ui = UI[locale] ?? UI.fa;
+ 
+   return (
+     <>
+       <Navbar locale={locale} messages={messages} />
+       <main className="blog-page container-proto">
+-        <span className="sec-eyebrow-proto">وبلاگ</span>
+-        <SectionTitle as="h1" title="یادداشت‌های فنی و مدیریت محصول" className="blog-page__title" />
++        <span className="sec-eyebrow-proto">{ui.eyebrow}</span>
++        <SectionTitle as="h1" title={ui.heading} className="blog-page__title" />
++        {ui.note && <p className="blog-page__note">{ui.note}</p>}
+         <ul className="blog-list">
+           {BLOG_POSTS.map((post) => (
+-            <li key={post.slug} className="blog-card">
++            <li key={post.slug} className="blog-card" lang={locale === 'fa' ? undefined : 'fa'} dir="rtl">
+               {/* eslint-disable-next-line @next/next/no-img-element */}
+               <img className="blog-card__cover" src={post.cover} alt="" loading="lazy" width={500} height={320} />
+               <time className="blog-card__date">{post.date}</time>
+               <h2 className="blog-card__title">{post.title}</h2>
+               <p className="blog-card__excerpt">{post.excerpt}</p>
+-              <a href={`/${locale}/blog/${post.slug}/`} className="blog-card__link">ادامه مطلب</a>
++              <a href={`/${locale}/blog/${post.slug}/`} className="blog-card__link">{ui.more}</a>
+             </li>
+           ))}
+         </ul>
+diff --git a/src/app/[locale]/case-studies/[slug]/page.tsx b/src/app/[locale]/case-studies/[slug]/page.tsx
+new file mode 100644
+index 0000000..c82124a
+--- /dev/null
++++ b/src/app/[locale]/case-studies/[slug]/page.tsx
+@@ -0,0 +1,75 @@
++import type { Metadata } from 'next';
++import { notFound } from 'next/navigation';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
++import { locales, type Locale } from '@/lib/i18n';
++import { getMessages } from '@/lib/messages';
++import { flattenMessages } from '@/lib/messages-flat';
++import Navbar from '@/components/layout/Navbar';
++import Footer from '@/components/layout/Footer';
++import CaseStudyView from '@/components/case-studies/CaseStudyView';
++import { CASE_STUDIES, getCaseStudy } from '@/content/case-studies';
++import { BRAND, ORG_ID, PAGE_UI, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
++
++export const dynamicParams = false;
++
++export function generateStaticParams() {
++  return locales.flatMap((locale) => CASE_STUDIES.map((c) => ({ locale, slug: c.slug })));
++}
++
++export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
++  const { locale, slug } = await params;
++  const cs = getCaseStudy(slug);
++  if (!cs || !locales.includes(locale as Locale)) return {};
++  const c = cs.copy[locale as Locale];
++  const alt = pageAlternates(locale, `case-studies/${slug}/`);
++  const image = `${SITE}${cs.images[0]}`;
++  return {
++    title: { absolute: c.metaTitle },
++    description: c.metaDesc,
++    alternates: alt,
++    openGraph: { type: 'article', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc, images: [{ url: image }] },
++  };
++}
++
++export default async function CaseStudyPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
++  const { locale: loc, slug } = await params;
++  setContentLocale(loc);
++  const cs = getCaseStudy(slug);
++  if (!cs || !locales.includes(loc as Locale)) notFound();
++  const locale = loc as Locale;
++  const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
++  const c = cs.copy[locale];
++  const ui = PAGE_UI[locale];
++  const url = `${SITE}/${locale}/case-studies/${slug}/`;
++  const ld = [
++    {
++      '@context': 'https://schema.org',
++      '@type': 'Article',
++      '@id': `${url}#article`,
++      headline: c.h1,
++      description: c.metaDesc,
++      inLanguage: locale,
++      url,
++      image: cs.images.map((i) => `${SITE}${i}`),
++      author: { '@id': ORG_ID },
++      publisher: { '@id': ORG_ID },
++      about: { '@type': 'CreativeWork', name: c.name, ...(cs.url ? { url: cs.url } : {}) },
++    },
++    breadcrumbLd([
++      { name: BRAND[locale], url: `${SITE}/${locale}/` },
++      { name: ui.caseStudies, url: `${SITE}/${locale}/case-studies/` },
++      { name: c.name, url },
++    ]),
++  ];
++
++  return (
++    <>
++      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
++      <Navbar locale={locale} messages={messages} />
++      <main id="main">
++        <CaseStudyView cs={cs} locale={locale} />
++      </main>
++      <Footer locale={locale} messages={messages} />
++    </>
++  );
++}
+diff --git a/src/app/[locale]/case-studies/page.tsx b/src/app/[locale]/case-studies/page.tsx
+new file mode 100644
+index 0000000..f92e6ef
+--- /dev/null
++++ b/src/app/[locale]/case-studies/page.tsx
+@@ -0,0 +1,61 @@
++import type { Metadata } from 'next';
++import { notFound } from 'next/navigation';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
++import { locales, type Locale } from '@/lib/i18n';
++import { getMessages } from '@/lib/messages';
++import { flattenMessages } from '@/lib/messages-flat';
++import Navbar from '@/components/layout/Navbar';
++import Footer from '@/components/layout/Footer';
++import CaseStudiesIndex from '@/components/case-studies/CaseStudiesIndex';
++import { CASE_STUDIES } from '@/content/case-studies';
++import { BRAND, PAGE_UI, SITE, breadcrumbLd, ldJson } from '@/lib/seo-pages';
++
++const TITLES: Record<Locale, string> = {
++  en: 'Case Studies: Software, AI and App Projects | Parsian IT',
++  ar: 'دراسات حالة: مشاريع برمجيات وذكاء اصطناعي وتطبيقات | بارسيان آي تي',
++  fa: 'نمونه‌کارهای تفصیلی: پروژه‌های نرم‌افزار، هوش مصنوعی و اپ | پارسیان آی‌تی',
++};
++
++export function generateStaticParams() {
++  return locales.map((locale) => ({ locale }));
++}
++
++export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
++  const { locale } = await params;
++  if (!locales.includes(locale as Locale)) return {};
++  const l = locale as Locale;
++  return {
++    title: { absolute: TITLES[l] },
++    description: PAGE_UI[l].casesSub,
++    alternates: pageAlternates(locale, 'case-studies/'),
++  };
++}
++
++export default async function CaseStudiesPage({ params }: { params: Promise<{ locale: string }> }) {
++  const { locale: loc } = await params;
++  setContentLocale(loc);
++  if (!locales.includes(loc as Locale)) notFound();
++  const locale = loc as Locale;
++  const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
++  const ld = [
++    {
++      '@context': 'https://schema.org',
++      '@type': 'ItemList',
++      itemListElement: CASE_STUDIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/${locale}/case-studies/${c.slug}/`, name: c.copy[locale].name })),
++    },
++    breadcrumbLd([
++      { name: BRAND[locale], url: `${SITE}/${locale}/` },
++      { name: PAGE_UI[locale].caseStudies, url: `${SITE}/${locale}/case-studies/` },
++    ]),
++  ];
++  return (
++    <>
++      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
++      <Navbar locale={locale} messages={messages} />
++      <main id="main">
++        <CaseStudiesIndex locale={locale} />
++      </main>
++      <Footer locale={locale} messages={messages} />
++    </>
++  );
++}
+diff --git a/src/app/[locale]/contact/page.tsx b/src/app/[locale]/contact/page.tsx
+index cb42129..233ef45 100644
+--- a/src/app/[locale]/contact/page.tsx
++++ b/src/app/[locale]/contact/page.tsx
+@@ -1,10 +1,34 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
++import type { Metadata } from 'next';
+ import { type Locale } from '@/lib/i18n';
+ import Navbar from '@/components/layout/Navbar';
+ import Footer from '@/components/layout/Footer';
+ import ContactSection from '@/components/sections/home/ContactSection';
+ import { getMessages } from '@/lib/messages';
+ 
++const TITLES: Record<string, string> = {
++  fa: 'تماس با پارسیان آی‌تی | مشاوره اولیه رایگان',
++  en: 'Contact Parsian IT | Free Initial Consultation',
++  ar: 'تواصل مع بارسيان آي تي | استشارة أولية مجانية',
++};
++const DESCRIPTIONS: Record<string, string> = {
++  fa: 'درباره پروژه نرم‌افزار، اپلیکیشن یا هوش مصنوعی خود بنویسید. مشاوره اول رایگان است و به فارسی، انگلیسی یا عربی پاسخ می‌دهیم.',
++  en: 'Tell us about your software, app or AI project. The first consultation is free, and we reply in English, Arabic or Persian.',
++  ar: 'أخبرنا عن مشروعك البرمجي أو تطبيقك أو حل الذكاء الاصطناعي. الاستشارة الأولى مجانية، ونرد بالعربية أو الإنجليزية أو الفارسية.',
++};
++
++export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
++  const { locale } = await params;
++  const title = TITLES[locale] ?? TITLES.fa;
++  const description = DESCRIPTIONS[locale] ?? DESCRIPTIONS.fa;
++  return {
++    title: { absolute: title },
++    description,
++    alternates: pageAlternates(locale, 'contact/'),
++    openGraph: { type: 'website', url: pageAlternates(locale, 'contact/').canonical, siteName: 'Parsian IT', title, description },
++  };
++}
++
+ export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+   const { locale: loc } = await params;
+   setContentLocale(loc);
+diff --git a/src/app/[locale]/page.tsx b/src/app/[locale]/page.tsx
+index 6e94527..65f22b5 100644
+--- a/src/app/[locale]/page.tsx
++++ b/src/app/[locale]/page.tsx
+@@ -1,4 +1,4 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -60,10 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: title },
+     description,
+-    alternates: {
+-      canonical: `/${locale}/`,
+-      languages: { fa: '/fa/', en: '/en/', ar: '/ar/', 'x-default': '/fa/' },
+-    },
++    alternates: pageAlternates(locale, ''),
+     openGraph: {
+       type: 'website',
+       url: `/${locale}/`,
+diff --git a/src/app/[locale]/plugins/ai-try-on/page.tsx b/src/app/[locale]/plugins/ai-try-on/page.tsx
+index 4a0c4d6..f2e809f 100644
+--- a/src/app/[locale]/plugins/ai-try-on/page.tsx
++++ b/src/app/[locale]/plugins/ai-try-on/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { Camera, Check, ChevronDown, Heart, Layers, Palette, ShieldCheck, SlidersHorizontal, Sparkles, Users } from 'lucide-react';
+@@ -64,10 +64,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -89,8 +89,8 @@ function jsonLd() {
+       applicationCategory: 'BusinessApplication',
+       applicationSubCategory: 'WordPress plugin',
+       operatingSystem: 'WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       downloadUrl: `${SITE_URL}${ct.l(PLUGIN_FILE)}`,
+       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+@@ -100,8 +100,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/branch-locator/page.tsx b/src/app/[locale]/plugins/branch-locator/page.tsx
+index f852245..1aefcf6 100644
+--- a/src/app/[locale]/plugins/branch-locator/page.tsx
++++ b/src/app/[locale]/plugins/branch-locator/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { Building2, Check, ChevronDown, Clock, Filter, LayoutList, LocateFixed, Map, Navigation, Type } from 'lucide-react';
+@@ -52,10 +52,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -74,8 +74,8 @@ function jsonLd() {
+       name: ct.l(PRODUCT_NAME_FA),
+       alternateName: ct.l(PRODUCT_NAME),
+       serviceType: ct('طراحی وبسایت با ویجت نقشه شعب'),
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       provider: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+     },
+@@ -83,8 +83,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/coffee-slider/page.tsx b/src/app/[locale]/plugins/coffee-slider/page.tsx
+index ae35606..1c83e4b 100644
+--- a/src/app/[locale]/plugins/coffee-slider/page.tsx
++++ b/src/app/[locale]/plugins/coffee-slider/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import {
+@@ -75,10 +75,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -96,7 +96,7 @@ function jsonLd() {
+       '@type': 'Product',
+       name: ct.l(PRODUCT_NAME_FA),
+       alternateName: ct.l(PRODUCT_NAME),
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       image: OG_IMAGE,
+       description: ct.l(DESCRIPTION),
+       brand: { '@type': 'Brand', name: 'Parsian IT' },
+@@ -106,8 +106,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/garment-rack/page.tsx b/src/app/[locale]/plugins/garment-rack/page.tsx
+index 7512a10..7855327 100644
+--- a/src/app/[locale]/plugins/garment-rack/page.tsx
++++ b/src/app/[locale]/plugins/garment-rack/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { Check, ChevronDown, Eye, Film, Filter, Keyboard, LayoutGrid, RotateCw, SlidersHorizontal, Zap } from 'lucide-react';
+@@ -64,10 +64,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -89,8 +89,8 @@ function jsonLd() {
+       applicationCategory: 'BusinessApplication',
+       applicationSubCategory: 'WordPress plugin',
+       operatingSystem: 'WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       downloadUrl: `${SITE_URL}${ct.l(PLUGIN_FILE)}`,
+       license: 'https://www.gnu.org/licenses/gpl-2.0.html',
+@@ -101,8 +101,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/hair-color/page.tsx b/src/app/[locale]/plugins/hair-color/page.tsx
+index 1f0f882..fc7d1cd 100644
+--- a/src/app/[locale]/plugins/hair-color/page.tsx
++++ b/src/app/[locale]/plugins/hair-color/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { Check, ChevronDown, Droplets, FlaskConical, Layers, Palette, ScanFace, Sparkles, ArrowUpLeft } from 'lucide-react';
+@@ -52,10 +52,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -75,8 +75,8 @@ function jsonLd() {
+       alternateName: ct.l(PRODUCT_NAME),
+       applicationCategory: 'BusinessApplication',
+       operatingSystem: 'Web, WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+     },
+@@ -84,8 +84,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/lip-studio/page.tsx b/src/app/[locale]/plugins/lip-studio/page.tsx
+index 126e88b..9de7782 100644
+--- a/src/app/[locale]/plugins/lip-studio/page.tsx
++++ b/src/app/[locale]/plugins/lip-studio/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { ArrowUpLeft, Camera, Check, ChevronDown, Layers, Palette, ShoppingBag, Sparkles, SwatchBook } from 'lucide-react';
+@@ -52,10 +52,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -75,8 +75,8 @@ function jsonLd() {
+       alternateName: ct.l(PRODUCT_NAME),
+       applicationCategory: 'BusinessApplication',
+       operatingSystem: 'Web, WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+     },
+@@ -84,8 +84,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/outfit-adviser/page.tsx b/src/app/[locale]/plugins/outfit-adviser/page.tsx
+index 32db88e..aea0c39 100644
+--- a/src/app/[locale]/plugins/outfit-adviser/page.tsx
++++ b/src/app/[locale]/plugins/outfit-adviser/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { BarChart3, Camera, Check, ChevronDown, Minus, Palette, ShieldCheck, Shirt, ShoppingCart, Sparkles, Store } from 'lucide-react';
+@@ -63,10 +63,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+     keywords: [ct('افزونه ووکامرس'), ct('مشاور استایل'), ct('هوش مصنوعی فروشگاه لباس'), ct('پرو مجازی')],
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -89,8 +89,8 @@ function jsonLd() {
+       applicationCategory: 'BusinessApplication',
+       applicationSubCategory: 'WordPress plugin',
+       operatingSystem: 'WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       downloadUrl: `${SITE_URL}${ct.l(FREE_FILE)}`,
+       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+@@ -105,14 +105,14 @@ function jsonLd() {
+       contentUrl: `${SITE_URL}${ct.l(DEMO_VIDEO).src}`,
+       uploadDate: '2026-10-24T00:00:00+03:30',
+       duration: 'PT1M1S',
+-      inLanguage: 'fa',
++      inLanguage: ct.lang,
+     },
+     {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/pizza-builder/page.tsx b/src/app/[locale]/plugins/pizza-builder/page.tsx
+index b7b7180..f74e8e0 100644
+--- a/src/app/[locale]/plugins/pizza-builder/page.tsx
++++ b/src/app/[locale]/plugins/pizza-builder/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { ArrowUpLeft, Check, ChevronDown, Flame, Hand, LayoutList, Maximize2, ReceiptText, Smartphone, Truck, Type } from 'lucide-react';
+@@ -56,10 +56,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -78,8 +78,8 @@ function jsonLd() {
+       name: ct.l(PRODUCT_NAME_FA),
+       alternateName: ct.l(PRODUCT_NAME),
+       serviceType: ct('طراحی وبسایت رستوران با ویجت پیتزا ساز'),
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       provider: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+     },
+@@ -87,8 +87,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME_FA), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/plugins/shoppable-reels/page.tsx b/src/app/[locale]/plugins/shoppable-reels/page.tsx
+index 1b3ae5c..24af7c5 100644
+--- a/src/app/[locale]/plugins/shoppable-reels/page.tsx
++++ b/src/app/[locale]/plugins/shoppable-reels/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -57,10 +57,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: CANONICAL },
++    alternates: { canonical: ct(CANONICAL), languages: languageAlternates(PRODUCT_PATH) },
+     openGraph: {
+       type: 'website',
+-      url: CANONICAL,
++      url: ct(CANONICAL),
+       siteName: 'Parsian IT',
+       locale: ct.og,
+       title: ct.l(TITLE),
+@@ -81,8 +81,8 @@ function jsonLd() {
+       applicationCategory: 'BusinessApplication',
+       applicationSubCategory: 'WordPress plugin',
+       operatingSystem: 'WordPress',
+-      url: CANONICAL,
+-      inLanguage: 'fa',
++      url: ct(CANONICAL),
++      inLanguage: ct.lang,
+       description: ct.l(DESCRIPTION),
+       publisher: { '@type': 'Organization', name: 'Parsian IT', url: SITE_URL },
+       // ریال = تومان × ۱۰ (واحد استاندارد ISO 4217)
+@@ -91,7 +91,7 @@ function jsonLd() {
+         name: `${ct.l(PRODUCT_NAME)} ${p.nameEn}`,
+         price: String(p.priceToman * 10),
+         priceCurrency: 'IRR',
+-        url: `${SITE_URL}/fa/plugins/${ct.l(PRODUCT_SLUG)}/checkout/${p.id}/`,
++        url: ct(`${SITE_URL}/fa/plugins/${PRODUCT_SLUG}/checkout/${p.id}/`),
+         availability: 'https://schema.org/InStock',
+       })),
+     },
+@@ -99,8 +99,8 @@ function jsonLd() {
+       '@context': 'https://schema.org',
+       '@type': 'BreadcrumbList',
+       itemListElement: [
+-        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: `${SITE_URL}/fa/` },
+-        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME), item: CANONICAL },
++        { '@type': 'ListItem', position: 1, name: ct('پارسیان آی‌تی'), item: ct(`${SITE_URL}/fa/`) },
++        { '@type': 'ListItem', position: 2, name: ct.l(PRODUCT_NAME), item: ct(CANONICAL) },
+       ],
+     },
+     {
+diff --git a/src/app/[locale]/portfolio/page.tsx b/src/app/[locale]/portfolio/page.tsx
+index d7c1428..873c33e 100644
+--- a/src/app/[locale]/portfolio/page.tsx
++++ b/src/app/[locale]/portfolio/page.tsx
+@@ -1,4 +1,4 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -24,10 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: TITLES[locale] ?? TITLES.fa },
+     description: String(raw.portfolioPage?.sub ?? ''),
+-    alternates: {
+-      canonical: `/${locale}/portfolio/`,
+-      languages: { fa: '/fa/portfolio/', en: '/en/portfolio/', ar: '/ar/portfolio/', 'x-default': '/fa/portfolio/' },
+-    },
++    alternates: pageAlternates(locale, 'portfolio/'),
+   };
+ }
+ 
+diff --git a/src/app/[locale]/pricing/page.tsx b/src/app/[locale]/pricing/page.tsx
+index e247d09..32f45e9 100644
+--- a/src/app/[locale]/pricing/page.tsx
++++ b/src/app/[locale]/pricing/page.tsx
+@@ -1,4 +1,4 @@
+-import { ct, setContentLocale } from '@/lib/content-i18n/server';
++import { ct, languageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: ct.l(TITLE) },
+     description: ct.l(DESCRIPTION),
+-    alternates: { canonical: ct.l(CANONICAL) },
++    alternates: { canonical: ct.l(CANONICAL), languages: languageAlternates('/fa/pricing/') },
+     openGraph: { type: 'website', url: ct.l(CANONICAL), siteName: 'Parsian IT', locale: ct.og, title: ct.l(TITLE), description: ct.l(DESCRIPTION) },
+   };
+ }
+diff --git a/src/app/[locale]/services/[slug]/page.tsx b/src/app/[locale]/services/[slug]/page.tsx
+new file mode 100644
+index 0000000..82d7ea2
+--- /dev/null
++++ b/src/app/[locale]/services/[slug]/page.tsx
+@@ -0,0 +1,75 @@
++import type { Metadata } from 'next';
++import { notFound } from 'next/navigation';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
++import { locales, type Locale } from '@/lib/i18n';
++import { getMessages } from '@/lib/messages';
++import { flattenMessages } from '@/lib/messages-flat';
++import Navbar from '@/components/layout/Navbar';
++import Footer from '@/components/layout/Footer';
++import ServiceDetailView from '@/components/services/ServiceDetailView';
++import { SERVICES, getService } from '@/content/services';
++import { AREA_SERVED, BRAND, ORG_ID, PAGE_UI, SITE, breadcrumbLd, faqLd, ldJson } from '@/lib/seo-pages';
++
++export const dynamicParams = false;
++
++export function generateStaticParams() {
++  return locales.flatMap((locale) => SERVICES.map((s) => ({ locale, slug: s.slug })));
++}
++
++export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
++  const { locale, slug } = await params;
++  const service = getService(slug);
++  if (!service || !locales.includes(locale as Locale)) return {};
++  const c = service.copy[locale as Locale];
++  const alt = pageAlternates(locale, `services/${slug}/`);
++  return {
++    title: { absolute: c.metaTitle },
++    description: c.metaDesc,
++    alternates: alt,
++    openGraph: { type: 'website', url: alt.canonical, siteName: 'Parsian IT', title: c.metaTitle, description: c.metaDesc },
++  };
++}
++
++export default async function ServicePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
++  const { locale: loc, slug } = await params;
++  setContentLocale(loc);
++  const service = getService(slug);
++  if (!service || !locales.includes(loc as Locale)) notFound();
++  const locale = loc as Locale;
++  const messages = flattenMessages((await getMessages(locale)) as Record<string, unknown>);
++  const c = service.copy[locale];
++  const ui = PAGE_UI[locale];
++  const url = `${SITE}/${locale}/services/${slug}/`;
++  const ld = [
++    {
++      '@context': 'https://schema.org',
++      '@type': 'Service',
++      '@id': `${url}#service`,
++      name: c.name,
++      serviceType: c.name,
++      description: c.metaDesc,
++      url,
++      inLanguage: locale,
++      provider: { '@id': ORG_ID },
++      areaServed: AREA_SERVED,
++      availableLanguage: ['en', 'ar', 'fa'],
++    },
++    faqLd(c.faqs, locale),
++    breadcrumbLd([
++      { name: BRAND[locale], url: `${SITE}/${locale}/` },
++      { name: ui.services, url: `${SITE}/${locale}/services/` },
++      { name: c.name, url },
++    ]),
++  ];
++
++  return (
++    <>
++      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
++      <Navbar locale={locale} messages={messages} />
++      <main id="main">
++        <ServiceDetailView service={service} locale={locale} />
++      </main>
++      <Footer locale={locale} messages={messages} />
++    </>
++  );
++}
+diff --git a/src/app/[locale]/services/page.tsx b/src/app/[locale]/services/page.tsx
+index e42b619..1e435ff 100644
+--- a/src/app/[locale]/services/page.tsx
++++ b/src/app/[locale]/services/page.tsx
+@@ -1,4 +1,4 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -26,10 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+   return {
+     title: { absolute: TITLES[locale as Locale] },
+     description,
+-    alternates: {
+-      canonical: `/${locale}/services/`,
+-      languages: { fa: '/fa/services/', en: '/en/services/', ar: '/ar/services/', 'x-default': '/fa/services/' },
+-    },
++    alternates: pageAlternates(locale, 'services/'),
+     openGraph: { type: 'website', url: `/${locale}/services/`, siteName: 'Parsian IT', title: TITLES[locale as Locale], description },
+   };
+ }
+diff --git a/src/app/[locale]/shop/page.tsx b/src/app/[locale]/shop/page.tsx
+index 3adc2b3..c5fc7b7 100644
+--- a/src/app/[locale]/shop/page.tsx
++++ b/src/app/[locale]/shop/page.tsx
+@@ -1,4 +1,4 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import { BOOK_SHOP_ENABLED } from '@/config/features';
+ import { notFound } from 'next/navigation';
+ import type { Metadata } from 'next';
+@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+     en: 'Books & Courses | Parsian IT',
+     ar: 'الكتب والدورات | بارسيان IT',
+   };
+-  return { title: titles[locale] ?? titles.fa };
++  return { title: titles[locale] ?? titles.fa, alternates: pageAlternates(locale, 'shop/') };
+ }
+ 
+ export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
+diff --git a/src/app/[locale]/web-design/page.tsx b/src/app/[locale]/web-design/page.tsx
+index d565950..064ac72 100644
+--- a/src/app/[locale]/web-design/page.tsx
++++ b/src/app/[locale]/web-design/page.tsx
+@@ -1,4 +1,4 @@
+-import { setContentLocale } from '@/lib/content-i18n/server';
++import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
+ import type { Metadata } from 'next';
+ import { notFound } from 'next/navigation';
+ import { locales, type Locale } from '@/lib/i18n';
+@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
+     en: 'Web Design | Parsian IT',
+     ar: 'تصميم المواقع | Parsian IT',
+   };
+-  return { title: titles[locale] ?? titles.fa };
++  return { title: titles[locale] ?? titles.fa, alternates: pageAlternates(locale, 'web-design/') };
+ }
+ 
+ function flatten(o: Record<string, unknown>, out: Record<string, string>, p = '') {
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index eb86962..395b188 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -5,18 +5,47 @@ const themeInit = `(function(){try{var t=localStorage.getItem('parsian-theme');v
+ 
+ const localeInit = `(function(){var p=location.pathname.split('/').filter(Boolean);var l=['fa','en','ar'].includes(p[0])?p[0]:'fa';document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';})();`;
+ 
++/**
++ * One Organization (+ WebSite) node for the whole site. Pages point to it by @id (#org)
++ * from their Service, Article and Breadcrumb data.
++ */
+ const orgJsonLd = {
+   '@context': 'https://schema.org',
+-  '@type': 'Organization',
+-  name: 'Parsian IT',
+-  url: 'https://parsianitco.com',
+-  logo: 'https://parsianitco.com/logo-horizontal-dark.png',
+-  slogan: 'Quality is our business plan',
+-  contactPoint: {
+-    '@type': 'ContactPoint',
+-    telephone: '+98-912-251-8754',
+-    contactType: 'customer service',
+-  },
++  '@graph': [
++    {
++      '@type': 'Organization',
++      '@id': 'https://parsianitco.com/#org',
++      name: 'Parsian IT',
++      legalName: 'Parsian IT Group',
++      alternateName: ['Parsian IT Group', 'پارسیان آی‌تی', 'بارسيان آي تي'],
++      url: 'https://parsianitco.com',
++      logo: 'https://parsianitco.com/logo-horizontal-dark.png',
++      slogan: 'Quality is our business plan',
++      description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
++      email: 'info@parsianitco.com',
++      foundingDate: '2019',
++      address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
++      contactPoint: {
++        '@type': 'ContactPoint',
++        telephone: '+98-912-251-8754',
++        email: 'info@parsianitco.com',
++        contactType: 'sales',
++        availableLanguage: ['English', 'Arabic', 'Persian'],
++      },
++      founder: { '@type': 'Person', name: 'Maryam Askari', jobTitle: 'CEO & Founder' },
++      sameAs: ['https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/'],
++      knowsLanguage: ['en', 'ar', 'fa'],
++      knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
++    },
++    {
++      '@type': 'WebSite',
++      '@id': 'https://parsianitco.com/#website',
++      url: 'https://parsianitco.com',
++      name: 'Parsian IT',
++      publisher: { '@id': 'https://parsianitco.com/#org' },
++      inLanguage: ['fa', 'en', 'ar'],
++    },
++  ],
+ };
+ 
+ export const metadata: Metadata = {
+@@ -54,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode })
+         <script dangerouslySetInnerHTML={{ __html: localeInit }} />
+       </head>
+       <body suppressHydrationWarning>
+-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', '@id': 'https://parsianitco.com/#org', name: 'Parsian IT', alternateName: ['پارسیان آی‌تی', 'بارسيان IT'], url: 'https://parsianitco.com', email: 'info@parsianitco.com', foundingDate: '2019', address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' }, knowsLanguage: ['fa', 'en', 'ar'] }, { '@type': 'WebSite', '@id': 'https://parsianitco.com/#website', url: 'https://parsianitco.com', name: 'Parsian IT', publisher: { '@id': 'https://parsianitco.com/#org' }, inLanguage: ['fa', 'en', 'ar'] } ] }) }} />
+         {children}
+       </body>
+     </html>
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+index 390f39c..f9048b4 100644
+--- a/src/app/sitemap.ts
++++ b/src/app/sitemap.ts
+@@ -1,5 +1,9 @@
+ import type { MetadataRoute } from 'next';
+ import { locales } from '@/lib/i18n';
++import { BLOG_POSTS } from '@/content/blog-posts';
++import { BOOK_SHOP_ENABLED } from '@/config/features';
++import { SERVICES } from '@/content/services';
++import { CASE_STUDIES } from '@/content/case-studies';
+ 
+ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com';
+ 
+@@ -8,28 +12,43 @@ const STATIC_PATHS = [
+   '', 'about', 'blog', 'contact', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
+   'plugins/ai-product-finder', 'plugins/ai-try-on', 'plugins/branch-locator', 'plugins/coffee-slider',
+   'plugins/fabric-gallery', 'plugins/fit-tryon', 'plugins/garment-rack', 'plugins/gift-box',
+-  'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio',
++  'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio', 'plugins/mannequin-360',
+   'plugins/outfit-adviser', 'plugins/pizza-builder', 'plugins/product-configurator', 'plugins/product-finder',
+   'plugins/ramp-slider', 'plugins/shoppable-reels', 'plugins/skin-routine-advisor', 'plugins/smart-bundle',
+   'plugins/smart-compare', 'plugins/smart-size-finder', 'plugins/sofa-studio',
++  'case-studies',
++  ...SERVICES.map((s) => `services/${s.slug}`),
++  ...CASE_STUDIES.map((c) => `case-studies/${c.slug}`),
+ ];
+ 
++/** Pages whose content exists in Persian only for now: listed once, at /fa/, with no hreflang. */
++const FA_ONLY = new Set(['blog']);
++
+ export default function sitemap(): MetadataRoute.Sitemap {
+   const now = new Date();
+   const entries: MetadataRoute.Sitemap = [];
+   for (const path of STATIC_PATHS) {
++    if (path === 'shop' && !BOOK_SHOP_ENABLED) continue;
++    if (FA_ONLY.has(path)) {
++      entries.push({ url: `${BASE}/fa/${path}/`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
++      continue;
++    }
+     const languages: Record<string, string> = {};
+     for (const l of locales) languages[l] = `${BASE}/${l}/${path ? path + '/' : ''}`;
+-    languages['x-default'] = `${BASE}/fa/${path ? path + '/' : ''}`;
++    // x-default = English, for visitors whose language is not fa/en/ar
++    languages['x-default'] = `${BASE}/en/${path ? path + '/' : ''}`;
+     for (const l of locales) {
+       entries.push({
+         url: `${BASE}/${l}/${path ? path + '/' : ''}`,
+         lastModified: now,
+         changeFrequency: path === '' ? 'weekly' : 'monthly',
+-        priority: path === '' ? 1 : 0.7,
++        priority: path === '' ? 1 : path.startsWith('services/') ? 0.9 : path.startsWith('case-studies/') ? 0.8 : 0.7,
+         alternates: { languages },
+       });
+     }
+   }
++  for (const post of BLOG_POSTS) {
++    entries.push({ url: `${BASE}/fa/blog/${post.slug}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
++  }
+   return entries;
+ }
+diff --git a/src/components/case-studies/CaseStudiesIndex.tsx b/src/components/case-studies/CaseStudiesIndex.tsx
+new file mode 100644
+index 0000000..ecdbdca
+--- /dev/null
++++ b/src/components/case-studies/CaseStudiesIndex.tsx
+@@ -0,0 +1,47 @@
++import Link from 'next/link';
++import { type Locale, localeConfig } from '@/lib/i18n';
++import { CASE_STUDIES } from '@/content/case-studies';
++import { PAGE_UI } from '@/lib/seo-pages';
++
++export default function CaseStudiesIndex({ locale }: { locale: Locale }) {
++  const ui = PAGE_UI[locale];
++  return (
++    <div className="svc-page svc-detail" dir={localeConfig[locale].dir}>
++      <section className="svc-hero" aria-labelledby="cs-index-title">
++        <div className="container-proto">
++          <nav className="seo-crumbs" aria-label="Breadcrumb">
++            <Link href={`/${locale}/`}>{ui.home}</Link>
++            <span aria-hidden="true">/</span>
++            <span aria-current="page">{ui.caseStudies}</span>
++          </nav>
++          <h1 id="cs-index-title" className="svc-hero__title svc-detail__title">{ui.casesTitle}</h1>
++          <p className="svc-hero__sub">{ui.casesSub}</p>
++        </div>
++      </section>
++      <section className="svc-chapter">
++        <div className="container-proto">
++          <ul className="svc-projects seo-case-grid">
++            {CASE_STUDIES.map((cs) => {
++              const c = cs.copy[locale];
++              return (
++                <li key={cs.slug}>
++                  <Link className="svc-project glass" href={`/${locale}/case-studies/${cs.slug}/`}>
++                    <span className="svc-project__media">
++                      {/* eslint-disable-next-line @next/next/no-img-element */}
++                      <img src={cs.images[0]} alt={c.name} loading="lazy" decoding="async" width={1200} height={750} />
++                    </span>
++                    <span className="svc-project__meta">
++                      <span className="svc-project__cat">{c.client}</span>
++                      <span className="svc-project__name">{c.h1}</span>
++                      <span className="svc-project__desc">{c.results[0]?.value} {c.results[0]?.label}</span>
++                    </span>
++                  </Link>
++                </li>
++              );
++            })}
++          </ul>
++        </div>
++      </section>
++    </div>
++  );
++}
+diff --git a/src/components/case-studies/CaseStudyView.tsx b/src/components/case-studies/CaseStudyView.tsx
+new file mode 100644
+index 0000000..1dcfcec
+--- /dev/null
++++ b/src/components/case-studies/CaseStudyView.tsx
+@@ -0,0 +1,110 @@
++import Link from 'next/link';
++import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight } from 'lucide-react';
++import { type Locale, localeConfig } from '@/lib/i18n';
++import { getService } from '@/content/services';
++import { CASE_STUDIES, type CaseStudy } from '@/content/case-studies';
++import { PAGE_UI } from '@/lib/seo-pages';
++
++/** One case study: client, challenge, what we built, results, outcome, services used. */
++export default function CaseStudyView({ cs, locale }: { cs: CaseStudy; locale: Locale }) {
++  const c = cs.copy[locale];
++  const ui = PAGE_UI[locale];
++  const dir = localeConfig[locale].dir;
++  const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
++  const Go = dir === 'rtl' ? ArrowUpLeft : ArrowUpRight;
++  const services = cs.services.map(getService).filter((x) => x !== undefined);
++  const more = CASE_STUDIES.filter((x) => x.slug !== cs.slug);
++
++  return (
++    <article className="svc-page svc-detail" dir={dir}>
++      <section className="svc-hero" aria-labelledby="cs-title">
++        <div className="container-proto">
++          <nav className="seo-crumbs" aria-label="Breadcrumb">
++            <Link href={`/${locale}/`}>{ui.home}</Link>
++            <span aria-hidden="true">/</span>
++            <Link href={`/${locale}/case-studies/`}>{ui.caseStudies}</Link>
++            <span aria-hidden="true">/</span>
++            <span aria-current="page">{c.name}</span>
++          </nav>
++          <p className="svc-chapter__label">{ui.client}: {c.client} · <span className="font-en">{cs.year}</span></p>
++          <h1 id="cs-title" className="svc-hero__title svc-detail__title">{c.h1}</h1>
++          <p className="svc-hero__sub svc-detail__lede">{c.summary}</p>
++          <ul className="seo-results">
++            {c.results.map((r) => (
++              <li key={r.label}>
++                <strong className="font-en" dir="ltr">{r.value}</strong>
++                <span>{r.label}</span>
++              </li>
++            ))}
++          </ul>
++        </div>
++      </section>
++
++      <section className="svc-chapter">
++        <div className="container-proto svc-chapter__grid">
++          <div className="svc-chapter__body">
++            <h2 className="svc-section-title">{ui.challenge}</h2>
++            <p className="svc-chapter__desc">{c.challenge}</p>
++            <h2 className="svc-section-title seo-gap">{ui.approach}</h2>
++            <ul className="seo-list">
++              {c.approach.map((a) => <li key={a}>{a}</li>)}
++            </ul>
++            <h2 className="svc-section-title seo-gap">{ui.outcome}</h2>
++            <p className="svc-chapter__desc">{c.outcome}</p>
++            <p className="svc-chapter__label seo-gap">{ui.stack}</p>
++            <ul className="svc-chapter__stack">
++              {cs.tech.map((t) => <li key={t} className="font-en" dir="ltr">{t}</li>)}
++            </ul>
++            {cs.url && (
++              <a className="pill-btn pill-btn--ghost seo-gap" href={cs.url} target="_blank" rel="noopener noreferrer">
++                <span>{ui.visit}</span> <Go size={16} aria-hidden="true" />
++              </a>
++            )}
++          </div>
++          <div className="svc-chapter__aside">
++            <ul className="seo-gallery">
++              {cs.images.map((src, i) => (
++                <li key={src}>
++                  {/* eslint-disable-next-line @next/next/no-img-element */}
++                  <img src={src} alt={`${c.name} ${i + 1}`} loading={i ? 'lazy' : 'eager'} decoding="async" width={1200} height={750} />
++                </li>
++              ))}
++            </ul>
++          </div>
++        </div>
++      </section>
++
++      <section className="svc-chapter">
++        <div className="container-proto">
++          <h2 className="svc-chapter__label">{ui.relatedServices}</h2>
++          <nav className="svc-hero__index">
++            {services.map((s) => (
++              <Link key={s.slug} href={`/${locale}/services/${s.slug}/`} className="svc-chip">{s.copy[locale].name}</Link>
++            ))}
++          </nav>
++          <h2 className="svc-chapter__label seo-gap">{ui.caseStudies}</h2>
++          <nav className="svc-hero__index">
++            {more.map((m) => (
++              <Link key={m.slug} href={`/${locale}/case-studies/${m.slug}/`} className="svc-chip">{m.copy[locale].name}</Link>
++            ))}
++          </nav>
++        </div>
++      </section>
++
++      <section className="svc-cta">
++        <div className="container-proto">
++          <div className="svc-cta__card">
++            <h2>{ui.ctaTitle}</h2>
++            <p>{ui.ctaSub}</p>
++            <div className="svc-cta__actions">
++              <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
++                <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
++                <span>{ui.cta}</span>
++              </Link>
++            </div>
++          </div>
++        </div>
++      </section>
++    </article>
++  );
++}
+diff --git a/src/components/layout/Footer.tsx b/src/components/layout/Footer.tsx
+index 8a95cfb..a9bc264 100644
+--- a/src/components/layout/Footer.tsx
++++ b/src/components/layout/Footer.tsx
+@@ -7,18 +7,14 @@ import { SITE } from '@/config/site';
+ import { cn } from '@/lib/utils';
+ import Logo from './Logo';
+ import TrustBadges from './TrustBadges';
++import { SERVICES } from '@/content/services';
++import { PAGE_UI } from '@/lib/seo-pages';
+ 
+ interface Props {
+   locale: Locale;
+   messages: Record<string, string>;
+ }
+ 
+-const SERVICE_LABELS: Record<Locale, string[]> = {
+-  fa: ['توسعه وبسایت', 'اپلیکیشن موبایل', 'هوش مصنوعی', 'سیستم CRM', 'خدمات سئو', 'دیجیتال ساینیج'],
+-  en: ['Web Development', 'Mobile Apps', 'AI Solutions', 'CRM Systems', 'SEO Services', 'Digital Signage'],
+-  ar: ['تطوير المواقع', 'تطبيقات الجوال', 'حلول الذكاء الاصطناعي', 'أنظمة CRM', 'خدمات SEO', 'اللافتات الرقمية'],
+-};
+-
+ const SOCIAL_LINKS = [
+   { Icon: MessageCircle, href: 'https://wa.me/989122518754', label: 'WhatsApp' },
+   { Icon: Camera, href: 'https://instagram.com/masgari.parsianit', label: 'Instagram' },
+@@ -34,6 +30,7 @@ export default function Footer({ locale, messages }: Props) {
+   const companyLinks: [string, string][] = [
+     [locale === 'en' ? 'About' : locale === 'ar' ? ct('من نحن') : ct('درباره ما'), `/${locale}/#about`],
+     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
++    [PAGE_UI[locale].caseStudies, `/${locale}/case-studies/`],
+     [t('nav.pricing'), ct('/fa/pricing/')],
+     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
+     [t('nav.blog'), `/${locale}/blog/`],
+@@ -73,10 +70,10 @@ export default function Footer({ locale, messages }: Props) {
+             <div className="footer-col">
+               <h4 className="footer-col-title">{t('nav.services')}</h4>
+               <ul className="footer-links">
+-                {ct.l(SERVICE_LABELS)[locale].map((label, i) => (
+-                  <li key={label}>
+-                    <Link href={`/${locale}/services/#svc-${i + 1}`} className="footer-link">
+-                      {label}
++                {SERVICES.map((s) => (
++                  <li key={s.slug}>
++                    <Link href={`/${locale}/services/${s.slug}/`} className="footer-link">
++                      {s.copy[locale].name}
+                     </Link>
+                   </li>
+                 ))}
+diff --git a/src/components/services/ServiceDetailView.tsx b/src/components/services/ServiceDetailView.tsx
+new file mode 100644
+index 0000000..53488d0
+--- /dev/null
++++ b/src/components/services/ServiceDetailView.tsx
+@@ -0,0 +1,161 @@
++import Link from 'next/link';
++import { ArrowLeft, ArrowRight } from 'lucide-react';
++import { type Locale, localeConfig } from '@/lib/i18n';
++import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
++import { SERVICES, type Service } from '@/content/services';
++import { getCaseStudy } from '@/content/case-studies';
++import { SVC_PROCESS } from '@/components/services/ServicesPageView';
++import { PAGE_UI } from '@/lib/seo-pages';
++
++/** One service: hero, deliverables, fit, process, related case studies, FAQ, CTA. */
++export default function ServiceDetailView({ service, locale }: { service: Service; locale: Locale }) {
++  const c = service.copy[locale];
++  const ui = PAGE_UI[locale];
++  const dir = localeConfig[locale].dir;
++  const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
++  const Icon = SERVICE_ICON_BY_KEY[service.icon] ?? SERVICE_ICON_COMPONENTS[0];
++  const cases = service.cases.map(getCaseStudy).filter((x) => x !== undefined);
++  const others = SERVICES.filter((s) => s.slug !== service.slug);
++
++  return (
++    <div className="svc-page svc-detail" dir={dir}>
++      <section className="svc-hero" aria-labelledby="svc-title">
++        <div className="container-proto">
++          <nav className="seo-crumbs" aria-label="Breadcrumb">
++            <Link href={`/${locale}/`}>{ui.home}</Link>
++            <span aria-hidden="true">/</span>
++            <Link href={`/${locale}/services/`}>{ui.services}</Link>
++            <span aria-hidden="true">/</span>
++            <span aria-current="page">{c.name}</span>
++          </nav>
++          <span className="svc-chapter__icon" aria-hidden="true"><Icon size={26} strokeWidth={1.6} /></span>
++          <h1 id="svc-title" className="svc-hero__title svc-detail__title">{c.h1}</h1>
++          <p className="svc-hero__sub svc-detail__lede">{c.lede}</p>
++          <div className="svc-cta__actions svc-detail__actions">
++            <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
++              <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
++              <span>{ui.cta}</span>
++            </Link>
++            {cases[0] && (
++              <Link href={`/${locale}/case-studies/${cases[0].slug}/`} className="pill-btn pill-btn--ghost">
++                {ui.readCase}: {cases[0].copy[locale].name}
++              </Link>
++            )}
++          </div>
++        </div>
++      </section>
++
++      <section className="svc-chapter" aria-labelledby="svc-deliver-title">
++        <div className="container-proto">
++          <h2 id="svc-deliver-title" className="svc-section-title">{ui.deliver}</h2>
++          <ul className="seo-cards">
++            {c.deliverables.map((d) => (
++              <li key={d.title} className="seo-card glass">
++                <h3>{d.title}</h3>
++                <p>{d.desc}</p>
++              </li>
++            ))}
++          </ul>
++          <div className="seo-split">
++            <div>
++              <h2 className="svc-chapter__label">{ui.fit}</h2>
++              <p className="svc-chapter__desc">{c.fit}</p>
++            </div>
++            <div>
++              <h2 className="svc-chapter__label">{ui.stack}</h2>
++              <ul className="svc-chapter__stack">
++                {service.stack.map((t) => (
++                  <li key={t} className="font-en" dir="ltr">{t}</li>
++                ))}
++              </ul>
++            </div>
++          </div>
++        </div>
++      </section>
++
++      <section className="svc-process" aria-labelledby="svc-process-title">
++        <div className="container-proto">
++          <h2 id="svc-process-title" className="svc-section-title">{ui.process}</h2>
++          <ol className="svc-timeline">
++            {SVC_PROCESS[locale].map((st) => (
++              <li key={st.num} className="svc-timeline__step">
++                <span className="svc-timeline__num font-en">{st.num}</span>
++                <h3>{st.title}</h3>
++                <p>{st.desc}</p>
++              </li>
++            ))}
++          </ol>
++        </div>
++      </section>
++
++      {cases.length > 0 && (
++        <section className="svc-chapter" aria-labelledby="svc-cases-title">
++          <div className="container-proto">
++            <h2 id="svc-cases-title" className="svc-section-title">{ui.related}</h2>
++            <ul className="svc-projects seo-case-grid">
++              {cases.map((cs) => {
++                const cc = cs.copy[locale];
++                return (
++                  <li key={cs.slug}>
++                    <Link className="svc-project glass" href={`/${locale}/case-studies/${cs.slug}/`}>
++                      <span className="svc-project__media">
++                        {/* eslint-disable-next-line @next/next/no-img-element */}
++                        <img src={cs.images[0]} alt={cc.name} loading="lazy" decoding="async" width={1200} height={750} />
++                      </span>
++                      <span className="svc-project__meta">
++                        <span className="svc-project__cat">{cc.client}</span>
++                        <span className="svc-project__name">{cc.h1}</span>
++                        <span className="svc-project__desc">{cc.results[0]?.value} {cc.results[0]?.label}</span>
++                      </span>
++                    </Link>
++                  </li>
++                );
++              })}
++            </ul>
++          </div>
++        </section>
++      )}
++
++      <section className="svc-chapter" aria-labelledby="svc-faq-title">
++        <div className="container-proto seo-faq-wrap">
++          <h2 id="svc-faq-title" className="svc-section-title">{ui.faq}</h2>
++          <div className="seo-faq">
++            {c.faqs.map((f) => (
++              <details key={f.q} className="seo-faq__item">
++                <summary>{f.q}</summary>
++                <p>{f.a}</p>
++              </details>
++            ))}
++          </div>
++        </div>
++      </section>
++
++      <section className="svc-chapter" aria-labelledby="svc-other-title">
++        <div className="container-proto">
++          <h2 id="svc-other-title" className="svc-chapter__label">{ui.otherServices}</h2>
++          <nav className="svc-hero__index">
++            {others.map((s) => (
++              <Link key={s.slug} href={`/${locale}/services/${s.slug}/`} className="svc-chip">{s.copy[locale].name}</Link>
++            ))}
++          </nav>
++        </div>
++      </section>
++
++      <section className="svc-cta" aria-labelledby="svc-cta-title">
++        <div className="container-proto">
++          <div className="svc-cta__card">
++            <h2 id="svc-cta-title">{ui.ctaTitle}</h2>
++            <p>{ui.ctaSub}</p>
++            <div className="svc-cta__actions">
++              <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
++                <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
++                <span>{ui.cta}</span>
++              </Link>
++              <Link href={`/${locale}/services/`} className="pill-btn pill-btn--ghost">{ui.allServices}</Link>
++            </div>
++          </div>
++        </div>
++      </section>
++    </div>
++  );
++}
+diff --git a/src/components/services/ServicesPageView.tsx b/src/components/services/ServicesPageView.tsx
+index 74678b6..6cfa2d7 100644
+--- a/src/components/services/ServicesPageView.tsx
++++ b/src/components/services/ServicesPageView.tsx
+@@ -8,6 +8,8 @@ import { PORTFOLIO } from '@/config/site';
+ import { SERVICE_ICON_BY_KEY, SERVICE_ICON_COMPONENTS } from '@/lib/it-icons';
+ import { localizeDigits } from '@/lib/numerals';
+ import WidgetsSection from '@/components/sections/home/WidgetsSection';
++import { getService, serviceSlugByLegacyIndex } from '@/content/services';
++import { PAGE_UI } from '@/lib/seo-pages';
+ 
+ export interface ServiceItem {
+   icon: string;
+@@ -23,7 +25,7 @@ interface Step {
+ type Project = (typeof PORTFOLIO)[number];
+ 
+ /** Services-page process: how a project is run, based on the delivery model (stage-by-stage scope, agile, approved UI as acceptance). */
+-const SVC_PROCESS: Record<Locale, { num: string; title: string; desc: string }[]> = {
++export const SVC_PROCESS: Record<Locale, { num: string; title: string; desc: string }[]> = {
+   fa: [
+     { num: '۰۱', title: 'تعریف محدوده به تفکیک مرحله', desc: 'هدف، کاربران و خروجی هر مرحله را می‌نویسیم و چیزی که در آن مرحله نیست را هم صریح ثبت می‌کنیم.' },
+     { num: '۰۲', title: 'طراحی و تأیید رابط', desc: 'قبل از کدنویسی، طرح رابط کاربری را آماده و تأیید می‌کنیم. فایل تأییدشده معیار پذیرش همان مرحله است.' },
+@@ -122,6 +124,8 @@ export default function ServicesPageView({
+   const [lead, accent] = (messages['services.title'] ?? '').split('|');
+   const num = (i: number) => localizeDigits(String(i + 1).padStart(2, '0'), locale);
+   const used = new Set<string>();
++  const pm = getService('product-management-consulting');
++  const more = PAGE_UI[locale].learnMore;
+ 
+   return (
+     <div className="svc-page" dir={dir}>
+@@ -139,6 +143,11 @@ export default function ServicesPageView({
+                 {s.title}
+               </a>
+             ))}
++            {pm && (
++              <Link href={`/${locale}/services/${pm.slug}/`} className="svc-chip">
++                {pm.copy[locale].name}
++              </Link>
++            )}
+           </nav>
+         </div>
+       </section>
+@@ -146,6 +155,7 @@ export default function ServicesPageView({
+       {/* one chapter per service */}
+       {items.map((s, i) => {
+         const Icon = SERVICE_ICON_BY_KEY[s.icon] ?? SERVICE_ICON_COMPONENTS[i] ?? SERVICE_ICON_COMPONENTS[0];
++        const slug = serviceSlugByLegacyIndex(i);
+         const projects = ct.l(PORTFOLIO).filter((p) => MATCH[i]?.(p))
+           .sort((a, b) => Number(used.has(a.id)) - Number(used.has(b.id)))
+           .slice(0, 3);
+@@ -157,8 +167,15 @@ export default function ServicesPageView({
+                 <div className="svc-chapter__sticky">
+                   <span className="svc-chapter__num font-en" aria-hidden="true">{num(i)}</span>
+                   <span className="svc-chapter__icon" aria-hidden="true"><Icon size={26} strokeWidth={1.6} /></span>
+-                  <h2 id={`svc-${i + 1}-title`} className="svc-chapter__title">{s.title}</h2>
++                  <h2 id={`svc-${i + 1}-title`} className="svc-chapter__title">
++                    {slug ? <Link href={`/${locale}/services/${slug}/`}>{s.title}</Link> : s.title}
++                  </h2>
+                   <p className="svc-chapter__desc">{s.desc}</p>
++                  {slug && (
++                    <Link href={`/${locale}/services/${slug}/`} className="svc-home-more">
++                      {more}: {s.title}
++                    </Link>
++                  )}
+                   <p className="svc-chapter__label">{ui.stack}</p>
+                   <ul className="svc-chapter__stack">
+                     {s.stack.split('·').map((t) => (
+diff --git a/src/config/portfolioProjects.ts b/src/config/portfolioProjects.ts
+index 9da90d2..bd3c189 100644
+--- a/src/config/portfolioProjects.ts
++++ b/src/config/portfolioProjects.ts
+@@ -33,6 +33,7 @@ export interface PortfolioProject {
+   tech: string[];
+   img?: string;
+   url?: string;
++  video?: string;
+   copy: Record<Locale, PortfolioProjectCopy>;
+ }
+ 
+@@ -255,6 +256,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+       ar: { title: 'حرم‌نما', logline: 'نظام إدارة علاقات العملاء والمبيعات لتتبع العملاء والموردين، مع لوحة مخصصة للعملاء.', challenge: 'جمع الفواتير والطلبات المسبقة والمنتجات والأسعار في لوحة واحدة، وتوضيح الوضع المالي لكل طرف عبر دفتر الحساب وتتبع الشيكات وتذكيرات الاستلام والدفع.', approach: 'لوحة إدارية واحدة مع صلاحيات للموظفين حسب الدور، ولوحة منفصلة للعملاء لعرض وضع الحساب وتقديم الطلبات المسبقة.', outcome: 'يرى موظفو المبيعات والعملاء وضع الحساب نفسه في مكان واحد، وتُضبط الصلاحيات حسب الدور. البيانات المعروضة في الصور نموذجية.' },
+     },
+   },
++  {
++    id: 'vegawear', num: '20', year: '2026', cat: 'E-comm', accent: '#C9A66B',
++    tags: ['e-commerce', 'wordpress', 'woocommerce', 'fashion', 'menswear'],
++    tech: ['WordPress', 'WooCommerce', 'Elementor'],
++    img: '/portfoliop/vegawear/1.jpg', video: '/portfoliop/vegawear/demo.mp4',
++    copy: {
++      en: { title: 'VEGA Wear', logline: 'WordPress store for a men’s casual clothing brand, with collections, deals and a simple checkout.', challenge: 'Show collections, colors and models quickly on both mobile and desktop.', approach: 'WordPress and WooCommerce built with Elementor: multi-image product pages, front and back views, clear discount badges and a straightforward checkout path.', outcome: 'A complete online store for the menswear brand, from browsing collections to paying at checkout.' },
++      fa: { title: 'VEGA Wear', logline: 'فروشگاه وردپرسی برند پوشاک مردانه کژوال، با کالکشن‌ها، تخفیف‌ها و پرداخت ساده.', challenge: 'نمایش سریع کالکشن‌ها، رنگ‌ها و مدل‌ها روی موبایل و دسکتاپ.', approach: 'وردپرس و ووکامرس با المنتور؛ صفحه‌ی محصول با چند تصویر و نمای جلو و پشت، نشان تخفیف واضح و مسیر پرداخت ساده.', outcome: 'یک فروشگاه آنلاین کامل برای برند پوشاک مردانه، از مرور کالکشن‌ها تا پرداخت.' },
++      ar: { title: 'VEGA Wear', logline: 'متجر ووردبريس لعلامة ملابس رجالية كاجوال، مع مجموعات وتخفيضات ودفع مبسط.', challenge: 'عرض المجموعات والألوان والموديلات بسرعة على الجوال وسطح المكتب.', approach: 'ووردبريس وووكومرس مع إليمنتور: صفحات منتج بعدة صور ونظرتي الأمام والخلف وشارات خصم واضحة ومسار دفع مباشر.', outcome: 'متجر إلكتروني متكامل لعلامة الملابس الرجالية، من تصفح المجموعات حتى الدفع.' },
++    },
++  },
+ ];
+ 
+ export function getLocalizedProject(project: PortfolioProject, locale: Locale) {
+diff --git a/src/content/case-studies.ts b/src/content/case-studies.ts
+new file mode 100644
+index 0000000..30cd35f
+--- /dev/null
++++ b/src/content/case-studies.ts
+@@ -0,0 +1,305 @@
++/**
++ * Case study pages: /{locale}/case-studies/<slug>/ (en / ar / fa).
++ * Facts and numbers come only from what the portfolio already publishes (src/config/portfolioProjects.ts
++ * and src/config/site.ts). Arabic copy is a draft for review.
++ */
++import type { Locale } from '@/lib/i18n';
++
++export interface CaseCopy {
++  name: string;
++  metaTitle: string;
++  metaDesc: string;
++  h1: string;
++  /** client type and market, one line */
++  client: string;
++  summary: string;
++  challenge: string;
++  approach: string[];
++  results: { value: string; label: string }[];
++  outcome: string;
++}
++
++export interface CaseStudy {
++  slug: string;
++  year: string;
++  url?: string;
++  images: string[];
++  tech: string[];
++  services: string[];
++  copy: Record<Locale, CaseCopy>;
++}
++
++export const CASE_STUDIES: CaseStudy[] = [
++  {
++    slug: 'usedconex',
++    year: '2024',
++    url: 'https://www.usedconex.com',
++    images: ['/portfoliop/usedconex/uc0.webp', '/portfoliop/usedconex/uc1.webp', '/portfoliop/usedconex/uc2.webp'],
++    tech: ['Python', 'Google Cloud Run', 'React', 'Messenger API', 'Node.js', 'PostgreSQL', 'React Native'],
++    services: ['ai-agent-development', 'crm-development', 'web-development', 'product-management-consulting'],
++    copy: {
++      en: {
++        name: 'UsedConex',
++        metaTitle: 'UsedConex Case Study: AI Sales Agent & CRM | Parsian IT',
++        metaDesc: 'How Parsian IT built an AI sales agent, admin console and CRM for UsedConex, a US shipping container marketplace: 24/7 sales conversations without human handoff.',
++        h1: 'UsedConex: an AI sales agent and CRM for a US container marketplace',
++        client: 'Shipping container marketplace, United States',
++        summary: 'UsedConex sells new and used shipping containers across the United States, with instant online pricing. We built the AI sales agent that answers buyers on Messenger, the console its operators use, and the CRM and apps behind the sales team.',
++        challenge: 'Buyers ask the same detailed questions about sizes, condition, delivery and price, at any hour and in large numbers. The team needed an AI that could hold thousands of concurrent conversations on Facebook Messenger, with full admin visibility and a way to keep improving from operator feedback.',
++        approach: [
++          'A Python AI agent deployed on Google Cloud Run, connected to the Messenger API and to live pricing.',
++          'A React admin console with an Inspector, live Monitoring, Template Management and Feedback loops, so operators see and correct every conversation.',
++          'A custom CRM with web and mobile access, so every lead from the agent lands on a customer record the sales team can act on.',
++        ],
++        results: [
++          { value: '24/7', label: 'sales conversations handled by the AI agent' },
++          { value: '0', label: 'human handoffs needed for standard inquiries' },
++        ],
++        outcome: 'The AI handles sales conversations around the clock on its own, while the team focuses on the deals that need a person.',
++      },
++      ar: {
++        name: 'UsedConex',
++        metaTitle: 'دراسة حالة UsedConex: وكيل مبيعات ذكي ونظام CRM | بارسيان آي تي',
++        metaDesc: 'كيف بنت بارسيان آي تي وكيل مبيعات بالذكاء الاصطناعي ولوحة تحكم ونظام CRM لمنصة UsedConex لبيع الحاويات في أمريكا: محادثات مبيعات على مدار الساعة.',
++        h1: 'UsedConex: وكيل مبيعات ذكي ونظام CRM لسوق حاويات أمريكي',
++        client: 'سوق حاويات الشحن، الولايات المتحدة',
++        summary: 'تبيع UsedConex حاويات الشحن الجديدة والمستعملة في أنحاء الولايات المتحدة مع تسعير فوري عبر الإنترنت. بنينا وكيل المبيعات الذكي الذي يجيب المشترين على ماسنجر، ولوحة المشغلين، ونظام CRM والتطبيقات التي يعمل بها فريق المبيعات.',
++        challenge: 'يطرح المشترون أسئلة متكررة ومفصلة عن المقاسات والحالة والتوصيل والسعر في أي وقت وبأعداد كبيرة. احتاج الفريق إلى ذكاء اصطناعي يدير آلاف المحادثات المتزامنة على ماسنجر، مع رؤية كاملة للإدارة وتحسين مستمر من ملاحظات المشغلين.',
++        approach: [
++          'وكيل ذكاء اصطناعي بلغة Python على Google Cloud Run، مرتبط بواجهة Messenger وبالتسعير المباشر.',
++          'لوحة إدارة React تضم المراجعة والمراقبة المباشرة وإدارة القوالب وحلقات الملاحظات.',
++          'نظام CRM مخصص على الويب والجوال، فيصل كل عميل محتمل من الوكيل إلى سجل يتابعه فريق المبيعات.',
++        ],
++        results: [
++          { value: '24/7', label: 'محادثات مبيعات يديرها الوكيل الذكي' },
++          { value: '0', label: 'تحويل إلى موظف في الاستفسارات المعتادة' },
++        ],
++        outcome: 'يدير الذكاء الاصطناعي محادثات المبيعات على مدار الساعة، ويتفرغ الفريق للصفقات التي تحتاج إلى تدخل بشري.',
++      },
++      fa: {
++        name: 'UsedConex',
++        metaTitle: 'نمونه‌کار UsedConex: عامل فروش هوشمند و CRM | پارسیان آی‌تی',
++        metaDesc: 'پارسیان آی‌تی برای UsedConex، بازار آنلاین کانتینر در آمریکا، عامل فروش هوش مصنوعی، کنسول مدیریت و CRM ساخت: گفتگوی فروش ۲۴ ساعته بدون نیاز به اپراتور.',
++        h1: 'UsedConex: عامل فروش هوشمند و CRM برای بازار کانتینر در آمریکا',
++        client: 'بازار آنلاین کانتینر، ایالات متحده',
++        summary: 'UsedConex کانتینر نو و دست‌دوم را با قیمت‌گذاری آنی در سراسر آمریکا می‌فروشد. عامل فروش هوشمندی که در مسنجر به خریداران جواب می‌دهد، کنسول اپراتورها و CRM و اپ‌های تیم فروش را ساختیم.',
++        challenge: 'خریداران در هر ساعتی و به تعداد زیاد سؤال‌های تکراری و دقیقی دربارهٔ اندازه، وضعیت، ارسال و قیمت می‌پرسند. تیم به هوش مصنوعی‌ای نیاز داشت که هزاران گفتگوی هم‌زمان در مسنجر را اداره کند، با دید کامل مدیریتی و یادگیری مداوم از بازخورد اپراتورها.',
++        approach: [
++          'عامل هوش مصنوعی با Python روی Google Cloud Run، متصل به Messenger API و قیمت‌گذاری زنده.',
++          'کنسول مدیریت React با بازرس گفتگو، مانیتورینگ زنده، مدیریت قالب‌ها و چرخهٔ بازخورد.',
++          'CRM اختصاصی روی وب و موبایل تا هر سرنخ عامل در پروندهٔ مشتری ثبت و پیگیری شود.',
++        ],
++        results: [
++          { value: '۲۴/۷', label: 'گفتگوی فروش توسط عامل هوشمند' },
++          { value: '۰', label: 'نیاز به اپراتور برای استعلام‌های معمول' },
++        ],
++        outcome: 'هوش مصنوعی گفتگوهای فروش را شبانه‌روز خودش اداره می‌کند و تیم روی معامله‌هایی تمرکز می‌کند که به آدم نیاز دارند.',
++      },
++    },
++  },
++  {
++    slug: 'ai-agent-console',
++    year: '2024',
++    url: 'https://smartsales.parsianitco.com',
++    images: ['/portfoliop/ai-agent/ai-agent.webp', '/portfoliop/ai-agent/ai-agent2.webp', '/portfoliop/ai-agent/ai-agent3.webp'],
++    tech: ['Python', 'Vertex AI', 'React', 'WebSocket', 'Google Cloud'],
++    services: ['ai-agent-development', 'product-management-consulting', 'web-development'],
++    copy: {
++      en: {
++        name: 'AI Agent Console',
++        metaTitle: 'AI Agent Console Case Study: 40% Fewer AI Errors | Parsian IT',
++        metaDesc: 'An operations console to inspect, monitor and improve deployed AI sales agents. Live feeds, template studio and feedback classifier cut AI errors by 40% in month one.',
++        h1: 'AI Agent Console: 40% fewer AI errors in the first month',
++        client: 'AI sales agent platform (our own product, live at smartsales.parsianitco.com)',
++        summary: 'Deploying an AI agent is the easy part; keeping it right is the work. AI Agent Console is the operations center we built to manage, inspect and improve AI sales agents in production.',
++        challenge: 'Operators needed to see what the AI was saying in real time and correct it, without breaking the agent flow or waiting for developers.',
++        approach: [
++          'A modular React dashboard fed by WebSockets, so conversations appear live.',
++          'Four modules: an Inspector for single conversations, live Monitoring, a Template Studio for approved answers, and a Feedback Classifier.',
++          'Operator feedback flows back into the agent, so recurring mistakes are fixed once, not every time.',
++        ],
++        results: [
++          { value: '40%', label: 'lower AI error rate within the first month' },
++          { value: '4', label: 'operator modules in one console' },
++        ],
++        outcome: 'Operators can trust what the agent says, and the agent gets better every week from their corrections.',
++      },
++      ar: {
++        name: 'AI Agent Console',
++        metaTitle: 'دراسة حالة AI Agent Console: أخطاء أقل بنسبة 40% | بارسيان آي تي',
++        metaDesc: 'مركز عمليات لمراجعة ومراقبة وتحسين وكلاء المبيعات بالذكاء الاصطناعي. خفّضت المراقبة المباشرة وحلقة الملاحظات الأخطاء بنسبة 40% في الشهر الأول.',
++        h1: 'AI Agent Console: أخطاء ذكاء اصطناعي أقل بنسبة 40% في الشهر الأول',
++        client: 'منصة وكيل مبيعات ذكي (منتجنا، متاح على smartsales.parsianitco.com)',
++        summary: 'إطلاق وكيل ذكاء اصطناعي هو الجزء السهل، أما إبقاؤه دقيقًا فهو العمل الحقيقي. AI Agent Console هو مركز العمليات الذي بنيناه لإدارة وكلاء المبيعات ومراجعتهم وتحسينهم أثناء التشغيل.',
++        challenge: 'احتاج المشغلون إلى رؤية ما يقوله الذكاء الاصطناعي لحظة بلحظة وتصحيحه، دون إيقاف الوكيل أو انتظار المطورين.',
++        approach: [
++          'لوحة React معيارية تعمل بـ WebSocket لعرض المحادثات مباشرة.',
++          'أربع وحدات: مراجعة المحادثة، والمراقبة المباشرة، واستوديو القوالب، ومصنّف الملاحظات.',
++          'تعود ملاحظات المشغلين إلى الوكيل، فيُصلح الخطأ المتكرر مرة واحدة.',
++        ],
++        results: [
++          { value: '40%', label: 'انخفاض في معدل أخطاء الذكاء الاصطناعي خلال الشهر الأول' },
++          { value: '4', label: 'وحدات للمشغلين في لوحة واحدة' },
++        ],
++        outcome: 'يثق المشغلون بما يقوله الوكيل، ويتحسن الوكيل كل أسبوع من تصحيحاتهم.',
++      },
++      fa: {
++        name: 'AI Agent Console',
++        metaTitle: 'نمونه‌کار AI Agent Console: کاهش ۴۰٪ خطای هوش مصنوعی | پارسیان آی‌تی',
++        metaDesc: 'مرکز عملیات برای بازبینی، پایش و بهبود عامل‌های فروش هوشمند. پایش زنده، استودیو قالب و طبقه‌بند بازخورد خطای هوش مصنوعی را در ماه اول ۴۰٪ کم کرد.',
++        h1: 'AI Agent Console: کاهش ۴۰ درصدی خطای هوش مصنوعی در ماه اول',
++        client: 'پلتفرم عامل فروش هوشمند (محصول خودمان، روی smartsales.parsianitco.com)',
++        summary: 'راه‌اندازی عامل هوشمند بخش ساده است؛ درست نگه داشتنش کار اصلی است. AI Agent Console مرکز عملیاتی است که برای مدیریت، بازبینی و بهبود عامل‌های فروش در محیط واقعی ساختیم.',
++        challenge: 'اپراتورها باید لحظه‌به‌لحظه می‌دیدند هوش مصنوعی چه می‌گوید و اصلاحش می‌کردند، بدون اینکه جریان عامل قطع شود یا منتظر برنامه‌نویس بمانند.',
++        approach: [
++          'داشبورد ماژولار React با WebSocket تا گفتگوها زنده دیده شوند.',
++          'چهار ماژول: بازرس گفتگو، مانیتورینگ زنده، استودیو قالب و طبقه‌بند بازخورد.',
++          'بازخورد اپراتورها به عامل برمی‌گردد تا خطای تکراری یک بار برای همیشه اصلاح شود.',
++        ],
++        results: [
++          { value: '۴۰٪', label: 'کاهش خطای هوش مصنوعی در ماه اول' },
++          { value: '۴', label: 'ماژول اپراتور در یک کنسول' },
++        ],
++        outcome: 'اپراتورها به حرف عامل اعتماد دارند و عامل هر هفته با اصلاح‌های آن‌ها بهتر می‌شود.',
++      },
++    },
++  },
++  {
++    slug: 'italfit',
++    year: '2024',
++    url: 'https://italfitems.com',
++    images: ['/portfoliop/italfit/italfit1.webp', '/portfoliop/italfit/italfit2.webp', '/portfoliop/italfit/home.webp'],
++    tech: ['Kotlin', 'Swift', 'Bluetooth LE', 'Web dashboard'],
++    services: ['mobile-app-development', 'web-development'],
++    copy: {
++      en: {
++        name: 'ItalFit',
++        metaTitle: 'ItalFit Case Study: EMS Fitness App with Bluetooth | Parsian IT',
++        metaDesc: 'How Parsian IT built ItalFit, an EMS fitness club management system: iOS and Android apps that control EMS devices over Bluetooth LE, plus a web dashboard.',
++        h1: 'ItalFit: an EMS fitness app that controls devices over Bluetooth',
++        client: 'EMS fitness clubs and trainers',
++        summary: 'ItalFit runs EMS (electrical muscle stimulation) training in fitness clubs. We built the mobile apps that pair with and control the EMS devices, and the web dashboard clubs use to manage members and sessions.',
++        challenge: 'Trainers needed reliable device pairing and session tracking on both iOS and Android. A dropped Bluetooth connection in the middle of a session is not acceptable.',
++        approach: [
++          'Native apps built with Kotlin, with Bluetooth LE integration for stable pairing and device control.',
++          'Session tracking for trainers and members, from the first pairing to the end of each workout.',
++          'A web dashboard for club management: members, sessions and devices in one place.',
++        ],
++        results: [
++          { value: 'iOS + Android', label: 'apps with Bluetooth LE device control' },
++          { value: '1', label: 'web dashboard for running the club' },
++        ],
++        outcome: 'Stable device control and smoother EMS session workflows for trainers and members.',
++      },
++      ar: {
++        name: 'ItalFit',
++        metaTitle: 'دراسة حالة ItalFit: تطبيق لياقة EMS مع البلوتوث | بارسيان آي تي',
++        metaDesc: 'كيف بنت بارسيان آي تي نظام ItalFit لإدارة نوادي EMS: تطبيقات iOS وAndroid تتحكم بأجهزة EMS عبر البلوتوث، ولوحة ويب لإدارة النادي.',
++        h1: 'ItalFit: تطبيق لياقة EMS يتحكم بالأجهزة عبر البلوتوث',
++        client: 'نوادي ومدربو تدريب EMS',
++        summary: 'يدير ItalFit تدريبات EMS (التحفيز الكهربائي للعضلات) في النوادي. بنينا تطبيقات الجوال التي تتصل بأجهزة EMS وتتحكم بها، ولوحة الويب التي تدير بها النوادي الأعضاء والجلسات.',
++        challenge: 'احتاج المدربون إلى اقتران مستقر بالأجهزة وتتبع للجلسات على iOS وAndroid، فانقطاع البلوتوث أثناء الجلسة غير مقبول.',
++        approach: [
++          'تطبيقات أصلية بـ Kotlin مع ربط Bluetooth LE لاقتران وتحكم مستقر.',
++          'تتبع الجلسات للمدربين والأعضاء من أول اقتران حتى نهاية التمرين.',
++          'لوحة ويب لإدارة النادي: الأعضاء والجلسات والأجهزة في مكان واحد.',
++        ],
++        results: [
++          { value: 'iOS + Android', label: 'تطبيقات تتحكم بالأجهزة عبر Bluetooth LE' },
++          { value: '1', label: 'لوحة ويب لإدارة النادي' },
++        ],
++        outcome: 'تحكم مستقر بالأجهزة وسير عمل أسهل لجلسات EMS للمدربين والأعضاء.',
++      },
++      fa: {
++        name: 'ItalFit',
++        metaTitle: 'نمونه‌کار ItalFit: اپ باشگاه EMS با کنترل بلوتوث | پارسیان آی‌تی',
++        metaDesc: 'پارسیان آی‌تی سیستم مدیریت باشگاه EMS ایتال‌فیت را ساخت: اپ iOS و اندروید که دستگاه EMS را با بلوتوث کنترل می‌کند، به‌همراه داشبورد وب.',
++        h1: 'ItalFit: اپ باشگاه EMS که دستگاه را با بلوتوث کنترل می‌کند',
++        client: 'باشگاه‌ها و مربیان تمرین EMS',
++        summary: 'ItalFit تمرین EMS (تحریک الکتریکی عضلات) را در باشگاه‌ها اداره می‌کند. اپ‌های موبایلی که به دستگاه‌های EMS وصل می‌شوند و کنترلشان می‌کنند و داشبورد وب مدیریت اعضا و جلسات را ساختیم.',
++        challenge: 'مربیان به اتصال پایدار دستگاه و ثبت جلسه در iOS و اندروید نیاز داشتند؛ قطع شدن بلوتوث وسط جلسه پذیرفتنی نیست.',
++        approach: [
++          'اپ نیتیو با Kotlin و اتصال Bluetooth LE برای جفت‌شدن و کنترل پایدار دستگاه.',
++          'ثبت جلسه برای مربی و عضو، از اولین اتصال تا پایان تمرین.',
++          'داشبورد وب برای مدیریت باشگاه: اعضا، جلسات و دستگاه‌ها در یک جا.',
++        ],
++        results: [
++          { value: 'iOS + Android', label: 'اپ با کنترل دستگاه از طریق Bluetooth LE' },
++          { value: '۱', label: 'داشبورد وب برای مدیریت باشگاه' },
++        ],
++        outcome: 'کنترل پایدار دستگاه و جریان کاری روان‌تر جلسات EMS برای مربیان و اعضا.',
++      },
++    },
++  },
++  {
++    slug: 'taskytalk',
++    year: '2023',
++    url: 'https://www.taskytalk.com',
++    images: ['/portfoliop/taskytalk/taskytalk.webp', '/portfoliop/taskytalk/taskytalk2.webp', '/portfoliop/taskytalk/taskytalk3.webp'],
++    tech: ['React Native', 'CRDT', 'Event-driven architecture', 'Rich-text editor'],
++    services: ['mobile-app-development', 'crm-development', 'web-development'],
++    copy: {
++      en: {
++        name: 'TaskyTalk',
++        metaTitle: 'TaskyTalk Case Study: Tasks and Team Chat in One App | Parsian IT',
++        metaDesc: 'How Parsian IT built TaskyTalk, real-time task management fused with team chat: CRDT sync, a custom editor and thread-to-task. Adopted by 12 product teams in beta.',
++        h1: 'TaskyTalk: tasks and team chat in one real-time workspace',
++        client: 'Team collaboration SaaS and mobile CRM',
++        summary: 'TaskyTalk brings task management and team communication into a single workspace, on web and mobile, so a conversation can become a task without leaving the thread.',
++        challenge: 'Teams were switching between five tools to discuss work, assign it and track it. Context got lost at every switch.',
++        approach: [
++          'An event-driven architecture with CRDT-based sync, so edits from many people merge in real time.',
++          'A custom rich-text editor shared by chat and tasks.',
++          'Thread-to-task conversion: turn any message into an assigned, tracked task.',
++        ],
++        results: [
++          { value: '12', label: 'product teams adopted it during beta' },
++          { value: '5 → 1', label: 'tools replaced by one workspace' },
++        ],
++        outcome: 'Teams discuss, assign and track work in one place, without losing context between tools.',
++      },
++      ar: {
++        name: 'TaskyTalk',
++        metaTitle: 'دراسة حالة TaskyTalk: المهام ومحادثة الفريق في تطبيق واحد | بارسيان آي تي',
++        metaDesc: 'كيف بنت بارسيان آي تي TaskyTalk لإدارة المهام مع محادثة الفريق لحظيًا: مزامنة CRDT ومحرر مخصص وتحويل الرسالة إلى مهمة. اعتمده 12 فريق منتج في النسخة التجريبية.',
++        h1: 'TaskyTalk: المهام ومحادثة الفريق في مساحة عمل لحظية واحدة',
++        client: 'منصة تعاون للفرق وتطبيق CRM للجوال',
++        summary: 'يجمع TaskyTalk إدارة المهام وتواصل الفريق في مساحة عمل واحدة على الويب والجوال، فتتحول المحادثة إلى مهمة دون مغادرة السلسلة.',
++        challenge: 'كانت الفرق تتنقل بين خمس أدوات لمناقشة العمل وتوزيعه ومتابعته، ويضيع السياق مع كل انتقال.',
++        approach: [
++          'بنية موجهة بالأحداث مع مزامنة CRDT لدمج تعديلات الجميع لحظيًا.',
++          'محرر نصوص غني مخصص مشترك بين المحادثة والمهام.',
++          'تحويل أي رسالة إلى مهمة مسندة ومتابَعة.',
++        ],
++        results: [
++          { value: '12', label: 'فريق منتج اعتمده في النسخة التجريبية' },
++          { value: '5 → 1', label: 'أدوات استُبدلت بمساحة عمل واحدة' },
++        ],
++        outcome: 'تناقش الفرق العمل وتوزعه وتتابعه في مكان واحد دون فقدان السياق.',
++      },
++      fa: {
++        name: 'TaskyTalk',
++        metaTitle: 'نمونه‌کار TaskyTalk: مدیریت وظایف و چت تیمی در یک اپ | پارسیان آی‌تی',
++        metaDesc: 'پارسیان آی‌تی TaskyTalk را ساخت: مدیریت وظایف و گفتگوی تیمی بلادرنگ با همگام‌سازی CRDT، ویرایشگر اختصاصی و تبدیل پیام به وظیفه. پذیرش ۱۲ تیم محصول در بتا.',
++        h1: 'TaskyTalk: وظایف و گفتگوی تیمی در یک فضای کاری بلادرنگ',
++        client: 'پلتفرم همکاری تیمی و CRM موبایل',
++        summary: 'TaskyTalk مدیریت وظایف و ارتباط تیمی را روی وب و موبایل در یک فضای کاری جمع می‌کند تا هر گفتگو بدون ترک رشته به وظیفه تبدیل شود.',
++        challenge: 'تیم‌ها برای گفتگو، تقسیم و پیگیری کار بین پنج ابزار جابه‌جا می‌شدند و در هر جابه‌جایی بخشی از زمینهٔ کار گم می‌شد.',
++        approach: [
++          'معماری رویدادمحور با همگام‌سازی CRDT تا ویرایش هم‌زمان چند نفر بلادرنگ ادغام شود.',
++          'ویرایشگر متن غنی اختصاصی، مشترک بین گفتگو و وظایف.',
++          'تبدیل هر پیام به وظیفهٔ واگذارشده و قابل‌پیگیری.',
++        ],
++        results: [
++          { value: '۱۲', label: 'تیم محصول در دورهٔ بتا از آن استفاده کردند' },
++          { value: '۵ → ۱', label: 'ابزار جایگزین‌شده با یک فضای کاری' },
++        ],
++        outcome: 'تیم‌ها کار را در یک جا گفتگو، تقسیم و پیگیری می‌کنند، بدون گم شدن زمینه بین ابزارها.',
++      },
++    },
++  },
++];
++
++export function getCaseStudy(slug: string): CaseStudy | undefined {
++  return CASE_STUDIES.find((c) => c.slug === slug);
++}
+diff --git a/src/content/services.ts b/src/content/services.ts
+new file mode 100644
+index 0000000..9062fde
+--- /dev/null
++++ b/src/content/services.ts
+@@ -0,0 +1,506 @@
++/**
++ * One page per service: /{locale}/services/<slug>/ (en / ar / fa).
++ * SEO copy written 2026-12. Arabic copy is a draft for review (Gulf readers: UAE, Oman, Qatar).
++ * Keep claims to what the portfolio shows; case study slugs live in ./case-studies.ts.
++ */
++import type { Locale } from '@/lib/i18n';
++
++export interface ServiceCopy {
++  /** short name, used in menus, chips and breadcrumbs */
++  name: string;
++  /** <title>, about 60 characters */
++  metaTitle: string;
++  /** meta description, about 155 characters */
++  metaDesc: string;
++  h1: string;
++  lede: string;
++  deliverables: { title: string; desc: string }[];
++  /** who it is for, one short paragraph */
++  fit: string;
++  faqs: { q: string; a: string }[];
++}
++
++export interface Service {
++  slug: string;
++  /** key in SERVICE_ICON_BY_KEY */
++  icon: string;
++  /** index of this service in messages.services.items (-1 when it is not on the old list) */
++  legacyIndex: number;
++  stack: string[];
++  cases: string[];
++  copy: Record<Locale, ServiceCopy>;
++}
++
++export const SERVICES: Service[] = [
++  {
++    slug: 'web-development',
++    icon: '🌐',
++    legacyIndex: 0,
++    stack: ['Next.js', 'React', 'Node.js', 'WordPress', 'WooCommerce', 'PostgreSQL'],
++    cases: ['usedconex', 'taskytalk'],
++    copy: {
++      en: {
++        name: 'Web development',
++        metaTitle: 'Custom Web Development Company | Next.js & React | Parsian IT',
++        metaDesc: 'Custom websites and web apps built with Next.js, React and WordPress: fast, multilingual (English, Arabic RTL, Persian) and ready to scale. Free first consultation.',
++        h1: 'Custom web development for products that need to scale',
++        lede: 'We design and build fast websites, web apps and online stores with Next.js, React and WordPress. One team covers discovery, UX, engineering and support, in English, Arabic (RTL) and Persian.',
++        deliverables: [
++          { title: 'Web apps and SaaS products', desc: 'Dashboards, portals and customer-facing apps with clean APIs, role-based access and a codebase your team can take over.' },
++          { title: 'Company and marketing websites', desc: 'Fast, SEO-ready sites with a CMS your team can edit, built for Core Web Vitals from day one.' },
++          { title: 'E-commerce', desc: 'WooCommerce or custom stores with local and international payment options, product filters and analytics.' },
++          { title: 'Multilingual and RTL', desc: 'English, Arabic and Persian versions with proper right-to-left layouts, hreflang and translated metadata.' },
++        ],
++        fit: 'For startups launching a first version, and companies replacing a slow or hard-to-change website or internal tool.',
++        faqs: [
++          { q: 'Which technologies do you use for web development?', a: 'Mostly Next.js and React on the front end, Node.js or Python on the back end, and WordPress or WooCommerce when the client needs to edit content and products themselves. We choose per project, not by habit.' },
++          { q: 'Can you build a website in English and Arabic?', a: 'Yes. We build multilingual sites with a proper right-to-left Arabic layout, separate URLs per language and hreflang, so each version can rank in its own market.' },
++          { q: 'How long does a custom web app take?', a: 'A focused first version usually takes 6 to 12 weeks. We scope the work stage by stage, so you see a working, reviewable version at the end of every short cycle.' },
++        ],
++      },
++      ar: {
++        name: 'تطوير المواقع',
++        metaTitle: 'شركة تطوير مواقع وتطبيقات ويب مخصصة | بارسيان آي تي',
++        metaDesc: 'نطوّر مواقع وتطبيقات ويب مخصصة باستخدام Next.js وReact وووردبريس: سريعة ومتعددة اللغات (عربي RTL وإنجليزي) وجاهزة للتوسع. الاستشارة الأولى مجانية.',
++        h1: 'تطوير مواقع وتطبيقات ويب مخصصة لمنتجات تنمو',
++        lede: 'نصمم ونطوّر مواقع وتطبيقات ويب ومتاجر إلكترونية سريعة باستخدام Next.js وReact وووردبريس. فريق واحد يتولى التحليل وتجربة المستخدم والتطوير والدعم، بالعربية والإنجليزية.',
++        deliverables: [
++          { title: 'تطبيقات الويب ومنتجات SaaS', desc: 'لوحات تحكم وبوابات وتطبيقات للعملاء بواجهات برمجية واضحة وصلاحيات حسب الدور وشيفرة يستطيع فريقك استلامها.' },
++          { title: 'مواقع الشركات والمواقع التسويقية', desc: 'مواقع سريعة جاهزة لمحركات البحث مع نظام إدارة محتوى يحرّره فريقك بسهولة.' },
++          { title: 'التجارة الإلكترونية', desc: 'متاجر WooCommerce أو متاجر مخصصة مع خيارات دفع محلية ودولية وفلاتر للمنتجات وتحليلات.' },
++          { title: 'تعدد اللغات ودعم RTL', desc: 'نسخ عربية وإنجليزية بتخطيط صحيح من اليمين إلى اليسار وروابط مستقلة لكل لغة.' },
++        ],
++        fit: 'للشركات الناشئة التي تطلق نسختها الأولى، وللشركات التي تريد استبدال موقع أو أداة داخلية بطيئة أو صعبة التعديل.',
++        faqs: [
++          { q: 'ما التقنيات التي تستخدمونها في تطوير المواقع؟', a: 'غالبًا Next.js وReact للواجهة، وNode.js أو Python للخادم، وووردبريس أو WooCommerce عندما يحتاج العميل إلى تعديل المحتوى والمنتجات بنفسه. نختار التقنية حسب المشروع.' },
++          { q: 'هل يمكنكم بناء موقع باللغتين العربية والإنجليزية؟', a: 'نعم. نبني مواقع متعددة اللغات بتخطيط عربي صحيح من اليمين إلى اليسار، وروابط مستقلة لكل لغة، حتى تظهر كل نسخة في سوقها.' },
++          { q: 'كم يستغرق تطوير تطبيق ويب مخصص؟', a: 'النسخة الأولى المركّزة تستغرق عادة من 6 إلى 12 أسبوعًا. نقسم العمل إلى مراحل، وتحصل على نسخة قابلة للمراجعة في نهاية كل دورة قصيرة.' },
++        ],
++      },
++      fa: {
++        name: 'طراحی سایت و وب‌اپ',
++        metaTitle: 'طراحی سایت اختصاصی و توسعه وب‌اپلیکیشن | پارسیان آی‌تی',
++        metaDesc: 'طراحی سایت اختصاصی، وب‌اپلیکیشن و فروشگاه اینترنتی با Next.js، React و وردپرس؛ سریع، چندزبانه و آمادهٔ رشد. مشاورهٔ اول رایگان است.',
++        h1: 'طراحی سایت اختصاصی و وب‌اپلیکیشن برای محصولی که قرار است رشد کند',
++        lede: 'وب‌سایت، وب‌اپلیکیشن و فروشگاه اینترنتی سریع را با Next.js، React و وردپرس طراحی و پیاده‌سازی می‌کنیم. یک تیم، از تحلیل نیاز و طراحی تجربهٔ کاربری تا توسعه و پشتیبانی، کنار شماست.',
++        deliverables: [
++          { title: 'وب‌اپلیکیشن و محصول SaaS', desc: 'داشبورد، پنل و اپلیکیشن مشتری با API تمیز، سطح دسترسی بر اساس نقش و کدی که تیم شما بتواند تحویل بگیرد.' },
++          { title: 'سایت شرکتی و معرفی', desc: 'سایت سریع و آماده برای سئو با پنل مدیریت محتوا که تیم خودتان ویرایشش می‌کند.' },
++          { title: 'فروشگاه اینترنتی', desc: 'فروشگاه ووکامرس یا اختصاصی با درگاه پرداخت، فیلتر محصولات و گزارش فروش.' },
++          { title: 'چندزبانه و راست‌به‌چپ', desc: 'نسخه‌های فارسی، انگلیسی و عربی با چیدمان درست راست‌به‌چپ و آدرس جدا برای هر زبان.' },
++        ],
++        fit: 'برای استارتاپ‌هایی که نسخهٔ اول را می‌سازند و شرکت‌هایی که می‌خواهند سایت یا ابزار داخلی کند و سخت‌تغییر را جایگزین کنند.',
++        faqs: [
++          { q: 'برای طراحی سایت از چه فناوری‌هایی استفاده می‌کنید؟', a: 'بیشتر Next.js و React برای رابط کاربری، Node.js یا Python برای سمت سرور، و وردپرس یا ووکامرس وقتی مشتری می‌خواهد محتوا و محصولات را خودش مدیریت کند. فناوری را بر اساس پروژه انتخاب می‌کنیم.' },
++          { q: 'سایت را چندزبانه هم می‌سازید؟', a: 'بله. سایت فارسی، انگلیسی و عربی را با چیدمان درست راست‌به‌چپ و آدرس جدا برای هر زبان می‌سازیم تا هر نسخه در بازار خودش دیده شود.' },
++          { q: 'ساخت یک وب‌اپلیکیشن اختصاصی چقدر زمان می‌برد؟', a: 'نسخهٔ اول متمرکز معمولاً ۶ تا ۱۲ هفته زمان می‌برد. کار مرحله‌به‌مرحله تعریف می‌شود و در پایان هر چرخهٔ کوتاه نسخهٔ قابل‌بازبینی می‌بینید.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'mobile-app-development',
++    icon: '📱',
++    legacyIndex: 1,
++    stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
++    cases: ['italfit', 'taskytalk'],
++    copy: {
++      en: {
++        name: 'Mobile app development',
++        metaTitle: 'Mobile App Development Company | iOS & Android | Parsian IT',
++        metaDesc: 'iOS and Android app development with React Native, Kotlin and Swift, from MVP to store launch: device integrations, real-time features and ongoing support.',
++        h1: 'iOS and Android app development, from MVP to the app stores',
++        lede: 'We build mobile apps that people keep using: cross-platform with React Native, or native with Kotlin and Swift when the app talks to hardware. Design, development, store release and support come from one team.',
++        deliverables: [
++          { title: 'Cross-platform apps', desc: 'One React Native codebase for iOS and Android, so features ship to both platforms at the same time.' },
++          { title: 'Native and hardware-connected apps', desc: 'Kotlin and Swift apps for Bluetooth devices, sensors and background tasks, as in our ItalFit EMS work.' },
++          { title: 'Real-time and collaboration features', desc: 'Chat, live updates, offline sync and push notifications that hold up with many users.' },
++          { title: 'Store release and maintenance', desc: 'App Store and Google Play submission, crash monitoring, OS updates and new versions.' },
++        ],
++        fit: 'For founders validating an app idea, and businesses that need a companion app for their service, devices or team.',
++        faqs: [
++          { q: 'Do you build native or cross-platform apps?', a: 'Both. React Native is our default because one codebase serves iOS and Android. We go native (Kotlin, Swift) when an app depends on hardware such as Bluetooth devices, or needs platform features React Native handles poorly.' },
++          { q: 'Can you publish the app to the App Store and Google Play?', a: 'Yes. We prepare store listings, handle the review process and set up crash reporting and analytics before launch.' },
++          { q: 'Do you support the app after launch?', a: 'Yes. We offer maintenance for OS updates, bug fixes and new features, agreed in advance as a monthly plan or per release.' },
++        ],
++      },
++      ar: {
++        name: 'تطوير تطبيقات الجوال',
++        metaTitle: 'شركة تطوير تطبيقات الجوال iOS وAndroid | بارسيان آي تي',
++        metaDesc: 'تطوير تطبيقات iOS وAndroid باستخدام React Native وKotlin وSwift، من النسخة الأولى حتى النشر في المتاجر، مع ربط الأجهزة والميزات الفورية والدعم المستمر.',
++        h1: 'تطوير تطبيقات iOS وAndroid من الفكرة حتى المتاجر',
++        lede: 'نبني تطبيقات جوال يستمر الناس في استخدامها: متعددة المنصات بـ React Native، أو أصلية بـ Kotlin وSwift عندما يتصل التطبيق بأجهزة. التصميم والتطوير والنشر والدعم من فريق واحد.',
++        deliverables: [
++          { title: 'تطبيقات متعددة المنصات', desc: 'شيفرة React Native واحدة لـ iOS وAndroid، فتصل الميزات إلى المنصتين في الوقت نفسه.' },
++          { title: 'تطبيقات أصلية مرتبطة بالأجهزة', desc: 'تطبيقات Kotlin وSwift لأجهزة البلوتوث والمستشعرات، كما في مشروع ItalFit.' },
++          { title: 'ميزات فورية وتعاونية', desc: 'محادثة وتحديثات مباشرة ومزامنة دون اتصال وإشعارات تعمل بكفاءة مع عدد كبير من المستخدمين.' },
++          { title: 'النشر في المتاجر والصيانة', desc: 'النشر على App Store وGoogle Play ومراقبة الأعطال وتحديثات أنظمة التشغيل.' },
++        ],
++        fit: 'لروّاد الأعمال الذين يختبرون فكرة تطبيق، وللشركات التي تحتاج تطبيقًا مرافقًا لخدماتها أو أجهزتها أو فريقها.',
++        faqs: [
++          { q: 'هل تطوّرون تطبيقات أصلية أم متعددة المنصات؟', a: 'كلاهما. نعتمد React Native غالبًا لأن شيفرة واحدة تخدم iOS وAndroid، ونلجأ إلى Kotlin وSwift عندما يعتمد التطبيق على أجهزة مثل البلوتوث.' },
++          { q: 'هل تنشرون التطبيق على App Store وGoogle Play؟', a: 'نعم. نجهّز صفحات المتجر ونتابع المراجعة ونضبط تقارير الأعطال والتحليلات قبل الإطلاق.' },
++          { q: 'هل تقدمون الدعم بعد الإطلاق؟', a: 'نعم. نقدم الصيانة لتحديثات الأنظمة وإصلاح الأخطاء والميزات الجديدة بخطة شهرية أو حسب كل إصدار.' },
++        ],
++      },
++      fa: {
++        name: 'طراحی اپلیکیشن موبایل',
++        metaTitle: 'طراحی اپلیکیشن موبایل iOS و اندروید | پارسیان آی‌تی',
++        metaDesc: 'طراحی و توسعهٔ اپلیکیشن iOS و اندروید با React Native، Kotlin و Swift؛ از نسخهٔ اول تا انتشار در استورها، با اتصال به دستگاه‌ها و پشتیبانی.',
++        h1: 'طراحی اپلیکیشن موبایل iOS و اندروید، از نسخهٔ اول تا استور',
++        lede: 'اپلیکیشنی می‌سازیم که کاربر نگهش می‌دارد: چندسکویی با React Native یا نیتیو با Kotlin و Swift وقتی اپ با سخت‌افزار کار می‌کند. طراحی، توسعه، انتشار و پشتیبانی با یک تیم.',
++        deliverables: [
++          { title: 'اپلیکیشن چندسکویی', desc: 'یک کد React Native برای iOS و اندروید تا امکانات جدید هم‌زمان به هر دو برسد.' },
++          { title: 'اپ نیتیو و متصل به دستگاه', desc: 'اپ Kotlin و Swift برای دستگاه‌های بلوتوثی و حسگرها، مثل پروژهٔ ItalFit.' },
++          { title: 'امکانات بلادرنگ و تیمی', desc: 'چت، به‌روزرسانی زنده، همگام‌سازی آفلاین و نوتیفیکیشن که با کاربران زیاد هم پایدار می‌ماند.' },
++          { title: 'انتشار و نگهداری', desc: 'انتشار در App Store و Google Play، پایش خطا و به‌روزرسانی برای نسخه‌های جدید سیستم‌عامل.' },
++        ],
++        fit: 'برای بنیان‌گذارانی که ایدهٔ اپ را می‌سنجند و کسب‌وکارهایی که برای خدمت، دستگاه یا تیمشان اپ همراه لازم دارند.',
++        faqs: [
++          { q: 'اپ را نیتیو می‌سازید یا چندسکویی؟', a: 'هر دو. پیش‌فرض ما React Native است چون یک کد برای iOS و اندروید کافی است. وقتی اپ به سخت‌افزاری مثل دستگاه بلوتوثی وابسته است، نیتیو با Kotlin و Swift می‌سازیم.' },
++          { q: 'انتشار در App Store و Google Play را هم انجام می‌دهید؟', a: 'بله. صفحهٔ استور، روند بررسی و گزارش خطا و آنالیتیکس را پیش از انتشار آماده می‌کنیم.' },
++          { q: 'بعد از انتشار پشتیبانی دارید؟', a: 'بله. نگهداری برای به‌روزرسانی سیستم‌عامل، رفع اشکال و امکانات جدید را به‌صورت ماهانه یا برای هر نسخه توافق می‌کنیم.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'ai-agent-development',
++    icon: '🤖',
++    legacyIndex: 2,
++    stack: ['Python', 'LLM', 'RAG', 'Vertex AI', 'Google Cloud Run', 'React'],
++    cases: ['ai-agent-console', 'usedconex'],
++    copy: {
++      en: {
++        name: 'AI agents and solutions',
++        metaTitle: 'AI Agent Development Company | AI Sales Agents | Parsian IT',
++        metaDesc: 'Custom AI agents, chatbots and RAG systems that run in real products: AI sales agents, operator consoles and feedback loops. See the AI Agent Console case study.',
++        h1: 'AI agent development for real products, not demos',
++        lede: 'We build AI agents that answer customers, qualify leads and support your team, with the controls a business needs: an operator console, monitoring, clear limits and a way to learn from feedback.',
++        deliverables: [
++          { title: 'AI sales and support agents', desc: 'Agents that hold conversations on your website or Messenger, answer from your data and hand over to a person when needed.' },
++          { title: 'RAG and knowledge assistants', desc: 'Assistants that search your documents, products or tickets and answer with sources.' },
++          { title: 'Operator console', desc: 'Inspect conversations, edit templates, monitor live traffic and correct the agent, as in our AI Agent Console.' },
++          { title: 'Integration with your systems', desc: 'Connect the agent to your CRM, inventory or booking system so it can act, not only chat.' },
++        ],
++        fit: 'For companies with many repeated customer conversations, and product teams adding AI features that must be reliable.',
++        faqs: [
++          { q: 'What is an AI agent, compared with a chatbot?', a: 'A chatbot answers questions. An AI agent can also take steps: look up stock, create a lead in your CRM or book a call, within limits you define. We design those limits, the logging and the way back from the start.' },
++          { q: 'How do you keep an AI agent accurate?', a: 'We ground answers in your own data, log every conversation, and give operators a console to review and correct the agent. In our AI Agent Console project this feedback loop cut the AI error rate by 40% in the first month.' },
++          { q: 'Which AI models do you use?', a: 'We pick the model per task and budget, from hosted LLMs to Google Vertex AI, and keep the agent independent of one provider where we can.' },
++        ],
++      },
++      ar: {
++        name: 'وكلاء وحلول الذكاء الاصطناعي',
++        metaTitle: 'تطوير وكلاء الذكاء الاصطناعي ووكلاء المبيعات | بارسيان آي تي',
++        metaDesc: 'نطوّر وكلاء ذكاء اصطناعي وروبوتات محادثة وأنظمة RAG تعمل في منتجات حقيقية: وكلاء مبيعات، ولوحة تحكم للمشغلين، وحلقة تعلّم من الملاحظات.',
++        h1: 'تطوير وكلاء الذكاء الاصطناعي لمنتجات حقيقية',
++        lede: 'نبني وكلاء ذكاء اصطناعي يجيبون العملاء ويؤهلون العملاء المحتملين ويدعمون فريقك، مع أدوات التحكم التي تحتاجها الشركات: لوحة للمشغلين ومراقبة وحدود واضحة وتعلّم من الملاحظات.',
++        deliverables: [
++          { title: 'وكلاء مبيعات ودعم بالذكاء الاصطناعي', desc: 'وكلاء يحاورون العملاء على موقعك أو ماسنجر ويجيبون من بياناتك ويحوّلون المحادثة إلى موظف عند الحاجة.' },
++          { title: 'أنظمة RAG ومساعدو المعرفة', desc: 'مساعدون يبحثون في مستنداتك أو منتجاتك ويجيبون مع ذكر المصدر.' },
++          { title: 'لوحة تحكم للمشغلين', desc: 'مراجعة المحادثات وتعديل القوالب ومراقبة الحركة المباشرة وتصحيح الوكيل.' },
++          { title: 'الربط بأنظمتك', desc: 'ربط الوكيل بنظام CRM أو المخزون أو الحجوزات ليتخذ إجراءات فعلية.' },
++        ],
++        fit: 'للشركات التي تتكرر فيها محادثات العملاء، ولفرق المنتجات التي تضيف ميزات ذكاء اصطناعي يجب أن تكون موثوقة.',
++        faqs: [
++          { q: 'ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟', a: 'روبوت المحادثة يجيب عن الأسئلة، أما الوكيل فيستطيع أيضًا تنفيذ خطوات مثل التحقق من المخزون أو تسجيل عميل في CRM، ضمن حدود تحددها أنت.' },
++          { q: 'كيف تحافظون على دقة الوكيل؟', a: 'نبني الإجابات على بياناتك، ونسجّل كل محادثة، ونعطي المشغلين لوحة لمراجعة الوكيل وتصحيحه. في مشروع AI Agent Console خفّضت هذه الحلقة معدل أخطاء الذكاء الاصطناعي بنسبة 40% في الشهر الأول.' },
++          { q: 'ما النماذج التي تستخدمونها؟', a: 'نختار النموذج حسب المهمة والميزانية، من نماذج LLM المستضافة إلى Google Vertex AI، ونحرص على ألا يعتمد الوكيل على مزوّد واحد.' },
++        ],
++      },
++      fa: {
++        name: 'هوش مصنوعی و عامل هوشمند',
++        metaTitle: 'توسعه عامل هوش مصنوعی و چت‌بات فروش | پارسیان آی‌تی',
++        metaDesc: 'ساخت عامل هوش مصنوعی، چت‌بات و سیستم RAG برای محصول واقعی: عامل فروش هوشمند، کنسول اپراتور و چرخهٔ یادگیری از بازخورد.',
++        h1: 'توسعهٔ عامل هوش مصنوعی برای محصول واقعی، نه دموی نمایشی',
++        lede: 'عامل هوشمندی می‌سازیم که به مشتری جواب می‌دهد، سرنخ فروش را می‌سنجد و به تیم شما کمک می‌کند؛ همراه با ابزارهایی که کسب‌وکار لازم دارد: کنسول اپراتور، پایش، مرز اختیار روشن و یادگیری از بازخورد.',
++        deliverables: [
++          { title: 'عامل فروش و پشتیبانی', desc: 'عاملی که در سایت یا مسنجر گفتگو می‌کند، از داده‌های شما جواب می‌دهد و در صورت نیاز گفتگو را به اپراتور می‌سپارد.' },
++          { title: 'دستیار دانش و RAG', desc: 'دستیاری که در اسناد، محصولات یا تیکت‌ها جستجو می‌کند و با ذکر منبع جواب می‌دهد.' },
++          { title: 'کنسول اپراتور', desc: 'بازبینی گفتگوها، ویرایش قالب‌ها، پایش زنده و اصلاح عامل، مثل پروژهٔ AI Agent Console.' },
++          { title: 'اتصال به سیستم‌های شما', desc: 'اتصال عامل به CRM، انبار یا سیستم رزرو تا فقط حرف نزند و کار انجام دهد.' },
++        ],
++        fit: 'برای شرکت‌هایی که گفتگوهای تکراری زیادی با مشتری دارند و تیم‌های محصولی که امکانات هوش مصنوعی قابل‌اعتماد اضافه می‌کنند.',
++        faqs: [
++          { q: 'فرق عامل هوش مصنوعی با چت‌بات چیست؟', a: 'چت‌بات به سؤال جواب می‌دهد. عامل هوشمند می‌تواند کار هم انجام دهد، مثلاً موجودی را بررسی کند یا سرنخ را در CRM ثبت کند، در محدوده‌ای که شما تعیین می‌کنید.' },
++          { q: 'دقت عامل را چطور حفظ می‌کنید؟', a: 'جواب‌ها را به داده‌های خود شما متکی می‌کنیم، همهٔ گفتگوها را ثبت می‌کنیم و کنسولی برای بازبینی و اصلاح به اپراتور می‌دهیم. در پروژهٔ AI Agent Console این چرخه خطای هوش مصنوعی را در ماه اول ۴۰٪ کم کرد.' },
++          { q: 'از چه مدل‌هایی استفاده می‌کنید؟', a: 'مدل را بر اساس کار و بودجه انتخاب می‌کنیم، از LLMهای میزبانی‌شده تا Google Vertex AI، و تا جای ممکن عامل را به یک ارائه‌دهنده وابسته نمی‌کنیم.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'crm-development',
++    icon: '📊',
++    legacyIndex: 3,
++    stack: ['React', 'Node.js', 'PostgreSQL', 'REST APIs', 'Telephony integration', 'React Native'],
++    cases: ['usedconex', 'taskytalk'],
++    copy: {
++      en: {
++        name: 'Custom CRM development',
++        metaTitle: 'Custom CRM Development | CRM Built Around Your Sales | Parsian IT',
++        metaDesc: 'Custom CRM software built around how your team sells: pipelines, roles, inventory, calls and reports, on web and mobile. Replace spreadsheets and tools that do not fit.',
++        h1: 'Custom CRM development, built around how your team sells',
++        lede: 'When an off-the-shelf CRM forces your team into workarounds, we build one that fits: your pipeline, your roles, your products and your phone system, on web and mobile.',
++        deliverables: [
++          { title: 'Pipelines and roles', desc: 'Sales stages, lead routing and permissions that match your real process and team structure.' },
++          { title: 'Operations modules', desc: 'Inventory, logistics, quotes and order tracking connected to the same customer record.' },
++          { title: 'Calls, messages and automation', desc: 'Telephony and messaging integrations, reminders and automated follow-ups.' },
++          { title: 'Reports and mobile access', desc: 'Dashboards for managers and a mobile app for the team in the field.' },
++        ],
++        fit: 'For sales-led companies that have outgrown spreadsheets, or pay for a generic CRM that their team works around.',
++        faqs: [
++          { q: 'Why build a custom CRM instead of using an existing one?', a: 'When your process, products or integrations do not fit a generic CRM, teams end up with spreadsheets on the side. A custom CRM costs more upfront but removes those workarounds and the per-seat fees.' },
++          { q: 'Can you migrate our data from our current CRM?', a: 'Yes. We map and import customers, deals and history from your current CRM or spreadsheets, and run both systems side by side until your team is confident.' },
++          { q: 'Can the CRM connect to our phone system and website?', a: 'Yes. We connect telephony, messaging, website forms and AI agents, so every call and lead lands on the right customer record.' },
++        ],
++      },
++      ar: {
++        name: 'تطوير نظام CRM مخصص',
++        metaTitle: 'تطوير نظام CRM مخصص لفريق المبيعات | بارسيان آي تي',
++        metaDesc: 'نطوّر نظام CRM مخصصًا حسب طريقة بيع فريقك: مراحل البيع والصلاحيات والمخزون والمكالمات والتقارير، على الويب والجوال.',
++        h1: 'تطوير نظام CRM مخصص حسب طريقة بيع فريقك',
++        lede: 'عندما يجبر نظام CRM الجاهز فريقك على حلول التفافية، نبني نظامًا يناسبك: مراحل البيع والأدوار والمنتجات ونظام الهاتف، على الويب والجوال.',
++        deliverables: [
++          { title: 'مراحل البيع والصلاحيات', desc: 'مراحل وتوزيع للعملاء المحتملين وصلاحيات تطابق عملياتك الفعلية وهيكل فريقك.' },
++          { title: 'وحدات العمليات', desc: 'المخزون والشحن وعروض الأسعار وتتبع الطلبات مرتبطة بسجل العميل نفسه.' },
++          { title: 'المكالمات والرسائل والأتمتة', desc: 'ربط الهاتف والرسائل والتذكيرات والمتابعة الآلية.' },
++          { title: 'التقارير والوصول عبر الجوال', desc: 'لوحات للمديرين وتطبيق جوال لفريق العمل الميداني.' },
++        ],
++        fit: 'لشركات المبيعات التي تجاوزت جداول البيانات، أو تدفع لنظام CRM عام لا يناسب فريقها.',
++        faqs: [
++          { q: 'لماذا نبني CRM مخصصًا بدل استخدام نظام جاهز؟', a: 'عندما لا تناسب عملياتك أو منتجاتك نظامًا عامًا، يلجأ الفريق إلى جداول جانبية. النظام المخصص يكلّف أكثر في البداية لكنه يزيل هذه الحلول الالتفافية ورسوم المستخدمين.' },
++          { q: 'هل يمكنكم نقل بياناتنا من النظام الحالي؟', a: 'نعم. ننقل العملاء والصفقات والسجل من نظامك الحالي أو جداولك، ونشغّل النظامين معًا حتى يطمئن فريقك.' },
++          { q: 'هل يرتبط النظام بالهاتف والموقع؟', a: 'نعم. نربط الهاتف والرسائل ونماذج الموقع ووكلاء الذكاء الاصطناعي، فيصل كل اتصال وكل عميل محتمل إلى السجل الصحيح.' },
++        ],
++      },
++      fa: {
++        name: 'طراحی CRM اختصاصی',
++        metaTitle: 'طراحی و توسعه CRM اختصاصی | پارسیان آی‌تی',
++        metaDesc: 'نرم‌افزار CRM اختصاصی بر اساس روش فروش تیم شما: قیف فروش، نقش‌ها، انبار، تماس و گزارش، روی وب و موبایل.',
++        h1: 'طراحی CRM اختصاصی، بر اساس روشی که تیم شما می‌فروشد',
++        lede: 'وقتی CRM آماده تیم شما را به راه‌حل‌های دورزننده مجبور می‌کند، CRMی می‌سازیم که به کارتان بیاید: قیف فروش، نقش‌ها، محصولات و سیستم تلفن خودتان، روی وب و موبایل.',
++        deliverables: [
++          { title: 'قیف فروش و نقش‌ها', desc: 'مراحل فروش، تقسیم سرنخ‌ها و سطح دسترسی مطابق فرایند واقعی و ساختار تیم شما.' },
++          { title: 'ماژول‌های عملیات', desc: 'انبار، لجستیک، پیش‌فاکتور و پیگیری سفارش، متصل به همان پروندهٔ مشتری.' },
++          { title: 'تماس، پیام و اتوماسیون', desc: 'اتصال تلفن و پیام‌رسان، یادآوری و پیگیری خودکار.' },
++          { title: 'گزارش و دسترسی موبایل', desc: 'داشبورد برای مدیران و اپ موبایل برای تیم فروش در محل.' },
++        ],
++        fit: 'برای شرکت‌های فروش‌محوری که از اکسل جلوترند یا برای CRM عمومی پول می‌دهند که تیمشان دورش می‌زند.',
++        faqs: [
++          { q: 'چرا CRM اختصاصی به‌جای CRM آماده؟', a: 'وقتی فرایند، محصول یا اتصال‌های شما در CRM عمومی جا نمی‌شود، تیم کنارش اکسل نگه می‌دارد. CRM اختصاصی در شروع گران‌تر است ولی این دورزدن‌ها و هزینهٔ هر کاربر را حذف می‌کند.' },
++          { q: 'داده‌های CRM فعلی را منتقل می‌کنید؟', a: 'بله. مشتریان، معاملات و سوابق را از CRM یا اکسل فعلی منتقل می‌کنیم و تا اطمینان تیم، دو سیستم را کنار هم اجرا می‌کنیم.' },
++          { q: 'CRM به تلفن و سایت وصل می‌شود؟', a: 'بله. تلفن، پیام‌رسان، فرم‌های سایت و عامل هوشمند را وصل می‌کنیم تا هر تماس و سرنخ در پروندهٔ درست ثبت شود.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'seo-services',
++    icon: '🔍',
++    legacyIndex: 4,
++    stack: ['Technical SEO', 'hreflang', 'Schema.org', 'Core Web Vitals', 'Search Console', 'Content'],
++    cases: [],
++    copy: {
++      en: {
++        name: 'SEO services',
++        metaTitle: 'Technical & Multilingual SEO Services | Parsian IT',
++        metaDesc: 'Technical and multilingual SEO for English, Arabic and Persian websites: site audits, hreflang, schema, Core Web Vitals and content built on real search data.',
++        h1: 'Technical and multilingual SEO for English, Arabic and Persian sites',
++        lede: 'Because we build websites, we fix SEO where it starts: in the code. We audit, fix and grow sites in English, Arabic and Persian, with content planned from real search data.',
++        deliverables: [
++          { title: 'Technical SEO audit and fixes', desc: 'Indexing, canonicals, redirects, sitemaps, speed and Core Web Vitals, fixed in the code, not only reported.' },
++          { title: 'Multilingual and hreflang setup', desc: 'Language folders, hreflang and right-to-left pages so each language ranks in its own market.' },
++          { title: 'Structured data', desc: 'Organization, Service, FAQ, Product and Breadcrumb schema for richer search results.' },
++          { title: 'Keyword research and content plan', desc: 'Keyword maps per language and market, and pages written for what buyers actually search.' },
++        ],
++        fit: 'For companies whose site gets little organic traffic, and businesses entering Arabic or English-speaking markets.',
++        faqs: [
++          { q: 'Do you offer SEO for Arabic websites?', a: 'Yes. We handle Arabic keyword research, right-to-left page structure, hreflang between Arabic and English versions, and Arabic metadata and schema.' },
++          { q: 'How long does SEO take to show results?', a: 'Technical fixes are often picked up within weeks. Rankings for competitive terms usually take three to six months of steady work on content and links.' },
++          { q: 'Can you fix SEO on a site you did not build?', a: 'Yes, on most stacks, including Next.js, React and WordPress. We start with an audit and a prioritized list before touching any code.' },
++        ],
++      },
++      ar: {
++        name: 'خدمات تحسين محركات البحث SEO',
++        metaTitle: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية | بارسيان آي تي',
++        metaDesc: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية والإنجليزية: تدقيق الموقع وhreflang والبيانات المنظمة وسرعة الصفحات ومحتوى مبني على بيانات بحث حقيقية.',
++        h1: 'خدمات SEO تقنية ومتعددة اللغات للمواقع العربية والإنجليزية',
++        lede: 'لأننا نبني المواقع، نصلح SEO من أساسه: في الشيفرة. ندقق المواقع ونصلحها ونطوّرها بالعربية والإنجليزية، مع خطة محتوى مبنية على بيانات بحث حقيقية.',
++        deliverables: [
++          { title: 'تدقيق SEO التقني والإصلاح', desc: 'الفهرسة والروابط الأساسية وإعادة التوجيه وخرائط الموقع والسرعة، تُصلح في الشيفرة لا في التقارير فقط.' },
++          { title: 'إعداد تعدد اللغات وhreflang', desc: 'مجلدات اللغات وhreflang وصفحات RTL لتظهر كل لغة في سوقها.' },
++          { title: 'البيانات المنظمة', desc: 'مخططات Organization وService وFAQ وBreadcrumb لنتائج بحث أغنى.' },
++          { title: 'بحث الكلمات المفتاحية وخطة المحتوى', desc: 'خرائط كلمات لكل لغة وسوق، وصفحات تُكتب لما يبحث عنه المشترون فعلًا.' },
++        ],
++        fit: 'للشركات التي يزورها عدد قليل من محركات البحث، وللشركات التي تدخل الأسواق العربية أو الناطقة بالإنجليزية.',
++        faqs: [
++          { q: 'هل تقدمون SEO للمواقع العربية؟', a: 'نعم. نتولى بحث الكلمات المفتاحية بالعربية، وبنية الصفحات من اليمين إلى اليسار، وhreflang بين النسختين العربية والإنجليزية، والبيانات الوصفية العربية.' },
++          { q: 'متى تظهر نتائج SEO؟', a: 'الإصلاحات التقنية تظهر غالبًا خلال أسابيع، أما الترتيب في الكلمات التنافسية فيحتاج عادة من ثلاثة إلى ستة أشهر من العمل المستمر.' },
++          { q: 'هل تصلحون SEO لموقع لم تبنوه؟', a: 'نعم، على معظم التقنيات مثل Next.js وReact وووردبريس. نبدأ بتدقيق وقائمة أولويات قبل تعديل أي شيفرة.' },
++        ],
++      },
++      fa: {
++        name: 'خدمات سئو',
++        metaTitle: 'خدمات سئو تکنیکال و سئو سایت چندزبانه | پارسیان آی‌تی',
++        metaDesc: 'سئو تکنیکال و چندزبانه برای سایت‌های فارسی، انگلیسی و عربی: بررسی فنی سایت، hreflang، اسکیما، سرعت صفحه و محتوا بر اساس دادهٔ واقعی جستجو.',
++        h1: 'خدمات سئو تکنیکال و سئو سایت چندزبانه',
++        lede: 'چون سایت می‌سازیم، سئو را از ریشه درست می‌کنیم: در کد. سایت‌های فارسی، انگلیسی و عربی را بررسی، اصلاح و رشد می‌دهیم و محتوا را بر اساس دادهٔ واقعی جستجو برنامه‌ریزی می‌کنیم.',
++        deliverables: [
++          { title: 'بررسی و اصلاح سئو تکنیکال', desc: 'ایندکس، canonical، ریدایرکت، نقشهٔ سایت و سرعت؛ اصلاح در کد، نه فقط گزارش.' },
++          { title: 'سئو چندزبانه و hreflang', desc: 'پوشهٔ جدا برای هر زبان، hreflang و صفحات راست‌به‌چپ تا هر زبان در بازار خودش رتبه بگیرد.' },
++          { title: 'دادهٔ ساختاریافته', desc: 'اسکیمای Organization، Service، FAQ و Breadcrumb برای نتایج جستجوی غنی‌تر.' },
++          { title: 'تحقیق کلمات کلیدی و برنامهٔ محتوا', desc: 'نقشهٔ کلمات برای هر زبان و بازار و صفحه‌هایی که برای جستجوی واقعی خریدار نوشته می‌شوند.' },
++        ],
++        fit: 'برای شرکت‌هایی که ورودی گوگل کمی دارند و کسب‌وکارهایی که وارد بازار عربی یا انگلیسی‌زبان می‌شوند.',
++        faqs: [
++          { q: 'سئو سایت عربی و انگلیسی هم انجام می‌دهید؟', a: 'بله. تحقیق کلمات کلیدی عربی و انگلیسی، ساختار راست‌به‌چپ، hreflang بین نسخه‌ها و متادیتای هر زبان را انجام می‌دهیم.' },
++          { q: 'نتیجهٔ سئو کی دیده می‌شود؟', a: 'اصلاحات فنی معمولاً در چند هفته دیده می‌شوند. رتبه در کلمات رقابتی معمولاً سه تا شش ماه کار پیوسته روی محتوا و لینک لازم دارد.' },
++          { q: 'سئو سایتی را که شما نساخته‌اید هم اصلاح می‌کنید؟', a: 'بله، روی بیشتر فناوری‌ها مثل Next.js، React و وردپرس. اول بررسی و فهرست اولویت‌ها را آماده می‌کنیم و بعد سراغ کد می‌رویم.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'digital-signage',
++    icon: '📺',
++    legacyIndex: 5,
++    stack: ['Cloud CMS', 'IoT', 'MQTT', 'React', 'Android players', 'Remote control'],
++    cases: [],
++    copy: {
++      en: {
++        name: 'Digital signage software',
++        metaTitle: 'Digital Signage Software Development | Cloud CMS | Parsian IT',
++        metaDesc: 'Custom digital signage software: a cloud CMS to schedule content on screens in stores, vehicles and offices, with remote control and live device monitoring.',
++        h1: 'Digital signage software with a cloud CMS and remote control',
++        lede: 'We build digital signage systems that run hundreds of screens from one dashboard: schedule content, control players remotely and see which screens are online, in stores, vehicles and offices.',
++        deliverables: [
++          { title: 'Cloud content management', desc: 'Upload, schedule and target content per screen, location or group from a web dashboard.' },
++          { title: 'Players and remote control', desc: 'Android or web players that update over the air and can be restarted or reconfigured remotely.' },
++          { title: 'Live monitoring', desc: 'See which screens are online, what they are playing and when they last checked in.' },
++          { title: 'Ads and data integration', desc: 'Show live data, campaigns and paid ad slots, with play reports for advertisers.' },
++        ],
++        fit: 'For retail chains, transport and fleet operators, and companies selling screen advertising.',
++        faqs: [
++          { q: 'Can digital signage screens be controlled remotely?', a: 'Yes. Players connect to the cloud dashboard over MQTT, so you can change content, restart a device or update settings without visiting the screen.' },
++          { q: 'Does it work in vehicles with unstable internet?', a: 'Yes. Players cache their content and schedule, keep playing offline and sync when the connection returns.' },
++          { q: 'Can we sell ad slots on our screens?', a: 'Yes. We can add campaign scheduling and proof-of-play reports, so advertisers see where and how often their ad ran.' },
++        ],
++      },
++      ar: {
++        name: 'برمجيات اللافتات الرقمية',
++        metaTitle: 'تطوير برمجيات اللافتات والشاشات الرقمية | بارسيان آي تي',
++        metaDesc: 'برمجيات لافتات رقمية مخصصة: نظام إدارة محتوى سحابي لجدولة المحتوى على الشاشات في المتاجر والمركبات والمكاتب مع تحكم عن بعد ومراقبة مباشرة.',
++        h1: 'برمجيات اللافتات الرقمية مع إدارة سحابية وتحكم عن بعد',
++        lede: 'نبني أنظمة لافتات رقمية تدير مئات الشاشات من لوحة واحدة: جدولة المحتوى والتحكم بالمشغلات عن بعد ومعرفة الشاشات المتصلة، في المتاجر والمركبات والمكاتب.',
++        deliverables: [
++          { title: 'إدارة محتوى سحابية', desc: 'رفع المحتوى وجدولته وتوجيهه لكل شاشة أو موقع أو مجموعة من لوحة ويب.' },
++          { title: 'مشغلات وتحكم عن بعد', desc: 'مشغلات Android أو ويب تتحدث تلقائيًا ويمكن إعادة تشغيلها وضبطها عن بعد.' },
++          { title: 'مراقبة مباشرة', desc: 'معرفة الشاشات المتصلة وما تعرضه وآخر اتصال لها.' },
++          { title: 'الإعلانات وربط البيانات', desc: 'عرض بيانات مباشرة وحملات ومساحات إعلانية مع تقارير عرض للمعلنين.' },
++        ],
++        fit: 'لسلاسل المتاجر وشركات النقل والأساطيل، والشركات التي تبيع الإعلان على الشاشات.',
++        faqs: [
++          { q: 'هل يمكن التحكم بالشاشات عن بعد؟', a: 'نعم. تتصل المشغلات باللوحة السحابية عبر MQTT، فتغيّر المحتوى أو تعيد تشغيل الجهاز دون زيارة الشاشة.' },
++          { q: 'هل يعمل النظام في المركبات مع إنترنت غير مستقر؟', a: 'نعم. تحتفظ المشغلات بالمحتوى والجدول وتواصل العرض دون اتصال ثم تتزامن عند عودة الاتصال.' },
++          { q: 'هل يمكننا بيع مساحات إعلانية على شاشاتنا؟', a: 'نعم. نضيف جدولة الحملات وتقارير إثبات العرض ليعرف المعلن أين ومتى عُرض إعلانه.' },
++        ],
++      },
++      fa: {
++        name: 'دیجیتال ساینیج',
++        metaTitle: 'نرم‌افزار دیجیتال ساینیج و تابلو دیجیتال | پارسیان آی‌تی',
++        metaDesc: 'نرم‌افزار دیجیتال ساینیج اختصاصی: مدیریت ابری محتوا برای نمایشگرهای فروشگاه، خودرو و دفتر، با کنترل از راه دور و پایش زندهٔ دستگاه‌ها.',
++        h1: 'نرم‌افزار دیجیتال ساینیج با مدیریت ابری و کنترل از راه دور',
++        lede: 'سامانهٔ دیجیتال ساینیجی می‌سازیم که صدها نمایشگر را از یک داشبورد اداره می‌کند: زمان‌بندی محتوا، کنترل پخش‌کننده از راه دور و دیدن نمایشگرهای آنلاین، در فروشگاه، خودرو و دفتر.',
++        deliverables: [
++          { title: 'مدیریت ابری محتوا', desc: 'بارگذاری، زمان‌بندی و هدف‌گیری محتوا برای هر نمایشگر، مکان یا گروه از داشبورد وب.' },
++          { title: 'پخش‌کننده و کنترل از راه دور', desc: 'پخش‌کنندهٔ اندرویدی یا وب که خودکار به‌روز می‌شود و از راه دور قابل تنظیم است.' },
++          { title: 'پایش زنده', desc: 'دیدن نمایشگرهای آنلاین، محتوای در حال پخش و آخرین اتصال.' },
++          { title: 'تبلیغات و اتصال داده', desc: 'نمایش دادهٔ زنده، کمپین و جایگاه تبلیغاتی با گزارش پخش برای تبلیغ‌دهنده.' },
++        ],
++        fit: 'برای فروشگاه‌های زنجیره‌ای، ناوگان حمل‌ونقل و شرکت‌هایی که روی نمایشگر تبلیغ می‌فروشند.',
++        faqs: [
++          { q: 'نمایشگرها از راه دور کنترل می‌شوند؟', a: 'بله. پخش‌کننده‌ها از طریق MQTT به داشبورد ابری وصل‌اند و بدون رفتن سر دستگاه می‌توانید محتوا را عوض یا دستگاه را ری‌استارت کنید.' },
++          { q: 'در خودرو با اینترنت ناپایدار کار می‌کند؟', a: 'بله. پخش‌کننده محتوا و برنامه را ذخیره می‌کند، آفلاین ادامه می‌دهد و با برگشت اینترنت همگام می‌شود.' },
++          { q: 'می‌توانیم روی نمایشگرها تبلیغ بفروشیم؟', a: 'بله. زمان‌بندی کمپین و گزارش پخش اضافه می‌کنیم تا تبلیغ‌دهنده ببیند آگهی‌اش کجا و چند بار پخش شده.' },
++        ],
++      },
++    },
++  },
++  {
++    slug: 'product-management-consulting',
++    icon: '🧭',
++    legacyIndex: -1,
++    stack: ['Product discovery', 'Roadmapping', 'MVP scoping', 'Product specs', 'Delivery management', 'AI product strategy'],
++    cases: ['usedconex', 'ai-agent-console'],
++    copy: {
++      en: {
++        name: 'Product management consulting',
++        metaTitle: 'Product Management Consulting for Software Products | Parsian IT',
++        metaDesc: 'Product management consulting for software and AI products: discovery, MVP scope, roadmap, specs and rescue of stalled projects, from a team that also builds.',
++        h1: 'Product management consulting: find the way to build your product',
++        lede: 'Most software projects fail before the first line of code: an unclear problem, a moving goal, no one deciding. We help you define the product, cut the first version to what matters and keep delivery on track.',
++        deliverables: [
++          { title: 'Product discovery', desc: 'Interviews, problem definition and success metrics, so the team builds the right thing first.' },
++          { title: 'MVP scope and roadmap', desc: 'A first version that tests the idea with one complete, real flow, and a roadmap for what comes next.' },
++          { title: 'Specs your developers can use', desc: 'Clear product specs and acceptance criteria, written stage by stage.' },
++          { title: 'Project rescue', desc: 'For stalled or over-budget projects: an honest review, a re-plan and hands-on delivery management.' },
++        ],
++        fit: 'For founders and companies starting a software or AI product, and teams whose project has stalled or lost direction.',
++        faqs: [
++          { q: 'What does a product management consultant do?', a: 'We work with founders and teams to decide what to build and in what order: define the problem, set success metrics, scope the MVP, write specs and keep delivery aligned with the goal.' },
++          { q: 'Can you work with our own developers?', a: 'Yes. We can act as your product manager alongside an in-house or outsourced team, or bring our own engineers when you need the whole team.' },
++          { q: 'Can you rescue a software project that is late or over budget?', a: 'Yes. We start with a short review of goals, scope, code and team, then propose a re-plan with clear decisions, and can manage delivery until it is back on track.' },
++        ],
++      },
++      ar: {
++        name: 'استشارات إدارة المنتجات',
++        metaTitle: 'استشارات إدارة المنتجات الرقمية والبرمجية | بارسيان آي تي',
++        metaDesc: 'استشارات إدارة المنتجات البرمجية ومنتجات الذكاء الاصطناعي: اكتشاف المنتج وتحديد النسخة الأولى وخارطة الطريق والمواصفات وإنقاذ المشاريع المتعثرة.',
++        h1: 'استشارات إدارة المنتجات: نجد معك طريق بناء منتجك',
++        lede: 'تفشل معظم المشاريع البرمجية قبل كتابة أول سطر: مشكلة غير واضحة وهدف متغير وغياب صاحب القرار. نساعدك على تعريف المنتج وتحديد نسخته الأولى بما يهم، ونحافظ على سير التنفيذ.',
++        deliverables: [
++          { title: 'اكتشاف المنتج', desc: 'مقابلات وتعريف المشكلة ومؤشرات النجاح، حتى يبني الفريق الشيء الصحيح أولًا.' },
++          { title: 'النسخة الأولى وخارطة الطريق', desc: 'نسخة أولى تختبر الفكرة بمسار حقيقي كامل، وخارطة لما بعدها.' },
++          { title: 'مواصفات يستخدمها المطورون', desc: 'مواصفات منتج ومعايير قبول واضحة، مرحلة بمرحلة.' },
++          { title: 'إنقاذ المشاريع', desc: 'للمشاريع المتعثرة أو التي تجاوزت الميزانية: مراجعة صريحة وخطة جديدة وإدارة للتنفيذ.' },
++        ],
++        fit: 'لروّاد الأعمال والشركات التي تبدأ منتجًا برمجيًا أو منتج ذكاء اصطناعي، وللفرق التي تعثر مشروعها.',
++        faqs: [
++          { q: 'ماذا يفعل مستشار إدارة المنتجات؟', a: 'نعمل مع المؤسسين والفرق لتحديد ما يُبنى وبأي ترتيب: تعريف المشكلة ومؤشرات النجاح وتحديد النسخة الأولى وكتابة المواصفات ومتابعة التنفيذ.' },
++          { q: 'هل يمكنكم العمل مع مطورينا؟', a: 'نعم. نعمل مدير منتج إلى جانب فريقك الداخلي أو الخارجي، أو نوفر مهندسينا عند الحاجة إلى فريق كامل.' },
++          { q: 'هل تنقذون مشروعًا متأخرًا أو تجاوز الميزانية؟', a: 'نعم. نبدأ بمراجعة قصيرة للأهداف والنطاق والشيفرة والفريق، ثم نقترح خطة جديدة بقرارات واضحة، ويمكننا إدارة التنفيذ حتى يستقر المشروع.' },
++        ],
++      },
++      fa: {
++        name: 'مشاوره مدیریت محصول',
++        metaTitle: 'مشاوره مدیریت محصول نرم‌افزاری و هوش مصنوعی | پارسیان آی‌تی',
++        metaDesc: 'مشاورهٔ مدیریت محصول برای محصولات نرم‌افزاری و هوش مصنوعی: کشف محصول، تعریف MVP، نقشهٔ راه، سند نیازمندی و نجات پروژه‌های متوقف.',
++        h1: 'مشاورهٔ مدیریت محصول: راه ساختن محصولتان را پیدا می‌کنیم',
++        lede: 'بیشتر پروژه‌های نرم‌افزاری قبل از اولین خط کد شکست می‌خورند: مسئلهٔ تعریف‌نشده، هدف متغیر و نبود تصمیم‌گیرنده. کمک می‌کنیم محصول را تعریف کنید، نسخهٔ اول را به چیزهای مهم محدود کنید و اجرا را در مسیر نگه دارید.',
++        deliverables: [
++          { title: 'کشف محصول', desc: 'مصاحبه، تعریف مسئله و شاخص موفقیت تا تیم اول چیز درست را بسازد.' },
++          { title: 'MVP و نقشهٔ راه', desc: 'نسخهٔ اولی که ایده را با یک مسیر کامل و واقعی می‌آزماید، و نقشهٔ مراحل بعد.' },
++          { title: 'سند نیازمندی قابل‌استفاده', desc: 'سند محصول و معیار پذیرش روشن، مرحله‌به‌مرحله.' },
++          { title: 'نجات پروژه', desc: 'برای پروژه‌های متوقف یا فراتر از بودجه: بررسی صادقانه، برنامهٔ تازه و مدیریت اجرا.' },
++        ],
++        fit: 'برای بنیان‌گذاران و شرکت‌هایی که محصول نرم‌افزاری یا هوش مصنوعی را شروع می‌کنند و تیم‌هایی که پروژه‌شان مسیرش را گم کرده.',
++        faqs: [
++          { q: 'مشاور مدیریت محصول چه کار می‌کند؟', a: 'با بنیان‌گذار و تیم تصمیم می‌گیریم چه چیزی و به چه ترتیبی ساخته شود: تعریف مسئله، شاخص موفقیت، تعریف MVP، نوشتن سند نیازمندی و هم‌راستا نگه داشتن اجرا با هدف.' },
++          { q: 'با برنامه‌نویسان خودمان هم کار می‌کنید؟', a: 'بله. می‌توانیم مدیر محصول کنار تیم داخلی یا برون‌سپاری شما باشیم یا اگر لازم است تیم فنی خودمان را هم بیاوریم.' },
++          { q: 'پروژهٔ عقب‌افتاده یا فراتر از بودجه را نجات می‌دهید؟', a: 'بله. با بررسی کوتاه هدف، محدوده، کد و تیم شروع می‌کنیم، برنامهٔ تازه با تصمیم‌های روشن پیشنهاد می‌دهیم و می‌توانیم اجرا را تا پایداری پروژه مدیریت کنیم.' },
++        ],
++      },
++    },
++  },
++];
++
++export function getService(slug: string): Service | undefined {
++  return SERVICES.find((s) => s.slug === slug);
++}
++
++/** slug of the detail page for an item of messages.services.items, by its index */
++export function serviceSlugByLegacyIndex(i: number): string | undefined {
++  return SERVICES.find((s) => s.legacyIndex === i)?.slug;
++}
+diff --git a/src/lib/content-i18n/dict.ar.json b/src/lib/content-i18n/dict.ar.json
+index 3c0f566..361ef1f 100644
+--- a/src/lib/content-i18n/dict.ar.json
++++ b/src/lib/content-i18n/dict.ar.json
+@@ -1284,7 +1284,7 @@
+   "نصب چطور انجام می‌شود؟": "كيف يتم التثبيت؟",
+   "نقشه دوبعدی یک ساختمان تا ۳۰ واحد": "مخطط ثنائي الأبعاد لمبنى واحد حتى 30 وحدة",
+   "نقشه شعب": "محدد الفروع",
+-  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "محدد الفروع | اعثر على أقرب فرع على خريطة مباشرة",
++  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "محدد مواقع الفروع لووردبريس وإليمنتور | بارسيان آي تي",
+   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، با شعبه‌ها، ساعات کاری و رنگ‌های برند شما تنظیم و روی سایت راه‌اندازی می‌شود.": "لا يُباع محدد الفروع كملف للتنزيل. بل يُسلَّم مع مشروع تصميم الموقع، مضبوطاً على موقعك بفروعك وساعات العمل وألوان علامتك.",
+   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، نصب و تنظیم‌شده روی سایت شما تحویل می‌شود. برای خرید پیام بدهید تا شرایط و هزینه را بگوییم.": "لا يُباع محدد الفروع كملف للتنزيل. بل يُسلَّم مثبتاً ومضبوطاً على موقعك ضمن مشروع تصميم الموقع. راسلنا للشراء لنخبرك بالشروط والتكلفة.",
+   "نقشه مشتری؛ رندر معماری، مدل‌سازی و داده زنده جدا.": "المخططات من العميل؛ والعرض المعماري والنمذجة والبيانات المباشرة منفصلة.",
+@@ -1459,7 +1459,7 @@
+   "ویجت را در صفحهٔ دلخواه المنتور می‌گذاریم.": "نضع الأداة في أي صفحة إليمنتور تختارها.",
+   "ویجت سایت کافه و رستوران": "أداة لمواقع المقاهي والمطاعم",
+   "ویجت نقشه شعب با لیست شعبه‌ها کنار نقشه": "أداة محدد الفروع مع قائمة الفروع بجانب الخريطة",
+-  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "أداة لتحديد الفروع للشركات متعددة الفروع: يرى العميل بنظرة واحدة أقرب فرع، وهل هو مفتوح أم مغلق، وكيف يصل إليه. تُسلَّم مع تصميم موقع من بارسيان آي تي.",
++  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "أداة لتحديد مواقع الفروع والمتاجر على ووردبريس وإليمنتور: بحث «الأقرب إليّ»، وحالة الفتح والإغلاق مباشرة، وخرائط OpenStreetMap أو Google، واتجاهات بلمسة واحدة.",
+   "ویجت همراه طراحی وبسایت": "أداة تُسلَّم مع تصميم الموقع",
+   "ویجت همراه طراحی وبسایت رستوران": "أداة تُسلَّم مع تصميم موقع المطعم",
+   "ویجت و تجربهٔ تعاملی برای فروشگاه آنلاین، هرکدام در سه سطح: پایه، حرفه‌ای و اختصاصی. پایه از": "أداة وتجربة تفاعلية للمتاجر الإلكترونية، كل منها بثلاثة مستويات: أساسي واحترافي ومخصص. الأساسي يبدأ من",
+@@ -1775,5 +1775,6 @@
+   "۶ ساعت": "6 ساعات",
+   "— نسخهٔ ${found.plan.name}": "— نسخة ${found.plan.name}",
+   "خرید از واتس‌اپ": "الشراء عبر واتساب",
+-  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "تتم عملية الشراء عبر واتساب؛ ترسل الفاتورة ورابط الدفع هناك مباشرة."
++  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "تتم عملية الشراء عبر واتساب؛ ترسل الفاتورة ورابط الدفع هناك مباشرة.",
++  "نماد اعتماد الکترونیکی": "ختم الثقة الإلكتروني (إي نماد)"
+ }
+diff --git a/src/lib/content-i18n/dict.en.json b/src/lib/content-i18n/dict.en.json
+index 1f4b8f0..17cc6fb 100644
+--- a/src/lib/content-i18n/dict.en.json
++++ b/src/lib/content-i18n/dict.en.json
+@@ -1284,7 +1284,7 @@
+   "نصب چطور انجام می‌شود؟": "How is it installed?",
+   "نقشه دوبعدی یک ساختمان تا ۳۰ واحد": "2D plan of one building, up to 30 units",
+   "نقشه شعب": "Branch Locator",
+-  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "Branch Locator | Find the nearest branch on a live map",
++  "نقشه شعب | پیدا کردن نزدیک‌ترین شعبه با نقشهٔ زنده": "Store Locator for WordPress & Elementor | Parsian IT",
+   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، با شعبه‌ها، ساعات کاری و رنگ‌های برند شما تنظیم و روی سایت راه‌اندازی می‌شود.": "The branch locator isn't sold as a downloadable file. It's delivered with a website design project, set up on your site with your branches, opening hours and brand colours.",
+   "نقشه شعب به‌صورت فایل دانلودی فروخته نمی‌شود. همراه پروژهٔ طراحی وبسایت، نصب و تنظیم‌شده روی سایت شما تحویل می‌شود. برای خرید پیام بدهید تا شرایط و هزینه را بگوییم.": "The branch locator isn't sold as a downloadable file. It's delivered installed and set up on your site as part of a website design project. Message us to buy and we'll tell you the terms and cost.",
+   "نقشه مشتری؛ رندر معماری، مدل‌سازی و داده زنده جدا.": "Plans from the customer; architectural rendering, modelling and live data are separate.",
+@@ -1459,7 +1459,7 @@
+   "ویجت را در صفحهٔ دلخواه المنتور می‌گذاریم.": "We place the widget on any Elementor page you choose.",
+   "ویجت سایت کافه و رستوران": "Café and restaurant website widget",
+   "ویجت نقشه شعب با لیست شعبه‌ها کنار نقشه": "Branch-locator widget with the list of branches beside the map",
+-  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "A branch-locator widget for multi-branch businesses: at a glance, customers see the nearest branch, whether it's open or closed and how to get there. Delivered with a Parsian IT website design.",
++  "ویجت نقشه شعب برای کسب‌وکارهای چندشعبه‌ای: مشتری با یک نگاه نزدیک‌ترین شعبه، باز یا بسته بودن آن و راه رسیدن را می‌بیند. همراه طراحی وبسایت پارسیان آی‌تی.": "Store and branch locator for WordPress and Elementor: \"near me\" search, live open/closed hours, OpenStreetMap or Google Maps, and one-tap directions.",
+   "ویجت همراه طراحی وبسایت": "A widget delivered with your website design",
+   "ویجت همراه طراحی وبسایت رستوران": "A widget delivered with your restaurant website design",
+   "ویجت و تجربهٔ تعاملی برای فروشگاه آنلاین، هرکدام در سه سطح: پایه، حرفه‌ای و اختصاصی. پایه از": "widgets and interactive experiences for online stores, each in three tiers: Basic, Pro and Custom. Basic from",
+@@ -1775,5 +1775,6 @@
+   "۶ ساعت": "6 hours",
+   "— نسخهٔ ${found.plan.name}": "— ${found.plan.name} edition",
+   "خرید از واتس‌اپ": "Buy via WhatsApp",
+-  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "Purchase is completed via WhatsApp; your invoice and payment link are sent there."
++  "خرید از طریق واتس‌اپ انجام می‌شود؛ فاکتور و لینک پرداخت همان‌جا برایت ارسال می‌شود.": "Purchase is completed via WhatsApp; your invoice and payment link are sent there.",
++  "نماد اعتماد الکترونیکی": "eNamad e-commerce trust seal"
+ }
+diff --git a/src/lib/content-i18n/server.ts b/src/lib/content-i18n/server.ts
+index dbb9cce..1523b6e 100644
+--- a/src/lib/content-i18n/server.ts
++++ b/src/lib/content-i18n/server.ts
+@@ -47,8 +47,21 @@ export async function clientDict(locale: unknown): Promise<Dict | null> {
+   return null;
+ }
+ 
+-/** hreflang links for a page that lives at /fa/..., /en/... and /ar/... */
++/**
++ * hreflang links for a page that lives at /fa/..., /en/... and /ar/...
++ * x-default is English: visitors whose language is none of the three (the international market) land on /en/.
++ */
+ export function languageAlternates(faPath: string, site = 'https://parsianitco.com') {
+   const p = faPath.replace(/^\/(fa|en|ar)(?=\/|$)/, '');
+-  return { fa: `${site}/fa${p}`, en: `${site}/en${p}`, ar: `${site}/ar${p}`, 'x-default': `${site}/fa${p}` };
++  return { fa: `${site}/fa${p}`, en: `${site}/en${p}`, ar: `${site}/ar${p}`, 'x-default': `${site}/en${p}` };
++}
++
++/**
++ * canonical (this locale's own URL) + hreflang for a page at /{locale}/<path>.
++ * Use in generateMetadata: `alternates: pageAlternates(locale, 'services/')`.
++ */
++export function pageAlternates(locale: string, path = '', site = 'https://parsianitco.com') {
++  const l = normalizeLocale(locale);
++  const p = `/${path.replace(/^\/+/, '')}`.replace(/\/?$/, '/').replace(/^\/\/$/, '/');
++  return { canonical: `${site}/${l}${p}`, languages: languageAlternates(p, site) };
+ }
+diff --git a/src/lib/it-icons.tsx b/src/lib/it-icons.tsx
+index f6ec015..8c0e19e 100644
+--- a/src/lib/it-icons.tsx
++++ b/src/lib/it-icons.tsx
+@@ -5,6 +5,7 @@ import {
+   Braces,
+   Cloud,
+   Code2,
++  Compass,
+   Cpu,
+   Database,
+   GitBranch,
+@@ -26,6 +27,7 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
+   '📊': BarChart3,
+   '🔍': Search,
+   '📺': MonitorPlay,
++  '🧭': Compass,
+ };
+ 
+ export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [
+diff --git a/src/lib/seo-pages.ts b/src/lib/seo-pages.ts
+new file mode 100644
+index 0000000..5330f29
+--- /dev/null
++++ b/src/lib/seo-pages.ts
+@@ -0,0 +1,76 @@
++/**
++ * Shared bits for the service and case study pages: UI labels per locale and JSON-LD builders.
++ */
++import type { Locale } from '@/lib/i18n';
++
++export const SITE = 'https://parsianitco.com';
++export const ORG_ID = `${SITE}/#org`;
++
++export const BRAND: Record<Locale, string> = { fa: 'پارسیان آی‌تی', en: 'Parsian IT', ar: 'بارسيان آي تي' };
++
++export const PAGE_UI: Record<Locale, {
++  home: string; services: string; caseStudies: string; deliver: string; fit: string; stack: string; process: string;
++  related: string; relatedServices: string; faq: string; ctaTitle: string; ctaSub: string; cta: string; allServices: string;
++  challenge: string; approach: string; results: string; outcome: string; visit: string; readCase: string; client: string;
++  casesTitle: string; casesSub: string; learnMore: string; otherServices: string;
++}> = {
++  en: {
++    home: 'Home', services: 'Services', caseStudies: 'Case studies', deliver: 'What we deliver', fit: 'Who it is for',
++    stack: 'Typical stack', process: 'How we work', related: 'Related case studies', relatedServices: 'Services used', faq: 'Frequently asked questions',
++    ctaTitle: 'Where should your project start?', ctaSub: 'Tell us what you need. In the first call we map the path, the timeline and a rough budget, free of charge.',
++    cta: 'Book a free consultation', allServices: 'All services', challenge: 'The challenge', approach: 'What we built', results: 'Results',
++    outcome: 'Outcome', visit: 'Visit the live product', readCase: 'Read the case study', client: 'Client',
++    casesTitle: 'Case studies', casesSub: 'Real products we designed, built and run: the problem, what we built and what changed.',
++    learnMore: 'Learn more', otherServices: 'Other services',
++  },
++  ar: {
++    home: 'الرئيسية', services: 'الخدمات', caseStudies: 'دراسات الحالة', deliver: 'ما نقدمه', fit: 'لمن هذه الخدمة',
++    stack: 'التقنيات المعتادة', process: 'كيف نعمل', related: 'دراسات حالة ذات صلة', relatedServices: 'الخدمات المستخدمة', faq: 'الأسئلة الشائعة',
++    ctaTitle: 'من أين نبدأ مشروعك؟', ctaSub: 'أخبرنا بما تحتاج. في الجلسة الأولى نحدد المسار والجدول الزمني والتكلفة التقريبية مجانًا.',
++    cta: 'احجز استشارة مجانية', allServices: 'كل الخدمات', challenge: 'التحدي', approach: 'ما الذي بنيناه', results: 'النتائج',
++    outcome: 'الحصيلة', visit: 'زيارة المنتج', readCase: 'اقرأ دراسة الحالة', client: 'العميل',
++    casesTitle: 'دراسات الحالة', casesSub: 'منتجات حقيقية صممناها وبنيناها وشغّلناها: المشكلة، وما بنيناه، وما الذي تغيّر.',
++    learnMore: 'اعرف المزيد', otherServices: 'خدمات أخرى',
++  },
++  fa: {
++    home: 'خانه', services: 'خدمات', caseStudies: 'نمونه‌کارهای تفصیلی', deliver: 'چه تحویل می‌دهیم', fit: 'برای چه کسانی',
++    stack: 'فناوری‌های معمول', process: 'روش کار ما', related: 'نمونه‌کارهای مرتبط', relatedServices: 'خدمات به‌کاررفته', faq: 'پرسش‌های پرتکرار',
++    ctaTitle: 'پروژه‌ات را از کجا شروع کنیم؟', ctaSub: 'نیازت را بگو. در جلسهٔ اول رایگان، مسیر، زمان‌بندی و هزینهٔ تقریبی را روشن می‌کنیم.',
++    cta: 'رزرو مشاورهٔ رایگان', allServices: 'همهٔ خدمات', challenge: 'چالش', approach: 'چه ساختیم', results: 'نتیجه‌ها',
++    outcome: 'حاصل کار', visit: 'دیدن محصول', readCase: 'خواندن نمونه‌کار', client: 'مشتری',
++    casesTitle: 'نمونه‌کارهای تفصیلی', casesSub: 'محصولات واقعی که طراحی کردیم، ساختیم و اداره می‌کنیم: مسئله، راه‌حل و نتیجه.',
++    learnMore: 'بیشتر بخوانید', otherServices: 'خدمات دیگر',
++  },
++};
++
++export function breadcrumbLd(items: { name: string; url: string }[]) {
++  return {
++    '@context': 'https://schema.org',
++    '@type': 'BreadcrumbList',
++    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
++  };
++}
++
++export function faqLd(faqs: { q: string; a: string }[], lang: string) {
++  return {
++    '@context': 'https://schema.org',
++    '@type': 'FAQPage',
++    inLanguage: lang,
++    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
++  };
++}
++
++/** markets we serve: USA and Europe (English), UAE, Oman and Qatar (Arabic), Iran (Persian) */
++export const AREA_SERVED = [
++  { '@type': 'Country', name: 'United States' },
++  { '@type': 'Place', name: 'Europe' },
++  { '@type': 'Country', name: 'United Arab Emirates' },
++  { '@type': 'Country', name: 'Oman' },
++  { '@type': 'Country', name: 'Qatar' },
++  { '@type': 'Country', name: 'Iran' },
++];
++
++/** a <script type="application/ld+json"> payload; `<` is escaped so text cannot close the tag */
++export function ldJson(data: unknown): string {
++  return JSON.stringify(data).replace(/</g, '\\u003c');
++}
+diff --git a/src/styles/services.css b/src/styles/services.css
+index d0c57ac..17eed33 100644
+--- a/src/styles/services.css
++++ b/src/styles/services.css
+@@ -224,3 +224,37 @@ a.svc-project:hover .svc-project__go { background: var(--pill-solid-bg); color:
+   .pf-case__media .pf-shot { grid-row: auto !important; aspect-ratio: 4 / 3; }
+   .pf-case__media .pf-shot--0 { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+ }
++
++/* ---------- service detail + case study pages (SEO, 2026-12) ---------- */
++.seo-crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--text3); }
++.seo-crumbs a { color: var(--text2); text-decoration: none; }
++.seo-crumbs a:hover { color: var(--brand-teal); }
++.svc-detail__title { max-width: 22ch; margin-top: 1rem; }
++.svc-detail__lede { max-width: 44rem; }
++.svc-detail__actions { justify-content: flex-start; }
++.seo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
++.seo-card { padding: 1.5rem; border: 1px solid var(--glass-border); border-radius: 20px; }
++.seo-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 800; }
++.seo-card p { margin: 0; font-size: 0.93rem; line-height: 1.9; color: var(--text2); }
++.seo-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.5rem; }
++.seo-case-grid { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin-top: 2rem; }
++.seo-faq-wrap { max-width: 52rem; }
++.seo-faq { margin-top: 1.5rem; border-top: 1px solid var(--glass-border); }
++.seo-faq__item { border-bottom: 1px solid var(--glass-border); padding: 1.1rem 0; }
++.seo-faq__item summary { cursor: pointer; font-weight: 800; font-size: 1.02rem; list-style-position: inside; }
++.seo-faq__item p { margin: 0.75rem 0 0; line-height: 1.95; color: var(--text2); }
++.seo-results { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
++.seo-results li { display: flex; flex-direction: column; gap: 0.25rem; min-width: 11rem; padding: 1.1rem 1.3rem; border: 1px solid var(--glass-border); border-radius: 18px; background: var(--glass-bg); }
++.seo-results strong { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 900; color: var(--brand-teal); text-align: start; }
++.seo-results span { font-size: 0.88rem; line-height: 1.7; color: var(--text2); max-width: 16rem; }
++.seo-list { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; line-height: 1.95; color: var(--text2); }
++.seo-list li + li { margin-top: 0.5rem; }
++.seo-gap { margin-top: 2rem; }
++.seo-gallery { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
++.seo-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--glass-border); }
++@media (max-width: 760px) {
++  .seo-cards, .seo-split { grid-template-columns: 1fr; }
++}
++.svc-chapter__title a { color: inherit; text-decoration: none; }
++.svc-chapter__title a:hover { color: var(--brand-teal); }
++.svc-chapter__desc + .svc-home-more { display: inline-block; margin-top: 0.75rem; }
+diff --git a/src/styles/story.css b/src/styles/story.css
+index 0f9a688..e433842 100644
+--- a/src/styles/story.css
++++ b/src/styles/story.css
+@@ -746,6 +746,7 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
+ /* Blog index and posts */
+ .blog-page { padding-top: clamp(7rem, 12vw, 9rem); padding-bottom: clamp(4rem, 8vw, 6rem); min-height: 70vh; }
+ .blog-page__title { margin-block: 0.5rem 2rem; }
++.blog-page__note { margin: -1rem 0 2rem; color: var(--text2); font-size: 0.95rem; }
+ .blog-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .blog-card { display: grid; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--hs-border); border-radius: var(--hs-radius); }
+ .blog-card__date { font-size: 0.8rem; color: var(--text3); }
+@@ -859,3 +860,11 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
+   .story-process .story-step__title,
+   .story-process .story-step__desc { white-space: normal; }
+ }
++
++/* ===== Light theme: the scroll-story dim veil must not turn the page grey.
++   The dark veil (#05050c) at full dim washed out the intro heading; in light mode
++   use a soft lavender veil with reduced strength so the heading keeps contrast. */
++html.light.story-on .story-under::after {
++  background: #e6e3f0;
++  opacity: calc(var(--story-dim, 0) * 0.6);
++}
