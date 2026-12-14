@@ -9,7 +9,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com';
 
 /** مسیرهای عمومی (بدون شناسهٔ پویا) */
 const STATIC_PATHS = [
-  '', 'about', 'blog', 'contact', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
+  '', 'about', 'blog', 'contact', 'packages', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
   'plugins/ai-product-finder', 'plugins/ai-try-on', 'plugins/branch-locator', 'plugins/coffee-slider',
   'plugins/fabric-gallery', 'plugins/fit-tryon', 'plugins/garment-rack', 'plugins/gift-box',
   'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio', 'plugins/mannequin-360',
@@ -24,6 +24,9 @@ const STATIC_PATHS = [
 /** Pages whose content exists in Persian only for now: listed once, at /fa/, with no hreflang. */
 const FA_ONLY = new Set<string>([]);
 
+/** Pages written in English only for now: listed once, at /en/, with no hreflang. */
+const EN_ONLY = new Set<string>(['packages']);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
@@ -31,6 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (path === 'shop' && !BOOK_SHOP_ENABLED) continue;
     if (FA_ONLY.has(path)) {
       entries.push({ url: `${BASE}/fa/${path}/`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
+      continue;
+    }
+    if (EN_ONLY.has(path)) {
+      entries.push({ url: `${BASE}/en/${path}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 });
       continue;
     }
     const languages: Record<string, string> = {};

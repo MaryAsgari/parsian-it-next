@@ -1016,3 +1016,11 @@ html.light .navbar-mobile__link--active {
 /* theme toggle icon: always visible, centred, same stroke as the nav */
 .navbar .theme-toggle { flex: none; overflow: visible; }
 .navbar .theme-toggle svg { display: block; width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* Small monitors (1024–1279px): the glass pill above overrides base.css's tighter nav,
+   so it is tightened here; the English menu also carries Packages. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .navbar__links { gap: 0; padding: 0.25rem; }
+  .navbar__link { font-size: 0.68rem; padding: 0.35rem 0.25rem; }
+  .navbar__logo-img { width: 120px !important; height: auto !important; }
+}

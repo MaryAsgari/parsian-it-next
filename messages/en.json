@@ -1,5 +1,5 @@
 {
-  "nav": { "services": "Services", "portfolio": "Portfolio", "shop": "Books", "about": "About", "team": "Team", "blog": "Blog", "contact": "Contact", "cta": "Let's Grow!", "webDesign": "Web Design", "scrollingTrends": "Scrolling Trends", "pricing": "Pricing" },
+  "nav": { "services": "Services", "portfolio": "Portfolio", "shop": "Books", "about": "About", "team": "Team", "blog": "Blog", "contact": "Contact", "cta": "Let's Grow!", "webDesign": "Web Design", "scrollingTrends": "Scrolling Trends", "pricing": "Pricing", "packages": "Packages" },
   "webDesign": {
     "label": "Web Design",
     "title": "Scrolling|Trends",

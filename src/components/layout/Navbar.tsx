@@ -21,16 +21,20 @@ interface Props {
   messages: Record<string, string>;
 }
 
-const NAV_ITEMS: { id: string; key: string; page?: boolean }[] = [
+const NAV_ITEMS: { id: string; key: string; page?: boolean; only?: Locale[] }[] = [
   { id: 'services', key: 'services', page: true },
   { id: 'projects', key: 'portfolio' },
   { id: 'team', key: 'team' },
   { id: 'about', key: 'about' },
   { id: 'pricing', key: 'pricing', page: true },
+  // the Packages page is written in English only for now
+  { id: 'packages', key: 'packages', page: true, only: ['en'] },
   ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : []),
   { id: 'blog', key: 'blog', page: true },
   { id: 'contact', key: 'contact' },
 ];
+
+const EN_ONLY_PATHS = ['/packages'];
 
 /** Same page in another language: swap only the leading /{locale}/ segment. */
 function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): string {
@@ -38,6 +42,8 @@ function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): st
   const prefix = `/${from}`;
   if (pathname === prefix || pathname.startsWith(`${prefix}/`)) {
     const rest = pathname.slice(prefix.length) || '/';
+    // English-only pages have no fa/ar version yet: send those visitors home.
+    if (to !== 'en' && EN_ONLY_PATHS.some((p) => rest === p || rest.startsWith(`${p}/`))) return `/${to}/`;
     return `/${to}${rest.endsWith('/') ? rest : `${rest}/`}`;
   }
   return `/${to}/`;
@@ -52,6 +58,7 @@ const MENU_LABELS: Record<Locale, { open: string; close: string; nav: string }> 
 function navHref(locale: Locale, id: string, isPage?: boolean) {
   if (id === 'services') return `/${locale}/services/`;
   if (id === 'pricing') return `/${locale}/pricing/`;
+  if (id === 'packages') return `/${locale}/packages/`;
   if (id === 'blog') return `/${locale}/blog/`;
   if (isPage || id === 'shop') return `/${locale}/shop/`;
   return `/${locale}/#${id}`;
@@ -125,7 +132,7 @@ export default function Navbar({ locale, messages }: Props) {
     setOpen(false);
   }, [pathname]);
 
-  const links = NAV_ITEMS.map((item) => ({
+  const links = NAV_ITEMS.filter((item) => !item.only || item.only.includes(locale)).map((item) => ({
     id: item.id,
     href: navHref(locale, item.id, item.page),
     label: messages[`nav.${item.key}`] ?? item.key,
@@ -135,6 +142,7 @@ export default function Navbar({ locale, messages }: Props) {
   const isActive = (id: string, href: string) => {
     if (id === 'shop') return pathname.startsWith(`/${locale}/shop`);
     if (id === 'pricing') return pathname.startsWith(ct('/fa/pricing'));
+    if (id === 'packages') return pathname.startsWith(`/${locale}/packages`);
     if (id === 'services') return pathname.startsWith(`/${locale}/services`) || (onHome && active === 'services');
     if (onHome) return active === id;
     return pathname === href;

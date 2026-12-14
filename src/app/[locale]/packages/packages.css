@@ -1,0 +1,71 @@
+/* /en/packages/: fixed-price packages, built on the Labs page system (labs.css). */
+
+.pk { font-family: 'Montserrat', 'Inter', system-ui, sans-serif; }
+
+.pk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+.pk-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px solid var(--lb-line);
+  border-radius: var(--lb-r-card);
+  background: var(--lb-surface);
+  box-shadow: var(--lb-shadow-1);
+}
+.pk-card--featured { border-color: var(--lb-plum); box-shadow: var(--lb-shadow-2); }
+.pk-card__name { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--lb-ink); }
+.pk-card__tag { margin-top: 0.4rem; color: var(--lb-ink-3); font-size: 0.95rem; line-height: 1.7; }
+.pk-card__price { margin-top: 1.25rem; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.pk-card__amount { font-size: clamp(2rem, 3.4vw, 2.5rem); font-weight: 900; color: var(--lb-ink); font-variant-numeric: tabular-nums; }
+.pk-card__time { font-size: 0.9rem; font-weight: 600; color: var(--lb-plum); }
+.pk-card dl { margin: 1.25rem 0 0; display: grid; gap: 0.9rem; flex: 1; }
+.pk-card dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lb-ink-3); }
+.pk-card dd { margin: 0.15rem 0 0; font-size: 0.93rem; line-height: 1.7; color: var(--lb-ink-2); }
+.pk-card .lb-btn { margin-top: 1.5rem; }
+
+.pk-care {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+}
+.pk-care__item {
+  padding: 1.5rem;
+  border-radius: var(--lb-r-card);
+  background: var(--lb-mist);
+  border: 1px solid var(--lb-line);
+}
+.pk-care__name { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--lb-ink); }
+.pk-care__price { margin-top: 0.35rem; font-size: 1.6rem; font-weight: 900; color: var(--lb-ink); font-variant-numeric: tabular-nums; }
+.pk-care__price small { font-size: 0.9rem; font-weight: 600; color: var(--lb-ink-3); }
+.pk-care__desc { margin-top: 0.6rem; font-size: 0.93rem; line-height: 1.7; color: var(--lb-ink-2); }
+
+.pk .lb-steps { max-width: 46rem; }
+.pk .lb-steps li::before { content: counter(lb-step); }
+.pk .lb-steps strong { color: var(--lb-ink); }
+
+.pk-cta {
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--lb-gutter);
+  border-radius: var(--lb-r-stage);
+  background: var(--lb-panel);
+  color: #fff;
+}
+.pk-cta .lb-h2 { color: #fff; }
+.pk-cta p { margin: 0.85rem auto 0; max-width: 34rem; color: rgba(255, 255, 255, 0.75); }
+.pk-cta__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.pk-cta .lb-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.pk-cta .lb-btn--ghost:hover { border-color: #fff; color: #fff; }
+
+html:not(.light) .lb .pk-care__item { background: rgba(255, 255, 255, 0.03); }
+html:not(.light) .lb .pk-cta { border: 1px solid rgba(255, 255, 255, 0.08); }
+
+@media (max-width: 960px) {
+  .pk-grid, .pk-care { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .pk .lb-faq { grid-template-columns: minmax(0, 1fr); }
+}
