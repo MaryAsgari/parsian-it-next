@@ -103,7 +103,7 @@ export function buildJackPortfolioContent(
       category: categoryLabels[p.cat] ?? p.cat,
       categoryKey: p.cat,
       url: p.url,
-      img: images[0] ?? '/portfolio/ai-agent.png',
+      img: images[0] ?? '/portfoliop/ai-agent/ai-agent.png',
       images,
       desc: p.logline || p.challenge,
       tags: p.tech?.length ? p.tech : p.tags,

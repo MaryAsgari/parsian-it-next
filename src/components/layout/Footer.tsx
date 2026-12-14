@@ -20,11 +20,12 @@ const SOCIAL_LINKS = [
   { Icon: Camera, href: 'https://instagram.com/masgari.parsianit', label: 'Instagram' },
   { Icon: Network, href: SITE.linkedin, label: 'LinkedIn' },
   { Icon: Mail, href: `mailto:${SITE.email}`, label: 'Email' },
-  { Icon: Globe, href: SITE.url, label: 'Website' },
 ] as const;
 
 export default function Footer({ locale, messages }: Props) {
   const t = (k: string) => messages[k] ?? k;
+  // "Website" goes to this language's home page; the bare root redirects to /fa/ (Ahrefs flagged it on /en/ and /ar/).
+  const socialLinks = [...SOCIAL_LINKS, { Icon: Globe, href: `/${locale}/`, label: 'Website' }];
 
   const companyTitle = locale === 'en' ? 'Company' : locale === 'ar' ? ct('الشركة') : ct('شرکت');
   const companyLinks: [string, string][] = [
@@ -50,12 +51,11 @@ export default function Footer({ locale, messages }: Props) {
             <p className="footer-desc">{t('footer.desc')}</p>
             <p className="footer-slogan font-en">{ct.l(SITE).slogan}</p>
             <div className="footer-social">
-              {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+              {socialLinks.map(({ Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   className="footer-social-btn"
                   aria-label={label}
                 >
