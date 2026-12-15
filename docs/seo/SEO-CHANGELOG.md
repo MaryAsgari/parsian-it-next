@@ -1,0 +1,10 @@
+# SEO Changelog
+
+## 2026-12-15 — Session 1 (branch `claude/project-thread-sdu8vt`)
+- `/` now redirects to `/fa/` in one hop (was 307 `/fa` → 308 `/fa/`). File: `src/app/(internal)/page.tsx`.
+- `/{fa,en,ar}/web-design/`: title changed from «طراحی وبسایت» to «نمونه طراحی سایت اسکرولی و روایی» (and en/ar equivalents); own description + Open Graph. Reason: page is a demo gallery and competed with `/services/web-development/` for «طراحی سایت».
+- `/{fa,en,ar}/shop/`: own description + Open Graph (was inheriting the site description).
+- `sitemap.xml`: removed build-time `lastmod` from static pages; blog posts keep their publish dates.
+- Added `scripts/seo-crawl.py` (sitemap crawl report) and `docs/seo/`.
+- Verified: build passes, 188/188 sitemap URLs 200, 0 duplicate descriptions, 0 broken internal links.
+- Measure: GSC Performance for `/fa/web-design/` and `/fa/services/web-development/` (query «طراحی سایت»), 4–6 weeks after deploy.

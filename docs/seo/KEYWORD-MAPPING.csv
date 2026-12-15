@@ -1,0 +1,19 @@
+target_url,status,primary_keyword,secondary_keywords,language,notes
+/fa/,live,طراحی سایت و نرم افزار (brand + broad),شرکت برنامه نویسی؛ شرکت نرم افزاری,fa,home stays broad; must not out-target service pages
+/fa/services/web-development/,live,طراحی سایت,طراحی سایت اختصاصی؛ طراحی وب سایت؛ شرکت طراحی سایت؛ طراحی سایت حرفه ای,fa,main «طراحی سایت» target; strengthen content and internal links
+/fa/web-design/,live,نمونه طراحی سایت اسکرولی,سایت روایی,fa,retitled 2026-12-15 to stop competing with web-development
+/fa/services/ecommerce-website/,NEW,طراحی سایت فروشگاهی,طراحی فروشگاه اینترنتی,fa,link to widgets (try-on/configurator) as differentiator
+/fa/services/corporate-website/,NEW,طراحی سایت شرکتی,,fa,
+/fa/services/multilingual-website/,NEW,طراحی سایت چند زبانه,طراحی سایت دو زبانه؛ سایت عربی و انگلیسی,fa,strong proof: own site
+/fa/packages/,NEW,قیمت طراحی سایت,هزینه طراحی سایت؛ تعرفه طراحی سایت,fa,en/ar exist; needs real Toman prices from owner
+/fa/services/mobile-app-development/,live,طراحی اپلیکیشن,ساخت اپلیکیشن؛ طراحی اپلیکیشن موبایل,fa,
+/fa/services/custom-software-development/,NEW,طراحی نرم افزار اختصاصی,شرکت برنامه نویسی؛ نرم افزار سفارشی,fa,
+/fa/services/crm-development/,live,طراحی CRM اختصاصی,طراحی CRM؛ ساخت نرم افزار CRM؛ نرم افزار مدیریت ارتباط با مشتری,fa,pillar of CRM cluster
+/fa/services/ai-agent-development/,live,طراحی چت بات هوش مصنوعی,عامل هوش مصنوعی؛ ربات فروش,fa,
+/fa/services/ai-solutions/,NEW,خدمات هوش مصنوعی,شرکت هوش مصنوعی؛ اتوماسیون کسب و کار,fa,AI hub linking agent/chatbot/automation/try-on
+/fa/services/seo-services/,live,خدمات سئو,سئو سایت چندزبانه,fa,
+/fa/pricing/,live,قیمت ویجت فروشگاه اینترنتی,,fa,retitle so it is not read as site-design pricing
+/en/services/crm-development/,live,custom crm development company,,en,
+/en/plugins/ai-try-on/,live,ai virtual try-on solution,,en,
+/en/plugins/product-configurator/,live,3d product configurator,,en,
+/en/plugins/shoppable-reels/,live,shoppable video platform,,en,

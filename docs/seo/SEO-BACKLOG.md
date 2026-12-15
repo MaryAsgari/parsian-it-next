@@ -1,0 +1,28 @@
+# SEO Backlog
+
+Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / doing / done / blocked.
+
+| ID | P | Task | Score | Status | Blocker |
+|---|---|---|---|---|---|
+| B-01 | P0 | Grant GSC + GA4 + Bing WMT access; export baseline | — | blocked | access |
+| B-02 | P1 | `/` → `/fa/` in one hop | 5×5÷1 | done (PR) | — |
+| B-03 | P1 | Descriptions + OG for web-design and shop | 3×5÷1 | done (PR) | — |
+| B-04 | P1 | Retitle `/web-design/` to scroll-storytelling showcase (de-cannibalize «طراحی سایت») | 4×4÷1 | done (PR) | — |
+| B-05 | P2 | Drop fake sitemap lastmod | 2×4÷1 | done (PR) | — |
+| B-06 | P1 | Decide root redirect 307 vs 301 | 3×3÷1 | todo | owner decision |
+| B-07 | P1 | Persian `/fa/packages/` with real prices | 5×4÷3 | todo | prices from owner |
+| B-08 | P1 | Upgrade `/fa/services/web-development/` for «طراحی سایت» | 5×4÷3 | todo | — |
+| B-09 | P1 | PSI/CrUX audit + fix home LCP/INP | 4×3÷3 | blocked | prod network access |
+| B-10 | P1 | Organization sameAs + CEO Person page; one spelling of CEO name | 4×4÷2 | todo | verified profile URLs |
+| B-11 | P1 | New page: طراحی سایت فروشگاهی | 5×4÷3 | todo | — |
+| B-12 | P1 | New page: طراحی نرم‌افزار اختصاصی | 4×4÷3 | todo | — |
+| B-13 | P1 | New hub: خدمات هوش مصنوعی | 4×3÷3 | todo | — |
+| B-14 | P1 | New page: طراحی سایت چندزبانه | 4×4÷3 | todo | — |
+| B-15 | P2 | New page: طراحی سایت شرکتی | 4×3÷3 | todo | — |
+| B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | todo | — |
+| B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | todo | — |
+| B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
+| B-19 | P2 | Google Business Profile + Iranian directories (NAP) | 4×4÷2 | todo | business details |
+| B-20 | P2 | GA4 events: form submit, WhatsApp, tel, quote CTA | 4×4÷2 | todo | GA4 access |
+| B-21 | P3 | City pages (Tehran/Qom) | 3×2÷3 | todo | needs real local presence |
+| B-22 | P3 | GCC Arabic landing pages | 3×2÷4 | todo | phase 2 |
