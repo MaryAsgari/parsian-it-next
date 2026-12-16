@@ -1,6 +1,8 @@
 # Google Business Profile — setup kit
 
-Status (2026-12-16): no profile yet. The owner asked us to create one. Creating and verifying a profile needs the owner's own Google account and Google's verification (video, phone or postcard), so the owner does the steps marked **[Owner]**. Everything else is ready to paste below.
+Status (2026-12-16): **blocked**. Google refused the profile at creation with a sanctions notice (businesses in Iran are not accepted). Do not work around it with a foreign or virtual address: that breaks Google's guidelines and sanctions rules, and the profile would be suspended. Revisit only if the company opens a real staffed office outside Iran (e.g. GCC, phase 2). Local map visibility in Iran comes from Balad and Neshan (end of this file).
+
+Original plan, kept for that case: The owner asked us to create one. Creating and verifying a profile needs the owner's own Google account and Google's verification (video, phone or postcard), so the owner does the steps marked **[Owner]**. Everything else is ready to paste below.
 
 > Check first: Google may limit some services for businesses and accounts in Iran. If the flow refuses the country or the verification method, stop and tell Claude; Balad and Neshan (below) are the Iranian map listings to set up anyway.
 

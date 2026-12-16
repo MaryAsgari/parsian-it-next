@@ -22,7 +22,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | todo | — |
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | todo | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
-| B-19 | P1 | Google Business Profile + Balad/Neshan (NAP) | 4×4÷2 | doing | kit ready; owner creates + verifies; real address needed |
+| B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | todo | street addresses of Tehran and Qom offices |
 | B-20 | P2 | GA4 events: form submit, WhatsApp, tel, quote CTA | 4×4÷2 | todo | GA4 access |
 | B-21 | P3 | City pages (Tehran/Qom) | 3×2÷3 | todo | needs real local presence |
 | B-22 | P3 | GCC Arabic landing pages | 3×2÷4 | todo | phase 2 |
