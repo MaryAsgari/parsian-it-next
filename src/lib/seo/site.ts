@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE } from '@/config/site';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com').replace(/\/$/, '');
 
@@ -43,8 +44,15 @@ export const siteJsonLd = {
         contactType: 'sales',
         availableLanguage: ['English', 'Arabic', 'Persian'],
       },
-      founder: { '@type': 'Person', name: 'Maryam Askari', jobTitle: 'CEO & Founder' },
-      sameAs: ['https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/'],
+      founder: {
+        '@type': 'Person',
+        name: 'Maryam Askari',
+        alternateName: 'مریم عسکری',
+        jobTitle: 'CEO & Founder',
+        sameAs: [SITE.youtube],
+      },
+      // Official profiles confirmed by the owner (2026-12-16). The Telegram invite link is not a public profile, so it is left out.
+      sameAs: [SITE.linkedin, SITE.instagram, SITE.youtube],
       knowsLanguage: ['en', 'ar', 'fa'],
       knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
     },

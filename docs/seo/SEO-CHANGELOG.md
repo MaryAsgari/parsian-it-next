@@ -4,6 +4,8 @@
 - `/` → `/fa/` is now a permanent 301 in one hop (`next.config.ts`), per owner approval.
 - CEO name spelled «مریم عسکری» everywhere in Persian (was mixed with «عسگری»): books, shop description, translation dictionaries.
 - New `/fa/packages/` «قیمت طراحی سایت ۱۴۰۵»: WordPress and custom (React/Node.js) base prices × 4 site types, base scope, add-ons, monthly support, FAQ (FAQPage), breadcrumb. Source: owner's Persian pricing Google Doc (Azar 1405). Self-canonical, no hreflang (en/ar packages are different USD startup packages). In sitemap; linked from footer and from `/fa/services/web-development/` hero. Language switcher now keeps /packages/ across languages.
+- Organization JSON-LD `sameAs`: LinkedIn, Instagram, YouTube (owner-confirmed). Founder Person: Persian name + YouTube. Telegram invite link added to the footer only (not a public profile). Footer adds YouTube and Telegram.
+- Added `GOOGLE-BUSINESS-PROFILE.md` (ready-to-paste GBP kit + Balad/Neshan).
 - Measure: GSC queries «قیمت طراحی سایت», «هزینه طراحی سایت», «تعرفه طراحی سایت» → `/fa/packages/`.
 
 ## 2026-12-15 — Session 1 (branch `claude/project-thread-sdu8vt`)

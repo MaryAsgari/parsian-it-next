@@ -13,7 +13,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-07 | P1 | Persian `/fa/packages/` with real prices | 5×4÷3 | done (PR) | owner to review copy before deploy |
 | B-08 | P1 | Upgrade `/fa/services/web-development/` for «طراحی سایت» | 5×4÷3 | todo | — |
 | B-09 | P1 | PSI/CrUX audit + fix home LCP/INP | 4×3÷3 | blocked | prod network access |
-| B-10 | P1 | Organization sameAs + CEO Person page; one spelling of CEO name | 4×4÷2 | todo | verified profile URLs |
+| B-10 | P1 | Organization sameAs + CEO name spelling | 4×4÷2 | done (PR) | CEO Person page still todo |
 | B-11 | P1 | New page: طراحی سایت فروشگاهی | 5×4÷3 | todo | — |
 | B-12 | P1 | New page: طراحی نرم‌افزار اختصاصی | 4×4÷3 | todo | — |
 | B-13 | P1 | New hub: خدمات هوش مصنوعی | 4×3÷3 | todo | — |
@@ -22,7 +22,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | todo | — |
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | todo | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
-| B-19 | P2 | Google Business Profile + Iranian directories (NAP) | 4×4÷2 | todo | business details |
+| B-19 | P1 | Google Business Profile + Balad/Neshan (NAP) | 4×4÷2 | doing | kit ready; owner creates + verifies; real address needed |
 | B-20 | P2 | GA4 events: form submit, WhatsApp, tel, quote CTA | 4×4÷2 | todo | GA4 access |
 | B-21 | P3 | City pages (Tehran/Qom) | 3×2÷3 | todo | needs real local presence |
 | B-22 | P3 | GCC Arabic landing pages | 3×2÷4 | todo | phase 2 |

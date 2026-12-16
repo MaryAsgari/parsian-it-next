@@ -12,6 +12,11 @@ export const SITE = {
   phone1: '+98 912 251 8754',
   phone2: '+98 253 291 9269',
   linkedin: 'https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/',
+  instagram: 'https://www.instagram.com/masgari.parsianit/',
+  /** Maryam Askari's channel (CEO) */
+  youtube: 'https://www.youtube.com/@MaryamAskariIT',
+  /** invite link to the company's Telegram channel; not a public profile, so it stays out of JSON-LD sameAs */
+  telegram: 'https://t.me/+OGH_gjS4dNw1ZDI0',
 };
 
 export const TEAM = [
