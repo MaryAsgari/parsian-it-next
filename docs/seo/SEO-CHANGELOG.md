@@ -8,7 +8,7 @@
 - LinkedIn URL corrected to `parsian-it-software-development-co` (owner-confirmed; old link had a typo). GoodFirms, DesignRush and Sortlist profiles (owner-confirmed) added to `sameAs`.
 - Organization `address`: Tehran and Qom (owner-confirmed); street addresses pending.
 - Google Business Profile: Google refused creation (sanctions, Iran). Local listings move to Balad and Neshan.
-- Neshan listing (https://nshn.ir/c6_bsVpFOxQGZ0) added to `sameAs` and the footer. Balad pending.
+- Neshan listing of the Qom office (https://nshn.ir/c6_bsVpFOxQGZ0) added to `sameAs` and the footer. Balad pending.
 - Added `GOOGLE-BUSINESS-PROFILE.md` (ready-to-paste GBP kit + Balad/Neshan).
 - Measure: GSC queries «قیمت طراحی سایت», «هزینه طراحی سایت», «تعرفه طراحی سایت» → `/fa/packages/`.
 

@@ -17,7 +17,7 @@ export const SITE = {
   youtube: 'https://www.youtube.com/@MaryamAskariIT',
   /** invite link to the company's Telegram channel; not a public profile, so it stays out of JSON-LD sameAs */
   telegram: 'https://t.me/+OGH_gjS4dNw1ZDI0',
-  /** Neshan map listing (owner, 2026-12-16) */
+  /** Neshan map listing of the Qom office (owner, 2026-12-16) */
   neshan: 'https://nshn.ir/c6_bsVpFOxQGZ0',
   /** company profiles on B2B directories, confirmed as ours by the owner (2026-12-16) */
   directories: [
