@@ -30,7 +30,7 @@ export const BOOKS: BookProduct[] = [
       en: 'Keys to success in work and life',
       ar: 'مفاتيح النجاح في العمل والحياة',
     },
-    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'Maryam Askari' },
+    author: { fa: 'مریم عسکری', en: 'Maryam Askari', ar: 'Maryam Askari' },
     description: {
       fa: 'راهنمایی عملی برای زنان حرفه‌ای در مدیریت، تصمیم‌گیری و رشد شخصی — تألیف مریم عسکری.',
       en: 'A practical guide for professional women in management, decision-making and personal growth.',
@@ -52,9 +52,9 @@ export const BOOKS: BookProduct[] = [
       en: 'Best strategies and techniques',
       ar: 'أفضل الاستراتيجيات والتقنيات',
     },
-    author: { fa: 'مریم عسگری', en: 'Maryam Askari', ar: 'Maryam Askari' },
+    author: { fa: 'مریم عسکری', en: 'Maryam Askari', ar: 'Maryam Askari' },
     description: {
-      fa: 'ترجمه و تألیف مریم عسگری — کاربرد هوش مصنوعی در مدیریت پروژه، پیش‌بینی ریسک و بهینه‌سازی منابع.',
+      fa: 'ترجمه و تألیف مریم عسکری — کاربرد هوش مصنوعی در مدیریت پروژه، پیش‌بینی ریسک و بهینه‌سازی منابع.',
       en: 'Translated and authored by Maryam Askari — applying AI to project management, risk prediction and resource optimization.',
       ar: 'ترجمة وتأليف مريم عسكري — تطبيق الذكاء الاصطناعي في إدارة المشاريع.',
     },

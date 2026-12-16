@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ar: 'الكتب والدورات | بارسيان IT',
   };
   const descriptions: Record<string, string> = {
-    fa: 'کتاب‌های مریم عسگری، مدیرعامل پارسیان آی‌تی: مدیریت پروژه در عصر هوش مصنوعی و زن مدیر. خرید آنلاین و دانلود فوری.',
+    fa: 'کتاب‌های مریم عسکری، مدیرعامل پارسیان آی‌تی: مدیریت پروژه در عصر هوش مصنوعی و زن مدیر. خرید آنلاین و دانلود فوری.',
     en: 'Books by Maryam Askari, CEO of Parsian IT: project management in the age of AI, and Woman Manager. Buy online and download right away.',
     ar: 'كتب مريم عسكري، المديرة التنفيذية لبارسيان آي تي: إدارة المشاريع في عصر الذكاء الاصطناعي والمرأة المديرة. اشترِ عبر الإنترنت ونزّل فورًا.',
   };

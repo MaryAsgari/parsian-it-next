@@ -1,5 +1,9 @@
 # SEO Changelog
 
+## 2026-12-16 — owner decisions applied
+- `/` → `/fa/` is now a permanent 301 in one hop (`next.config.ts`), per owner approval.
+- CEO name spelled «مریم عسکری» everywhere in Persian (was mixed with «عسگری»): books, shop description, translation dictionaries.
+
 ## 2026-12-15 — Session 1 (branch `claude/project-thread-sdu8vt`)
 - `/` now redirects to `/fa/` in one hop (was 307 `/fa` → 308 `/fa/`). File: `src/app/(internal)/page.tsx`.
 - `/{fa,en,ar}/web-design/`: title changed from «طراحی وبسایت» to «نمونه طراحی سایت اسکرولی و روایی» (and en/ar equivalents); own description + Open Graph. Reason: page is a demo gallery and competed with `/services/web-development/` for «طراحی سایت».
