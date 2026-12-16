@@ -6,7 +6,7 @@ Status (2026-12-16): no profile yet. The owner asked us to create one. Creating 
 
 ## Decide before starting [Owner]
 1. **Address or service area?** Show a street address only if customers can visit an office during staffed hours. If not, choose "service-area business" and hide the address. Do not use a virtual office or a co-working address you do not rent. (Google guidelines.)
-2. **Which city?** The site lists Tehran (JSON-LD) and two phones: +98 912 251 8754 (mobile) and +98 25 3291 9269 (025 is the Qom area code). The profile city must be where the business really operates. Tell Claude the real address so the website, GBP and directories all show the same one.
+2. **Which city?** Answered 2026-12-16: offices in **both Tehran and Qom**. Each office can have its own profile only if it has staff and signage there during working hours, and each is verified separately. Needed from the owner: full street address of each office and which phone belongs to which. Previous note: The site lists Tehran (JSON-LD) and two phones: +98 912 251 8754 (mobile) and +98 25 3291 9269 (025 is the Qom area code). The profile city must be where the business really operates. Tell Claude the real address so the website, GBP and directories all show the same one.
 
 ## Profile fields (ready to paste)
 | Field | Value |
@@ -17,6 +17,7 @@ Status (2026-12-16): no profile yet. The owner asked us to create one. Creating 
 | Phone | +98 912 251 8754 |
 | Website | https://parsianitco.com/fa/ |
 | Service area (if service-area) | Tehran, Qom, Iran (up to 20 areas) |
+| Locations | Two profiles (Tehran, Qom) with the same name, website and categories; different address and local phone |
 | Hours | [Owner] real working hours, e.g. Sat–Wed 09:00–17:00 (the pricing doc lists support hours Sat–Wed 09:00–17:00 Tehran) |
 | Opening date | 2019 (1398) |
 | Appointment / booking link | https://wa.me/989122518754 |
