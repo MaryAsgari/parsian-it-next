@@ -52,7 +52,7 @@ Logo (`public/logo-horizontal-dark.png`), cover image (`public/og/default-fa.png
 
 ## After the profile is live (Claude)
 - Add the GBP link to Organization `sameAs` and the address to JSON-LD (`src/lib/seo/site.ts`) exactly as on the profile.
-- Same name, address and phone (NAP) on: website footer/contact page, Balad, Neshan, LinkedIn, Instagram bio, GoodFirms / DesignRush / Sortlist (profiles named "Parsian IT Group" already appear in search: owner to confirm they are ours).
+- Same name, address and phone (NAP) on: website footer/contact page, Balad, Neshan, LinkedIn, Instagram bio, GoodFirms / DesignRush / Sortlist (owner-confirmed, already in `sameAs`).
 - Ask happy clients for reviews by sending the profile link. Never write or buy reviews.
 
 ## Iranian map listings (do these too)
