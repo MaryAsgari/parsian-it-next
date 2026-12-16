@@ -87,7 +87,7 @@ const PAGE_CRUMB: Record<'about' | 'contact' | 'portfolio' | 'pricing' | 'packag
   contact: { fa: 'تماس با ما', en: 'Contact', ar: 'تواصل معنا' },
   portfolio: { fa: 'نمونه‌کارها', en: 'Portfolio', ar: 'أعمالنا' },
   pricing: { fa: 'قیمت‌ها', en: 'Pricing', ar: 'الأسعار' },
-  packages: { fa: 'پکیج‌ها', en: 'Packages', ar: 'الباقات' },
+  packages: { fa: 'قیمت طراحی سایت', en: 'Packages', ar: 'الباقات' },
   blog: { fa: 'وبلاگ', en: 'Blog', ar: 'المدونة' },
 };
 

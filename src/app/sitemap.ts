@@ -27,6 +27,9 @@ const FA_ONLY = new Set<string>([]);
 /** Pages written in only some languages: listed in those, with hreflang between them. */
 const PARTIAL_LOCALES: Record<string, readonly string[]> = { packages: ['en', 'ar'] };
 
+/** Persian pages that share a path with en/ar pages but are different content: listed alone, no hreflang. */
+const FA_STANDALONE = new Set<string>(['packages']);
+
 /**
  * lastmod: only blog posts carry one (their real publish date). Static pages used to get the build time,
  * which changed on every deploy; Google ignores a lastmod that is always "now", so it is left out until
@@ -40,6 +43,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (FA_ONLY.has(path)) {
       entries.push({ url: `${BASE}/fa/${path}/`, changeFrequency: 'weekly', priority: 0.6 });
       continue;
+    }
+    if (FA_STANDALONE.has(path)) {
+      entries.push({ url: `${BASE}/fa/${path}/`, changeFrequency: 'monthly', priority: 0.9 });
     }
     const partial = PARTIAL_LOCALES[path];
     if (partial) {

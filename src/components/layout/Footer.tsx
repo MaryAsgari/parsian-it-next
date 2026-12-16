@@ -33,7 +33,8 @@ export default function Footer({ locale, messages }: Props) {
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
     [PAGE_UI[locale].caseStudies, `/${locale}/case-studies/`],
     [t('nav.pricing'), ct('/fa/pricing/')],
-    ...(locale === 'en' || locale === 'ar' ? [[t('nav.packages'), `/${locale}/packages/`] as [string, string]] : []),
+    // /fa/packages/ is the Persian website-design price list; en/ar are startup packages
+    [locale === 'fa' ? 'قیمت طراحی سایت' : t('nav.packages'), `/${locale}/packages/`],
     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.blog'), `/${locale}/blog/`],
     [t('nav.team'), `/${locale}/#team`],

@@ -35,7 +35,7 @@ const NAV_ITEMS: { id: string; key: string; page?: boolean; only?: Locale[] }[] 
 ];
 
 /** Pages that exist only in some languages: switching to another one goes to that language's home page. */
-const PARTIAL_PAGES: { path: string; locales: Locale[] }[] = [{ path: '/packages', locales: ['en', 'ar'] }];
+const PARTIAL_PAGES: { path: string; locales: Locale[] }[] = [];
 
 /** Same page in another language: swap only the leading /{locale}/ segment. */
 function switchLocaleHref(pathname: string | null, from: Locale, to: Locale): string {

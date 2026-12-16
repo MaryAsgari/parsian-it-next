@@ -10,7 +10,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-04 | P1 | Retitle `/web-design/` to scroll-storytelling showcase (de-cannibalize «طراحی سایت») | 4×4÷1 | done (PR) | — |
 | B-05 | P2 | Drop fake sitemap lastmod | 2×4÷1 | done (PR) | — |
 | B-06 | P1 | Root redirect → 301 (owner chose 301) | 3×3÷1 | done (PR) | — |
-| B-07 | P1 | Persian `/fa/packages/` with real prices | 5×4÷3 | doing | collecting Toman prices from owner one by one |
+| B-07 | P1 | Persian `/fa/packages/` with real prices | 5×4÷3 | done (PR) | owner to review copy before deploy |
 | B-08 | P1 | Upgrade `/fa/services/web-development/` for «طراحی سایت» | 5×4÷3 | todo | — |
 | B-09 | P1 | PSI/CrUX audit + fix home LCP/INP | 4×3÷3 | blocked | prod network access |
 | B-10 | P1 | Organization sameAs + CEO Person page; one spelling of CEO name | 4×4÷2 | todo | verified profile URLs |
