@@ -122,8 +122,8 @@ export function buildJackPortfolioContent(
   };
 
   const heroBadges: Record<Locale, string> = {
-    fa: ct.t("${PORTFOLIO.length} پروژه · از ۱۳۹۸", [PORTFOLIO.length]),
-    en: `${ct.l(PORTFOLIO).length} projects · since 2019`,
+    fa: ct.t("${PORTFOLIO.length} پروژه · از ۱۳۹۷", [PORTFOLIO.length]),
+    en: `${ct.l(PORTFOLIO).length} projects · since 2018`,
     ar: ct.t("${PORTFOLIO.length} مشروع · منذ ۲۰۱۹", [PORTFOLIO.length]),
   };
 
@@ -142,10 +142,10 @@ export function buildJackPortfolioContent(
   const aboutText =
     pick(portfolioPage ?? {}, 'sub') ||
     (locale === 'fa'
-      ? ct('پارسیان آی‌تی از سال ۱۳۹۸ محصولات دیجیتال، اپ موبایل، CRM و راهکارهای هوش مصنوعی می‌سازد. کیفیت، برنامه کسب‌وکار ماست.')
+      ? ct('پارسیان آی‌تی از سال ۱۳۹۷ محصولات دیجیتال، اپ موبایل، CRM و راهکارهای هوش مصنوعی می‌سازد. کیفیت، برنامه کسب‌وکار ماست.')
       : locale === 'ar'
         ? ct('بارسيان IT تبني منتجات رقمية وذكاء اصطناعي منذ ۲۰۱۹.')
-        : `${ct.l(SITE).name} builds web, mobile, CRM, and AI products since 2019. ${ct.l(SITE).slogan}.`);
+        : `${ct.l(SITE).name} builds web, mobile, CRM, and AI products since 2018. ${ct.l(SITE).slogan}.`);
 
   const imgs = ct.l(PORTFOLIO).map((p) => p.img).filter(Boolean);
   const decor: [string, string, string, string] = [

@@ -35,7 +35,7 @@ export const siteJsonLd = {
       slogan: 'Quality is our business plan',
       description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
       email: 'info@parsianitco.com',
-      foundingDate: '2019',
+      foundingDate: '2018',
       // Offices in Tehran and Qom (owner, 2026-12-16). Add street addresses once confirmed.
       address: [
         { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },

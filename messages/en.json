@@ -60,11 +60,11 @@
   "hero": {
     "titleA": "Websites, apps and custom software.",
     "titleB": "From idea to launch, with one team.",
-    "proofLine": "{projects} delivered projects and a {team}-person team, since 2019.",
+    "proofLine": "{projects} delivered projects and a {team}-person team, since 2018.",
     "featuredLabel": "Featured project",
     "featuredAction": "View project",
     "stripLabel": "Some delivered projects",
-    "kicker": "Parsian IT software company, since 2019",
+    "kicker": "Parsian IT software company, since 2018",
     "title": "Websites, mobile apps and custom software, from idea to launch",
     "lede": "For startups and businesses that need a digital product that works. One {team}-person team handles discovery, design, engineering and support, so your project is never passed between contractors.",
     "ctaPrimary": "Book a free consultation",
@@ -73,7 +73,7 @@
     "pathPlugins": "Buy ready-made plugins",
     "proofLabel": "Parsian IT track record",
     "badge": "Pioneers in Digital Innovation",
-    "locationBadge": "Est. 2019 · 21 Specialists",
+    "locationBadge": "Est. 2018 · 21 Specialists",
     "slogan": "Quality is our business plan",
     "sloganLabel": "",
     "tagline": "From raw idea to scalable product",
@@ -199,7 +199,7 @@
     "title": "About Parsian IT",
     "statement": "Every line of code,",
     "statementHighlight": "a step toward a better product.",
-    "desc": "Parsian IT helps driven brands establish their unique space through smart digital solutions — since 2019.",
+    "desc": "Parsian IT helps driven brands establish their unique space through smart digital solutions — since 2018.",
     "points": ["Quality-First Culture","On-Time Delivery","Full-Stack Expertise"]
   },
   "testimonials": {
@@ -267,5 +267,5 @@
     "services": ["App Design", "Web Design", "Branding", "Development", "AI Solutions", "CRM", "Other"],
     "companyTypes": ["SAAS", "Agency", "Business", "Banking", "Other"]
   },
-  "footer": { "desc": "Parsian IT has been building world-class digital solutions since 2019.", "rights": "All rights reserved" }
+  "footer": { "desc": "Parsian IT has been building world-class digital solutions since 2018.", "rights": "All rights reserved" }
 }

@@ -23,12 +23,12 @@ const COPY: Record<Locale, {
 }> = {
   fa: {
     title: 'مریم عسکری؛ بنیان‌گذار و مدیرعامل پارسیان آی‌تی',
-    desc: 'مریم عسکری، بنیان‌گذار و مدیرعامل پارسیان آی‌تی از ۱۳۹۸؛ مدیر محصول و توسعه‌دهندهٔ نرم‌افزار، مدرس توسعهٔ اندروید و نویسندهٔ کتاب «زن مدیر».',
+    desc: 'مریم عسکری، بنیان‌گذار و مدیرعامل پارسیان آی‌تی از ۱۳۹۷؛ مدیر محصول و توسعه‌دهندهٔ نرم‌افزار، مدرس توسعهٔ اندروید و نویسندهٔ کتاب «زن مدیر».',
     crumb: 'مریم عسکری',
     name: 'مریم عسکری',
     role: 'بنیان‌گذار و مدیرعامل پارسیان آی‌تی',
     intro: [
-      'مریم عسکری بنیان‌گذار و مدیرعامل پارسیان آی‌تی است، شرکت نرم‌افزاری محصول‌محوری که از سال ۱۳۹۸ فعالیت می‌کند. او مدیر محصول و توسعه‌دهندهٔ نرم‌افزار است و تیم ۲۱ نفرهٔ پارسیان را در طراحی سایت، اپلیکیشن موبایل، CRM اختصاصی و راهکارهای هوش مصنوعی هدایت می‌کند.',
+      'مریم عسکری بنیان‌گذار و مدیرعامل پارسیان آی‌تی است، شرکت نرم‌افزاری محصول‌محوری که از سال ۱۳۹۷ فعالیت می‌کند. او مدیر محصول و توسعه‌دهندهٔ نرم‌افزار است و تیم ۲۱ نفرهٔ پارسیان را در طراحی سایت، اپلیکیشن موبایل، CRM اختصاصی و راهکارهای هوش مصنوعی هدایت می‌کند.',
       'تمرکز او ساده است: اول مسئلهٔ واقعی کسب‌وکار را پیدا کند، بعد راه درست ساخت محصول را.',
     ],
     workTitle: 'کار و تجربه',
@@ -48,12 +48,12 @@ const COPY: Record<Locale, {
   },
   en: {
     title: 'Maryam Askari, Founder and CEO of Parsian IT',
-    desc: 'Maryam Askari is the founder and CEO of Parsian IT (since 2019): product manager and software developer, Android development teacher and author of "The Woman Manager".',
+    desc: 'Maryam Askari is the founder and CEO of Parsian IT (since 2018): product manager and software developer, Android development teacher and author of "The Woman Manager".',
     crumb: 'Maryam Askari',
     name: 'Maryam Askari',
     role: 'Founder and CEO, Parsian IT',
     intro: [
-      'Maryam Askari is the founder and CEO of Parsian IT, a product-led software company founded in 2019. She is a product manager and software developer, and leads the 21-person team that builds websites, mobile apps, custom CRMs and AI solutions.',
+      'Maryam Askari is the founder and CEO of Parsian IT, a product-led software company founded in 2018. She is a product manager and software developer, and leads the 21-person team that builds websites, mobile apps, custom CRMs and AI solutions.',
       'Her focus is simple: find the real business problem first, then find the right way to build the product.',
     ],
     workTitle: 'Work and experience',
@@ -73,12 +73,12 @@ const COPY: Record<Locale, {
   },
   ar: {
     title: 'مريم عسكري، مؤسسة بارسيان آي تي ورئيستها التنفيذية',
-    desc: 'مريم عسكري مؤسسة بارسيان آي تي ورئيستها التنفيذية منذ 2019: مديرة منتجات ومطورة برمجيات، درّست تطوير أندرويد، ومؤلفة كتاب «المرأة المديرة».',
+    desc: 'مريم عسكري مؤسسة بارسيان آي تي ورئيستها التنفيذية منذ 2018: مديرة منتجات ومطورة برمجيات، درّست تطوير أندرويد، ومؤلفة كتاب «المرأة المديرة».',
     crumb: 'مريم عسكري',
     name: 'مريم عسكري',
     role: 'المؤسسة والرئيسة التنفيذية، بارسيان آي تي',
     intro: [
-      'مريم عسكري هي مؤسسة بارسيان آي تي ورئيستها التنفيذية، وهي شركة برمجيات تقودها إدارة المنتجات تأسست عام 2019. هي مديرة منتجات ومطورة برمجيات، وتقود فريقاً من 21 شخصاً يبني المواقع وتطبيقات الجوال وأنظمة CRM المخصصة وحلول الذكاء الاصطناعي.',
+      'مريم عسكري هي مؤسسة بارسيان آي تي ورئيستها التنفيذية، وهي شركة برمجيات تقودها إدارة المنتجات تأسست عام 2018. هي مديرة منتجات ومطورة برمجيات، وتقود فريقاً من 21 شخصاً يبني المواقع وتطبيقات الجوال وأنظمة CRM المخصصة وحلول الذكاء الاصطناعي.',
       'تركيزها بسيط: إيجاد المشكلة الحقيقية أولاً، ثم إيجاد الطريقة الصحيحة لبناء المنتج.',
     ],
     workTitle: 'العمل والخبرة',
@@ -106,7 +106,7 @@ const CV: Record<Locale, {
   fa: {
     rolesTitle: 'سوابق شغلی',
     roles: [
-      'مدیرعامل و مدیر پروژهٔ پارسیان آی‌تی، قم',
+      'مدیرعامل و مدیر پروژهٔ پارسیان آی‌تی، قم، از ۱۳۹۷',
       'مدیر فنی شرکت بشارت مهر (تاکسی‌بورد)، تهران، از ۱۳۹۷',
       'مدیر بخش فنی استارتاپ جیب‌جیب، از ۱۳۹۹',
       'رئیس هیئت‌مدیرهٔ شرکت مشاوران شبکه‌های کامپیوتری مشک، تهران، از ۱۳۹۳',
@@ -136,7 +136,7 @@ const CV: Record<Locale, {
   en: {
     rolesTitle: 'Roles',
     roles: [
-      'CEO and project manager, Parsian IT (Qom)',
+      'CEO and project manager, Parsian IT (Qom), since 2018',
       'Technical director, Besharat Mehr (TaxiBoard), Tehran, since 2018',
       'Head of engineering, JibJib startup, since 2020',
       'Chair of the board, Moshk Computer Network Consultants, Tehran, since 2014',
@@ -166,7 +166,7 @@ const CV: Record<Locale, {
   ar: {
     rolesTitle: 'المناصب',
     roles: [
-      'الرئيسة التنفيذية ومديرة المشاريع، بارسيان آي تي (قم)',
+      'الرئيسة التنفيذية ومديرة المشاريع، بارسيان آي تي (قم)، منذ 2018',
       'المديرة التقنية، شركة بشارت مهر (تاكسي بورد)، طهران، منذ 2018',
       'رئيسة القسم التقني، شركة جيب جيب الناشئة، منذ 2020',
       'رئيسة مجلس إدارة شركة مشك لاستشارات شبكات الحاسوب، طهران، منذ 2014',

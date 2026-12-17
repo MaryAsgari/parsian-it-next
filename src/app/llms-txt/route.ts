@@ -11,7 +11,7 @@ export function GET() {
   const lines = [
     '# Parsian IT',
     '',
-    '> Parsian IT (Parsian IT Group, پارسیان آی‌تی) is a product-led software development company founded in 2019. It builds custom CRMs, AI sales agents, websites and mobile apps for companies in the United States, Europe and the Gulf (UAE, Oman, Qatar), and works in English, Arabic and Persian. Founder and CEO: Maryam Askari.',
+    '> Parsian IT (Parsian IT Group, پارسیان آی‌تی) is a product-led software development company founded in 2018. It builds custom CRMs, AI sales agents, websites and mobile apps for companies in the United States, Europe and the Gulf (UAE, Oman, Qatar), and works in English, Arabic and Persian. Founder and CEO: Maryam Askari.',
     '',
     'Product management and engineering work as one team: discovery first, one complete working flow early, clear specs and weekly demos. Arabic and Persian interfaces are built right-to-left from the start. The first consultation is free.',
     '',
