@@ -1,7 +1,7 @@
 # Next Actions
 
 ## Owner
-1. Make sure GitLab `main` (git.parsianitco.com, the deploy source) receives the commits merged on GitHub, so they go live. Then review and merge PR #3.
+1. 2026-12-17 09:17 UTC: live build still 65d96eb 30 min after the GitHub merge of PR #2, so GitHub merges do not deploy by themselves. Make sure GitLab `main` (git.parsianitco.com, the deploy source) receives the commits merged on GitHub, so they go live. Then review and merge PR #3.
 2. Grant access (list in WEEKLY-REPORT.md): GSC and GA4 first.
 3. Street addresses of the Tehran and Qom offices and which phone is which; Balad listing link when live (Neshan Qom is live).
 
