@@ -9,7 +9,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com';
 
 /** مسیرهای عمومی (بدون شناسهٔ پویا) */
 const STATIC_PATHS = [
-  '', 'about', 'blog', 'contact', 'packages', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
+  '', 'about', 'about/maryam-askari', 'blog', 'contact', 'packages', 'portfolio', 'pricing', 'services', 'shop', 'web-design',
   'plugins/ai-product-finder', 'plugins/ai-try-on', 'plugins/branch-locator', 'plugins/coffee-slider',
   'plugins/fabric-gallery', 'plugins/fit-tryon', 'plugins/garment-rack', 'plugins/gift-box',
   'plugins/hair-color', 'plugins/jewelry-engraving', 'plugins/jewelry-tryon', 'plugins/lip-studio', 'plugins/mannequin-360',
