@@ -19,7 +19,7 @@ import '@/components/labs/labs.css';
 
 const SITE_URL = 'https://parsianitco.com';
 const CANONICAL = `${SITE_URL}/fa/pricing/`;
-const TITLE = 'قیمت محصولات Parsian Interactive Labs | پارسیان آی‌تی';
+const TITLE = 'قیمت ویجت‌های فروشگاه اینترنتی | پارسیان آی‌تی';
 const DESCRIPTION =
   'قیمت ۲۲ ویجت و تجربهٔ تعاملی فروشگاه آنلاین در سه سطح پایه، حرفه‌ای و اختصاصی؛ با دامنهٔ هر سطح، تمدید، پشتیبانی و موارد خارج از قیمت.';
 

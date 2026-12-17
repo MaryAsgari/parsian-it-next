@@ -1,5 +1,11 @@
 # SEO Changelog
 
+## 2026-12-17 — «طراحی سایت» page and menu
+- `/fa/services/web-development/`: title «طراحی سایت حرفه‌ای و اختصاصی؛ شرکتی و فروشگاهی», new description with starting price, 2 more deliverables (clinic, personal site), 5 new FAQs (price, corporate timeline, WordPress vs custom, SEO, support) from the owner's pricing doc. 8 FAQs in FAQPage JSON-LD; ~900 → ~1,185 words.
+- «طراحی وبسایت» menu (all locales) now starts with the web-development service page and the packages/price page, before the scroll demos.
+- `/pricing/` retitled to widget pricing (fa/en/ar) so it is not confused with website-design pricing.
+- Measure: GSC query «طراحی سایت» / «طراحی سایت شرکتی» / «طراحی سایت فروشگاهی» → landing page should be /fa/services/web-development/ or /fa/packages/, not /fa/web-design/.
+
 ## 2026-12-16 — owner decisions applied
 - `/` → `/fa/` is now a permanent 301 in one hop (`next.config.ts`), per owner approval.
 - CEO name spelled «مریم عسکری» everywhere in Persian (was mixed with «عسگری»): books, shop description, translation dictionaries.

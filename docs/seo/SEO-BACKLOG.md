@@ -11,7 +11,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-05 | P2 | Drop fake sitemap lastmod | 2×4÷1 | done (PR) | — |
 | B-06 | P1 | Root redirect → 301 (owner chose 301) | 3×3÷1 | done (PR) | — |
 | B-07 | P1 | Persian `/fa/packages/` with real prices | 5×4÷3 | done (PR) | owner to review copy before deploy |
-| B-08 | P1 | Upgrade `/fa/services/web-development/` for «طراحی سایت» | 5×4÷3 | todo | — |
+| B-08 | P1 | Upgrade `/fa/services/web-development/` for «طراحی سایت» | 5×4÷3 | done (PR) — round 1 (meta, FAQ, menu) | — |
 | B-09 | P1 | PSI/CrUX audit + fix home LCP/INP | 4×3÷3 | blocked | prod network access |
 | B-10 | P1 | Organization sameAs + CEO name spelling | 4×4÷2 | done (PR) | CEO Person page still todo |
 | B-11 | P1 | New page: طراحی سایت فروشگاهی | 5×4÷3 | todo | — |
@@ -19,7 +19,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-13 | P1 | New hub: خدمات هوش مصنوعی | 4×3÷3 | todo | — |
 | B-14 | P1 | New page: طراحی سایت چندزبانه | 4×4÷3 | todo | — |
 | B-15 | P2 | New page: طراحی سایت شرکتی | 4×3÷3 | todo | — |
-| B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | todo | — |
+| B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | done (PR) | — |
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | todo | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
 | B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | todo | street addresses of Tehran and Qom offices |

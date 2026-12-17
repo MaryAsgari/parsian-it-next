@@ -123,6 +123,19 @@ export const DEMO_SITES = [
 
 export function webDesignNav(locale: Locale): WidgetNavItem[] {
   return [
+    // SEO: the web-design menu starts with the service page and its price list, then the demos.
+    {
+      slug: 'web-development',
+      href: `/${locale}/services/web-development/`,
+      label: { fa: 'خدمات طراحی سایت', en: 'Web development services', ar: 'خدمات تطوير المواقع' },
+      note: { fa: 'شرکتی، فروشگاهی و اختصاصی', en: 'Corporate sites, e-commerce, web apps', ar: 'مواقع الشركات والمتاجر وتطبيقات الويب' },
+    },
+    {
+      slug: 'packages',
+      href: `/${locale}/packages/`,
+      label: { fa: 'قیمت طراحی سایت', en: 'Fixed-price packages', ar: 'باقات بأسعار ثابتة' },
+      note: { fa: 'تعرفهٔ وردپرسی و اختصاصی', en: 'Launch Site, MVP, AI add-on', ar: 'موقع الإطلاق والنسخة الأولية' },
+    },
     {
       slug: 'scrolling-trends',
       href: `/${locale}/web-design/#scrolling-trends`,
