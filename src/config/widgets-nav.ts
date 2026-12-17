@@ -131,6 +131,18 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
       note: { fa: 'شرکتی، فروشگاهی و اختصاصی', en: 'Corporate sites, e-commerce, web apps', ar: 'مواقع الشركات والمتاجر وتطبيقات الويب' },
     },
     {
+      slug: 'corporate-website-design',
+      href: `/${locale}/services/corporate-website-design/`,
+      label: { fa: 'طراحی سایت شرکتی', en: 'Corporate website design', ar: 'تصميم مواقع الشركات' },
+      note: { fa: 'معرفی خدمات و جذب مشتری', en: 'Services, team and lead forms', ar: 'الخدمات والفريق ونماذج الطلب' },
+    },
+    {
+      slug: 'ecommerce-website-development',
+      href: `/${locale}/services/ecommerce-website-development/`,
+      label: { fa: 'طراحی سایت فروشگاهی', en: 'E-commerce development', ar: 'تطوير المتاجر الإلكترونية' },
+      note: { fa: 'ووکامرس یا فروشگاه اختصاصی', en: 'WooCommerce or custom store', ar: 'ووكومرس أو متجر مخصص' },
+    },
+    {
       slug: 'packages',
       href: `/${locale}/packages/`,
       label: { fa: 'قیمت طراحی سایت', en: 'Fixed-price packages', ar: 'باقات بأسعار ثابتة' },

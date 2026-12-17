@@ -48,7 +48,7 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
               </Link>
             )}
             {/* SEO: the Persian web-design service links to its price list (قیمت طراحی سایت). */}
-            {locale === 'fa' && service.slug === 'web-development' && (
+            {locale === 'fa' && (service.slug === 'web-development' || service.slug === 'corporate-website-design') && (
               <Link href="/fa/packages/" className="pill-btn pill-btn--ghost">قیمت طراحی سایت</Link>
             )}
           </div>
