@@ -3,6 +3,7 @@ import {
   Bot,
   Box,
   Braces,
+  Building2,
   Cloud,
   Code2,
   Compass,
@@ -35,6 +36,7 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
   '🌍': Languages,
   '🧩': Code2,
   '✨': Sparkles,
+  '🏢': Building2,
 };
 
 export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [
