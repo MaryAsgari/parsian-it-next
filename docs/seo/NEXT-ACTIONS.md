@@ -1,10 +1,15 @@
 # Next Actions
 
-1. Owner: review and merge the session-1 PR, then deploy (deploy needs owner approval).
-2. Owner: grant access (see list in WEEKLY-REPORT.md) — GSC and GA4 first.
-3. Decided 2026-12-16: 301 root redirect, «عسکری». Persian prices taken from the owner's pricing doc (/fa/packages/ built). Social URLs added. Open: GBP blocked by sanctions, so set up Balad + Neshan instead; street addresses for the Tehran and Qom offices + which phone is which. (LinkedIn spelling and directory profiles confirmed and applied.)
-4. Done 2026-12-17: web-development page round 1, menu, /pricing/ retitle.
-5. Done 2026-12-17: multilingual, custom software and AI hub pages (PR #3).
-6. Claude next: «طراحی سایت شرکتی» page; web-design cluster articles (هزینه طراحی سایت, وردپرس یا اختصاصی); CEO Person/about page; PSI/CWV once prod is reachable.
-7. Owner: make sure GitLab `main` gets the merged GitHub commits so they deploy.
-0. (old) Claude next: new pages «طراحی سایت چندزبانه» and «طراحی نرم‌افزار اختصاصی»; AI services hub. (E-commerce page done 2026-12-17.)
+## Owner
+1. Make sure GitLab `main` (git.parsianitco.com, the deploy source) receives the commits merged on GitHub, so they go live. Then review and merge PR #3.
+2. Grant access (list in WEEKLY-REPORT.md): GSC and GA4 first.
+3. Street addresses of the Tehran and Qom offices and which phone is which; Balad listing link when live (Neshan Qom is live).
+
+## Claude
+4. «طراحی سایت شرکتی» service page.
+5. Web-design cluster articles: «هزینه طراحی سایت» factors, «وردپرس یا سایت اختصاصی».
+6. CEO Person / about page for Maryam Askari (E-E-A-T).
+7. PSI / Core Web Vitals once the live site is reachable from the build environment or via PSI access.
+
+## Done (see SEO-CHANGELOG.md)
+301 root redirect, «عسکری», /fa/packages/, sameAs profiles, Neshan, web-development round 1, menu, /pricing/ retitle, e-commerce page, PR #2 merged; multilingual, custom software and AI hub pages (PR #3).
