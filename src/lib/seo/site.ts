@@ -50,7 +50,9 @@ export const siteJsonLd = {
       },
       founder: {
         '@type': 'Person',
+        '@id': 'https://parsianitco.com/#founder',
         name: 'Maryam Askari',
+        url: 'https://parsianitco.com/fa/about/maryam-askari/',
         alternateName: 'مریم عسکری',
         jobTitle: 'CEO & Founder',
         sameAs: [SITE.youtube],

@@ -174,6 +174,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               '@type': 'Person',
               '@id': `${SITE}/#founder`,
               name: 'Maryam Askari',
+              url: `${SITE}/${locale}/about/maryam-askari/`,
               jobTitle: 'CEO & Founder',
               worksFor: { '@id': ORG_ID },
               knowsAbout: ['Product management', 'Software development', 'CRM', 'AI agents', 'Android development'],
@@ -207,6 +208,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <section className="about-more__sec">
                 <h2>{a.leadTitle}</h2>
                 {a.lead.map((p) => <p key={p}>{p}</p>)}
+                <p><a href={`/${locale}/about/maryam-askari/`}>{locale === 'fa' ? 'دربارهٔ مریم عسکری' : locale === 'ar' ? 'عن مريم عسكري' : 'About Maryam Askari'}</a></p>
               </section>
 
               <section className="about-more__sec">
