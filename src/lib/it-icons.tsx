@@ -14,6 +14,7 @@ import {
   MonitorPlay,
   Search,
   Server,
+  ShoppingCart,
   Smartphone,
   Terminal,
   Zap,
@@ -28,6 +29,7 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
   '🔍': Search,
   '📺': MonitorPlay,
   '🧭': Compass,
+  '🛒': ShoppingCart,
 };
 
 export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [

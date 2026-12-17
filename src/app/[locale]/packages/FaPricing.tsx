@@ -219,6 +219,7 @@ export default function FaPricing() {
             </table>
           </div>
           <p className="lb-lead">
+            جزئیات سایت فروشگاهی را در صفحهٔ <Link href="/fa/services/ecommerce-website-development/">طراحی سایت فروشگاهی</Link> ببینید.
             متن و تصاویر را مشتری تحویل می‌دهد. پرونده و پنل بیمار در سایت پزشکی، و اتصال حسابداری، انبار یا چندفروشندگی در
             فروشگاه، بعد از بررسی فنی جدا برآورد می‌شوند.
           </p>
