@@ -1,5 +1,5 @@
-/** تأسیس پارسیان آی‌تی — سال ۱۳۹۸ */
-export const FOUNDED_JALALI_YEAR = 1398;
+/** تأسیس پارسیان آی‌تی — سال ۱۳۹۷ */
+export const FOUNDED_JALALI_YEAR = 1397;
 
 /** سال جاری شمسی برای محاسبهٔ سابقه (به‌روزرسانی سالانه) */
 export const CURRENT_JALALI_YEAR = 1405;

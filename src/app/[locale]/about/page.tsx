@@ -18,7 +18,7 @@ const ABOUT: Record<Locale, {
   casesLink: string; contactLine: string;
 }> = {
   en: {
-    intro: 'Parsian IT is a product-led software company founded in 2019. We design and build custom CRMs, AI sales agents, websites and mobile apps for companies in the United States, Europe and the Gulf. Product management and engineering sit in one team, so every build starts with a clear problem and ends with something people use.',
+    intro: 'Parsian IT is a product-led software company founded in 2018. We design and build custom CRMs, AI sales agents, websites and mobile apps for companies in the United States, Europe and the Gulf. Product management and engineering sit in one team, so every build starts with a clear problem and ends with something people use.',
     whatTitle: 'What we build',
     howTitle: 'How we work',
     how: [
@@ -36,13 +36,13 @@ const ABOUT: Record<Locale, {
     where: 'We work remotely with clients in the United States, Europe and the Gulf (UAE, Oman and Qatar), in English, Arabic and Persian. Arabic and Persian interfaces are built right-to-left from the start, not translated at the end.',
     factsTitle: 'At a glance',
     facts: ({ team, cases }) => [
-      { v: '2019', l: 'founded' }, { v: String(team), l: 'people on the team' }, { v: '3', l: 'languages: English, Arabic, Persian' }, { v: String(cases), l: 'published case studies' },
+      { v: '2018', l: 'founded' }, { v: String(team), l: 'people on the team' }, { v: '3', l: 'languages: English, Arabic, Persian' }, { v: String(cases), l: 'published case studies' },
     ],
     casesLink: 'See our case studies',
     contactLine: 'Have a product to build or fix? The first consultation is free.',
   },
   ar: {
-    intro: 'بارسيان آي تي شركة برمجيات تقودها إدارة المنتجات، تأسست عام 2019. نصمم ونبني أنظمة CRM مخصصة ووكلاء مبيعات بالذكاء الاصطناعي ومواقع وتطبيقات جوال لشركات في الخليج وأوروبا والولايات المتحدة. إدارة المنتج والهندسة في فريق واحد، فيبدأ كل مشروع بمشكلة واضحة وينتهي بمنتج يستخدمه الناس.',
+    intro: 'بارسيان آي تي شركة برمجيات تقودها إدارة المنتجات، تأسست عام 2018. نصمم ونبني أنظمة CRM مخصصة ووكلاء مبيعات بالذكاء الاصطناعي ومواقع وتطبيقات جوال لشركات في الخليج وأوروبا والولايات المتحدة. إدارة المنتج والهندسة في فريق واحد، فيبدأ كل مشروع بمشكلة واضحة وينتهي بمنتج يستخدمه الناس.',
     whatTitle: 'ماذا نبني',
     howTitle: 'كيف نعمل',
     how: [
@@ -60,13 +60,13 @@ const ABOUT: Record<Locale, {
     where: 'نعمل عن بُعد مع عملاء في الإمارات وعُمان وقطر وأوروبا والولايات المتحدة، بالعربية والإنجليزية والفارسية. نبني الواجهات العربية والفارسية من اليمين إلى اليسار منذ البداية، لا بترجمة في النهاية.',
     factsTitle: 'لمحة سريعة',
     facts: ({ team, cases }) => [
-      { v: '2019', l: 'سنة التأسيس' }, { v: String(team), l: 'عضوًا في الفريق' }, { v: '3', l: 'لغات: العربية والإنجليزية والفارسية' }, { v: String(cases), l: 'دراسات حالة منشورة' },
+      { v: '2018', l: 'سنة التأسيس' }, { v: String(team), l: 'عضوًا في الفريق' }, { v: '3', l: 'لغات: العربية والإنجليزية والفارسية' }, { v: String(cases), l: 'دراسات حالة منشورة' },
     ],
     casesLink: 'شاهد دراسات الحالة',
     contactLine: 'لديك منتج تريد بناءه أو إصلاحه؟ الاستشارة الأولى مجانية.',
   },
   fa: {
-    intro: 'پارسیان آی‌تی یک شرکت نرم‌افزاری محصول‌محور است که از سال ۱۳۹۸ (۲۰۱۹) فعالیت می‌کند. CRM اختصاصی، عامل فروش هوش مصنوعی، وب‌سایت و اپلیکیشن موبایل طراحی و پیاده‌سازی می‌کنیم، برای شرکت‌هایی در ایران، آمریکا، اروپا و حوزه خلیج فارس. مدیریت محصول و مهندسی در یک تیم هستند؛ پس هر پروژه با یک مسئله روشن شروع می‌شود و با محصولی که واقعاً استفاده می‌شود تمام می‌شود.',
+    intro: 'پارسیان آی‌تی یک شرکت نرم‌افزاری محصول‌محور است که از سال ۱۳۹۷ (۲۰۱۹) فعالیت می‌کند. CRM اختصاصی، عامل فروش هوش مصنوعی، وب‌سایت و اپلیکیشن موبایل طراحی و پیاده‌سازی می‌کنیم، برای شرکت‌هایی در ایران، آمریکا، اروپا و حوزه خلیج فارس. مدیریت محصول و مهندسی در یک تیم هستند؛ پس هر پروژه با یک مسئله روشن شروع می‌شود و با محصولی که واقعاً استفاده می‌شود تمام می‌شود.',
     whatTitle: 'چه می‌سازیم',
     howTitle: 'چطور کار می‌کنیم',
     how: [
@@ -84,7 +84,7 @@ const ABOUT: Record<Locale, {
     where: 'با مشتریانی در ایران، آمریکا، اروپا و کشورهای خلیج فارس (امارات، عمان و قطر) به فارسی، انگلیسی و عربی کار می‌کنیم. رابط‌های فارسی و عربی را از اول راست‌به‌چپ می‌سازیم، نه با ترجمه در پایان کار.',
     factsTitle: 'در یک نگاه',
     facts: ({ team, cases }) => [
-      { v: '۱۳۹۸', l: 'سال شروع' }, { v: String(team).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]), l: 'نفر در تیم' }, { v: '۳', l: 'زبان: فارسی، انگلیسی، عربی' }, { v: String(cases).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]), l: 'نمونه‌کار منتشرشده' },
+      { v: '۱۳۹۷', l: 'سال شروع' }, { v: String(team).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]), l: 'نفر در تیم' }, { v: '۳', l: 'زبان: فارسی، انگلیسی، عربی' }, { v: String(cases).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]), l: 'نمونه‌کار منتشرشده' },
     ],
     casesLink: 'نمونه‌کارها را ببینید',
     contactLine: 'محصولی برای ساختن یا درست کردن دارید؟ مشاوره اول رایگان است.',
@@ -97,9 +97,9 @@ const TITLES: Record<string, string> = {
   ar: 'عن بارسيان آي تي | شركة تطوير برمجيات ومنتجات رقمية',
 };
 const DESCRIPTIONS: Record<string, string> = {
-  fa: 'پارسیان آی‌تی از سال ۱۳۹۸ ایده‌های محصول را به وب‌سایت، اپلیکیشن موبایل، راهکار هوش مصنوعی و CRM مقیاس‌پذیر تبدیل می‌کند.',
-  en: 'Parsian IT is a software and product development company, founded in 2019. We turn product ideas into scalable websites, mobile apps, AI solutions and CRMs.',
-  ar: 'بارسيان آي تي شركة لتطوير البرمجيات والمنتجات الرقمية منذ 2019. نحوّل أفكار المنتجات إلى مواقع وتطبيقات جوال وحلول ذكاء اصطناعي وأنظمة CRM قابلة للتوسع.',
+  fa: 'پارسیان آی‌تی از سال ۱۳۹۷ ایده‌های محصول را به وب‌سایت، اپلیکیشن موبایل، راهکار هوش مصنوعی و CRM مقیاس‌پذیر تبدیل می‌کند.',
+  en: 'Parsian IT is a software and product development company, founded in 2018. We turn product ideas into scalable websites, mobile apps, AI solutions and CRMs.',
+  ar: 'بارسيان آي تي شركة لتطوير البرمجيات والمنتجات الرقمية منذ 2018. نحوّل أفكار المنتجات إلى مواقع وتطبيقات جوال وحلول ذكاء اصطناعي وأنظمة CRM قابلة للتوسع.',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
