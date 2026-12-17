@@ -1,5 +1,11 @@
 # SEO Changelog
 
+## 2026-12-17 (2) — PR #2 merged on GitHub; three new service pages
+- PR #2 merged into GitHub `main` (owner: «همه رو انجام بده»). Deploy runs from the GitLab `main` on git.parsianitco.com (docs/DEPLOY-CICD.md), so the live site changes only when GitLab `main` receives these commits.
+- New `/{fa,en,ar}/services/multilingual-website-design/` («طراحی سایت چندزبانه»), `/custom-software-development/` («طراحی نرم‌افزار اختصاصی»), `/ai-solutions/` («خدمات هوش مصنوعی» hub). Persian price FAQs only use the owner's pricing doc; en/ar have no Toman prices. Arabic copy reviewed by Claude (no native reviewer).
+- Services can now list `related` pages (rendered as a "Related pages" chip row). Used to link web-development → e-commerce/multilingual/packages, AI agent → AI hub, CRM → custom software, AI hub → AI widgets.
+- Crawl: 201 URLs, all 200, 0 broken links, 0 duplicate titles/descriptions.
+
 ## 2026-12-17 — «طراحی سایت» page and menu
 - `/fa/services/web-development/`: title «طراحی سایت حرفه‌ای و اختصاصی؛ شرکتی و فروشگاهی», new description with starting price, 2 more deliverables (clinic, personal site), 5 new FAQs (price, corporate timeline, WordPress vs custom, SEO, support) from the owner's pricing doc. 8 FAQs in FAQPage JSON-LD; ~900 → ~1,185 words.
 - «طراحی وبسایت» menu (all locales) now starts with the web-development service page and the packages/price page, before the scroll demos.

@@ -28,6 +28,8 @@ export interface Service {
   legacyIndex: number;
   stack: string[];
   cases: string[];
+  /** related pages shown as links under the deliverables; hrefs are written with /fa/ and localized */
+  related?: { href: string; label: Record<Locale, string> }[];
   copy: Record<Locale, ServiceCopy>;
 }
 
@@ -38,6 +40,11 @@ export const SERVICES: Service[] = [
     legacyIndex: 0,
     stack: ['Next.js', 'React', 'Node.js', 'WordPress', 'WooCommerce', 'PostgreSQL'],
     cases: ['usedconex', 'shindokht', 'taskytalk'],
+    related: [
+      { href: '/fa/services/ecommerce-website-development/', label: { fa: 'طراحی سایت فروشگاهی', en: 'E-commerce development', ar: 'تطوير المتاجر الإلكترونية' } },
+      { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
+      { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
+    ],
     copy: {
       en: {
         name: 'Web development',
@@ -179,6 +186,231 @@ export const SERVICES: Service[] = [
     },
   },
   {
+    slug: 'multilingual-website-design',
+    icon: '🌍',
+    legacyIndex: -1,
+    stack: ['Next.js', 'React', 'WordPress', 'hreflang', 'RTL layout', 'i18n'],
+    cases: ['groundline', 'usedconex'],
+    related: [
+      { href: '/fa/services/web-development/', label: { fa: 'طراحی سایت اختصاصی', en: 'Custom web development', ar: 'تطوير المواقع المخصصة' } },
+      { href: '/fa/services/seo-services/', label: { fa: 'سئو سایت چندزبانه', en: 'Multilingual SEO', ar: 'تحسين محركات البحث متعدد اللغات' } },
+      { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
+    ],
+    copy: {
+      en: {
+        name: 'Multilingual website design',
+        metaTitle: 'Multilingual Website Design | English, Arabic & Persian | Parsian IT',
+        metaDesc: 'Multilingual websites in English, Arabic and Persian with correct right-to-left layout, a URL per language, hreflang and SEO for each market. Built with Next.js or WordPress.',
+        h1: 'Multilingual website design for English, Arabic and Persian markets',
+        lede: 'We build websites that work in several languages from day one: correct right-to-left layout for Arabic and Persian, a separate URL for each language, and SEO set up so each version can rank in its own market.',
+        deliverables: [
+          { title: 'A real version per language', desc: 'Each language has its own URL, menu, titles and descriptions, not an automatic translation widget on top of one page.' },
+          { title: 'Right-to-left done properly', desc: 'Arabic and Persian layouts mirror correctly: navigation, icons, forms, tables, numbers and fonts.' },
+          { title: 'SEO for each market', desc: 'hreflang between versions, a sitemap per language, structured data and metadata written for how people search in that language.' },
+          { title: 'Same-page language switcher', desc: 'Visitors switch language and stay on the same page, and your team edits every language from one admin panel.' },
+        ],
+        fit: 'For companies selling in the Gulf, Iraq or Iran as well as internationally, and for brands whose current site has one good language and weak translations.',
+        faqs: [
+          { q: 'Do you translate the content?', a: 'We can write or edit the content in Persian, and work with your translated English and Arabic text. Translation services can be added and are quoted separately.' },
+          { q: 'Will each language rank separately in Google?', a: 'That is the goal of the setup: separate URLs, hreflang links between versions and metadata per language let Google show the right version to each market. Rankings still depend on content and competition.' },
+          { q: 'Can you add a language to my existing site?', a: 'Yes, after we review how the site is built. On WordPress this is usually straightforward; on custom sites it depends on how text is stored.' },
+        ],
+      },
+      ar: {
+        name: 'تصميم المواقع متعددة اللغات',
+        metaTitle: 'تصميم مواقع متعددة اللغات | عربي وإنجليزي وفارسي | بارسيان آي تي',
+        metaDesc: 'مواقع بالعربية والإنجليزية والفارسية بتخطيط صحيح من اليمين لليسار، ورابط مستقل لكل لغة، وhreflang، وتحسين لمحركات البحث في كل سوق.',
+        h1: 'تصميم مواقع متعددة اللغات للأسواق العربية والإنجليزية والفارسية',
+        lede: 'نبني مواقع تعمل بعدة لغات من اليوم الأول: تخطيط صحيح من اليمين لليسار للعربية والفارسية، ورابط مستقل لكل لغة، وإعداد لمحركات البحث حتى تظهر كل نسخة في سوقها.',
+        deliverables: [
+          { title: 'نسخة حقيقية لكل لغة', desc: 'لكل لغة رابطها وقائمتها وعناوينها وأوصافها، وليس أداة ترجمة آلية فوق صفحة واحدة.' },
+          { title: 'اتجاه من اليمين لليسار بشكل صحيح', desc: 'تخطيط العربية والفارسية ينعكس بشكل صحيح: التنقل والأيقونات والنماذج والجداول والأرقام والخطوط.' },
+          { title: 'تحسين محركات البحث لكل سوق', desc: 'روابط hreflang بين النسخ، وخريطة موقع لكل لغة، وبيانات منظمة، وعناوين مكتوبة حسب طريقة البحث في كل لغة.' },
+          { title: 'تبديل اللغة في الصفحة نفسها', desc: 'يبدّل الزائر اللغة ويبقى في الصفحة نفسها، ويحرر فريقك كل اللغات من لوحة إدارة واحدة.' },
+        ],
+        fit: 'للشركات التي تبيع في الخليج والعراق وإيران وعلى المستوى الدولي، وللعلامات التي لديها لغة واحدة جيدة وترجمات ضعيفة.',
+        faqs: [
+          { q: 'هل تترجمون المحتوى؟', a: 'نكتب المحتوى الفارسي أو نحرره، ونعمل على النصوص الإنجليزية والعربية المترجمة التي تقدمها. يمكن إضافة خدمة الترجمة بعرض سعر منفصل.' },
+          { q: 'هل ستظهر كل لغة في جوجل بشكل مستقل؟', a: 'هذا هدف الإعداد: روابط مستقلة وhreflang بين النسخ وبيانات وصفية لكل لغة تساعد جوجل على عرض النسخة المناسبة لكل سوق. الترتيب يعتمد أيضاً على المحتوى والمنافسة.' },
+          { q: 'هل يمكن إضافة لغة إلى موقعي الحالي؟', a: 'نعم، بعد مراجعة طريقة بناء الموقع. في ووردبريس يكون ذلك عادة سهلاً، وفي المواقع المخصصة يعتمد على طريقة تخزين النصوص.' },
+        ],
+      },
+      fa: {
+        name: 'طراحی سایت چندزبانه',
+        metaTitle: 'طراحی سایت چندزبانه؛ فارسی، انگلیسی و عربی | پارسیان آی‌تی',
+        metaDesc: 'طراحی سایت دوزبانه و چندزبانه فارسی، انگلیسی و عربی با چیدمان درست راست‌به‌چپ، آدرس جدا برای هر زبان، hreflang و سئوی هر بازار؛ با Next.js یا وردپرس.',
+        h1: 'طراحی سایت چندزبانه برای بازار فارسی، انگلیسی و عربی',
+        lede: 'سایتی می‌سازیم که از روز اول چند زبان دارد: چیدمان درست راست‌به‌چپ برای فارسی و عربی، آدرس جدا برای هر زبان، و سئویی که هر نسخه را در بازار خودش دیده‌شدنی می‌کند. سایت خود پارسیان آی‌تی هم به همین سه زبان ساخته شده است.',
+        deliverables: [
+          { title: 'نسخهٔ واقعی برای هر زبان', desc: 'هر زبان آدرس، منو، عنوان و توضیح خودش را دارد؛ نه یک ابزار ترجمهٔ خودکار روی یک صفحه.' },
+          { title: 'راست‌به‌چپ درست', desc: 'چیدمان فارسی و عربی درست قرینه می‌شود: منو، آیکون‌ها، فرم‌ها، جدول‌ها، اعداد و فونت‌ها.' },
+          { title: 'سئو برای هر بازار', desc: 'hreflang بین نسخه‌ها، نقشهٔ سایت برای هر زبان، دادهٔ ساختاریافته و عنوان‌هایی که با جستجوی مردم همان زبان نوشته شده‌اند.' },
+          { title: 'تغییر زبان در همان صفحه', desc: 'بازدیدکننده زبان را عوض می‌کند و در همان صفحه می‌ماند؛ تیم شما همهٔ زبان‌ها را از یک پنل مدیریت می‌کند.' },
+        ],
+        fit: 'برای شرکت‌هایی که به امارات، عراق، عمان و کشورهای عربی یا بازار بین‌المللی می‌فروشند، و برندهایی که سایتشان یک زبان خوب و ترجمه‌های ضعیف دارد.',
+        faqs: [
+          { q: 'هزینهٔ طراحی سایت چندزبانه چقدر است؟', a: 'در سایت وردپرسی، افزودن زبان دوم با محتوای ترجمه‌شدهٔ مشتری ۳۰٪ هزینهٔ بخش طراحی و پیاده‌سازی است. در سایت اختصاصی با React و Node.js از ۱۵ میلیون تومان شروع می‌شود و بر اساس تعداد صفحه‌ها و محتوا برآورد می‌شود. قیمت پایهٔ خود سایت در صفحهٔ «قیمت طراحی سایت» آمده است.' },
+          { q: 'ترجمهٔ متن‌ها هم با شماست؟', a: 'نگارش و ویرایش محتوای فارسی را انجام می‌دهیم و با متن ترجمه‌شدهٔ انگلیسی و عربی شما کار می‌کنیم. ترجمه را هم می‌توان اضافه کرد که جدا قیمت‌گذاری می‌شود.' },
+          { q: 'هر زبان جدا در گوگل دیده می‌شود؟', a: 'هدف همین ساختار است: آدرس جدا، hreflang بین نسخه‌ها و متادیتای هر زبان کمک می‌کند گوگل نسخهٔ درست را به هر بازار نشان دهد. رتبه همچنان به محتوا و رقابت بستگی دارد.' },
+          { q: 'به سایت فعلی من زبان اضافه می‌کنید؟', a: 'بله، بعد از بررسی ساختار سایت. در وردپرس معمولاً ساده است؛ در سایت اختصاصی به نحوهٔ ذخیرهٔ متن‌ها بستگی دارد.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'custom-software-development',
+    icon: '🧩',
+    legacyIndex: -1,
+    stack: ['React', 'Next.js', 'Node.js', 'Python', 'PostgreSQL', 'React Native'],
+    cases: ['usedconex', 'haram-nama', 'mehr-app', 'taskytalk'],
+    related: [
+      { href: '/fa/services/crm-development/', label: { fa: 'طراحی CRM اختصاصی', en: 'Custom CRM development', ar: 'تطوير CRM مخصص' } },
+      { href: '/fa/services/mobile-app-development/', label: { fa: 'طراحی اپلیکیشن موبایل', en: 'Mobile app development', ar: 'تطوير تطبيقات الجوال' } },
+      { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ مدیریت محصول', en: 'Product management consulting', ar: 'استشارات إدارة المنتجات' } },
+    ],
+    copy: {
+      en: {
+        name: 'Custom software development',
+        metaTitle: 'Custom Software Development Company | Web, Mobile & AI | Parsian IT',
+        metaDesc: 'Custom software built around how your business works: web apps, internal tools, customer portals, CRMs and mobile apps, with product management from idea to launch.',
+        h1: 'Custom software development, built around how your business works',
+        lede: 'When spreadsheets and off-the-shelf tools no longer fit, we build the software your team actually needs: web apps, internal tools, customer portals and mobile apps, with a product manager who keeps scope, time and budget under control.',
+        deliverables: [
+          { title: 'Web applications and SaaS', desc: 'Dashboards, admin panels and customer apps with role-based access and a clean API.' },
+          { title: 'Internal tools and automation', desc: 'Replace spreadsheets and manual steps with software that follows your process and connects your systems.' },
+          { title: 'Customer portals', desc: 'Accounts, orders, requests and documents in one place for your customers, on web and mobile.' },
+          { title: 'Integrations', desc: 'Connect payment, telephony, accounting, CRM and AI services through documented APIs.' },
+          { title: 'Product management', desc: 'Scope, specs, milestones and weekly demos, so you see working software before each payment.' },
+        ],
+        fit: 'For companies whose processes no longer fit ready-made software, and for founders building a first product that has to work with real users.',
+        faqs: [
+          { q: 'How much does custom software cost?', a: 'It depends on scope. We start with a short discovery, then give a fixed price for a clearly defined first version, paid by milestones.' },
+          { q: 'How long does the first version take?', a: 'A focused first version usually takes 6 to 12 weeks. Work is split into short cycles, each ending with a version you can review.' },
+          { q: 'Who owns the source code?', a: 'The source code of the parts built for you is handed over when the project is paid in full. Ownership and licences of reused components are written into the contract.' },
+        ],
+      },
+      ar: {
+        name: 'تطوير البرمجيات المخصصة',
+        metaTitle: 'شركة تطوير برمجيات مخصصة | ويب وجوال وذكاء اصطناعي | بارسيان آي تي',
+        metaDesc: 'برمجيات مخصصة مبنية حول طريقة عمل شركتك: تطبيقات ويب وأدوات داخلية وبوابات عملاء وأنظمة CRM وتطبيقات جوال، مع إدارة المنتج من الفكرة إلى الإطلاق.',
+        h1: 'تطوير برمجيات مخصصة مبنية حول طريقة عمل شركتك',
+        lede: 'عندما لا تعود الجداول والأدوات الجاهزة مناسبة، نبني البرمجيات التي يحتاجها فريقك: تطبيقات ويب وأدوات داخلية وبوابات عملاء وتطبيقات جوال، مع مدير منتج يضبط النطاق والوقت والميزانية.',
+        deliverables: [
+          { title: 'تطبيقات الويب وSaaS', desc: 'لوحات تحكم ولوحات إدارة وتطبيقات عملاء مع صلاحيات حسب الدور وواجهة API واضحة.' },
+          { title: 'أدوات داخلية وأتمتة', desc: 'استبدال الجداول والخطوات اليدوية ببرمجيات تتبع إجراءاتك وتربط أنظمتك.' },
+          { title: 'بوابات العملاء', desc: 'الحسابات والطلبات والمستندات في مكان واحد لعملائك، على الويب والجوال.' },
+          { title: 'التكامل مع الأنظمة', desc: 'ربط الدفع والاتصالات والمحاسبة وCRM وخدمات الذكاء الاصطناعي عبر واجهات API موثقة.' },
+          { title: 'إدارة المنتج', desc: 'نطاق ومواصفات ومراحل وعروض أسبوعية، لترى برمجيات تعمل قبل كل دفعة.' },
+        ],
+        fit: 'للشركات التي لم تعد إجراءاتها تناسب البرمجيات الجاهزة، وللمؤسسين الذين يبنون منتجاً أولاً يجب أن يعمل مع مستخدمين حقيقيين.',
+        faqs: [
+          { q: 'كم تكلفة البرمجيات المخصصة؟', a: 'تعتمد على النطاق. نبدأ بمرحلة استكشاف قصيرة، ثم نقدم سعراً ثابتاً لنسخة أولى محددة بوضوح، تُدفع على مراحل.' },
+          { q: 'كم تستغرق النسخة الأولى؟', a: 'النسخة الأولى المركزة تستغرق عادة من 6 إلى 12 أسبوعاً، مقسمة إلى دورات قصيرة تنتهي كل منها بنسخة يمكنك مراجعتها.' },
+          { q: 'لمن تعود ملكية الشيفرة المصدرية؟', a: 'تُسلَّم شيفرة الأجزاء المطوَّرة لك بعد سداد كامل قيمة المشروع، وتُكتب ملكية المكونات الجاهزة وتراخيصها في العقد.' },
+        ],
+      },
+      fa: {
+        name: 'طراحی نرم‌افزار اختصاصی',
+        metaTitle: 'طراحی نرم‌افزار اختصاصی و برنامه‌نویسی سفارشی | پارسیان آی‌تی',
+        metaDesc: 'طراحی نرم‌افزار اختصاصی بر اساس روند کار شما: وب‌اپلیکیشن، ابزار داخلی، پنل مشتری، CRM و اپ موبایل؛ با مدیریت محصول از ایده تا راه‌اندازی و پرداخت مرحله‌ای.',
+        h1: 'طراحی نرم‌افزار اختصاصی، بر اساس روند کار کسب‌وکار شما',
+        lede: 'وقتی اکسل و نرم‌افزارهای آماده دیگر جواب نمی‌دهند، نرم‌افزاری می‌سازیم که تیم شما واقعاً لازم دارد: وب‌اپلیکیشن، ابزار داخلی، پنل مشتری و اپ موبایل؛ با مدیر محصولی که محدوده، زمان و بودجه را کنترل می‌کند.',
+        deliverables: [
+          { title: 'وب‌اپلیکیشن و SaaS', desc: 'داشبورد، پنل مدیریت و اپلیکیشن مشتری با سطح دسترسی بر اساس نقش و API تمیز.' },
+          { title: 'ابزار داخلی و اتوماسیون', desc: 'جایگزینی اکسل و کارهای دستی با نرم‌افزاری که روند کار شما را دنبال می‌کند و سیستم‌هایتان را به هم وصل می‌کند.' },
+          { title: 'پنل مشتری', desc: 'حساب کاربری، سفارش‌ها، درخواست‌ها و اسناد مشتری در یک جا، روی وب و موبایل.' },
+          { title: 'اتصال به سیستم‌های دیگر', desc: 'اتصال درگاه پرداخت، تلفن، حسابداری، CRM و سرویس‌های هوش مصنوعی از طریق API.' },
+          { title: 'مدیریت محصول', desc: 'تعریف محدوده، سند نیازمندی، مرحله‌بندی و دموی هفتگی؛ قبل از هر پرداخت نرم‌افزار کارکننده را می‌بینید.' },
+        ],
+        fit: 'برای شرکت‌هایی که روند کارشان در نرم‌افزارهای آماده نمی‌گنجد، و بنیان‌گذارانی که نسخهٔ اول محصولشان باید با کاربر واقعی کار کند.',
+        faqs: [
+          { q: 'هزینهٔ طراحی نرم‌افزار اختصاصی چقدر است؟', a: 'به محدودهٔ کار بستگی دارد. با یک بررسی کوتاه نیازها شروع می‌کنیم و بعد برای نسخهٔ اولِ مشخص، قیمت ثابت می‌دهیم که مرحله‌به‌مرحله پرداخت می‌شود.' },
+          { q: 'ساخت نسخهٔ اول چقدر طول می‌کشد؟', a: 'نسخهٔ اول متمرکز معمولاً ۶ تا ۱۲ هفته زمان می‌برد. کار به چرخه‌های کوتاه تقسیم می‌شود و پایان هر چرخه نسخهٔ قابل‌بازبینی می‌بینید.' },
+          { q: 'سورس‌کد مال چه کسی است؟', a: 'سورس بخش‌هایی که برای شما توسعه داده شده، بعد از تسویهٔ کامل تحویل می‌شود. مالکیت و مجوز استفاده از اجزای آمادهٔ پارسیان آی‌تی در قرارداد نوشته می‌شود.' },
+          { q: 'نرم‌افزار آماده بخرم یا اختصاصی بسازم؟', a: 'اگر نرم‌افزار آماده بیش از ۸۰٪ نیازتان را پوشش می‌دهد، معمولاً همان بهتر است. وقتی تیم شما برای دور زدن محدودیت‌های نرم‌افزار وقت زیادی می‌گذارد یا اتصال به سیستم‌های دیگر ممکن نیست، ساخت اختصاصی به‌صرفه‌تر می‌شود.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'ai-solutions',
+    icon: '✨',
+    legacyIndex: -1,
+    stack: ['LLM APIs', 'RAG', 'MCP', 'Python', 'Node.js', 'Computer vision'],
+    cases: ['groundline', 'ai-agent-console', 'usedconex'],
+    related: [
+      { href: '/fa/services/ai-agent-development/', label: { fa: 'عامل هوش مصنوعی و چت‌بات', en: 'AI agent development', ar: 'تطوير وكلاء الذكاء الاصطناعي' } },
+      { href: '/fa/plugins/ai-try-on/', label: { fa: 'پرو مجازی هوشمند', en: 'AI virtual try-on', ar: 'القياس الافتراضي بالذكاء الاصطناعي' } },
+      { href: '/fa/plugins/sofa-studio/', label: { fa: 'چیدمان مبل با هوش مصنوعی', en: 'AI room and sofa studio', ar: 'استوديو الأثاث بالذكاء الاصطناعي' } },
+      { href: '/fa/plugins/product-finder/', label: { fa: 'راهنمای هوشمند انتخاب محصول', en: 'AI product finder', ar: 'مساعد اختيار المنتج الذكي' } },
+      { href: '/fa/plugins/ai-product-finder/', label: { fa: 'جستجوی تصویری محصول', en: 'Visual product search', ar: 'البحث المرئي عن المنتجات' } },
+      { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ محصول هوش مصنوعی', en: 'AI product consulting', ar: 'استشارات منتجات الذكاء الاصطناعي' } },
+    ],
+    copy: {
+      en: {
+        name: 'AI solutions for business',
+        metaTitle: 'AI Development Company | AI Solutions for Business | Parsian IT',
+        metaDesc: 'AI solutions that do real work: sales and support agents, knowledge assistants, process automation and AI for e-commerce such as virtual try-on and visual search.',
+        h1: 'AI solutions for business, built into real products',
+        lede: 'We add AI where it saves time or sells more: agents that answer customers, assistants that search your documents, automations that remove manual steps, and AI shopping tools for online stores. Every system is grounded in your data and has a console for your team to review it.',
+        deliverables: [
+          { title: 'Sales and support agents', desc: 'Agents for WhatsApp, Instagram and web chat that answer from your price list and hand hot leads to your team.' },
+          { title: 'Knowledge assistants (RAG)', desc: 'Assistants that search your documents, products or tickets and answer with sources.' },
+          { title: 'Process automation', desc: 'AI steps inside your workflows: reading documents, classifying requests, drafting replies and updating your CRM.' },
+          { title: 'AI for e-commerce', desc: 'Virtual try-on, AI room and sofa visualisation, product finders and visual search, from our own product range.' },
+          { title: 'AI product strategy', desc: 'Deciding where AI pays off, choosing models and costs, and setting limits and review loops before building.' },
+        ],
+        fit: 'For companies with many repetitive conversations or documents, online stores that want to help shoppers decide, and product teams adding reliable AI features.',
+        faqs: [
+          { q: 'Where should a business start with AI?', a: 'With one repetitive, measurable task, such as answering common sales questions or sorting incoming requests. We build that first, measure it, then expand.' },
+          { q: 'How do you keep AI answers accurate?', a: 'Answers are grounded in your own data, every conversation is logged, and your team gets a console to review and correct the system. In the AI Agent Console project this loop cut AI errors by 40% in the first month.' },
+          { q: 'Is the cost of AI usage included?', a: 'No. Usage fees of the AI provider and infrastructure are separate from development and depend on volume. We estimate them before you commit.' },
+        ],
+      },
+      ar: {
+        name: 'حلول الذكاء الاصطناعي للأعمال',
+        metaTitle: 'شركة ذكاء اصطناعي | حلول الذكاء الاصطناعي للأعمال | بارسيان آي تي',
+        metaDesc: 'حلول ذكاء اصطناعي تنجز عملاً حقيقياً: وكلاء مبيعات ودعم، ومساعدو معرفة، وأتمتة الإجراءات، وذكاء اصطناعي للمتاجر مثل القياس الافتراضي والبحث المرئي.',
+        h1: 'حلول الذكاء الاصطناعي للأعمال، مدمجة في منتجات حقيقية',
+        lede: 'نضيف الذكاء الاصطناعي حيث يوفر الوقت أو يزيد المبيعات: وكلاء يجيبون العملاء، ومساعدون يبحثون في مستنداتك، وأتمتة تزيل الخطوات اليدوية، وأدوات تسوق ذكية للمتاجر. كل نظام يعتمد على بياناتك ومعه لوحة يراجع فيها فريقك.',
+        deliverables: [
+          { title: 'وكلاء المبيعات والدعم', desc: 'وكلاء لواتساب وإنستغرام ودردشة الموقع يجيبون من قائمة أسعارك ويحوّلون العملاء الجادين إلى فريقك.' },
+          { title: 'مساعدو المعرفة (RAG)', desc: 'مساعدون يبحثون في مستنداتك أو منتجاتك أو تذاكر الدعم ويجيبون مع ذكر المصدر.' },
+          { title: 'أتمتة الإجراءات', desc: 'خطوات ذكاء اصطناعي داخل سير العمل: قراءة المستندات وتصنيف الطلبات وصياغة الردود وتحديث CRM.' },
+          { title: 'الذكاء الاصطناعي للمتاجر', desc: 'القياس الافتراضي وتصور الغرف والأثاث ومساعدو اختيار المنتج والبحث المرئي، من منتجاتنا.' },
+          { title: 'استراتيجية منتجات الذكاء الاصطناعي', desc: 'تحديد أين يفيد الذكاء الاصطناعي، واختيار النماذج والتكاليف، ووضع الحدود وحلقات المراجعة قبل البناء.' },
+        ],
+        fit: 'للشركات التي لديها محادثات أو مستندات متكررة كثيرة، وللمتاجر التي تريد مساعدة المشتري على القرار، ولفرق المنتجات التي تضيف ميزات ذكاء اصطناعي موثوقة.',
+        faqs: [
+          { q: 'من أين تبدأ الشركة مع الذكاء الاصطناعي؟', a: 'بمهمة واحدة متكررة وقابلة للقياس، مثل الإجابة عن أسئلة البيع الشائعة أو فرز الطلبات الواردة. نبنيها أولاً ونقيسها ثم نتوسع.' },
+          { q: 'كيف تحافظون على دقة الإجابات؟', a: 'تعتمد الإجابات على بياناتك، وتُسجَّل كل المحادثات، ويحصل فريقك على لوحة لمراجعة النظام وتصحيحه. في مشروع AI Agent Console خفّضت هذه الحلقة أخطاء الذكاء الاصطناعي بنسبة 40% في الشهر الأول.' },
+          { q: 'هل تكلفة استخدام الذكاء الاصطناعي مشمولة؟', a: 'لا. رسوم مزود الذكاء الاصطناعي والبنية التحتية منفصلة عن التطوير وتعتمد على حجم الاستخدام، ونقدّرها قبل أن تلتزم.' },
+        ],
+      },
+      fa: {
+        name: 'خدمات هوش مصنوعی',
+        metaTitle: 'خدمات هوش مصنوعی برای کسب‌وکار؛ عامل هوشمند و اتوماسیون | پارسیان آی‌تی',
+        metaDesc: 'خدمات هوش مصنوعی که کار واقعی انجام می‌دهد: عامل فروش و پشتیبانی، دستیار دانش، اتوماسیون فرایندها و هوش مصنوعی برای فروشگاه مثل پرو مجازی و جستجوی تصویری.',
+        h1: 'خدمات هوش مصنوعی برای کسب‌وکار، داخل محصول واقعی',
+        lede: 'هوش مصنوعی را جایی اضافه می‌کنیم که وقت صرفه‌جویی کند یا فروش بیاورد: عاملی که به مشتری جواب می‌دهد، دستیاری که در اسناد شما جستجو می‌کند، اتوماسیونی که کارهای دستی را حذف می‌کند و ابزارهای خرید هوشمند برای فروشگاه اینترنتی. هر سیستم به دادهٔ خود شما متکی است و تیمتان کنسولی برای بازبینی آن دارد.',
+        deliverables: [
+          { title: 'عامل فروش و پشتیبانی', desc: 'عامل هوشمند برای واتساپ، اینستاگرام و چت سایت که از لیست قیمت شما جواب می‌دهد و مشتری جدی را به تیم فروش می‌سپارد.' },
+          { title: 'دستیار دانش (RAG)', desc: 'دستیاری که در اسناد، محصولات یا تیکت‌های شما جستجو می‌کند و با ذکر منبع جواب می‌دهد.' },
+          { title: 'اتوماسیون کسب‌وکار با هوش مصنوعی', desc: 'مرحله‌های هوشمند در روند کار: خواندن اسناد، دسته‌بندی درخواست‌ها، پیش‌نویس پاسخ و به‌روزرسانی CRM.' },
+          { title: 'هوش مصنوعی برای فروشگاه اینترنتی', desc: 'پرو مجازی، چیدمان مبل و اتاق، راهنمای انتخاب محصول و جستجوی تصویری؛ از محصولات خود پارسیان.' },
+          { title: 'استراتژی محصول هوش مصنوعی', desc: 'اینکه هوش مصنوعی کجا واقعاً می‌ارزد، انتخاب مدل و برآورد هزینه، و تعیین مرز اختیار و چرخهٔ بازبینی قبل از ساخت.' },
+        ],
+        fit: 'برای شرکت‌هایی که گفتگو یا سند تکراری زیادی دارند، فروشگاه‌هایی که می‌خواهند به تصمیم خریدار کمک کنند، و تیم‌های محصولی که امکانات هوش مصنوعی قابل‌اعتماد اضافه می‌کنند.',
+        faqs: [
+          { q: 'کسب‌وکار از کجا باید با هوش مصنوعی شروع کند؟', a: 'از یک کار تکراری و قابل‌اندازه‌گیری، مثل جواب دادن به سؤال‌های رایج فروش یا دسته‌بندی درخواست‌های ورودی. اول همان را می‌سازیم و می‌سنجیم، بعد گسترش می‌دهیم.' },
+          { q: 'دقت جواب‌های هوش مصنوعی را چطور حفظ می‌کنید؟', a: 'جواب‌ها به دادهٔ خود شما متکی است، همهٔ گفتگوها ثبت می‌شود و تیمتان کنسولی برای بازبینی و اصلاح دارد. در پروژهٔ AI Agent Console این چرخه خطای هوش مصنوعی را در ماه اول ۴۰٪ کم کرد.' },
+          { q: 'هزینهٔ مصرف هوش مصنوعی در قیمت هست؟', a: 'خیر. هزینهٔ مصرف سرویس هوش مصنوعی و زیرساخت جدا از هزینهٔ پیاده‌سازی است و به حجم استفاده بستگی دارد. قبل از شروع برآوردش را می‌دهیم.' },
+          { q: 'فرق این صفحه با «توسعهٔ عامل هوش مصنوعی» چیست؟', a: 'این صفحه همهٔ خدمات هوش مصنوعی ما را نشان می‌دهد. اگر دنبال عامل فروش یا چت‌بات هستید، جزئیات فنی‌اش در صفحهٔ توسعهٔ عامل هوش مصنوعی آمده است.' },
+        ],
+      },
+    },
+  },
+  {
     slug: 'mobile-app-development',
     icon: '📱',
     legacyIndex: 1,
@@ -250,6 +482,9 @@ export const SERVICES: Service[] = [
     legacyIndex: 2,
     stack: ['Python', 'LLM', 'RAG', 'Vertex AI', 'Google Cloud Run', 'React'],
     cases: ['groundline', 'ai-agent-console', 'usedconex'],
+    related: [
+      { href: '/fa/services/ai-solutions/', label: { fa: 'همهٔ خدمات هوش مصنوعی', en: 'All AI solutions', ar: 'كل حلول الذكاء الاصطناعي' } },
+    ],
     copy: {
       en: {
         name: 'AI agents and solutions',
@@ -316,6 +551,9 @@ export const SERVICES: Service[] = [
     legacyIndex: 3,
     stack: ['React', 'Node.js', 'PostgreSQL', 'REST APIs', 'Telephony integration', 'React Native'],
     cases: ['usedconex', 'haram-nama', 'mehr-app'],
+    related: [
+      { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
+    ],
     copy: {
       en: {
         name: 'Custom CRM development',
