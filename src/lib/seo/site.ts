@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE } from '@/config/site';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com').replace(/\/$/, '');
 
@@ -35,7 +36,11 @@ export const siteJsonLd = {
       description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
       email: 'info@parsianitco.com',
       foundingDate: '2019',
-      address: { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+      // Offices in Tehran and Qom (owner, 2026-12-16). Add street addresses once confirmed.
+      address: [
+        { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
+        { '@type': 'PostalAddress', addressLocality: 'Qom', addressCountry: 'IR' },
+      ],
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+98-912-251-8754',
@@ -43,8 +48,15 @@ export const siteJsonLd = {
         contactType: 'sales',
         availableLanguage: ['English', 'Arabic', 'Persian'],
       },
-      founder: { '@type': 'Person', name: 'Maryam Askari', jobTitle: 'CEO & Founder' },
-      sameAs: ['https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/'],
+      founder: {
+        '@type': 'Person',
+        name: 'Maryam Askari',
+        alternateName: 'مریم عسکری',
+        jobTitle: 'CEO & Founder',
+        sameAs: [SITE.youtube],
+      },
+      // Official profiles confirmed by the owner (2026-12-16). The Telegram invite link is not a public profile, so it is left out.
+      sameAs: [SITE.linkedin, SITE.instagram, SITE.youtube, SITE.neshan, ...SITE.directories],
       knowsLanguage: ['en', 'ar', 'fa'],
       knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
     },

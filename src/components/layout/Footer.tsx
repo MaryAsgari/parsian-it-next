@@ -1,7 +1,7 @@
 import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
-import {Camera, Globe, Mail, MessageCircle, Network } from 'lucide-react';
+import { Camera, Globe, Mail, MapPin, MessageCircle, Network, Play, Send } from 'lucide-react';
 import { type Locale, locales } from '@/lib/i18n';
 import { SITE } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -17,8 +17,11 @@ interface Props {
 
 const SOCIAL_LINKS = [
   { Icon: MessageCircle, href: 'https://wa.me/989122518754', label: 'WhatsApp' },
-  { Icon: Camera, href: 'https://instagram.com/masgari.parsianit', label: 'Instagram' },
+  { Icon: Camera, href: SITE.instagram, label: 'Instagram' },
   { Icon: Network, href: SITE.linkedin, label: 'LinkedIn' },
+  { Icon: Play, href: SITE.youtube, label: 'YouTube' },
+  { Icon: Send, href: SITE.telegram, label: 'Telegram' },
+  { Icon: MapPin, href: SITE.neshan, label: 'Neshan map' },
   { Icon: Mail, href: `mailto:${SITE.email}`, label: 'Email' },
 ] as const;
 
@@ -33,7 +36,8 @@ export default function Footer({ locale, messages }: Props) {
     [locale === 'en' ? 'Portfolio' : locale === 'ar' ? ct('الأعمال') : ct('نمونه‌کارها'), `/${locale}/#projects`],
     [PAGE_UI[locale].caseStudies, `/${locale}/case-studies/`],
     [t('nav.pricing'), ct('/fa/pricing/')],
-    ...(locale === 'en' || locale === 'ar' ? [[t('nav.packages'), `/${locale}/packages/`] as [string, string]] : []),
+    // /fa/packages/ is the Persian website-design price list; en/ar are startup packages
+    [locale === 'fa' ? 'قیمت طراحی سایت' : t('nav.packages'), `/${locale}/packages/`],
     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.blog'), `/${locale}/blog/`],
     [t('nav.team'), `/${locale}/#team`],

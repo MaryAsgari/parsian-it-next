@@ -1,0 +1,38 @@
+keyword,language,market,intent,funnel_stage,cluster,search_volume,keyword_difficulty,current_rank,commercial_value,priority,notes
+طراحی سایت,fa,IR,commercial,MOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,head term; very competitive
+طراحی وب سایت,fa,IR,commercial,MOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,variant of طراحی سایت
+شرکت طراحی سایت,fa,IR,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+بهترین شرکت طراحی سایت,fa,IR,commercial-investigation,MOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,listicle SERP expected
+طراحی سایت حرفه ای,fa,IR,commercial,MOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,
+طراحی سایت اختصاصی,fa,IR,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,best fit for Next.js custom positioning
+طراحی سایت فروشگاهی,fa,IR,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,no page yet
+طراحی سایت شرکتی,fa,IR,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,no page yet
+طراحی سایت با هوش مصنوعی,fa,IR,commercial,MOFU,web-design/ai,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,mixed intent (tools vs service)
+قیمت طراحی سایت,fa,IR,commercial-investigation,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,needs real prices
+هزینه طراحی سایت,fa,IR,commercial-investigation,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,same page as قیمت
+طراحی سایت در تهران,fa,IR-Tehran,transactional,BOFU,local,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,only with real local presence
+طراحی سایت در قم,fa,IR-Qom,transactional,BOFU,local,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,only with real local presence
+طراحی سایت چند زبانه,fa,IR,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P1,strong differentiator (fa/en/ar)
+طراحی اپلیکیشن,fa,IR,transactional,BOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+ساخت اپلیکیشن,fa,IR,transactional,BOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,mixed DIY intent
+شرکت برنامه نویسی,fa,IR,transactional,BOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+شرکت نرم افزاری,fa,IR,navigational/commercial,MOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,
+طراحی نرم افزار اختصاصی,fa,IR,transactional,BOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,no page yet
+طراحی CRM,fa,IR,transactional,BOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+طراحی CRM اختصاصی,fa,IR,transactional,BOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+نرم افزار CRM,fa,IR,commercial,MOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,SERP likely product vendors
+نرم افزار مدیریت ارتباط با مشتری,fa,IR,commercial,MOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,
+ساخت نرم افزار CRM,fa,IR,transactional,BOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+شرکت هوش مصنوعی,fa,IR,commercial,MOFU,ai,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,no hub page yet
+خدمات هوش مصنوعی,fa,IR,transactional,BOFU,ai,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+طراحی چت بات هوش مصنوعی,fa,IR,transactional,BOFU,ai,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P1,
+اتوماسیون کسب و کار,fa,IR,commercial,MOFU,ai,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,may mean office automation software
+خدمات سئو,fa,IR,transactional,BOFU,seo,UNVERIFIED,UNVERIFIED,UNKNOWN,medium,P2,
+custom software development company,en,GLOBAL,transactional,BOFU,software,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P3,phase 3
+custom crm development company,en,GLOBAL/GCC,transactional,BOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,
+ai agent development services,en,GLOBAL,transactional,BOFU,ai,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,
+ai virtual try-on solution,en,GLOBAL,commercial,MOFU,interactive-ecom,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,product page exists
+3d product configurator,en,GLOBAL,commercial,MOFU,interactive-ecom,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,product page exists
+shoppable video platform,en,GLOBAL,commercial,MOFU,interactive-ecom,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,product page exists
+شركة تصميم مواقع في دبي,ar,AE,transactional,BOFU,web-design,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P3,phase 2; needs local proof
+تطوير نظام CRM مخصص,ar,GCC,transactional,BOFU,crm,UNVERIFIED,UNVERIFIED,UNKNOWN,high,P2,blog post exists for Gulf CRM

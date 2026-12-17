@@ -11,7 +11,20 @@ export const SITE = {
   email: 'info@parsianitco.com',
   phone1: '+98 912 251 8754',
   phone2: '+98 253 291 9269',
-  linkedin: 'https://www.linkedin.com/in/parsian-it-sofware-development-co-075387264/',
+  linkedin: 'https://www.linkedin.com/in/parsian-it-software-development-co-075387264/',
+  instagram: 'https://www.instagram.com/masgari.parsianit/',
+  /** Maryam Askari's channel (CEO) */
+  youtube: 'https://www.youtube.com/@MaryamAskariIT',
+  /** invite link to the company's Telegram channel; not a public profile, so it stays out of JSON-LD sameAs */
+  telegram: 'https://t.me/+OGH_gjS4dNw1ZDI0',
+  /** Neshan map listing of the Qom office (owner, 2026-12-16) */
+  neshan: 'https://nshn.ir/c6_bsVpFOxQGZ0',
+  /** company profiles on B2B directories, confirmed as ours by the owner (2026-12-16) */
+  directories: [
+    'https://www.goodfirms.co/company/parsian-it-group',
+    'https://www.designrush.com/agency/profile/parsian-it-group',
+    'https://www.sortlist.com/agency/parsian-it-group',
+  ],
 };
 
 export const TEAM = [

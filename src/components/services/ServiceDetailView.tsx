@@ -46,6 +46,10 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
                 {ui.readCase}: {cases[0].copy[locale].name}
               </Link>
             )}
+            {/* SEO: the Persian web-design service links to its price list (قیمت طراحی سایت). */}
+            {locale === 'fa' && service.slug === 'web-development' && (
+              <Link href="/fa/packages/" className="pill-btn pill-btn--ghost">قیمت طراحی سایت</Link>
+            )}
           </div>
         </div>
       </section>

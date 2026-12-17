@@ -27,14 +27,25 @@ const FA_ONLY = new Set<string>([]);
 /** Pages written in only some languages: listed in those, with hreflang between them. */
 const PARTIAL_LOCALES: Record<string, readonly string[]> = { packages: ['en', 'ar'] };
 
+/** Persian pages that share a path with en/ar pages but are different content: listed alone, no hreflang. */
+const FA_STANDALONE = new Set<string>(['packages']);
+
+/**
+ * lastmod: only blog posts carry one (their real publish date). Static pages used to get the build time,
+ * which changed on every deploy; Google ignores a lastmod that is always "now", so it is left out until
+ * pages have a real last-edited date.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
   for (const path of STATIC_PATHS) {
     if (path === 'shop' && !BOOK_SHOP_ENABLED) continue;
     if (FA_ONLY.has(path)) {
-      entries.push({ url: `${BASE}/fa/${path}/`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 });
+      entries.push({ url: `${BASE}/fa/${path}/`, changeFrequency: 'weekly', priority: 0.6 });
       continue;
+    }
+    if (FA_STANDALONE.has(path)) {
+      entries.push({ url: `${BASE}/fa/${path}/`, changeFrequency: 'monthly', priority: 0.9 });
     }
     const partial = PARTIAL_LOCALES[path];
     if (partial) {
@@ -42,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       for (const l of partial) languages[l] = `${BASE}/${l}/${path}/`;
       languages['x-default'] = languages.en ?? languages[partial[0]];
       for (const l of partial) {
-        entries.push({ url: `${BASE}/${l}/${path}/`, lastModified: now, changeFrequency: 'monthly', priority: 0.8, alternates: { languages } });
+        entries.push({ url: `${BASE}/${l}/${path}/`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages } });
       }
       continue;
     }
@@ -53,7 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const l of locales) {
       entries.push({
         url: `${BASE}/${l}/${path ? path + '/' : ''}`,
-        lastModified: now,
         changeFrequency: path === '' ? 'weekly' : 'monthly',
         priority: path === '' ? 1 : path.startsWith('services/') ? 0.9 : path.startsWith('case-studies/') ? 0.8 : 0.7,
         alternates: { languages },

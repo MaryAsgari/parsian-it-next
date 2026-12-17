@@ -1,0 +1,29 @@
+# SEO Changelog
+
+## 2026-12-17 — «طراحی سایت» page and menu
+- `/fa/services/web-development/`: title «طراحی سایت حرفه‌ای و اختصاصی؛ شرکتی و فروشگاهی», new description with starting price, 2 more deliverables (clinic, personal site), 5 new FAQs (price, corporate timeline, WordPress vs custom, SEO, support) from the owner's pricing doc. 8 FAQs in FAQPage JSON-LD; ~900 → ~1,185 words.
+- «طراحی وبسایت» menu (all locales) now starts with the web-development service page and the packages/price page, before the scroll demos.
+- `/pricing/` retitled to widget pricing (fa/en/ar) so it is not confused with website-design pricing.
+- New service page `/{fa,en,ar}/services/ecommerce-website-development/` («طراحی سایت فروشگاهی» / E-commerce development / تصميم متجر إلكتروني): 6 deliverables, 6 fa FAQs with prices and timelines from the owner's pricing doc (en/ar without Toman prices), Shindokht + UsedConex cases, linked from footer, service chips and /fa/packages/. Arabic copy is a draft for review.
+- Measure: GSC query «طراحی سایت» / «طراحی سایت شرکتی» / «طراحی سایت فروشگاهی» → landing page should be /fa/services/web-development/ or /fa/packages/, not /fa/web-design/.
+
+## 2026-12-16 — owner decisions applied
+- `/` → `/fa/` is now a permanent 301 in one hop (`next.config.ts`), per owner approval.
+- CEO name spelled «مریم عسکری» everywhere in Persian (was mixed with «عسگری»): books, shop description, translation dictionaries.
+- New `/fa/packages/` «قیمت طراحی سایت ۱۴۰۵»: WordPress and custom (React/Node.js) base prices × 4 site types, base scope, add-ons, monthly support, FAQ (FAQPage), breadcrumb. Source: owner's Persian pricing Google Doc (Azar 1405). Self-canonical, no hreflang (en/ar packages are different USD startup packages). In sitemap; linked from footer and from `/fa/services/web-development/` hero. Language switcher now keeps /packages/ across languages.
+- Organization JSON-LD `sameAs`: LinkedIn, Instagram, YouTube (owner-confirmed). Founder Person: Persian name + YouTube. Telegram invite link added to the footer only (not a public profile). Footer adds YouTube and Telegram.
+- LinkedIn URL corrected to `parsian-it-software-development-co` (owner-confirmed; old link had a typo). GoodFirms, DesignRush and Sortlist profiles (owner-confirmed) added to `sameAs`.
+- Organization `address`: Tehran and Qom (owner-confirmed); street addresses pending.
+- Google Business Profile: Google refused creation (sanctions, Iran). Local listings move to Balad and Neshan.
+- Neshan listing of the Qom office (https://nshn.ir/c6_bsVpFOxQGZ0) added to `sameAs` and the footer. Balad pending.
+- Added `GOOGLE-BUSINESS-PROFILE.md` (ready-to-paste GBP kit + Balad/Neshan).
+- Measure: GSC queries «قیمت طراحی سایت», «هزینه طراحی سایت», «تعرفه طراحی سایت» → `/fa/packages/`.
+
+## 2026-12-15 — Session 1 (branch `claude/project-thread-sdu8vt`)
+- `/` now redirects to `/fa/` in one hop (was 307 `/fa` → 308 `/fa/`). File: `src/app/(internal)/page.tsx`.
+- `/{fa,en,ar}/web-design/`: title changed from «طراحی وبسایت» to «نمونه طراحی سایت اسکرولی و روایی» (and en/ar equivalents); own description + Open Graph. Reason: page is a demo gallery and competed with `/services/web-development/` for «طراحی سایت».
+- `/{fa,en,ar}/shop/`: own description + Open Graph (was inheriting the site description).
+- `sitemap.xml`: removed build-time `lastmod` from static pages; blog posts keep their publish dates.
+- Added `scripts/seo-crawl.py` (sitemap crawl report) and `docs/seo/`.
+- Verified: build passes, 188/188 sitemap URLs 200, 0 duplicate descriptions, 0 broken internal links.
+- Measure: GSC Performance for `/fa/web-design/` and `/fa/services/web-development/` (query «طراحی سایت»), 4–6 weeks after deploy.

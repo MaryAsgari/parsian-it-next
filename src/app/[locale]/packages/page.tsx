@@ -13,16 +13,24 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import '@/components/labs/labs.css';
 import './packages.css';
+import FaPricing from './FaPricing';
 
-/** Written in English and Arabic for now (no Persian version): /en/packages/ and /ar/packages/. */
+/**
+ * /en/ and /ar/packages/: fixed-price startup packages (USD), hreflang pair.
+ * /fa/packages/: a different page, the Persian website-design price list (FaPricing), with no hreflang pair.
+ */
 const PAGE_LOCALES = ['en', 'ar'] as const;
 type PageLocale = (typeof PAGE_LOCALES)[number];
 const isPageLocale = (l: string): l is PageLocale => (PAGE_LOCALES as readonly string[]).includes(l);
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return PAGE_LOCALES.map((locale) => ({ locale }));
+  return [...PAGE_LOCALES, 'fa'].map((locale) => ({ locale }));
 }
+
+const FA_TITLE = 'قیمت طراحی سایت ۱۴۰۵؛ تعرفهٔ وردپرسی و اختصاصی | پارسیان آی‌تی';
+const FA_DESCRIPTION =
+  'قیمت پایهٔ طراحی سایت شخصی، شرکتی، فروشگاهی و پزشکی؛ وردپرسی از ۱۵ و اختصاصی با React و Node.js از ۳۵ میلیون تومان، با زمان اجرا، امکانات اضافه و پشتیبانی.';
 
 const SITE_URL = 'https://parsianitco.com';
 /** Prices, timelines' numbers, payment splits and this link are the same in every language. */
@@ -225,6 +233,15 @@ const COPY: Record<PageLocale, Copy> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
+  if (locale === 'fa') {
+    const canonical = `${SITE_URL}/fa/packages/`;
+    return {
+      title: { absolute: FA_TITLE },
+      description: FA_DESCRIPTION,
+      alternates: { canonical },
+      openGraph: { type: 'website', url: canonical, siteName: 'Parsian IT', locale: 'fa_IR', title: FA_TITLE, description: FA_DESCRIPTION, images: [defaultShareImage('fa')] },
+    };
+  }
   if (!isPageLocale(locale)) return {};
   const c = COPY[locale];
   const canonical = `${SITE_URL}/${locale}/packages/`;
@@ -241,6 +258,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function PackagesPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: loc } = await params;
+  if (loc === 'fa') {
+    setContentLocale('fa');
+    const messages = flattenMessages((await getMessages('fa')) as Record<string, unknown>);
+    return (
+      <>
+        <Navbar locale="fa" messages={messages} />
+        <FaPricing />
+        <Footer locale="fa" messages={messages} />
+      </>
+    );
+  }
   if (!isPageLocale(loc)) notFound();
   setContentLocale(loc);
   const locale = loc as Locale;

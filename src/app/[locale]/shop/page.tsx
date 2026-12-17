@@ -1,3 +1,4 @@
+import { defaultShareImage } from '@/lib/seo/og';
 import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { notFound } from 'next/navigation';
@@ -17,7 +18,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     en: 'Books & Courses | Parsian IT',
     ar: 'الكتب والدورات | بارسيان IT',
   };
-  return { title: titles[locale] ?? titles.fa, alternates: pageAlternates(locale, 'shop/') };
+  const descriptions: Record<string, string> = {
+    fa: 'کتاب‌های مریم عسکری، مدیرعامل پارسیان آی‌تی: مدیریت پروژه در عصر هوش مصنوعی و زن مدیر. خرید آنلاین و دانلود فوری.',
+    en: 'Books by Maryam Askari, CEO of Parsian IT: project management in the age of AI, and Woman Manager. Buy online and download right away.',
+    ar: 'كتب مريم عسكري، المديرة التنفيذية لبارسيان آي تي: إدارة المشاريع في عصر الذكاء الاصطناعي والمرأة المديرة. اشترِ عبر الإنترنت ونزّل فورًا.',
+  };
+  const title = titles[locale] ?? titles.fa;
+  const description = descriptions[locale] ?? descriptions.fa;
+  const alternates = pageAlternates(locale, 'shop/');
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: { type: 'website', url: alternates.canonical, siteName: 'Parsian IT', title, description, images: [defaultShareImage(locale)] },
+  };
 }
 
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
