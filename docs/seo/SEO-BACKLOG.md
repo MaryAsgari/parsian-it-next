@@ -15,9 +15,9 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-09 | P1 | PSI/CrUX audit + fix home LCP/INP | 4×3÷3 | blocked | prod network access |
 | B-10 | P1 | Organization sameAs + CEO name spelling | 4×4÷2 | done (PR) | CEO Person page still todo |
 | B-11 | P1 | New page: طراحی سایت فروشگاهی | 5×4÷3 | done (PR) | Arabic copy review |
-| B-12 | P1 | New page: طراحی نرم‌افزار اختصاصی | 4×4÷3 | todo | — |
-| B-13 | P1 | New hub: خدمات هوش مصنوعی | 4×3÷3 | todo | — |
-| B-14 | P1 | New page: طراحی سایت چندزبانه | 4×4÷3 | todo | — |
+| B-12 | P1 | New page: طراحی نرم‌افزار اختصاصی | 4×4÷3 | done (PR #3) | — |
+| B-13 | P1 | New hub: خدمات هوش مصنوعی | 4×3÷3 | done (PR #3) | — |
+| B-14 | P1 | New page: طراحی سایت چندزبانه | 4×4÷3 | done (PR #3) | — |
 | B-15 | P2 | New page: طراحی سایت شرکتی | 4×3÷3 | todo | — |
 | B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | done (PR) | — |
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | todo | — |

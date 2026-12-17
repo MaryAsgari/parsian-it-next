@@ -10,11 +10,13 @@ import {
   Database,
   GitBranch,
   Globe,
+  Languages,
   Layers,
   MonitorPlay,
   Search,
   Server,
   ShoppingCart,
+  Sparkles,
   Smartphone,
   Terminal,
   Zap,
@@ -30,6 +32,9 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
   '📺': MonitorPlay,
   '🧭': Compass,
   '🛒': ShoppingCart,
+  '🌍': Languages,
+  '🧩': Code2,
+  '✨': Sparkles,
 };
 
 export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [

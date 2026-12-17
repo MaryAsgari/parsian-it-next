@@ -20,6 +20,7 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
   // Internal links: articles in this language that link to this service.
   const svcHref = `/${locale}/services/${service.slug}/`;
   const articles = BLOG_POSTS.filter((p) => p.copy[locale]?.links?.some((l) => l.href === svcHref)).slice(0, 4);
+  const RELATED_TITLE: Record<Locale, string> = { en: 'Related pages', ar: 'صفحات ذات صلة', fa: 'صفحه‌های مرتبط' };
   const ARTICLES_TITLE: Record<Locale, string> = { en: 'Articles on this topic', ar: 'مقالات حول هذا الموضوع', fa: 'مقاله‌های مرتبط' };
 
   return (
@@ -65,6 +66,16 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
               </li>
             ))}
           </ul>
+          {service.related && service.related.length > 0 && (
+            <nav className="svc-hero__index svc-related" aria-label={RELATED_TITLE[locale]}>
+              <h2 className="svc-chapter__label">{RELATED_TITLE[locale]}</h2>
+              {service.related.map((r) => (
+                <Link key={r.href} href={r.href.replace(/^\/fa\//, `/${locale}/`)} className="svc-chip">
+                  {r.label[locale]}
+                </Link>
+              ))}
+            </nav>
+          )}
           <div className="seo-split">
             <div>
               <h2 className="svc-chapter__label">{ui.fit}</h2>
