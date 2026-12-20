@@ -14,7 +14,7 @@ First market: English-speaking international B2B buyers (distributors). Persian 
 
 ## Open items (need the owner)
 - GA4/GTM is not installed on the site, so events only reach `window.dataLayer` until a tag is added. Needs a GA4 property id and a consent decision.
-- Budget ranges in the form (Under $10k … Over $50k) are placeholders: agree the minimum budget before publishing.
+- Budget: owner left the minimum to us (2026-12-20). Minimum $10,000 (just above the $9,500 MVP Sprint). Options: $10k–25k, $25k–50k, $50k–100k, over $100k, below $10k, not sure; hint "Custom CRM projects usually start at $10,000." Qualify below-$10k leads as integration or small first-step work.
 - SMTP must be configured in production (`SMTP_USER`, `SMTP_PASS`) or every request fails with an inline error (no lead event fires).
 - Organization facts: founding year 2018 (1397) confirmed; street addresses still pending.
 - Search Console: record the English URL's baseline (28 days before release) and compare the equivalent 28 days after. Segment by page, query and country.

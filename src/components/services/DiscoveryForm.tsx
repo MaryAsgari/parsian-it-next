@@ -19,7 +19,9 @@ type Field = keyof typeof EMPTY;
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Errors = Partial<Record<'email' | 'problem', string>>;
 
-const BUDGETS = ['Under $10,000', '$10,000 – $25,000', '$25,000 – $50,000', 'Over $50,000', 'Not sure yet'];
+/** Qualification minimum: $10,000 (owner left the choice to us, 2026-12-20; MVP Sprint package is $9,500). */
+const BUDGET_MIN_HINT = 'Custom CRM projects usually start at $10,000.';
+const BUDGETS = ['$10,000 – $25,000', '$25,000 – $50,000', '$50,000 – $100,000', 'Over $100,000', 'Below $10,000', 'Not sure yet'];
 const TIMELINES = ['Within a month', 'In 1 – 3 months', 'In 3 – 6 months', 'Just researching'];
 const CHANNELS = ['Google or Bing search', 'AI assistant (ChatGPT, Copilot, Gemini…)', 'LinkedIn', 'Referral', 'Directory (GoodFirms, DesignRush, Sortlist…)', 'Other'];
 
@@ -186,10 +188,11 @@ export default function DiscoveryForm({ service, cta }: { service: string; cta: 
           <label htmlFor={id('budget')}>
             Budget range <span className="fold-field__opt">(optional)</span>
           </label>
-          <select id={id('budget')} name="budget" value={form.budget} onChange={set('budget')} className="input-field-proto">
+          <select id={id('budget')} name="budget" value={form.budget} onChange={set('budget')} aria-describedby={id('budget-hint')} className="input-field-proto">
             <option value="">Choose one</option>
             {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
+          <p id={id('budget-hint')} className="fold-form__hint">{BUDGET_MIN_HINT}</p>
         </div>
         <div className="fold-field">
           <label htmlFor={id('timeline')}>
