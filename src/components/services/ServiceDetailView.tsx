@@ -69,7 +69,7 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
           {service.related && service.related.length > 0 && (
             <nav className="svc-hero__index svc-related" aria-label={RELATED_TITLE[locale]}>
               <h2 className="svc-chapter__label">{RELATED_TITLE[locale]}</h2>
-              {service.related.map((r) => (
+              {service.related.filter((r) => r.label[locale]).map((r) => (
                 <Link key={r.href} href={r.href.replace(/^\/fa\//, `/${locale}/`)} className="svc-chip">
                   {r.label[locale]}
                 </Link>

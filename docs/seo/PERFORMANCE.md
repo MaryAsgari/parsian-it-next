@@ -27,3 +27,10 @@ Field data (CrUX): none yet ("No Data"), because traffic is below the threshold.
 - Candidates that need no infrastructure changes:
   - Set width and height on the images that lack them.
   - Lazy-start the hero and marquee animations.
+
+## 2026-12-20 follow-up (local Lighthouse 12, mobile, container CPU)
+- The container is much slower than PSI's machines (local score 66 vs PSI 92), so use it only to find issues, not to report scores.
+- Unsized images: only the footer Zibal trust badge (third-party image; its size is not known from here). All other images are `next/image` with `fill` or have explicit CSS width and height. CLS is 0, so no fix is needed for layout shift.
+- Unused JS (~79 KiB) is in shared framework chunks; render-blocking CSS is the single global stylesheet (~40 KiB). Neither has a safe quick fix without splitting the global CSS or removing site-wide motion, which changes the design.
+- The 8 non-composited animations are the scroll-reveal headings (h2) on the home page.
+- Decision: no performance code changes now. Revisit when CrUX field data exists or if PSI mobile drops below 90.

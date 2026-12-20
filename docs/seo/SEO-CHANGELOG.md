@@ -1,5 +1,12 @@
 # SEO Changelog
 
+## 2026-12-20 — e-commerce cluster post, related chips, performance follow-up
+- New fa post `/fa/blog/online-store-launch-checklist/` («چک‌لیست راه‌اندازی فروشگاه اینترنتی»): products, photos, eNamad + payment gateway, shipping/returns, page copy, WooCommerce vs custom (prices from the owner's pricing doc), after launch. Links to the e-commerce service, /fa/packages/ and the two earlier web-design posts.
+- Service `related` labels are now per-locale; a chip shows only where it has a label. E-commerce page gains chips (packages, multilingual, the checklist post on fa). Corporate page gains fa chips to the cost and WordPress-vs-custom posts.
+- Performance follow-up in PERFORMANCE.md: no code change needed now.
+- 2026-12-17: PR #5 (CEO page) and PR #6 (CV, founding year 1397 / 2018 site-wide) went live.
+- Crawl: 210 URLs, all 200, 0 broken links, 0 orphans.
+
 ## 2026-12-17 (2) — PR #2 merged on GitHub; three new service pages
 - PR #2 merged into GitHub `main` (owner: «همه رو انجام بده»). Deploy runs from the GitLab `main` on git.parsianitco.com (docs/DEPLOY-CICD.md), so the live site changes only when GitLab `main` receives these commits.
 - New `/{fa,en,ar}/services/multilingual-website-design/` («طراحی سایت چندزبانه»), `/custom-software-development/` («طراحی نرم‌افزار اختصاصی»), `/ai-solutions/` («خدمات هوش مصنوعی» hub). Persian price FAQs only use the owner's pricing doc; en/ar have no Toman prices. Arabic copy reviewed by Claude (no native reviewer).

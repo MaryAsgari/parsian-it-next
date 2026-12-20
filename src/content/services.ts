@@ -28,8 +28,9 @@ export interface Service {
   legacyIndex: number;
   stack: string[];
   cases: string[];
-  /** related pages shown as links under the deliverables; hrefs are written with /fa/ and localized */
-  related?: { href: string; label: Record<Locale, string> }[];
+  /** related pages shown as links under the deliverables; hrefs are written with /fa/ and localized.
+   *  A link shows only in the locales that have a label (e.g. fa-only blog posts). */
+  related?: { href: string; label: Partial<Record<Locale, string>> }[];
   copy: Record<Locale, ServiceCopy>;
 }
 
@@ -123,6 +124,8 @@ export const SERVICES: Service[] = [
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
+      { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت' } },
+      { href: '/fa/blog/wordpress-or-custom-website/', label: { fa: 'وردپرس یا سایت اختصاصی؟' } },
     ],
     copy: {
       en: {
@@ -196,6 +199,11 @@ export const SERVICES: Service[] = [
     legacyIndex: -1,
     stack: ['WooCommerce', 'Next.js', 'React', 'Node.js', 'Payment gateways', '3D & AR product views'],
     cases: ['shindokht', 'usedconex'],
+    related: [
+      { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
+      { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
+      { href: '/fa/blog/online-store-launch-checklist/', label: { fa: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی' } },
+    ],
     copy: {
       en: {
         name: 'E-commerce development',
