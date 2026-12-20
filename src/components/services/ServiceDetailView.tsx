@@ -61,6 +61,16 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
               <Link href="/fa/packages/" className="pill-btn pill-btn--ghost">قیمت طراحی سایت</Link>
             )}
           </div>
+          {c.quick && c.quick.length > 0 && (
+            <dl className="svc-quick">
+              {c.quick.map((r) => (
+                <div key={r.k} className="svc-quick__row">
+                  <dt>{r.k}</dt>
+                  <dd>{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
 
