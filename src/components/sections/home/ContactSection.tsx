@@ -42,12 +42,19 @@ interface Props {
   locale: Locale;
   messages: Record<string, string>;
   serviceOptions: string[];
-  companyOptions: string[];
+  /** no longer asked: the booking form is kept short */
+  companyOptions?: string[];
   /** h1 on the standalone /contact/ page; h2 (default) inside the home page */
   headingAs?: 'h1' | 'h2';
 }
 
-export default function ContactSection({ messages, serviceOptions, companyOptions, headingAs }: Props) {
+const FORM_LABEL: Record<Locale, string> = {
+  fa: 'رزرو مشاورهٔ رایگان، در کمتر از یک دقیقه',
+  en: 'Book a free consultation in under a minute',
+  ar: 'احجز استشارة مجانية في أقل من دقيقة',
+};
+
+export default function ContactSection({ locale, messages, serviceOptions, headingAs }: Props) {
   return (
     <section id="contact" className="section section--proto contact-section">
       <div className="contact-section__bg" aria-hidden>
@@ -82,8 +89,8 @@ export default function ContactSection({ messages, serviceOptions, companyOption
           </div>
 
           <div className="contact-form-card gsap-reveal">
-            <p className="contact-form-card__label">{messages['contact.formLabel'] ?? 'Fill This Form Below'}</p>
-            <ContactForm messages={messages} serviceOptions={serviceOptions} companyOptions={companyOptions} />
+            <p className="contact-form-card__label">{FORM_LABEL[locale] ?? FORM_LABEL.fa}</p>
+            <ContactForm locale={locale} messages={messages} serviceOptions={serviceOptions} />
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 {
-  "nav": { "services": "Services", "portfolio": "Portfolio", "shop": "Books", "about": "About", "team": "Team", "blog": "Blog", "contact": "Contact", "cta": "Let's Grow!", "webDesign": "Web Design", "scrollingTrends": "Scrolling Trends", "pricing": "Pricing", "packages": "Packages" },
+  "nav": { "services": "Services", "portfolio": "Portfolio", "shop": "Books", "about": "About", "team": "Team", "blog": "Blog", "contact": "Contact", "cta": "Book a call", "webDesign": "Web Design", "scrollingTrends": "Scrolling Trends", "pricing": "Pricing", "packages": "Packages", "prices": "Prices" },
   "webDesign": {
     "label": "Web Design",
     "title": "Scrolling|Trends",
@@ -58,7 +58,7 @@
     }
   },
   "hero": {
-    "titleA": "Websites, apps and custom software.",
+    "titleA": "Websites, apps, CRM and AI software.",
     "titleB": "From idea to launch, with one team.",
     "proofLine": "{projects} delivered projects and a {team}-person team, since 2018.",
     "featuredLabel": "Featured project",
@@ -68,6 +68,7 @@
     "title": "Websites, mobile apps and custom software, from idea to launch",
     "lede": "For startups and businesses that need a digital product that works. One {team}-person team handles discovery, design, engineering and support, so your project is never passed between contractors.",
     "ctaPrimary": "Book a free consultation",
+    "ctaPrices": "See prices",
     "ctaSecondary": "See our work",
     "pathCustom": "Order a custom project",
     "pathPlugins": "Buy ready-made plugins",
@@ -173,8 +174,8 @@
   "cta": {
     "title": "Let's Build|the Future|of Your Business",
     "sub": "Ready to transform your digital presence? Let's talk about your next project.",
-    "btn1": "Start a Project",
-    "btn2": "See Portfolio"
+    "btn1": "Book a free consultation",
+    "btn2": "See prices"
   },
   "tech": { "label": "Tech", "title": "Cutting-Edge|Tools", "sub": "Technologies we use to build your products" },
   "team": {

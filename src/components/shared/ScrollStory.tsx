@@ -58,7 +58,8 @@ export default function ScrollStory() {
           );
         };
         const hero = document.querySelector('#hero');
-        cover(hero, document.querySelector('#services'));
+        // the starting-prices panel sits right under the hero, so it is the one that slides up over it
+        cover(hero, document.querySelector('#prices') ?? document.querySelector('#services'));
         hero?.classList.add('story-under');
         const cta = document.querySelector('.cta-banner-proto');
         cta?.classList.add('story-under');

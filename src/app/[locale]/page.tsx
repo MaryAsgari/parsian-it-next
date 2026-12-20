@@ -11,6 +11,8 @@ import Footer from '@/components/layout/Footer';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/sections/home/Hero';
 import ServicesSection from '@/components/sections/home/ServicesSection';
+import StartingPrices from '@/components/sections/home/StartingPrices';
+import { heroPriceLine } from '@/config/starting-prices';
 import AboutSection from '@/components/sections/home/AboutSection';
 import TeamSection from '@/components/sections/home/TeamSection';
 import FaqSection from '@/components/sections/home/FaqSection';
@@ -116,7 +118,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <CustomCursor />
       <Navbar locale={locale} messages={messages} />
       <main id="main" tabIndex={-1}>
-        <Hero locale={locale} messages={messages} />
+        <Hero locale={locale} messages={messages} priceLine={heroPriceLine(locale)} />
+
+        <StartingPrices locale={locale} />
 
         <ServicesSection locale={locale} messages={messages} items={svcItems} />
 
