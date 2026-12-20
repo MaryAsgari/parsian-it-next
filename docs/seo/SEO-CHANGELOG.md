@@ -1,5 +1,10 @@
 # SEO Changelog
 
+## 2026-12-20 (5) — International CRM sprint (English, review branch)
+- `/en/services/crm-development/` refocused on B2B distributors: title, meta, H1, intro, 4 new standalone Q&As, synthetic quote-to-follow-up example, inline CRM discovery form with `generate_lead` only after confirmed receipt. Details and open items: CRM-GROWTH-SPRINT.md.
+- English logistics and RingCentral guides link back to the service inside the body text.
+- FA/AR CRM pages, canonicals and alternates unchanged.
+
 ## 2026-12-20 (4) — Google Tag Manager
 - GTM-WXZGRLWJ installed site-wide on public pages (afterInteractive + noscript). GA4 is configured inside GTM by the owner; steps in ANALYTICS-SETUP.md.
 

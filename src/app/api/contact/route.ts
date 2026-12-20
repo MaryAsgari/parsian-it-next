@@ -27,6 +27,24 @@ export async function POST(request: Request) {
     const phone = String(body.phone ?? '').replace(/(?!^\+)[^\d]/g, '').slice(0, 20);
     const service = String(body.service ?? '').trim().slice(0, 200);
     const message = String(body.message ?? '').trim().slice(0, 4000);
+    // Service discovery intake (e.g. "crm-development-discovery" from the CRM page): name is optional,
+    // the problem statement (message) is required, and the extra qualification fields go into the lead email.
+    const intakeRaw = String(body.intake ?? '').trim();
+    const intake = /^[a-z0-9-]{1,60}-discovery$/.test(intakeRaw) ? intakeRaw : '';
+    const field = (k: string, max = 300) => String(body[k] ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);
+    const extra: [string, string][] = intake
+      ? [
+          ['Intake', intake],
+          ['Company', field('company', 160)],
+          ['Current tools', field('tools')],
+          ['Budget range', field('budget', 60)],
+          ['Timeline', field('timeline', 60)],
+          ['Found us via', field('heardFrom', 80)],
+          ['Landing page', field('landing', 200)],
+          ['Referrer', field('referrer', 200)],
+          ['UTM', field('utm', 200)],
+        ]
+      : [];
 
     // Honeypot filled in → a bot. Answer as if sent, send nothing.
     if (String(body.website ?? '').trim()) {
@@ -38,8 +56,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Too many messages, try again later' }, { status: 429 });
     }
 
-    if (!name || (!email && !phone)) {
-      return NextResponse.json({ error: 'Name and a phone number or email are required' }, { status: 400 });
+    if (intake ? !email || message.length < 10 : !name || (!email && !phone)) {
+      return NextResponse.json({ error: intake ? 'Email and a short description are required' : 'Name and a phone number or email are required' }, { status: 400 });
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -75,23 +93,27 @@ export async function POST(request: Request) {
       from: `"Parsian IT Contact" <${smtpUser}>`,
       to,
       ...(email ? { replyTo: email } : {}),
-      subject: `درخواست مشاوره از وبسایت — ${name.replace(/[\r\n]+/g, ' ')}`,
+      subject: intake
+        ? `[${intake}] New discovery request — ${(name || email).replace(/[\r\n]+/g, ' ')}`
+        : `درخواست مشاوره از وبسایت — ${name.replace(/[\r\n]+/g, ' ')}`,
       text: [
-        `نام: ${name}`,
+        `نام: ${name || '—'}`,
         `تلفن: ${phone || '—'}`,
         `ایمیل: ${email || '—'}`,
         `نوع پروژه: ${service || '—'}`,
+        ...extra.map(([k, v]) => `${k}: ${v || '—'}`),
         '',
         'پیام:',
         message || '—',
       ].join('\n'),
       html: `
         <div dir="rtl">
-        <h2>درخواست مشاوره از فرم وبسایت</h2>
-        <p><strong>نام:</strong> ${escapeHtml(name)}</p>
+        <h2>${intake ? 'درخواست جلسهٔ discovery از وبسایت' : 'درخواست مشاوره از فرم وبسایت'}</h2>
+        <p><strong>نام:</strong> ${escapeHtml(name || '—')}</p>
         <p><strong>تلفن:</strong> ${phone ? `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>` : '—'}</p>
         <p><strong>ایمیل:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : '—'}</p>
         <p><strong>نوع پروژه:</strong> ${escapeHtml(service || '—')}</p>
+        ${extra.map(([k, v]) => `<p dir="ltr"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v || '—')}</p>`).join('')}
         <hr />
         <p><strong>پیام:</strong></p>
         <p>${escapeHtml(message || '—').replace(/\n/g, '<br />')}</p>

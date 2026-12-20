@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { setContentLocale } from '@/lib/content-i18n/server';
 import { normalizeLocale } from '@/lib/content-i18n/core';
 import { type Locale } from '@/lib/i18n';
@@ -65,6 +65,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+/** Inline links in body text: [label](/internal/path/). Only site-relative hrefs become links; anything else stays text. */
+function Inline({ s }: { s: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(s))) {
+    if (m.index > last) parts.push(s.slice(last, m.index));
+    parts.push(<a key={m.index} href={m[2]}>{m[1]}</a>);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push(s.slice(last));
+  return <>{parts}</>;
+}
+
 /** Body strings: "## " subheading, "- " list item (consecutive items form one list), otherwise a paragraph. */
 function Body({ body }: { body: string[] }) {
   const blocks: ({ t: 'h' | 'p'; s: string } | { t: 'ul'; items: string[] })[] = [];
@@ -83,10 +98,10 @@ function Body({ body }: { body: string[] }) {
       {blocks.map((b, i) => (
         <Fragment key={i}>
           {b.t === 'h' && <h2 className="blog-post__h2" id={ids[blocks.slice(0, i).filter((x) => x.t === 'h').length]}>{b.s}</h2>}
-          {b.t === 'p' && <p className="blog-post__para">{b.s}</p>}
+          {b.t === 'p' && <p className="blog-post__para"><Inline s={b.s} /></p>}
           {b.t === 'ul' && (
             <ul className="blog-post__list">
-              {b.items.map((it, j) => <li key={j}>{it}</li>)}
+              {b.items.map((it, j) => <li key={j}><Inline s={it} /></li>)}
             </ul>
           )}
         </Fragment>

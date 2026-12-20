@@ -18,6 +18,17 @@ export interface ServiceCopy {
   /** who it is for, one short paragraph */
   fit: string;
   faqs: { q: string; a: string }[];
+  /** Optional worked example with synthetic data (crawlable HTML, shown after the deliverables). */
+  example?: {
+    title: string;
+    intro: string;
+    steps: { title: string; desc: string }[];
+    caption: string;
+    /** shown as-is under the example, e.g. "Synthetic data. Last updated 20 December 2026." */
+    note: string;
+  };
+  /** Optional service-specific discovery request: replaces the generic CTA with an inline intake form. */
+  discovery?: { cta: string; helper: string };
 }
 
 export interface Service {
@@ -640,23 +651,45 @@ export const SERVICES: Service[] = [
     cases: ['usedconex', 'haram-nama', 'mehr-app'],
     related: [
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
+      { href: '/fa/blog/crm-for-logistics-companies/', label: { en: 'CRM for logistics: what to build first' } },
+      { href: '/fa/blog/ringcentral-crm-integration/', label: { en: 'RingCentral CRM integration guide' } },
     ],
     copy: {
       en: {
         name: 'Custom CRM development',
-        metaTitle: 'Custom CRM Development | CRM Built Around Your Sales | Parsian IT',
-        metaDesc: 'Custom CRM software built around how your team sells: pipelines, roles, inventory, calls and reports, on web and mobile, replacing tools that do not fit.',
-        h1: 'Custom CRM development, built around how your team sells',
-        lede: 'When an off-the-shelf CRM forces your team into workarounds, we build one that fits: your pipeline, your roles, your products and your phone system, on web and mobile.',
+        metaTitle: 'Custom CRM Development for B2B Distributors | Parsian IT',
+        metaDesc: 'Connect customer-specific pricing, quotes, inventory and sales follow-ups in a custom CRM built for your distribution workflow.',
+        h1: 'Custom CRM development for B2B distributors',
+        lede: 'If your sales team checks stock in one system, looks up customer pricing in a spreadsheet and follows up by phone, we can bring that work into one CRM. Give each rep a clear view of what was quoted, what’s available and who owns the next step.',
         deliverables: [
           { title: 'Pipelines and roles', desc: 'Sales stages, lead routing and permissions that match your real process and team structure.' },
           { title: 'Operations modules', desc: 'Inventory, logistics, quotes and order tracking connected to the same customer record.' },
           { title: 'Calls, messages and automation', desc: 'Telephony and messaging integrations, reminders and automated follow-ups.' },
           { title: 'Reports and mobile access', desc: 'Dashboards for managers and a mobile app for the team in the field.' },
         ],
-        fit: 'For sales-led companies that have outgrown spreadsheets, or pay for a generic CRM that their team works around.',
+        fit: 'For distributors and other sales-led B2B companies whose quotes depend on account pricing and stock, and whose team works around spreadsheets or a generic CRM.',
+        example: {
+          title: 'Example: from quote request to follow-up',
+          intro: 'This is how one quote moves through a distributor’s CRM. The account, products and numbers are made up to show the workflow; they are not from a client.',
+          steps: [
+            { title: 'A buyer asks for a quote', desc: 'An existing account asks for 30 units at their negotiated rate. The request lands on the account record, whether it came by email, phone or web form.' },
+            { title: 'The rep checks terms and stock', desc: 'The CRM shows the account’s price list and payment terms and the current stock, read from the systems that own them, such as the ERP or warehouse system.' },
+            { title: 'A discount outside policy goes to a manager', desc: 'The rep offers a deeper discount than the policy allows, so the draft quote stays unapproved and the manager gets an approval request.' },
+            { title: 'The approved quote is saved on the account', desc: 'Once the manager approves it, the quote, the price used and the owning rep are saved against the account, so nobody has to rebuild it later.' },
+            { title: 'A follow-up task is created', desc: 'The CRM creates the next follow-up for the owner. Anyone who picks up the account next sees the request, the quote, the approval and the open task.' },
+          ],
+          caption: 'Quote-to-follow-up workflow in a custom distribution CRM: request, pricing and stock check, discount approval, saved quote and follow-up task.',
+          note: 'Synthetic example data. Last updated 20 December 2026.',
+        },
+        discovery: {
+          cta: 'Request a CRM discovery call',
+          helper: 'Tell us how you quote, what tools you use today and where the process breaks. We’ll review your workflow before arranging a call.',
+        },
         faqs: [
-          { q: 'Why build a custom CRM instead of using an existing one?', a: 'When your process, products or integrations do not fit a generic CRM, teams end up with spreadsheets on the side. A custom CRM costs more upfront but removes those workarounds and the per-seat fees.' },
+          { q: 'Do we need to replace HubSpot or Salesforce?', a: 'Not necessarily. If your existing CRM handles the sales pipeline well, a custom integration can connect it to your pricing, inventory and quote workflow. A rebuild is worth evaluating when the workarounds are spread across several systems and affect most deals.' },
+          { q: 'Can you connect our ERP and customer-specific price lists?', a: 'We first check which system owns the prices and stock, and what its API or export allows. The CRM can then show the right price and stock to a rep while keeping changes and approvals in the designated system.' },
+          { q: 'What determines the cost of a custom CRM?', a: 'The main drivers are the first workflows you need, how many systems must connect, the quality of the data to migrate, and permissions and reporting requirements. We define one usable first release before estimating the work.' },
+          { q: 'What should we build first?', a: 'Start with one complete sales workflow: capture an inquiry, create a quote using the right pricing, and assign the next follow-up. Add inventory, ordering and reporting in the first release only where that workflow depends on them.' },
           { q: 'Can you migrate our data from our current CRM?', a: 'Yes. We map and import customers, deals and history from your current CRM or spreadsheets, and run both systems side by side until your team is confident.' },
           { q: 'Can the CRM connect to our phone system and website?', a: 'Yes. We connect telephony, messaging, website forms and AI agents, so every call and lead lands on the right customer record.' },
         ],
