@@ -27,6 +27,9 @@ Owner brief: Persian market leadership first (Phase 1), then GCC in Arabic/Engli
 - Arabic/English: GCC CRM and widgets landing improvements.
 - First 90-day report: compare against baseline.
 
+### Across all days — SEO, AEO, GEO, AIO, SXO
+Owner asked on 2026-12-20 to cover all five. Plan and status: AI-SEARCH-STRATEGY.md. Every new page ships with a direct answer, FAQ where it fits, consistent entity data, and a clear next step.
+
 ## KPIs (targets set after baseline exists)
 See SEO-KPIs.md. Primary: qualified organic leads, non-branded clicks (fa), P1 keywords in top 10/5/3, impressions, CTR, indexed pages, CWV pass rate, referring domains, AI-engine mentions.
 

@@ -1,5 +1,19 @@
 # SEO Changelog
 
+## 2026-12-20 (4) — Google Tag Manager
+- GTM-WXZGRLWJ installed site-wide on public pages (afterInteractive + noscript). GA4 is configured inside GTM by the owner; steps in ANALYTICS-SETUP.md.
+
+## 2026-12-20 (3) — SEO/AEO/GEO/AIO/SXO pass
+- Blog posts: "خلاصه / In short" answer box from the excerpt, table of contents with anchor ids when a post has 4+ subheadings, optional FAQ section with FAQPage JSON-LD, `dateModified` and `wordCount` in BlogPosting, OG modifiedTime.
+- FAQs (3–4 each, matching the body) on website-design-cost, wordpress-or-custom-website, online-store-launch-checklist, multilingual-website-seo.
+- /llms.txt: Persian section with Toman price ranges from /fa/packages/, fa services, fa posts, CEO page; en packages and CEO page in Company.
+- AI-SEARCH-STRATEGY.md rewritten for the five areas; backlog B-25 to B-31; master plan points to it.
+
+## 2026-12-20 (2) — multilingual cluster post
+- PR #7 merged (owner: «ok ادامه بده»).
+- New fa post `/fa/blog/multilingual-website-seo/` («سئوی سایت چندزبانه»): URL per language, two-way hreflang + x-default, self canonicals, per-market titles, RTL, sitemaps, real local content. Linked from the multilingual service page (fa chip) and to multilingual service, SEO services, packages, headless post.
+- Crawl: 211 URLs, all 200, 0 broken links, 0 orphans.
+
 ## 2026-12-20 — e-commerce cluster post, related chips, performance follow-up
 - New fa post `/fa/blog/online-store-launch-checklist/` («چک‌لیست راه‌اندازی فروشگاه اینترنتی»): products, photos, eNamad + payment gateway, shipping/returns, page copy, WooCommerce vs custom (prices from the owner's pricing doc), after launch. Links to the e-commerce service, /fa/packages/ and the two earlier web-design posts.
 - Service `related` labels are now per-locale; a chip shows only where it has a label. E-commerce page gains chips (packages, multilingual, the checklist post on fa). Corporate page gains fa chips to the cost and WordPress-vs-custom posts.
