@@ -24,7 +24,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-23 | P2 | E-commerce cluster: «چک‌لیست راه‌اندازی فروشگاه اینترنتی» + service→article chips | 3×3÷2 | done (PR #7) | — |
 | B-24 | P2 | Multilingual cluster: «سئوی سایت چندزبانه» + chip from service | 3×3÷2 | done (PR #8) | — |
 | B-25 | P2 | AIO: blog author byline + author Person | 3×3÷1 | todo | owner to confirm author/reviewer |
-| B-26 | P1 | AEO: short-answer lines (price, time, scope) at top of service pages | 4×3÷2 | todo | — |
+| B-26 | P1 | AEO: short-answer lines (price, time, scope) at top of service pages | 4×3÷2 | done for 5 fa pages (PR #11); en/ar wait for USD scope per service | — |
 | B-27 | P2 | GEO: comparison tables in posts | 3×3÷2 | todo | — |
 | B-28 | P1 | GEO/AIO: identical NAP/names across listings; Balad in sameAs | 4×3÷1 | todo | Balad link, street addresses |
 | B-29 | P2 | Measure AI referrals in GA4 + monthly prompt check | 3×4÷1 | todo | GA4 access |
