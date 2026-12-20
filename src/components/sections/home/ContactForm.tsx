@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import { SITE } from '@/config/site';
 import { cn } from '@/lib/utils';
+import { track } from '@/lib/analytics';
 import type { Locale } from '@/lib/i18n';
 
 interface Props {
@@ -121,6 +122,8 @@ export default function ContactForm({ locale, messages: m, serviceOptions }: Pro
         }),
       });
       if (!res.ok) throw new Error('send_failed');
+      // Confirmed receipt only; no personal data in the event.
+      track('generate_lead', { product: form.service || 'general', form: 'home-contact', lead_source: 'website_form' });
       setStatus('sent');
       setForm(EMPTY);
       requestAnimationFrame(() => doneRef.current?.focus());
