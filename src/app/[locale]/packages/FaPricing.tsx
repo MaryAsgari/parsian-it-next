@@ -12,14 +12,14 @@ const WHATSAPP = 'https://wa.me/989122518754';
 
 type Row = { type: string; ready: string; readyTime: string; custom: string; customTime: string };
 
-const WORDPRESS: Row[] = [
+export const WORDPRESS: Row[] = [
   { type: 'سایت شخصی و رزومه', ready: '۱۵', readyTime: '۷ تا ۱۰ روز', custom: '۳۵', customTime: '۲۰ تا ۳۰ روز' },
   { type: 'سایت شرکتی', ready: '۲۵', readyTime: '۱۰ تا ۱۵ روز', custom: '۵۵', customTime: '۳۰ تا ۴۰ روز' },
   { type: 'سایت فروشگاهی', ready: '۴۰', readyTime: '۱۵ تا ۲۵ روز', custom: '۶۵', customTime: '۴۰ تا ۶۰ روز' },
   { type: 'سایت پزشکی و کلینیک', ready: '۳۰', readyTime: '۱۲ تا ۲۰ روز', custom: '۶۵', customTime: '۳۰ تا ۴۵ روز' },
 ];
 
-const CUSTOM_CODE: Row[] = [
+export const CUSTOM_CODE: Row[] = [
   { type: 'سایت شخصی و رزومه', ready: '۳۵', readyTime: '۱۵ تا ۲۰ روز', custom: '۶۰', customTime: '۲۵ تا ۳۵ روز' },
   { type: 'سایت شرکتی', ready: '۵۵', readyTime: '۲۰ تا ۳۰ روز', custom: '۹۰', customTime: '۳۵ تا ۵۰ روز' },
   { type: 'سایت فروشگاهی', ready: '۱۱۰', readyTime: '۴۰ تا ۶۰ روز', custom: '۱۷۰', customTime: '۶۰ تا ۸۰ روز' },
@@ -58,7 +58,7 @@ const ADDONS: { name: string; wordpress: string; custom: string }[] = [
   { name: 'اتصال فرم‌ها به CRM', wordpress: 'از ۴', custom: 'از ۸' },
 ];
 
-const SUPPORT: { name: string; wordpress: string; custom: string; desc: string }[] = [
+export const SUPPORT: { name: string; wordpress: string; custom: string; desc: string }[] = [
   { name: 'پایه', wordpress: '۲', custom: '۴', desc: 'به‌روزرسانی، بررسی بکاپ و سلامت سایت؛ وردپرس تا ۲ ساعت و اختصاصی تا ۳ ساعت رسیدگی فنی در ماه.' },
   { name: 'استاندارد', wordpress: '۴', custom: '۸', desc: 'خدمات پایه به‌علاوهٔ اصلاحات جزئی و تغییر محتوا؛ وردپرس تا ۵ ساعت و اختصاصی تا ۷ ساعت در ماه.' },
   { name: 'توسعه', wordpress: '۷', custom: '۱۵', desc: 'نگهداری و توسعهٔ تغییرات توافق‌شده؛ وردپرس تا ۱۰ ساعت و اختصاصی تا ۱۵ ساعت در ماه.' },

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { ArrowLeft, ArrowRight, Globe, Puzzle, Smartphone, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe, Smartphone, Sparkles, Tag } from 'lucide-react';
 import { type Locale, localeConfig } from '@/lib/i18n';
 import { COMPANY_STATS, PORTFOLIO } from '@/config/site';
 import { localizeDigits } from '@/lib/numerals';
@@ -10,6 +10,8 @@ import HeroComputer from '@/components/hero/HeroComputer';
 interface Props {
   locale: Locale;
   messages: Record<string, string>;
+  /** lowest published prices, one line under the buttons (conversion: prices visible up front) */
+  priceLine?: { text: string; href: string };
 }
 
 const STRIP = PORTFOLIO.slice(0, 6);
@@ -21,7 +23,7 @@ const STRIP = PORTFOLIO.slice(0, 6);
  * rises opposite it, with two glass cards holding real numbers. Copy and
  * actions are plain server-rendered HTML; the 3D scene loads after them.
  */
-export default function Hero({ locale, messages }: Props) {
+export default function Hero({ locale, messages, priceLine }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const dir = localeConfig[locale].dir;
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight;
@@ -72,15 +74,21 @@ export default function Hero({ locale, messages }: Props) {
           </h1>
           <p className="dusk-hero__lede">{lede}</p>
           <div className="dusk-hero__actions">
+            {/* conversion: the main action is booking a free consultation (the short form at #contact) */}
             <a href="#contact" className="pill-btn pill-btn--solid">
               <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
-              <span>{messages['hero.pathCustom'] ?? messages['hero.ctaPrimary']}</span>
+              <span>{messages['hero.ctaPrimary']}</span>
             </a>
-            <a href="#widgets" className="pill-btn pill-btn--ghost dusk-hero__path-plugins">
-              <Puzzle size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{messages['hero.pathPlugins'] ?? messages['hero.ctaSecondary']}</span>
+            <a href="#prices" className="pill-btn pill-btn--ghost dusk-hero__path-plugins">
+              <Tag size={16} strokeWidth={2} aria-hidden="true" />
+              <span>{messages['hero.ctaPrices']}</span>
             </a>
           </div>
+          {priceLine ? (
+            <p className="dusk-hero__price">
+              <a href={priceLine.href}>{priceLine.text}</a>
+            </p>
+          ) : null}
           <a href={`/${locale}/portfolio/`} className="dusk-hero__more">
             {messages['hero.ctaSecondary']}
             <Arrow size={14} strokeWidth={2.2} aria-hidden="true" />

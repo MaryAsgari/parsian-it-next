@@ -13,7 +13,6 @@ import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from './ThemeProvider';
 import WidgetsMenu from './WidgetsMenu';
-import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { WIDGETS_LABEL, WIDGETS_NAV, WEB_DESIGN_LABEL, webDesignNav, isCurrentNav, localizeNavHref } from '@/config/widgets-nav';
 
 interface Props {
@@ -21,17 +20,16 @@ interface Props {
   messages: Record<string, string>;
 }
 
+/**
+ * Conversion: a short menu so visitors don't get lost. Team, About, Books, Contact and the widget price
+ * list stay one click away in the footer; the button at the end of the bar (nav.cta) books a consultation.
+ * «قیمت‌ها» goes to /{locale}/packages/: the Persian website price list, or the USD packages on en/ar.
+ */
 const NAV_ITEMS: { id: string; key: string; page?: boolean; only?: Locale[] }[] = [
   { id: 'services', key: 'services', page: true },
   { id: 'projects', key: 'portfolio' },
-  { id: 'team', key: 'team' },
-  { id: 'about', key: 'about' },
-  { id: 'pricing', key: 'pricing', page: true },
-  // the Packages page is written in English and Arabic only for now
-  { id: 'packages', key: 'packages', page: true, only: ['en', 'ar'] },
-  ...(BOOK_SHOP_ENABLED ? [{ id: 'shop', key: 'shop', page: true }] : []),
+  { id: 'packages', key: 'prices', page: true },
   { id: 'blog', key: 'blog', page: true },
-  { id: 'contact', key: 'contact' },
 ];
 
 /** Pages that exist only in some languages: switching to another one goes to that language's home page. */
@@ -109,7 +107,7 @@ export default function Navbar({ locale, messages }: Props) {
         return;
       }
       if (e.key !== 'Tab' || !sheet) return;
-      const items = Array.from(sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      const items = Array.from(sheet.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary'));
       if (!items.length) return;
       const first = items[0];
       const last = items[items.length - 1];
@@ -215,6 +213,9 @@ export default function Navbar({ locale, messages }: Props) {
               </span>
               <span>{messages['nav.cta'] ?? "Let's Grow!"}</span>
             </Link>
+            <Link href={navHref(locale, 'contact')} className="navbar__cta-mobile navbar__mobile-only">
+              {messages['nav.cta']}
+            </Link>
             <ThemeToggle className="navbar__theme-mobile navbar__mobile-only" />
             <button
               type="button"
@@ -288,7 +289,9 @@ export default function Navbar({ locale, messages }: Props) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 + (links.length + gi) * 0.04 }}
               >
-                <p className="navbar-mobile__group-title">{g.title}</p>
+                {/* collapsed by default so the sheet stays short; the booking button stays in view */}
+                <details>
+                <summary className="navbar-mobile__group-title">{g.title}</summary>
                 <ul>
                   {g.items.map((w) => (
                     <li key={w.slug}>
@@ -302,6 +305,7 @@ export default function Navbar({ locale, messages }: Props) {
                     </li>
                   ))}
                 </ul>
+                </details>
               </motion.div>
               ))}
             </nav>

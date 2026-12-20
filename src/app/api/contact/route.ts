@@ -23,6 +23,8 @@ export async function POST(request: Request) {
     const body = await request.json();
     const name = String(body.name ?? '').trim().slice(0, 120);
     const email = String(body.email ?? '').trim().slice(0, 160);
+    // The short booking form sends a phone number or an email; either one is enough to call the visitor back.
+    const phone = String(body.phone ?? '').replace(/(?!^\+)[^\d]/g, '').slice(0, 20);
     const service = String(body.service ?? '').trim().slice(0, 200);
     const message = String(body.message ?? '').trim().slice(0, 4000);
 
@@ -36,13 +38,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Too many messages, try again later' }, { status: 429 });
     }
 
-    if (!name || !email) {
-      return NextResponse.json({ error: 'Name and email are required' }, { status: 400 });
+    if (!name || (!email && !phone)) {
+      return NextResponse.json({ error: 'Name and a phone number or email are required' }, { status: 400 });
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (email && !emailRegex.test(email)) {
       return NextResponse.json({ error: 'Invalid email address' }, { status: 400 });
+    }
+    if (!email && !/^\+?\d{8,15}$/.test(phone)) {
+      return NextResponse.json({ error: 'Invalid phone number' }, { status: 400 });
     }
 
     const smtpUser = process.env.SMTP_USER;
@@ -69,11 +74,12 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: `"Parsian IT Contact" <${smtpUser}>`,
       to,
-      replyTo: email,
-      subject: `پیام جدید از وبسایت — ${name.replace(/[\r\n]+/g, ' ')}`,
+      ...(email ? { replyTo: email } : {}),
+      subject: `درخواست مشاوره از وبسایت — ${name.replace(/[\r\n]+/g, ' ')}`,
       text: [
         `نام: ${name}`,
-        `ایمیل: ${email}`,
+        `تلفن: ${phone || '—'}`,
+        `ایمیل: ${email || '—'}`,
         `نوع پروژه: ${service || '—'}`,
         '',
         'پیام:',
@@ -81,9 +87,10 @@ export async function POST(request: Request) {
       ].join('\n'),
       html: `
         <div dir="rtl">
-        <h2>پیام جدید از فرم تماس وبسایت</h2>
+        <h2>درخواست مشاوره از فرم وبسایت</h2>
         <p><strong>نام:</strong> ${escapeHtml(name)}</p>
-        <p><strong>ایمیل:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+        <p><strong>تلفن:</strong> ${phone ? `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>` : '—'}</p>
+        <p><strong>ایمیل:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : '—'}</p>
         <p><strong>نوع پروژه:</strong> ${escapeHtml(service || '—')}</p>
         <hr />
         <p><strong>پیام:</strong></p>
