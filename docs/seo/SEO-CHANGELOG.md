@@ -1,5 +1,8 @@
 # SEO Changelog
 
+## 2026-12-20 (4) — Google Tag Manager
+- GTM-WXZGRLWJ installed site-wide on public pages (afterInteractive + noscript). GA4 is configured inside GTM by the owner; steps in ANALYTICS-SETUP.md.
+
 ## 2026-12-20 (3) — SEO/AEO/GEO/AIO/SXO pass
 - Blog posts: "خلاصه / In short" answer box from the excerpt, table of contents with anchor ids when a post has 4+ subheadings, optional FAQ section with FAQPage JSON-LD, `dateModified` and `wordCount` in BlogPosting, OG modifiedTime.
 - FAQs (3–4 each, matching the body) on website-design-cost, wordpress-or-custom-website, online-store-launch-checklist, multilingual-website-seo.
