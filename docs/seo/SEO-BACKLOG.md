@@ -22,6 +22,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-16 | P2 | Retitle `/pricing/` as widget pricing | 2×4÷1 | done (PR) | — |
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | done (4 fa/en/ar posts already existed) | — |
 | B-23 | P2 | E-commerce cluster: «چک‌لیست راه‌اندازی فروشگاه اینترنتی» + service→article chips | 3×3÷2 | done (PR #7) | — |
+| B-24 | P2 | Multilingual cluster: «سئوی سایت چندزبانه» + chip from service | 3×3÷2 | done (PR #8) | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
 | B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | todo | street addresses of Tehran and Qom offices |
 | B-20 | P2 | GA4 events: form submit, WhatsApp, tel, quote CTA | 4×4÷2 | todo | GA4 access |
