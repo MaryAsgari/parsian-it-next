@@ -876,3 +876,14 @@ html.light.story-on .story-under::after {
 .blog-post__related a { color: var(--hs-accent); font-weight: 700; text-decoration: none; }
 .blog-post__related a:hover { text-decoration: underline; }
 .blog-post[dir='ltr'] .blog-post__para { line-height: 1.8; }
+
+/* Blog: answer-first summary, table of contents, FAQ */
+.blog-post__summary, .blog-post__toc { margin: 0.5rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in srgb, var(--text2) 5%, transparent); }
+.blog-post__summary-label { margin: 0 0 0.35rem; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text2); }
+.blog-post__toc ol { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.3rem; line-height: 1.8; }
+.blog-post__toc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.blog-post__h2[id] { scroll-margin-top: 6rem; }
+.blog-post__faq { display: grid; gap: 0.6rem; }
+.blog-post__faq-item { border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem 1rem; }
+.blog-post__faq-item summary { cursor: pointer; font-weight: 700; line-height: 1.8; }
+.blog-post__faq-item[open] summary { margin-bottom: 0.4rem; }

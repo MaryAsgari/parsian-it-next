@@ -16,11 +16,15 @@ export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
-const UI: Record<Locale, { back: string; blog: string; home: string; related: string; ogLocale: string; dir: 'rtl' | 'ltr'; onlyIn: string }> = {
-  fa: { back: 'بازگشت به وبلاگ', blog: 'وبلاگ', home: 'خانه', related: 'مطالب مرتبط', ogLocale: 'fa_IR', dir: 'rtl', onlyIn: 'این مطلب فعلاً فقط به زبان دیگری منتشر شده است.' },
-  en: { back: 'Back to the blog', blog: 'Blog', home: 'Home', related: 'Related', ogLocale: 'en_US', dir: 'ltr', onlyIn: 'This article is not available in English yet.' },
-  ar: { back: 'العودة إلى المدونة', blog: 'المدونة', home: 'الرئيسية', related: 'روابط ذات صلة', ogLocale: 'ar_AE', dir: 'rtl', onlyIn: 'هذه المقالة غير متوفرة بالعربية بعد.' },
+type Words = { back: string; blog: string; home: string; related: string; ogLocale: string; dir: 'rtl' | 'ltr'; onlyIn: string; summary: string; toc: string; faq: string };
+const UI: Record<Locale, Words> = {
+  fa: { back: 'بازگشت به وبلاگ', blog: 'وبلاگ', home: 'خانه', related: 'مطالب مرتبط', ogLocale: 'fa_IR', dir: 'rtl', onlyIn: 'این مطلب فعلاً فقط به زبان دیگری منتشر شده است.', summary: 'خلاصه', toc: 'در این مطلب', faq: 'پرسش‌های متداول' },
+  en: { back: 'Back to the blog', blog: 'Blog', home: 'Home', related: 'Related', ogLocale: 'en_US', dir: 'ltr', onlyIn: 'This article is not available in English yet.', summary: 'In short', toc: 'In this article', faq: 'Frequently asked questions' },
+  ar: { back: 'العودة إلى المدونة', blog: 'المدونة', home: 'الرئيسية', related: 'روابط ذات صلة', ogLocale: 'ar_AE', dir: 'rtl', onlyIn: 'هذه المقالة غير متوفرة بالعربية بعد.', summary: 'باختصار', toc: 'في هذه المقالة', faq: 'الأسئلة الشائعة' },
 };
+
+/** Anchor id of the n-th "## " subheading, shared by the body and the table of contents. */
+const hId = (n: number) => `s${n + 1}`;
 
 const url = (l: Locale, slug: string) => `${SITE}/${l}/blog/${slug}/`;
 
@@ -56,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: seoTitle(`${copy.metaTitle ?? copy.title} | ${BRAND[lang]}`) },
     description: copy.excerpt,
     alternates: { canonical, languages },
-    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: copy.title, description: copy.excerpt, locale: UI[lang].ogLocale, publishedTime: post.date, images: [`${SITE}${post.cover}`] },
+    openGraph: { type: 'article', url: canonical, siteName: 'Parsian IT', title: copy.title, description: copy.excerpt, locale: UI[lang].ogLocale, publishedTime: post.date, modifiedTime: post.updated ?? post.date, images: [`${SITE}${post.cover}`] },
     ...(native ? {} : { robots: { index: false, follow: true } }),
   };
 }
@@ -79,19 +83,21 @@ function Inline({ s }: { s: string }) {
 /** Body strings: "## " subheading, "- " list item (consecutive items form one list), otherwise a paragraph. */
 function Body({ body }: { body: string[] }) {
   const blocks: ({ t: 'h' | 'p'; s: string } | { t: 'ul'; items: string[] })[] = [];
+  let h = 0;
+  const ids: string[] = [];
   for (const line of body) {
     if (line.startsWith('- ')) {
       const last = blocks[blocks.length - 1];
       if (last && last.t === 'ul') last.items.push(line.slice(2));
       else blocks.push({ t: 'ul', items: [line.slice(2)] });
-    } else if (line.startsWith('## ')) blocks.push({ t: 'h', s: line.slice(3) });
+    } else if (line.startsWith('## ')) { blocks.push({ t: 'h', s: line.slice(3) }); ids.push(hId(h++)); }
     else blocks.push({ t: 'p', s: line });
   }
   return (
     <>
       {blocks.map((b, i) => (
         <Fragment key={i}>
-          {b.t === 'h' && <h2 className="blog-post__h2">{b.s}</h2>}
+          {b.t === 'h' && <h2 className="blog-post__h2" id={ids[blocks.slice(0, i).filter((x) => x.t === 'h').length]}>{b.s}</h2>}
           {b.t === 'p' && <p className="blog-post__para"><Inline s={b.s} /></p>}
           {b.t === 'ul' && (
             <ul className="blog-post__list">
@@ -132,10 +138,19 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     inLanguage: lang,
     datePublished: post.date,
     image: `${SITE}${post.cover}`,
+    dateModified: post.updated ?? post.date,
     mainEntityOfPage: url(lang, slug),
+    wordCount: copy.body.join(' ').split(/\s+/).filter(Boolean).length,
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
   };
+  const headings = copy.body.filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
+  const faqLd = copy.faqs && copy.faqs.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: copy.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  } : null;
   const crumbs = breadcrumbLd([
     { name: words.home, url: `${SITE}/${lang}/` },
     { name: words.blog, url: `${SITE}/${lang}/blog/` },
@@ -150,6 +165,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(article) }} />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs) }} />
+            {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqLd) }} />}
           </>
         )}
         <a href={`/${locale}/blog/`} className="blog-card__link" lang={locale} dir={ui.dir}>{ui.back}</a>
@@ -158,7 +174,30 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <SectionTitle as="h1" title={copy.title} className="blog-page__title" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="blog-post__cover" src={post.cover} alt="" width={500} height={320} />
+        <aside className="blog-post__summary" aria-label={words.summary}>
+          <p className="blog-post__summary-label">{words.summary}</p>
+          <p className="blog-post__para">{copy.excerpt}</p>
+        </aside>
+        {headings.length >= 4 && (
+          <nav className="blog-post__toc" aria-label={words.toc}>
+            <p className="blog-post__summary-label">{words.toc}</p>
+            <ol>
+              {headings.map((t, i) => <li key={i}><a href={`#${hId(i)}`}>{t}</a></li>)}
+            </ol>
+          </nav>
+        )}
         <Body body={copy.body} />
+        {copy.faqs && copy.faqs.length > 0 && (
+          <section className="blog-post__faq" aria-labelledby="faq">
+            <h2 className="blog-post__h2" id="faq">{words.faq}</h2>
+            {copy.faqs.map((f, i) => (
+              <details key={i} className="blog-post__faq-item">
+                <summary>{f.q}</summary>
+                <p className="blog-post__para">{f.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
         {copy.links && copy.links.length > 0 && (
           <nav className="blog-post__related" aria-label={words.related}>
             <h2 className="blog-post__h2">{words.related}</h2>

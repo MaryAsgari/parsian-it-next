@@ -292,6 +292,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/services/web-development/', label: { fa: 'طراحی سایت اختصاصی', en: 'Custom web development', ar: 'تطوير المواقع المخصصة' } },
       { href: '/fa/services/seo-services/', label: { fa: 'سئو سایت چندزبانه', en: 'Multilingual SEO', ar: 'تحسين محركات البحث متعدد اللغات' } },
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
+      { href: '/fa/blog/multilingual-website-seo/', label: { fa: 'سئوی سایت چندزبانه' } },
     ],
     copy: {
       en: {
