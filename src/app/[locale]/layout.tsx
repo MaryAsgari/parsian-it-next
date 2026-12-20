@@ -42,7 +42,7 @@ export default async function LocaleLayout({
   if (locale === 'fa') preload('/fonts/Estedad/Estedad-wght.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
 
   return (
-    <HtmlDocument lang={locale} dir={localeConfig[locale as Locale].dir}>
+    <HtmlDocument lang={locale} dir={localeConfig[locale as Locale].dir} analytics>
       <LocaleRoot locale={locale as Locale} contentDict={await clientDict(locale)}>
         {children}
       </LocaleRoot>
