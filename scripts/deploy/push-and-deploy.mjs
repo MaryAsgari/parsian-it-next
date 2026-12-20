@@ -51,7 +51,11 @@ if (dirty) {
 }
 
 // 2) bring in what is already on GitLab (e.g. CI changes), then push
-run('git', ['pull', '--rebase', REMOTE, BRANCH]);
+// Skip the rebase when GitLab has nothing we lack (e.g. main was updated from
+// GitHub): a plain --rebase would flatten merge commits and replay their conflicts.
+run('git', ['fetch', REMOTE, BRANCH]);
+const behind = Number(sh(`git rev-list --count HEAD..${REMOTE}/${BRANCH}`));
+if (behind > 0) run('git', ['pull', '--rebase=merges', REMOTE, BRANCH]);
 const ahead = Number(sh(`git rev-list --count ${REMOTE}/${BRANCH}..HEAD`));
 if (ahead === 0) log(c.y('nothing new to push — checking that the live site runs this commit'));
 else {
