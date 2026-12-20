@@ -24,12 +24,12 @@ export default function HtmlDocument({ lang, dir, children, analytics = false }:
     <html lang={lang} dir={dir} className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {analytics && <GoogleTagManagerScript />}
         <JsonLd data={siteJsonLd} />
       </head>
       <body suppressHydrationWarning>
         {analytics && <GoogleTagManagerNoScript />}
         {children}
-        {analytics && <GoogleTagManagerScript />}
       </body>
     </html>
   );

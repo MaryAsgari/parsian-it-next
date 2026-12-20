@@ -1,5 +1,9 @@
 # SEO Changelog
 
+## 2026-12-20 (5) — AEO: service "at a glance" facts
+- PRs #8, #9, #10 merged on GitHub (owner: «تایید کن»). GitLab push blocked by a server error on git.parsianitco.com (owner fixing).
+- Service pages can carry `quick` facts (price, time, scope) shown as a `<dl>` under the hero buttons, in plain HTML for answer engines. Added on fa for web-development, corporate, e-commerce, multilingual, custom software; values restate the existing FAQs (owner's pricing doc).
+
 ## 2026-12-20 (5) — International CRM sprint (English, review branch)
 - `/en/services/crm-development/` refocused on B2B distributors: title, meta, H1, intro, 4 new standalone Q&As, synthetic quote-to-follow-up example, inline CRM discovery form with `generate_lead` only after confirmed receipt. Details and open items: CRM-GROWTH-SPRINT.md.
 - English logistics and RingCentral guides link back to the service inside the body text.
