@@ -1,5 +1,10 @@
 # SEO Changelog
 
+## 2026-12-20 (2) — International CRM sprint (English, review branch)
+- `/en/services/crm-development/` refocused on B2B distributors: title, meta, H1, intro, 4 new standalone Q&As, synthetic quote-to-follow-up example, inline CRM discovery form with `generate_lead` only after confirmed receipt. Details and open items: CRM-GROWTH-SPRINT.md.
+- English logistics and RingCentral guides link back to the service inside the body text.
+- FA/AR CRM pages, canonicals and alternates unchanged.
+
 ## 2026-12-20 — e-commerce cluster post, related chips, performance follow-up
 - New fa post `/fa/blog/online-store-launch-checklist/` («چک‌لیست راه‌اندازی فروشگاه اینترنتی»): products, photos, eNamad + payment gateway, shipping/returns, page copy, WooCommerce vs custom (prices from the owner's pricing doc), after launch. Links to the e-commerce service, /fa/packages/ and the two earlier web-design posts.
 - Service `related` labels are now per-locale; a chip shows only where it has a label. E-commerce page gains chips (packages, multilingual, the checklist post on fa). Corporate page gains fa chips to the cost and WordPress-vs-custom posts.

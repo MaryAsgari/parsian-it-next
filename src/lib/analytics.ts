@@ -19,7 +19,11 @@ export type LabsEvent =
   | 'free_prompt_downloaded'
   | 'custom_inquiry_submitted'
   | 'free_plugin_downloaded'
-  | 'demo_video_played';
+  | 'demo_video_played'
+  // service discovery funnel (diagnostic click/start; generate_lead only after confirmed receipt)
+  | 'discovery_cta_click'
+  | 'discovery_form_start'
+  | 'generate_lead';
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 const STORE_KEY = 'parsian-labs-utm';

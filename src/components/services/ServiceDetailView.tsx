@@ -7,6 +7,8 @@ import { getCaseStudy } from '@/content/case-studies';
 import { BLOG_POSTS } from '@/content/blog-posts';
 import { SVC_PROCESS } from '@/components/services/ServicesPageView';
 import { PAGE_UI } from '@/lib/seo-pages';
+import DiscoveryForm from '@/components/services/DiscoveryForm';
+import DiscoveryCtaLink from '@/components/services/DiscoveryCtaLink';
 
 /** One service: hero, deliverables, fit, process, related case studies, FAQ, CTA. */
 export default function ServiceDetailView({ service, locale }: { service: Service; locale: Locale }) {
@@ -38,10 +40,17 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
           <h1 id="svc-title" className="svc-hero__title svc-detail__title">{c.h1}</h1>
           <p className="svc-hero__sub svc-detail__lede">{c.lede}</p>
           <div className="svc-cta__actions svc-detail__actions">
-            <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
-              <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
-              <span>{ui.cta}</span>
-            </Link>
+            {c.discovery ? (
+              <DiscoveryCtaLink service={service.slug} placement="hero" className="pill-btn pill-btn--solid">
+                <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+                <span>{c.discovery.cta}</span>
+              </DiscoveryCtaLink>
+            ) : (
+              <Link href={`/${locale}/contact/`} className="pill-btn pill-btn--solid">
+                <span className="pill-btn__icon" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+                <span>{ui.cta}</span>
+              </Link>
+            )}
             {cases[0] && (
               <Link href={`/${locale}/case-studies/${cases[0].slug}/`} className="pill-btn pill-btn--ghost">
                 {ui.readCase}: {cases[0].copy[locale].name}
@@ -92,6 +101,28 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
           </div>
         </div>
       </section>
+
+      {c.example && (
+        <section className="svc-chapter svc-example" aria-labelledby="svc-example-title">
+          <div className="container-proto">
+            <h2 id="svc-example-title" className="svc-section-title">{c.example.title}</h2>
+            <p className="svc-chapter__desc">{c.example.intro}</p>
+            <figure className="svc-example__figure">
+              <ol className="svc-timeline">
+                {c.example.steps.map((st, i) => (
+                  <li key={st.title} className="svc-timeline__step">
+                    <span className="svc-timeline__num font-en">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{st.title}</h3>
+                    <p>{st.desc}</p>
+                  </li>
+                ))}
+              </ol>
+              <figcaption className="svc-example__caption">{c.example.caption}</figcaption>
+            </figure>
+            <p className="svc-example__note">{c.example.note}</p>
+          </div>
+        </section>
+      )}
 
       <section className="svc-process" aria-labelledby="svc-process-title">
         <div className="container-proto">
@@ -179,6 +210,19 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
         </div>
       </section>
 
+      {c.discovery ? (
+        <section id="discovery" className="svc-cta svc-discovery" aria-labelledby="svc-cta-title">
+          <div className="container-proto">
+            <div className="svc-cta__card svc-discovery__card">
+              <h2 id="svc-cta-title">{c.discovery.cta}</h2>
+              <p>{c.discovery.helper}</p>
+              <div className="svc-discovery__form">
+                <DiscoveryForm service={service.slug} cta={c.discovery.cta} />
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="svc-cta" aria-labelledby="svc-cta-title">
         <div className="container-proto">
           <div className="svc-cta__card">
@@ -194,6 +238,7 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

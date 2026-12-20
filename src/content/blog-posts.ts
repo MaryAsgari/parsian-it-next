@@ -698,13 +698,13 @@ export const BLOG_POSTS: BlogPost[] = [
           "## 4. Delivery as part of the pipeline",
           "Extend the pipeline past \"won\". Scheduled, dispatched, delivered and invoiced are sales stages too, because that is where customers complain, cancel or come back. A logistics view that sales and operations both see removes most \"where is my order?\" calls.",
           "## 5. Calls and SMS inside the CRM",
-          "Phone is still the main sales channel in logistics. Click-to-call, automatic call logging and SMS from the customer record save reps time and give managers real data. If you use RingCentral, its APIs make this integration straightforward. Our RingCentral CRM integration guide covers the details.",
+          "Phone is still the main sales channel in logistics. Click-to-call, automatic call logging and SMS from the customer record save reps time and give managers real data. If you use RingCentral, its APIs make this integration straightforward. Our [RingCentral CRM integration guide](/en/blog/ringcentral-crm-integration/) covers the details.",
           "## 6. Roles that match how the company works",
           "Sales reps, dispatchers, managers and partners need different views and permissions. Design roles early: retrofitting them into a live system is slow and risky.",
           "## What to leave for later",
           "Advanced forecasting, complex commission rules and custom report builders are valuable, but they depend on clean data from the steps above. Ship the core flow first, put it in front of the team, and let real use decide what comes next.",
           "## Build or buy?",
-          "If your process fits a standard pipeline, a configured off-the-shelf CRM is cheaper. If your quotes, inventory and deliveries are your competitive edge, a custom CRM, or a custom layer on top of an existing one, usually pays for itself. We are happy to look at your process and tell you honestly which side you are on."
+          "If your process fits a standard pipeline, a configured off-the-shelf CRM is cheaper. If your quotes, inventory and deliveries are your competitive edge, a custom CRM, or a custom layer on top of an existing one, usually pays for itself. See how we approach [custom CRM development for B2B distributors](/en/services/crm-development/), including a worked quote-to-follow-up example. We are happy to look at your process and tell you honestly which side you are on."
         ],
         "links": [
           {
@@ -833,7 +833,7 @@ export const BLOG_POSTS: BlogPost[] = [
           "- API rate limits apply. Queue bulk jobs such as importing call history instead of firing them all at once.",
           "- Recordings are sensitive. Check consent rules for the states and countries you call, and restrict who can play them.",
           "## Where it pays off",
-          "Once calls and messages live on the customer record, managers see real activity instead of self-reported numbers, and reps stop switching between tools. It also gives an AI sales agent or a scoring model the history it needs. In a logistics or sales-heavy business, this is often the integration with the fastest payback."
+          "Once calls and messages live on the customer record, managers see real activity instead of self-reported numbers, and reps stop switching between tools. It also gives an AI sales agent or a scoring model the history it needs. In a logistics or sales-heavy business, this is often the integration with the fastest payback. If calls are only one part of the problem, and pricing, stock and quote approvals also live in separate tools, read about our [custom CRM development for B2B distributors](/en/services/crm-development/)."
         ],
         "links": [
           {
