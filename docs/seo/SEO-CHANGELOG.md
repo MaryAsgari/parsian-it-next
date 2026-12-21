@@ -1,5 +1,9 @@
 # SEO Changelog
 
+## 2026-12-20 (6) — GA4 via GTM-K33BVLG5
+- Site GTM ID switched to GTM-K33BVLG5 (the owner's container that holds GA4 G-TJWVJ8747T and the event tags).
+- Home booking form now pushes `generate_lead` after confirmed receipt (no personal data). GTM lead trigger must use `generate_lead`.
+
 ## 2026-12-20 (5) — AEO: service "at a glance" facts
 - PRs #8, #9, #10 merged on GitHub (owner: «تایید کن»). GitLab push blocked by a server error on git.parsianitco.com (owner fixing).
 - Service pages can carry `quick` facts (price, time, scope) shown as a `<dl>` under the hero buttons, in plain HTML for answer engines. Added on fa for web-development, corporate, e-commerce, multilingual, custom software; values restate the existing FAQs (owner's pricing doc).
