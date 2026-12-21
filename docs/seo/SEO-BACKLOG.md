@@ -4,7 +4,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 
 | ID | P | Task | Score | Status | Blocker |
 |---|---|---|---|---|---|
-| B-01 | P0 | Grant GSC + GA4 + Bing WMT access; export baseline | — | blocked | access |
+| B-01 | P0 | Grant GSC + GA4 + Bing WMT access; export baseline | — | GA4 live 2026-12-20, linked to GSC; baseline after ~28 days of data | Bing WMT |
 | B-02 | P1 | `/` → `/fa/` in one hop | 5×5÷1 | done (PR) | — |
 | B-03 | P1 | Descriptions + OG for web-design and shop | 3×5÷1 | done (PR) | — |
 | B-04 | P1 | Retitle `/web-design/` to scroll-storytelling showcase (de-cannibalize «طراحی سایت») | 4×4÷1 | done (PR) | — |
@@ -23,9 +23,9 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-17 | P2 | CRM cluster articles (3–4) | 3×3÷3 | done (4 fa/en/ar posts already existed) | — |
 | B-23 | P2 | E-commerce cluster: «چک‌لیست راه‌اندازی فروشگاه اینترنتی» + service→article chips | 3×3÷2 | done (PR #7) | — |
 | B-24 | P2 | Multilingual cluster: «سئوی سایت چندزبانه» + chip from service | 3×3÷2 | done (PR #8) | — |
-| B-25 | P2 | AIO: blog author byline + author Person | 3×3÷1 | todo | owner to confirm author/reviewer |
+| B-25 | P2 | AIO: blog author byline + author Person | 3×3÷1 | done (PR #13) | — |
 | B-26 | P1 | AEO: short-answer lines (price, time, scope) at top of service pages | 4×3÷2 | done for 5 fa pages (PR #11); en/ar wait for USD scope per service | — |
-| B-27 | P2 | GEO: comparison tables in posts | 3×3÷2 | todo | — |
+| B-27 | P2 | GEO: comparison tables in posts | 3×3÷2 | done for 2 posts (PR #13) | — |
 | B-28 | P1 | GEO/AIO: identical NAP/names across listings; Balad in sameAs | 4×3÷1 | todo | Balad link, street addresses |
 | B-29 | P2 | Measure AI referrals in GA4 + monthly prompt check | 3×4÷1 | todo | GA4 access |
 | B-30 | P2 | SXO: query-intent vs landing page review | 3×4÷2 | todo | GSC access |
