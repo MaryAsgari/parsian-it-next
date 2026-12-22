@@ -1,6 +1,7 @@
 # SEO Changelog
 
 ## 2026-12-22 — «طراحی سایت پزشکی» service page
+- Owner: sitemap.xml submitted in Search Console and indexing requested for corporate-website-design, website-design-cost, about/maryam-askari, online-store-launch-checklist (2026-12-22). First GSC baseline around 2027-01-19.
 - New `/{fa,en,ar}/services/medical-website-design/` (clinics, doctors, dentists). fa prices, times and base scope from the owner's pricing table (WordPress 30/65, custom 65/105 million Toman; up to 8 pages, 3 doctors, articles, appointment request form); online booking and patient panels scoped separately, as on /fa/packages/. en/ar without Toman prices.
 - Linked from the «طراحی وبسایت» menu, web-development chips, footer (auto), /fa/packages/ and sitemap; price button to /fa/packages/ on fa.
 - Crawl: 214 URLs, all 200, 0 broken links, 0 orphans.
