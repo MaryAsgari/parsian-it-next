@@ -6,23 +6,25 @@ import { WIDGETS_NAV } from '@/config/widgets-nav';
  * Portfolio groups.
  * - projects: client websites and apps (src/config/portfolioProjects.ts)
  * - storytelling: scroll-driven story sites served from /public/showcase/<slug>/
+ * - stores: interactive storefront design demos served from /public/showcase/<slug>/
  * - widgets: Parsian Interactive Labs pages (src/config/widgets-nav.ts)
  * To show a new story site or widget on /portfolio, add it below.
  */
-export type PortfolioGroup = 'projects' | 'storytelling' | 'widgets';
+export type PortfolioGroup = 'projects' | 'storytelling' | 'stores' | 'widgets';
 
-export const PORTFOLIO_GROUPS: PortfolioGroup[] = ['projects', 'storytelling', 'widgets'];
+export const PORTFOLIO_GROUPS: PortfolioGroup[] = ['projects', 'storytelling', 'stores', 'widgets'];
 
 export const GROUP_LABELS: Record<Locale, Record<PortfolioGroup, string>> = {
-  fa: { projects: 'وب‌سایت و اپلیکیشن', storytelling: 'Scrolling Storytelling', widgets: 'ویجت‌ها' },
-  en: { projects: 'Websites & apps', storytelling: 'Scrolling Storytelling', widgets: 'Widgets' },
-  ar: { projects: 'مواقع وتطبيقات', storytelling: 'Scrolling Storytelling', widgets: 'الإضافات' },
+  fa: { projects: 'وب‌سایت و اپلیکیشن', storytelling: 'Scrolling Storytelling', stores: 'ویترین فروشگاهی', widgets: 'ویجت‌ها' },
+  en: { projects: 'Websites & apps', storytelling: 'Scrolling Storytelling', stores: 'Storefront demos', widgets: 'Widgets' },
+  ar: { projects: 'مواقع وتطبيقات', storytelling: 'Scrolling Storytelling', stores: 'واجهات متاجر', widgets: 'الإضافات' },
 };
 
 /** URL hash for each group, e.g. /fa/portfolio/#storytelling */
 export const GROUP_HASH: Record<PortfolioGroup, string> = {
   projects: 'projects',
   storytelling: 'storytelling',
+  stores: 'stores',
   widgets: 'widgets',
 };
 
@@ -141,6 +143,106 @@ function storyItems(locale: Locale, m: Record<string, string>): ShowcaseItem[] {
     external: true,
     visit: ui.visit,
     images: storyImages(s),
+    meta: '2026',
+  }));
+}
+
+/* ───────────── Storefront demos ───────────── */
+
+type Store = {
+  slug: string;
+  tech: string[];
+  title: Record<Locale, string>;
+  desc: Record<Locale, string>;
+  experience: Record<Locale, string>;
+};
+
+/** Design demos, not client shops: the buy buttons are not connected to a real store. */
+const STORES: Store[] = [
+  {
+    slug: 'aero-drift',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    title: { fa: 'کتانی Aero Drift', en: 'Aero Drift sneakers', ar: 'أحذية Aero Drift' },
+    desc: {
+      fa: 'ویترین یک فروشگاه کفش: با انتخاب هر کتانی، نام، رنگ پس‌زمینه و همهٔ اجزای صفحه با آن عوض می‌شود.',
+      en: 'A sneaker storefront: pick a shoe and the name, background and every colour on the page change with it.',
+      ar: 'واجهة متجر أحذية: عند اختيار أي حذاء يتغير الاسم والخلفية وكل ألوان الصفحة معه.',
+    },
+    experience: {
+      fa: 'دوازده مدل با دوازده پالت رنگ، حرکت با اسکرول، کلید یا لمس، و پرواز کفش به سبد خرید.',
+      en: 'Twelve models with twelve colour palettes, scroll, keyboard or swipe navigation, and a shoe that flies into the bag.',
+      ar: 'اثنا عشر موديلًا باثنتي عشرة لوحة ألوان، تنقّل بالتمرير أو لوحة المفاتيح أو اللمس، وحذاء يطير إلى السلة.',
+    },
+  },
+  {
+    slug: 'hina',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    title: { fa: 'هینا، کمد کوچک', en: 'Hina, a small wardrobe', ar: 'هينا، الخزانة الصغيرة' },
+    desc: {
+      fa: 'فروشگاه لباس کودک روی یک رگال تعاملی: لباس‌ها پشت سر هم آویزان‌اند و با هر حرکت، مدل بعدی جلو می‌آید.',
+      en: 'A children’s clothing store on an interactive rack: the pieces hang one behind another and each move brings the next one forward.',
+      ar: 'متجر ملابس أطفال على حامل تفاعلي: القطع معلّقة خلف بعضها، ومع كل حركة تتقدم القطعة التالية.',
+    },
+    experience: {
+      fa: 'دوازده لباس با جنس، رنگ و سایز؛ با کلیک، نمای کامل، بافت پارچه و جزئیات دوخت باز می‌شود.',
+      en: 'Twelve pieces with fabric, colour and size; a click opens the full view, the fabric texture and the stitching details.',
+      ar: 'اثنتا عشرة قطعة مع الخامة واللون والمقاس؛ وبنقرة تظهر الصورة الكاملة ونسيج القماش وتفاصيل الخياطة.',
+    },
+  },
+  {
+    slug: 'vell',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    title: { fa: 'اتاق استایل VELL', en: 'VELL style room', ar: 'غرفة الأناقة VELL' },
+    desc: {
+      fa: 'مشتری استایل‌ها را روی یک مدل می‌بیند، قطعه‌های هر ست را جدا بررسی می‌کند و انتخابش را ذخیره می‌کند.',
+      en: 'Shoppers see complete looks on a model, inspect each piece of the outfit and save their favourites.',
+      ar: 'يرى العميل الإطلالات على عارضة، ويتفحص كل قطعة على حدة، ويحفظ اختياراته.',
+    },
+    experience: {
+      fa: 'هشت استایل در شش دسته، فیلتر نور، تغییر کادر، برگشت و جلو، و کتابخانهٔ استایل‌های ذخیره‌شده.',
+      en: 'Eight looks in six categories, light filters, framing, undo and redo, and a library of saved looks.',
+      ar: 'ثماني إطلالات في ست فئات، فلاتر إضاءة، تغيير الكادر، تراجع وإعادة، ومكتبة للإطلالات المحفوظة.',
+    },
+  },
+  {
+    slug: 'melli-honey',
+    tech: ['HTML', 'CSS', 'WebGL', 'Video'],
+    title: { fa: 'عسل خام ملی', en: 'Meli raw honey', ar: 'عسل Meli الخام' },
+    desc: {
+      fa: 'صفحهٔ اول یک برند عسل: فیلم ریختن عسل روی شیشه، و سه طعم که رنگ عسل را همان‌جا داخل فیلم عوض می‌کنند.',
+      en: 'A honey brand’s home page: a film of honey pouring onto the jar, and three varieties that recolour the honey inside the film.',
+      ar: 'الصفحة الأولى لعلامة عسل: فيلم لانسكاب العسل على البرطمان، وثلاثة أنواع تغيّر لون العسل داخل الفيلم نفسه.',
+    },
+    experience: {
+      fa: 'رنگ عسل با شیدر WebGL روی ویدیو تغییر می‌کند؛ برای هر سه طعم فقط یک ویدیو بارگذاری می‌شود.',
+      en: 'A WebGL shader recolours the honey on top of the video, so all three varieties load a single film.',
+      ar: 'يغيّر مظلّل WebGL لون العسل فوق الفيديو، فتكتفي الأنواع الثلاثة بتحميل فيلم واحد.',
+    },
+  },
+];
+
+const STORE_UI: Record<Locale, { kind: string; kindText: string; experience: string }> = {
+  fa: { kind: 'نوع کار', kindText: 'دموی طراحی؛ دکمه‌های خرید به فروشگاه واقعی وصل نیستند.', experience: 'تجربهٔ کاربر' },
+  en: { kind: 'Type', kindText: 'Design demo; the buy buttons are not connected to a real store.', experience: 'Experience' },
+  ar: { kind: 'نوع العمل', kindText: 'عرض تصميمي؛ أزرار الشراء غير متصلة بمتجر حقيقي.', experience: 'تجربة المستخدم' },
+};
+
+function storeItems(locale: Locale): ShowcaseItem[] {
+  const ui = STORE_UI[locale];
+  return STORES.map((s) => ({
+    id: `store-${s.slug}`,
+    group: 'stores',
+    title: s.title[locale],
+    logline: s.desc[locale],
+    facts: [
+      { label: ui.experience, text: s.experience[locale] },
+      { label: ui.kind, text: ui.kindText },
+    ],
+    tech: s.tech,
+    url: `/showcase/${s.slug}/index.html`,
+    external: true,
+    visit: STORY_UI[locale].visit,
+    images: [1, 2, 3].map((n) => `/showcase/${s.slug}/shot-${n}.webp`),
     meta: '2026',
   }));
 }
@@ -381,5 +483,5 @@ function widgetItems(locale: Locale): ShowcaseItem[] {
 }
 
 export function getShowcaseItems(locale: Locale, messages: Record<string, string>): ShowcaseItem[] {
-  return [...storyItems(locale, messages), ...widgetItems(locale)];
+  return [...storyItems(locale, messages), ...storeItems(locale), ...widgetItems(locale)];
 }
