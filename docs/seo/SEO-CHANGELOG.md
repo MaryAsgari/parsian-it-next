@@ -1,5 +1,16 @@
 # SEO Changelog
 
+## 2026-12-22 — «طراحی سایت پزشکی» service page
+- Owner: sitemap.xml submitted in Search Console and indexing requested for corporate-website-design, website-design-cost, about/maryam-askari, online-store-launch-checklist (2026-12-22). First GSC baseline around 2027-01-19.
+- New `/{fa,en,ar}/services/medical-website-design/` (clinics, doctors, dentists). fa prices, times and base scope from the owner's pricing table (WordPress 30/65, custom 65/105 million Toman; up to 8 pages, 3 doctors, articles, appointment request form); online booking and patient panels scoped separately, as on /fa/packages/. en/ar without Toman prices.
+- Linked from the «طراحی وبسایت» menu, web-development chips, footer (auto), /fa/packages/ and sitemap; price button to /fa/packages/ on fa.
+- Crawl: 214 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-21 — author byline and comparison tables
+- Owner confirmed she is the author/reviewer of the blog (B-25): every post shows «نویسنده: مریم عسکری» / "By Maryam Askari" linking to her profile page; BlogPosting `author` is the founder Person (@id #founder).
+- Blog body supports tables ("| a | b |" rows). Comparison tables added to wordpress-or-custom-website (7 criteria) and online-store-launch-checklist (WooCommerce vs custom); figures from the owner's pricing doc. Both posts `updated` 2026-12-21.
+- Live: PRs #7–#12 (build 6e5cddf3); GA4 G-TJWVJ8747T via GTM-K33BVLG5, key events generate_lead/click_whatsapp/click_phone, GA4 linked to Search Console.
+
 ## 2026-12-20 (6) — GA4 via GTM-K33BVLG5
 - Site GTM ID switched to GTM-K33BVLG5 (the owner's container that holds GA4 G-TJWVJ8747T and the event tags).
 - Home booking form now pushes `generate_lead` after confirmed receipt (no personal data). GTM lead trigger must use `generate_lead`.

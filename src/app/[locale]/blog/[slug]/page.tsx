@@ -16,11 +16,11 @@ export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
 }
 
-type Words = { back: string; blog: string; home: string; related: string; ogLocale: string; dir: 'rtl' | 'ltr'; onlyIn: string; summary: string; toc: string; faq: string };
+type Words = { back: string; blog: string; home: string; related: string; ogLocale: string; dir: 'rtl' | 'ltr'; onlyIn: string; summary: string; toc: string; faq: string; by: string; author: string };
 const UI: Record<Locale, Words> = {
-  fa: { back: 'بازگشت به وبلاگ', blog: 'وبلاگ', home: 'خانه', related: 'مطالب مرتبط', ogLocale: 'fa_IR', dir: 'rtl', onlyIn: 'این مطلب فعلاً فقط به زبان دیگری منتشر شده است.', summary: 'خلاصه', toc: 'در این مطلب', faq: 'پرسش‌های متداول' },
-  en: { back: 'Back to the blog', blog: 'Blog', home: 'Home', related: 'Related', ogLocale: 'en_US', dir: 'ltr', onlyIn: 'This article is not available in English yet.', summary: 'In short', toc: 'In this article', faq: 'Frequently asked questions' },
-  ar: { back: 'العودة إلى المدونة', blog: 'المدونة', home: 'الرئيسية', related: 'روابط ذات صلة', ogLocale: 'ar_AE', dir: 'rtl', onlyIn: 'هذه المقالة غير متوفرة بالعربية بعد.', summary: 'باختصار', toc: 'في هذه المقالة', faq: 'الأسئلة الشائعة' },
+  fa: { back: 'بازگشت به وبلاگ', blog: 'وبلاگ', home: 'خانه', related: 'مطالب مرتبط', ogLocale: 'fa_IR', dir: 'rtl', onlyIn: 'این مطلب فعلاً فقط به زبان دیگری منتشر شده است.', summary: 'خلاصه', toc: 'در این مطلب', faq: 'پرسش‌های متداول', by: 'نویسنده:', author: 'مریم عسکری' },
+  en: { back: 'Back to the blog', blog: 'Blog', home: 'Home', related: 'Related', ogLocale: 'en_US', dir: 'ltr', onlyIn: 'This article is not available in English yet.', summary: 'In short', toc: 'In this article', faq: 'Frequently asked questions', by: 'By', author: 'Maryam Askari' },
+  ar: { back: 'العودة إلى المدونة', blog: 'المدونة', home: 'الرئيسية', related: 'روابط ذات صلة', ogLocale: 'ar_AE', dir: 'rtl', onlyIn: 'هذه المقالة غير متوفرة بالعربية بعد.', summary: 'باختصار', toc: 'في هذه المقالة', faq: 'الأسئلة الشائعة', by: 'بقلم', author: 'مريم عسكري' },
 };
 
 /** Anchor id of the n-th "## " subheading, shared by the body and the table of contents. */
@@ -80,13 +80,19 @@ function Inline({ s }: { s: string }) {
   return <>{parts}</>;
 }
 
-/** Body strings: "## " subheading, "- " list item (consecutive items form one list), otherwise a paragraph. */
+/** Body strings: "## " subheading, "- " list item (consecutive items form one list),
+ *  "| a | b |" table row (consecutive rows form one table; the first row is the header), otherwise a paragraph. */
 function Body({ body }: { body: string[] }) {
-  const blocks: ({ t: 'h' | 'p'; s: string } | { t: 'ul'; items: string[] })[] = [];
+  const blocks: ({ t: 'h' | 'p'; s: string } | { t: 'ul'; items: string[] } | { t: 'table'; rows: string[][] })[] = [];
   let h = 0;
   const ids: string[] = [];
   for (const line of body) {
-    if (line.startsWith('- ')) {
+    if (line.startsWith('| ')) {
+      const cells = line.replace(/^\|\s*|\s*\|$/g, '').split(/\s*\|\s*/);
+      const last = blocks[blocks.length - 1];
+      if (last && last.t === 'table') last.rows.push(cells);
+      else blocks.push({ t: 'table', rows: [cells] });
+    } else if (line.startsWith('- ')) {
       const last = blocks[blocks.length - 1];
       if (last && last.t === 'ul') last.items.push(line.slice(2));
       else blocks.push({ t: 'ul', items: [line.slice(2)] });
@@ -99,6 +105,18 @@ function Body({ body }: { body: string[] }) {
         <Fragment key={i}>
           {b.t === 'h' && <h2 className="blog-post__h2" id={ids[blocks.slice(0, i).filter((x) => x.t === 'h').length]}>{b.s}</h2>}
           {b.t === 'p' && <p className="blog-post__para"><Inline s={b.s} /></p>}
+          {b.t === 'table' && (
+            <div className="blog-post__table-wrap">
+              <table className="blog-post__table">
+                <thead><tr>{b.rows[0].map((c, j) => <th key={j} scope="col">{c}</th>)}</tr></thead>
+                <tbody>
+                  {b.rows.slice(1).map((r, j) => (
+                    <tr key={j}>{r.map((c, k) => (k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{c}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {b.t === 'ul' && (
             <ul className="blog-post__list">
               {b.items.map((it, j) => <li key={j}><Inline s={it} /></li>)}
@@ -141,7 +159,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     dateModified: post.updated ?? post.date,
     mainEntityOfPage: url(lang, slug),
     wordCount: copy.body.join(' ').split(/\s+/).filter(Boolean).length,
-    author: { '@id': ORG_ID },
+    author: { '@type': 'Person', '@id': `${SITE}/#founder`, name: words.author, url: `${SITE}/${lang}/about/maryam-askari/` },
     publisher: { '@id': ORG_ID },
   };
   const headings = copy.body.filter((l) => l.startsWith('## ')).map((l) => l.slice(3));
@@ -170,7 +188,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         )}
         <a href={`/${locale}/blog/`} className="blog-card__link" lang={locale} dir={ui.dir}>{ui.back}</a>
         {!native && <p className="blog-page__note" lang={locale} dir={ui.dir}>{ui.onlyIn}</p>}
-        <time className="blog-card__date" dateTime={post.date}>{displayDate(post, lang)}</time>
+        <p className="blog-post__byline" lang={lang} dir={words.dir}>
+          <time className="blog-card__date" dateTime={post.date}>{displayDate(post, lang)}</time>
+          <span aria-hidden="true"> · </span>
+          {words.by} <a href={`/${lang}/about/maryam-askari/`} rel="author">{words.author}</a>
+        </p>
         <SectionTitle as="h1" title={copy.title} className="blog-page__title" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="blog-post__cover" src={post.cover} alt="" width={500} height={320} />

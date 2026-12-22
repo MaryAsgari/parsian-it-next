@@ -137,6 +137,12 @@ export function webDesignNav(locale: Locale): WidgetNavItem[] {
       note: { fa: 'معرفی خدمات و جذب مشتری', en: 'Services, team and lead forms', ar: 'الخدمات والفريق ونماذج الطلب' },
     },
     {
+      slug: 'medical-website-design',
+      href: `/${locale}/services/medical-website-design/`,
+      label: { fa: 'طراحی سایت پزشکی', en: 'Medical and clinic websites', ar: 'مواقع العيادات والأطباء' },
+      note: { fa: 'کلینیک، پزشک و دندانپزشک', en: 'Clinics, doctors, dentists', ar: 'العيادات والأطباء وأطباء الأسنان' },
+    },
+    {
       slug: 'ecommerce-website-development',
       href: `/${locale}/services/ecommerce-website-development/`,
       label: { fa: 'طراحی سایت فروشگاهی', en: 'E-commerce development', ar: 'تطوير المتاجر الإلكترونية' },
