@@ -30,7 +30,7 @@ export function generateStaticParams() {
 
 const FA_TITLE = 'قیمت طراحی سایت ۱۴۰۵؛ تعرفهٔ وردپرسی و اختصاصی | پارسیان آی‌تی';
 const FA_DESCRIPTION =
-  'قیمت پایهٔ طراحی سایت شخصی، شرکتی، فروشگاهی و پزشکی؛ وردپرسی از ۱۵ و اختصاصی با React و Node.js از ۳۵ میلیون تومان، با زمان اجرا، امکانات اضافه و پشتیبانی.';
+  'قیمت پایهٔ طراحی سایت شخصی، شرکتی، فروشگاهی و پزشکی؛ وردپرسی از ۱۵ و وب‌سایت شرکتی اختصاصی با React و Node.js از ۵۵ میلیون تومان، با زمان اجرا، امکانات اضافه و پشتیبانی.';
 
 const SITE_URL = 'https://parsianitco.com';
 /** Prices, timelines' numbers, payment splits and this link are the same in every language. */

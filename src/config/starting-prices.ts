@@ -27,7 +27,7 @@ const row = (rows: typeof WORDPRESS, type: string) => rows.find((r) => r.type ==
 
 function faPrices(): StartingPrice[] {
   const wpMin = minOf(WORDPRESS.map((r) => r.ready));
-  const customMin = minOf(CUSTOM_CODE.map((r) => r.ready));
+  const customCorporate = minOf([row(CUSTOM_CODE, 'سایت شرکتی').ready]);
   const corporate = minOf([row(WORDPRESS, 'سایت شرکتی').ready]);
   const shop = minOf([row(WORDPRESS, 'سایت فروشگاهی').ready]);
   const care = minOf(SUPPORT.map((s) => s.wordpress));
@@ -37,10 +37,10 @@ function faPrices(): StartingPrice[] {
     { title: 'سایت وردپرسی', from: m(wpMin), note: 'سایت شخصی تا فروشگاهی، با قالب آماده', href: '/fa/packages/#prices' },
     { title: 'سایت شرکتی', from: m(corporate), note: 'تا ۸ صفحه، فرم درخواست و مقالات', href: '/fa/services/corporate-website-design/' },
     { title: 'سایت فروشگاهی', from: m(shop), note: 'ووکامرس، درگاه پرداخت و ۲۰ محصول', href: '/fa/services/ecommerce-website-development/' },
-    { title: 'سایت اختصاصی React و Node.js', from: m(customMin), note: 'سریع‌تر، با پنل و امکانات خاص', href: '/fa/packages/#pk-custom' },
+    { title: 'وب‌سایت شرکتی اختصاصی (React و Node.js)', from: m(customCorporate), note: 'تا ۸ صفحه، با پنل مدیریت محتوا', href: '/fa/packages/#pk-custom' },
     { title: 'ویجت فروشگاه آنلاین', from: m(widgetMin), note: 'پرو مجازی، ریلز قابل خرید و…', href: '/fa/pricing/' },
     { title: 'پشتیبانی ماهانه سایت', from: `${m(care)} در ماه`, note: 'به‌روزرسانی، بکاپ و رفع اشکال', href: '/fa/packages/#pk-care' },
-    { title: 'CRM، اپلیکیشن و هوش مصنوعی', from: null, note: 'قیمت به دامنهٔ پروژه بستگی دارد', href: '/fa/#contact' },
+    { title: 'پلتفرم، CRM، اپلیکیشن و هوش مصنوعی', from: null, note: 'قیمت به دامنهٔ پروژه بستگی دارد', href: '/fa/#contact' },
   ];
 }
 

@@ -34,7 +34,7 @@ export function GET() {
     '',
     '## فارسی (Persian, for the Iranian market)',
     '',
-    'Website design prices in Iran (Toman, Azar 1405): /fa/packages/. WordPress sites start at 15 million Toman (personal), 25 million (corporate) and 40 million (online store); custom React/Node.js sites start at 55 million (corporate) and 110 million (online store).',
+    'Website design prices in Iran (Toman, Azar 1405): /fa/packages/. WordPress sites start at 15 million Toman (personal), 25 million (corporate) and 40 million (online store); custom React/Node.js sites start at 55 million (corporate) and 110 million (online store). These are website prices; platforms, web apps and multi-panel systems are quoted separately.',
     '',
     `- [قیمت طراحی سایت ۱۴۰۵](${B}/fa/packages/)`,
     `- [مریم عسکری، بنیان‌گذار و مدیرعامل](${B}/fa/about/maryam-askari/)`,
