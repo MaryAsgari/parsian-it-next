@@ -51,8 +51,6 @@ export default function InlineBuy({
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    window.open(waUrl(`سلام، می‌خواهم ${planName} را خریداری کنم.\nقیمت: ${faNum(payableToman)} تومان`), '_blank', 'noopener');
-    return;
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get('name') ?? '').trim();
     const mobile = toLatin(String(fd.get('mobile') ?? '')).replace(/[\s-]/g, '');
@@ -65,6 +63,24 @@ export default function InlineBuy({
     setErrors(next);
     setFormError(null);
     if (Object.keys(next).length) return;
+
+    // Orders are taken on WhatsApp for now: the message names the plugin (by its page) and carries the
+    // form's details. Remove this block to send the buyer to the payment gateway below instead.
+    window.open(
+      waUrl(
+        [
+          `سلام، می‌خواهم نسخهٔ ${planName} این افزونه را بخرم:`,
+          `${window.location.origin}${window.location.pathname}`,
+          `قیمت: ${faNum(payableToman)} تومان`,
+          `نام: ${name}`,
+          `موبایل: ${mobile}`,
+          `ایمیل: ${email}`,
+        ].join('\n'),
+      ),
+      '_blank',
+      'noopener',
+    );
+    return;
 
     setState('loading');
     track('checkout_started', { product, plan });

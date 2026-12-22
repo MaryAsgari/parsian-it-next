@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
       { source: '/:path*', has: WWW, destination: 'https://parsianitco.com/:path*', statusCode: 301 },
       // SEO: Persian is the fixed default locale, so / -> /fa/ is a permanent 301 in one hop.
       { source: '/', destination: '/fa/', statusCode: 301 },
+      // No general checkout page exists: plugins are bought from the buttons in their own pricing section.
+      { source: '/checkout/', destination: '/fa/plugins/shoppable-reels/#pricing', permanent: false },
+      { source: '/:locale(fa|en|ar)/checkout/', destination: '/:locale/plugins/shoppable-reels/#pricing', permanent: false },
       // Branch Locator moved from the web-design menu to the widgets menu.
       { source: '/:locale/web-design/branch-locator/', destination: '/:locale/plugins/branch-locator/', permanent: true },
       // static demos are folders with index.html; Next does not serve folder indexes
