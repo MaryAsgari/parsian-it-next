@@ -18,6 +18,7 @@ import {
   Server,
   ShoppingCart,
   Sparkles,
+  Stethoscope,
   Smartphone,
   Terminal,
   Zap,
@@ -37,6 +38,7 @@ export const SERVICE_ICON_BY_KEY: Record<string, LucideIcon> = {
   '🧩': Code2,
   '✨': Sparkles,
   '🏢': Building2,
+  '🩺': Stethoscope,
 };
 
 export const SERVICE_ICON_COMPONENTS: LucideIcon[] = [
