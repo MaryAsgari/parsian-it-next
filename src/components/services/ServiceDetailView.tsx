@@ -153,20 +153,39 @@ export default function ServiceDetailView({ service, locale }: { service: Servic
         <section className="svc-chapter" aria-labelledby="svc-cases-title">
           <div className="container-proto">
             <h2 id="svc-cases-title" className="svc-section-title">{ui.related}</h2>
-            <ul className="svc-projects seo-case-grid">
+            <ul className="svc-cases" data-count={cases.length}>
               {cases.map((cs) => {
                 const cc = cs.copy[locale];
+                // h1 reads "Name: what it is"; show the part after the colon as the subtitle.
+                const colon = cc.h1.search(/[:：]/);
+                const subtitle = colon > 0 ? cc.h1.slice(colon + 1).trim() : cc.summary;
+                const result = cc.results[0];
                 return (
                   <li key={cs.slug}>
-                    <Link className="svc-project glass" href={`/${locale}/case-studies/${cs.slug}/`}>
-                      <span className="svc-project__media">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={cs.images[0]} alt={cc.name} loading="lazy" decoding="async" width={1200} height={750} />
+                    <Link className="svc-case" href={`/${locale}/case-studies/${cs.slug}/`}>
+                      <span className="svc-case__media">
+                        <span className="svc-case__bar" aria-hidden="true"><i /><i /><i /></span>
+                        <span className="svc-case__shot">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={cs.images[0]} alt={cc.name} loading="lazy" decoding="async" width={1200} height={750} />
+                        </span>
                       </span>
-                      <span className="svc-project__meta">
-                        <span className="svc-project__cat">{cc.client}</span>
-                        <span className="svc-project__name">{cc.h1}</span>
-                        <span className="svc-project__desc">{cc.results[0]?.value} {cc.results[0]?.label}</span>
+                      <span className="svc-case__body">
+                        <span className="svc-case__top">
+                          <span className="svc-case__name">{cc.name}</span>
+                          <span className="svc-case__year font-en">{cs.year}</span>
+                        </span>
+                        <span className="svc-case__sub">{subtitle}</span>
+                        {result && (
+                          <span className="svc-case__result">
+                            <strong className="svc-case__value">{result.value}</strong>
+                            <span className="svc-case__label">{result.label}</span>
+                          </span>
+                        )}
+                        <span className="svc-case__foot">
+                          <span className="svc-case__client">{cc.client}</span>
+                          <span className="svc-case__go" aria-hidden="true"><Arrow size={16} strokeWidth={2.2} /></span>
+                        </span>
                       </span>
                     </Link>
                   </li>
