@@ -1,5 +1,10 @@
 # SEO Changelog
 
+## 2026-12-24 (2) — medical cluster post
+- PR #14 live (verified: ar SEO page shows the facts box).
+- New fa post `/fa/blog/medical-website-checklist/` («سایت پزشکی چه بخش‌هایی باید داشته باشد»): doctor and service pages, appointment request, address/maps (Neshan, Balad), doctor-reviewed articles (no cure promises, follow medical-ad rules), trust and privacy, speed. Summary table, 3 FAQs, prices from the owner's table. Linked from the medical service page (fa chip).
+- Crawl: 215 URLs, all 200, 0 broken links, 0 orphans.
+
 ## 2026-12-24 — en/ar "at a glance" facts
 - PR #13 live (verified 2026-12-24: /fa/services/medical-website-design/ renders with title, H1 and price box).
 - `quick` facts added for en and ar on web-development, corporate, e-commerce, custom software, SEO, multilingual and medical pages (timelines, scope, languages). Values restate each page's own en/ar FAQs; no USD prices invented.
