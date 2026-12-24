@@ -247,7 +247,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/corporate-website-design/', label: { fa: 'طراحی سایت شرکتی', en: 'Corporate website design', ar: 'تصميم مواقع الشركات' } },
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
-      { href: '/fa/blog/medical-website-checklist/', label: { fa: 'چک‌لیست سایت پزشکی' } },
+      { href: '/fa/blog/medical-website-checklist/', label: { fa: 'چک‌لیست سایت پزشکی', en: 'Medical website checklist', ar: 'قائمة الموقع الطبي' } },
       { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت' } },
     ],
     copy: {

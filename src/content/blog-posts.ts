@@ -35,6 +35,134 @@ export const BLOG_POSTS: BlogPost[] = [
     "date": "2026-12-24",
     "faDate": "۱۴۰۵/۱۰/۰۳",
     "copy": {
+      "en": {
+        "title": "What should a medical or clinic website include? A checklist before you build",
+        "metaTitle": "Medical & Clinic Website Checklist: What Pages You Need",
+        "excerpt": "A good medical website does three things well: it reassures patients they've found the right doctor, answers their question, and makes booking easy. This checklist covers what a clinic, practice or dental website needs.",
+        "body": [
+          "Patients looking for a doctor or clinic usually search on their phone, open a few sites and decide within seconds. A good medical website does three things well: it reassures patients they've found the right doctor, answers their question, and makes booking an appointment easy. We wrote this checklist from Parsian IT's medical website package.",
+          "## 1. A page for each doctor",
+          "Give every doctor their own page: specialty, background and qualifications, the services they provide, the days and hours they see patients, and a real photo. Patients often search for a doctor by name, so these pages have the best chance of being found on Google. Write the name and specialty the same way everywhere: on the site, on maps and on social media.",
+          "## 2. A page for each service",
+          "Instead of one general Services page, give each main service its own page: what it is, who it's for, what the steps are, and what to do before and after. Patients arrive on these pages with a question, so put the answer at the top in plain language.",
+          "## 3. An easy way to request an appointment",
+          "The appointment button should be visible on every page. Keep the form short: name, phone number, service or doctor, and a preferred time is enough. Make the phone number clickable, and if you answer on WhatsApp, add a button for it. Online booking with a calendar and your own rules can be added later; to start, a request form that reaches reception quickly is usually enough.",
+          "## 4. Address, map and opening hours",
+          "Put the exact address, a Google Maps link, opening hours and contact details on the Contact page and in the footer of every page. Register the same details on Google Maps and keep them identical everywhere. That consistency matters for local searches like \"dentist near me\".",
+          "## 5. Articles that answer patients' questions",
+          "An articles section helps patients who search for their question find your site. Have each article written or reviewed by a doctor and show their name on it. Avoid promising guaranteed results, disparaging comparisons and unsourced claims, and follow the medical advertising rules in your country.",
+          "## 6. Trust and privacy",
+          "Licences and qualifications, real photos of the clinic and team, and genuine patient reviews shared with their permission build trust. Never publish fake reviews or statistics. Collect only the information you need through forms, run the site on HTTPS, and limit access to requests to the people responsible for them.",
+          "## 7. Speed and mobile",
+          "Most patients arrive on a phone. Pages should load fast, text should be easy to read, and the call and booking buttons should be visible without much scrolling. Compress images and avoid heavy sliders at the top of the page.",
+          "## Checklist summary",
+          "| Section | What it needs |",
+          "| Doctor page | Specialty, background, services, hours, a real photo |",
+          "| Service page | Plain explanation, who it's for, steps, before and after care |",
+          "| Appointments | Button on every page, a short form, a clickable phone number |",
+          "| Address and map | Exact address, Google Maps, opening hours, identical everywhere |",
+          "| Articles | Written or reviewed by a doctor, no guaranteed results |",
+          "| Trust | Licences, real photos, genuine reviews with patient permission |",
+          "| Technical | Speed, mobile, HTTPS, technical SEO |",
+          "Parsian IT's medical website package includes doctor and service pages, health articles and an appointment request form; online booking with your own rules is scoped separately. If you'd like an estimate for your clinic or practice, send us what you need."
+        ],
+        "links": [
+          {
+            "href": "/en/services/medical-website-design/",
+            "label": "Medical and clinic website design"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Fixed-price packages"
+          },
+          {
+            "href": "/en/services/seo-services/",
+            "label": "SEO services"
+          },
+          {
+            "href": "/en/blog/wordpress-or-custom-website/",
+            "label": "WordPress or a custom website?"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What pages should a medical website have?",
+            "a": "A page for each doctor and each main service, an appointment request page, a Contact page with address, map and opening hours, and an articles section written or reviewed by a doctor."
+          },
+          {
+            "q": "Does a clinic website need online booking?",
+            "a": "To start, a short appointment request form that reaches reception quickly and a clickable phone number are usually enough. Online booking with a calendar and your own rules can be added later."
+          },
+          {
+            "q": "Can I publish patient reviews on my clinic website?",
+            "a": "Yes, if they are genuine and shared with the patient's permission. Never publish fake reviews or statistics."
+          }
+        ]
+      },
+      "ar": {
+        "title": "ماذا يجب أن يتضمن موقع طبي أو موقع عيادة؟ قائمة قبل البناء",
+        "metaTitle": "قائمة موقع العيادة والموقع الطبي: الصفحات التي تحتاجها",
+        "excerpt": "الموقع الطبي الجيد يقوم بثلاثة أمور جيداً: يطمئن المريض أنه وجد الطبيب المناسب، ويجيب عن سؤاله، ويسهّل حجز الموعد. تستعرض هذه القائمة ما يحتاجه موقع العيادة أو العيادة الخاصة أو عيادة الأسنان.",
+        "body": [
+          "المرضى الذين يبحثون عن طبيب أو عيادة يبحثون عادة من الهاتف، ويفتحون عدة مواقع، ويقررون خلال ثوانٍ. الموقع الطبي الجيد يقوم بثلاثة أمور جيداً: يطمئن المريض أنه وجد الطبيب المناسب، ويجيب عن سؤاله، ويسهّل حجز الموعد. كتبنا هذه القائمة من باقة المواقع الطبية في بارسيان آي تي.",
+          "## 1. صفحة لكل طبيب",
+          "خصص لكل طبيب صفحته: التخصص والخبرة والمؤهلات والخدمات التي يقدمها وأيام وساعات استقبال المرضى وصورة حقيقية. يبحث المرضى غالباً عن الطبيب باسمه، لذا فهذه الصفحات لديها أفضل فرصة للظهور في Google. واكتب الاسم والتخصص بالطريقة نفسها في كل مكان: في الموقع والخرائط ووسائل التواصل.",
+          "## 2. صفحة لكل خدمة",
+          "بدلاً من صفحة خدمات عامة واحدة، خصص لكل خدمة رئيسية صفحتها: ما هي، ولمن تناسب، وما خطواتها، وما الذي يجب فعله قبلها وبعدها. يصل المريض إلى هذه الصفحات بسؤاله، فضع الإجابة في أعلى الصفحة بلغة بسيطة.",
+          "## 3. طريقة سهلة لطلب موعد",
+          "يجب أن يظهر زر طلب الموعد في كل الصفحات. اجعل النموذج قصيراً: الاسم ورقم الهاتف والخدمة أو الطبيب والوقت المفضل تكفي. اجعل رقم الهاتف قابلاً للنقر، وإذا كنت ترد عبر واتساب فأضف زراً له. يمكن إضافة الحجز الإلكتروني بتقويم وقواعدك الخاصة لاحقاً؛ وللبداية يكفي عادة نموذج طلب يصل إلى الاستقبال بسرعة.",
+          "## 4. العنوان والخريطة وساعات العمل",
+          "ضع العنوان الدقيق ورابط خرائط Google وساعات العمل وطرق التواصل في صفحة التواصل وفي أسفل كل صفحة. سجّل البيانات نفسها في خرائط Google وأبقها متطابقة في كل مكان؛ فهذا التطابق مهم لعمليات البحث المحلية مثل «طبيب أسنان قريب مني».",
+          "## 5. مقالات تجيب عن أسئلة المرضى",
+          "يساعد قسم المقالات المرضى الذين يبحثون عن أسئلتهم في الوصول إلى موقعك. اجعل كل مقال يكتبه طبيب أو يراجعه، واذكر اسمه عليه. تجنب وعود النتائج المضمونة والمقارنات المسيئة والادعاءات دون مصدر، والتزم بقواعد الإعلان الطبي في بلدك.",
+          "## 6. الثقة والخصوصية",
+          "التراخيص والمؤهلات والصور الحقيقية للعيادة والفريق وآراء المرضى الحقيقية المنشورة بإذنهم تبني الثقة. لا تنشر أبداً آراء أو إحصاءات مختلقة. اجمع عبر النماذج المعلومات اللازمة فقط، وشغّل الموقع عبر HTTPS، واجعل الوصول إلى الطلبات مقصوراً على المسؤولين عنها.",
+          "## 7. السرعة والجوال",
+          "يدخل معظم المرضى من الهاتف. يجب أن تفتح الصفحات بسرعة، وأن يكون النص سهل القراءة، وأن يظهر زرا الاتصال والحجز دون تمرير كثير. اضغط الصور وتجنب شرائح العرض الثقيلة في أعلى الصفحة.",
+          "## ملخص القائمة",
+          "| القسم | ما يحتاجه |",
+          "| صفحة الطبيب | التخصص والخبرة والخدمات والساعات وصورة حقيقية |",
+          "| صفحة الخدمة | شرح بسيط، لمن تناسب، الخطوات، العناية قبل وبعد |",
+          "| المواعيد | زر في كل صفحة، نموذج قصير، رقم هاتف قابل للنقر |",
+          "| العنوان والخريطة | عنوان دقيق، خرائط Google، ساعات العمل، متطابقة في كل مكان |",
+          "| المقالات | يكتبها طبيب أو يراجعها، دون وعود بنتائج مضمونة |",
+          "| الثقة | التراخيص، صور حقيقية، آراء حقيقية بإذن المريض |",
+          "| الجانب التقني | السرعة، الجوال، HTTPS، تحسين محركات البحث التقني |",
+          "تشمل باقة المواقع الطبية في بارسيان آي تي صفحات الأطباء والخدمات ومقالات صحية ونموذج طلب موعد، ويُقدَّر الحجز الإلكتروني بقواعدك الخاصة بشكل منفصل. إذا أردت تقديراً لعيادتك، أرسل لنا احتياجاتك."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/medical-website-design/",
+            "label": "تصميم المواقع الطبية ومواقع العيادات"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "باقات بأسعار ثابتة"
+          },
+          {
+            "href": "/ar/services/seo-services/",
+            "label": "خدمات تحسين محركات البحث"
+          },
+          {
+            "href": "/ar/blog/wordpress-or-custom-website/",
+            "label": "ووردبريس أم موقع مخصص؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "ما الصفحات التي يجب أن يتضمنها الموقع الطبي؟",
+            "a": "صفحة لكل طبيب ولكل خدمة رئيسية، وصفحة لطلب الموعد، وصفحة تواصل فيها العنوان والخريطة وساعات العمل، وقسم مقالات يكتبها طبيب أو يراجعها."
+          },
+          {
+            "q": "هل يحتاج موقع العيادة إلى حجز إلكتروني؟",
+            "a": "للبداية، يكفي عادة نموذج قصير لطلب الموعد يصل إلى الاستقبال بسرعة ورقم هاتف قابل للنقر. ويمكن إضافة الحجز الإلكتروني بتقويم وقواعدك الخاصة لاحقاً."
+          },
+          {
+            "q": "هل يمكنني نشر آراء المرضى في موقع العيادة؟",
+            "a": "نعم، إذا كانت حقيقية ومنشورة بإذن المريض. لا تنشر أبداً آراء أو إحصاءات مختلقة."
+          }
+        ]
+      },
       "fa": {
         "title": "سایت پزشکی و کلینیک چه بخش‌هایی باید داشته باشد؟ چک‌لیست قبل از طراحی",
         "metaTitle": "سایت پزشکی چه بخش‌هایی لازم دارد؛ چک‌لیست طراحی سایت کلینیک",
