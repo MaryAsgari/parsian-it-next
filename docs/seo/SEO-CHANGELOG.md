@@ -93,3 +93,8 @@
 - Added `scripts/seo-crawl.py` (sitemap crawl report) and `docs/seo/`.
 - Verified: build passes, 188/188 sitemap URLs 200, 0 duplicate descriptions, 0 broken internal links.
 - Measure: GSC Performance for `/fa/web-design/` and `/fa/services/web-development/` (query «طراحی سایت»), 4–6 weeks after deploy.
+
+## 2026-12-24: en/ar "WordPress or custom website?" (GCC phase 2)
+- Added English and Arabic versions of `/blog/wordpress-or-custom-website/` (body, comparison table, FAQ with FAQPage JSON-LD). Timelines only, no Toman prices; links point to the USD packages page.
+- The corporate service chip for this post now shows in en/ar.
+- Local crawl: 219 URLs, all 200, 0 broken links, 0 orphans; hreflang fa/en/ar + x-default verified.
