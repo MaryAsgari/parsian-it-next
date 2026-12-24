@@ -155,6 +155,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
       { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت', en: 'How much does a website cost?', ar: 'كم تكلفة الموقع؟' } },
       { href: '/fa/blog/wordpress-or-custom-website/', label: { fa: 'وردپرس یا سایت اختصاصی؟', en: 'WordPress or custom?', ar: 'ووردبريس أم موقع مخصص؟' } },
+      { href: '/fa/blog/corporate-website-checklist/', label: { fa: 'چک‌لیست سایت شرکتی', en: 'Corporate website checklist', ar: 'قائمة موقع الشركة' } },
     ],
     copy: {
       en: {

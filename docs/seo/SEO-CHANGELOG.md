@@ -117,3 +117,8 @@
 ## 2026-12-24: Arabic section in /llms.txt (GEO)
 - `/llms.txt` now has an Arabic section, like the Persian one: the USD packages page, the CEO page, every Arabic service page and every Arabic post (built from content, so new posts appear automatically).
 - All /ar/ URLs listed return 200 locally.
+
+## 2026-12-24: Corporate website checklist post (fa/en/ar)
+- New post `/blog/corporate-website-checklist/` in fa, en and ar: the pages and content a company site needs, a summary table and FAQ (FAQPage). Prices: fa uses the corporate service page's published Toman figures; en/ar use the published USD Launch Site package. New SVG cover.
+- Linked from the corporate service page chips in all three languages; appears in llms.txt automatically.
+- Local crawl: 228 URLs, all 200, 0 broken links, 0 orphans.
