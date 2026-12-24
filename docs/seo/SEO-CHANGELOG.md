@@ -1,6 +1,7 @@
 # SEO Changelog
 
-## 2026-12-24 (2) — medical cluster post
+## 2026-12-24 (2) — medical cluster post, Balad
+- Balad listing «دفتر پارسیان آی تی» (https://balad.ir/p/7dEqreIOAdqR1l, approved 2026-12-24) added to Organization sameAs and the footer icons.
 - PR #14 live (verified: ar SEO page shows the facts box).
 - New fa post `/fa/blog/medical-website-checklist/` («سایت پزشکی چه بخش‌هایی باید داشته باشد»): doctor and service pages, appointment request, address/maps (Neshan, Balad), doctor-reviewed articles (no cure promises, follow medical-ad rules), trust and privacy, speed. Summary table, 3 FAQs, prices from the owner's table. Linked from the medical service page (fa chip).
 - Crawl: 215 URLs, all 200, 0 broken links, 0 orphans.

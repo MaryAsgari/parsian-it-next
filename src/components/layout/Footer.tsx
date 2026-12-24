@@ -1,7 +1,7 @@
 import { ct } from '@/lib/content-i18n/server';
 import Link from 'next/link';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
-import { Camera, Globe, Mail, MapPin, MessageCircle, Network, Play, Send } from 'lucide-react';
+import { Camera, Globe, Mail, Map as MapIcon, MapPin, MessageCircle, Network, Play, Send } from 'lucide-react';
 import { type Locale, locales } from '@/lib/i18n';
 import { SITE } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -22,6 +22,7 @@ const SOCIAL_LINKS = [
   { Icon: Play, href: SITE.youtube, label: 'YouTube' },
   { Icon: Send, href: SITE.telegram, label: 'Telegram' },
   { Icon: MapPin, href: SITE.neshan, label: 'Neshan map' },
+  { Icon: MapIcon, href: SITE.balad, label: 'Balad map' },
   { Icon: Mail, href: `mailto:${SITE.email}`, label: 'Email' },
 ] as const;
 
