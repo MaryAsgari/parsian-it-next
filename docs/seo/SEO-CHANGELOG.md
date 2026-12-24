@@ -108,3 +108,8 @@
 - Added English and Arabic versions of `/blog/medical-website-checklist/`. Neshan/Balad and the Qom example are replaced with Google Maps and "near me" searches; no Toman prices (scope only, matching the en/ar medical service page).
 - The medical service chip for this post now shows in en/ar.
 - Local crawl: 223 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
+
+## 2026-12-24: en/ar "How much does a website cost?" (GCC phase 2)
+- Added English and Arabic versions of `/blog/website-design-cost/`. Toman prices are replaced by the USD figures already published on /en/packages/ and /ar/packages/ (Launch Site $2,500, MVP Sprint $9,500, AI Add-on $3,500, Care Plans $490/$1,200/$2,400). No new prices or claims.
+- With this, every blog post now exists in fa, en and ar.
+- Local crawl: 225 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
