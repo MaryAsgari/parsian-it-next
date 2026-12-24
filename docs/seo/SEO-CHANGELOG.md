@@ -113,3 +113,7 @@
 - Added English and Arabic versions of `/blog/website-design-cost/`. Toman prices are replaced by the USD figures already published on /en/packages/ and /ar/packages/ (Launch Site $2,500, MVP Sprint $9,500, AI Add-on $3,500, Care Plans $490/$1,200/$2,400). No new prices or claims.
 - With this, every blog post now exists in fa, en and ar.
 - Local crawl: 225 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
+
+## 2026-12-24: Arabic section in /llms.txt (GEO)
+- `/llms.txt` now has an Arabic section, like the Persian one: the USD packages page, the CEO page, every Arabic service page and every Arabic post (built from content, so new posts appear automatically).
+- All /ar/ URLs listed return 200 locally.

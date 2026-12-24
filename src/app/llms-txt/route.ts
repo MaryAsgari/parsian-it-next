@@ -43,6 +43,17 @@ export function GET() {
     '### مقاله‌ها',
     ...BLOG_POSTS.filter((p) => p.copy.fa).map((p) => `- [${p.copy.fa!.title}](${B}/fa/blog/${p.slug}/): ${p.copy.fa!.excerpt}`),
     '',
+    '## العربية (Arabic, for the Gulf market)',
+    '',
+    'Arabic pages are written for companies in the UAE, Oman, Qatar and the wider Gulf. Fixed-price packages in USD: /ar/packages/.',
+    '',
+    `- [باقات بأسعار ثابتة](${B}/ar/packages/)`,
+    `- [مريم عسكري، المؤسسة والرئيسة التنفيذية](${B}/ar/about/maryam-askari/)`,
+    ...SERVICES.filter((s) => s.copy.ar).map((s) => `- [${s.copy.ar!.name}](${B}/ar/services/${s.slug}/): ${s.copy.ar!.metaDesc}`),
+    '',
+    '### المقالات',
+    ...BLOG_POSTS.filter((p) => p.copy.ar).map((p) => `- [${p.copy.ar!.title}](${B}/ar/blog/${p.slug}/): ${p.copy.ar!.excerpt}`),
+    '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
