@@ -107,6 +107,138 @@ export const BLOG_POSTS: BlogPost[] = [
     "date": "2026-12-20",
     "faDate": "۱۴۰۵/۰۹/۲۹",
     "copy": {
+      "en": {
+        "title": "Multilingual website SEO: how to get your English and Arabic pages found on Google",
+        "metaTitle": "Multilingual Website SEO: hreflang, URLs and RTL Done Right",
+        "excerpt": "Adding a second language does not make it visible on Google. This guide covers URL structure, hreflang, localized titles and right-to-left layout, so each language is found in its own market.",
+        "body": [
+          "Many companies selling across the Gulf and beyond have launched an English or Arabic version of their website, yet that version gets almost no visits from Google. The problem is rarely the translation; it is the structure. Google has to understand which language each page is in, where its other versions are and who should see it. This guide is based on how we built Parsian IT's own site in English, Arabic and Persian.",
+          "## 1. Give every language its own URL",
+          "If the language switches with a button but the URL stays the same, Google usually sees only one version. Each language needs its own address. The most common and simplest setup is a language folder on the same domain, such as example.com/en/ and example.com/ar/. It keeps the domain's authority shared across languages and is easy to manage. Translation widgets that swap text in the browser do not create new pages for search.",
+          "## 2. Set up hreflang correctly",
+          "hreflang tells Google which versions a page has in other languages. Each page should point to every version, including itself, and the links must go both ways: if the English page points to Arabic, the Arabic page must point back to English. Mark one version as x-default. Common mistakes:",
+          "- Pointing to the home page instead of the same page in the other language.",
+          "- Pointing to URLs that redirect or return 404.",
+          "- Missing return links from the other version.",
+          "- Wrong codes, such as a country code where a language code belongs.",
+          "Each version also needs its own canonical, not a canonical to the main language; otherwise Google treats the others as duplicates.",
+          "## 3. Write titles for how each market searches",
+          "A word-for-word translation of an English title is often not what Arabic speakers type. For example, someone looking for website design in Arabic may search «تصميم مواقع» or «تصميم متجر إلكتروني». Write the page title, meta description, headings and image alt text separately for each language, using the phrases that market actually uses.",
+          "## 4. Treat right-to-left layout seriously",
+          "Arabic and Persian pages should be fully right-to-left: menus, directional icons, forms, tables and sliders. Set the lang and dir attributes on every page and choose fonts that render each language well. A broken layout hurts visitor trust and conversions directly.",
+          "## 5. Sitemaps and structured data for every language",
+          "List every language version in your sitemap and write structured data, such as company information and FAQs, in the language of the page. In Google Search Console, check the page indexing report for each language folder to see which versions are indexed.",
+          "## 6. Real local content, not just translation",
+          "An Arabic or English version ranks when it speaks to that market: relevant prices or currency, related case studies, contact options that work in that country, and answers to that audience's questions. Pages that are only machine-translated rarely rank or convert.",
+          "## Short checklist",
+          "- A URL per language (for example /en/ and /ar/).",
+          "- Two-way hreflang with x-default.",
+          "- A self-referencing canonical on each version.",
+          "- Titles and descriptions written for each market's searches.",
+          "- Correct lang and dir, and a complete right-to-left layout.",
+          "- Every version in the sitemap.",
+          "- Indexing checked per language in Search Console.",
+          "If you want to add languages to your current site, or one version is not showing up on Google, we can review its structure and tell you where to start."
+        ],
+        "links": [
+          {
+            "href": "/en/services/multilingual-website-design/",
+            "label": "Multilingual website design"
+          },
+          {
+            "href": "/en/services/seo-services/",
+            "label": "SEO services"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Packages and prices"
+          },
+          {
+            "href": "/en/blog/headless-cms-or-classic-wordpress/",
+            "label": "Classic WordPress or headless?"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Why is the English or Arabic version of my site not showing on Google?",
+            "a": "Usually the structure, not the translation: languages share one URL, hreflang is missing or wrong, every version's canonical points to the main language, or titles were not written for how that market searches."
+          },
+          {
+            "q": "What is hreflang and how should it be set up?",
+            "a": "A tag that tells Google which versions a page has in other languages. Each page should point to every version, including itself, the links must go both ways, and one version should be marked x-default."
+          },
+          {
+            "q": "What is the best URL structure for a multilingual website?",
+            "a": "The most common and simplest setup is a language folder on the same domain, such as example.com/en/ and example.com/ar/. It keeps domain authority shared across languages."
+          }
+        ]
+      },
+      "ar": {
+        "title": "تحسين محركات البحث للمواقع متعددة اللغات: كيف تظهر نسختك العربية والإنجليزية في Google",
+        "metaTitle": "SEO للمواقع متعددة اللغات: hreflang والروابط والتصميم من اليمين لليسار",
+        "excerpt": "إضافة لغة ثانية لا تجعلها تظهر في Google. يشرح هذا الدليل بنية الروابط وhreflang والعناوين المحلية والتصميم من اليمين لليسار، حتى تظهر كل لغة في سوقها.",
+        "body": [
+          "أطلقت شركات كثيرة تبيع في الخليج وخارجه نسخة عربية أو إنجليزية من موقعها، لكن هذه النسخة لا تكاد تحصل على زيارات من Google. نادراً ما تكون المشكلة في الترجمة؛ إنها في البنية. يجب أن يفهم Google لغة كل صفحة، وأين نسخها الأخرى، ولمن يعرضها. هذا الدليل مبني على طريقة بنائنا لموقع بارسيان آي تي نفسه بالعربية والإنجليزية والفارسية.",
+          "## ١. رابط مستقل لكل لغة",
+          "إذا تغيّرت اللغة بزر مع بقاء الرابط نفسه، فغالباً سيرى Google نسخة واحدة فقط. تحتاج كل لغة إلى عنوانها الخاص. أبسط طريقة وأكثرها شيوعاً هي مجلد اللغة على النطاق نفسه، مثل example.com/ar/ وexample.com/en/. تحافظ هذه الطريقة على قوة النطاق مشتركة بين اللغات وإدارتها سهلة. أدوات الترجمة التي تغيّر النص في المتصفح لا تنشئ صفحات جديدة لمحركات البحث.",
+          "## ٢. اضبط hreflang بشكل صحيح",
+          "يخبر وسم hreflang محرك Google بالنسخ التي تملكها الصفحة بلغات أخرى. يجب أن تشير كل صفحة إلى جميع النسخ بما فيها نفسها، وأن تكون الإشارة متبادلة: إذا أشارت الصفحة العربية إلى الإنجليزية فيجب أن تشير الإنجليزية إلى العربية. وحدّد نسخة افتراضية بـ x-default. أخطاء شائعة:",
+          "- الإشارة إلى الصفحة الرئيسية بدل الصفحة نفسها باللغة الأخرى.",
+          "- الإشارة إلى روابط تُعاد توجيهها أو تعيد 404.",
+          "- غياب الرابط المتبادل من النسخة الأخرى.",
+          "- رموز خاطئة، مثل رمز دولة مكان رمز اللغة.",
+          "ويجب أن يكون لكل نسخة رابط canonical يشير إليها نفسها، لا إلى اللغة الرئيسية؛ وإلا اعتبر Google النسخ الأخرى مكررة.",
+          "## ٣. اكتب العناوين كما يبحث كل سوق",
+          "الترجمة الحرفية لعنوان إنجليزي ليست غالباً ما يكتبه المستخدم العربي. فمن يبحث عن تصميم المواقع بالعربية قد يكتب «تصميم مواقع» أو «تصميم متجر إلكتروني». اكتب عنوان الصفحة ووصف الميتا والعناوين الفرعية والنص البديل للصور لكل لغة على حدة، بالعبارات التي يستخدمها ذلك السوق فعلاً.",
+          "## ٤. التصميم من اليمين لليسار ليس تفصيلاً",
+          "يجب أن تكون الصفحات العربية والفارسية من اليمين لليسار بالكامل: القوائم والأيقونات الاتجاهية والنماذج والجداول وشرائح العرض. اضبط خاصيتي lang وdir في كل صفحة واختر خطوطاً تعرض كل لغة بشكل جيد. التخطيط المكسور يضر بثقة الزائر وبالتحويل مباشرة.",
+          "## ٥. خرائط الموقع والبيانات المنظمة لكل لغة",
+          "أدرج كل نسخة لغوية في خريطة الموقع، واكتب البيانات المنظمة مثل معلومات الشركة والأسئلة الشائعة بلغة الصفحة. وفي Google Search Console راجع تقرير فهرسة الصفحات لكل مجلد لغة لترى أي النسخ مفهرسة.",
+          "## ٦. محتوى محلي حقيقي، لا مجرد ترجمة",
+          "تتقدم النسخة العربية أو الإنجليزية في النتائج عندما تخاطب سوقها: أسعار أو عملة مناسبة، ودراسات حالة ذات صلة، ووسائل تواصل تعمل في ذلك البلد، وإجابات عن أسئلة ذلك الجمهور. الصفحات المترجمة آلياً فقط نادراً ما تحقق ترتيباً أو عملاء.",
+          "## قائمة مختصرة",
+          "- رابط مستقل لكل لغة (مثل /ar/ و/en/).",
+          "- hreflang متبادل مع x-default.",
+          "- canonical يشير إلى الصفحة نفسها في كل نسخة.",
+          "- عناوين وأوصاف مكتوبة لبحث كل سوق.",
+          "- lang وdir صحيحان وتخطيط كامل من اليمين لليسار.",
+          "- كل النسخ في خريطة الموقع.",
+          "- مراجعة الفهرسة لكل لغة في Search Console.",
+          "إذا أردت إضافة لغات إلى موقعك الحالي، أو كانت إحدى النسخ لا تظهر في Google، يمكننا مراجعة بنيته وإخبارك من أين تبدأ."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/multilingual-website-design/",
+            "label": "تصميم المواقع متعددة اللغات"
+          },
+          {
+            "href": "/ar/services/seo-services/",
+            "label": "خدمات تحسين محركات البحث"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "الباقات والأسعار"
+          },
+          {
+            "href": "/ar/blog/headless-cms-or-classic-wordpress/",
+            "label": "ووردبريس التقليدي أم البنية المنفصلة؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "لماذا لا تظهر النسخة العربية أو الإنجليزية من موقعي في Google؟",
+            "a": "غالباً بسبب البنية لا الترجمة: اللغات تشترك في رابط واحد، أو hreflang غائب أو خاطئ، أو كل النسخ تشير بـ canonical إلى اللغة الرئيسية، أو العناوين لم تُكتب كما يبحث ذلك السوق."
+          },
+          {
+            "q": "ما هو hreflang وكيف يُضبط؟",
+            "a": "وسم يخبر Google بالنسخ التي تملكها الصفحة بلغات أخرى. يجب أن تشير كل صفحة إلى جميع النسخ بما فيها نفسها، وأن تكون الإشارة متبادلة، وأن تُحدَّد نسخة افتراضية بـ x-default."
+          },
+          {
+            "q": "ما أفضل بنية روابط للموقع متعدد اللغات؟",
+            "a": "أبسط طريقة وأكثرها شيوعاً هي مجلد اللغة على النطاق نفسه، مثل example.com/ar/ وexample.com/en/، لأنها تحافظ على قوة النطاق مشتركة بين اللغات."
+          }
+        ]
+      },
       "fa": {
         "title": "سئوی سایت چندزبانه: چطور نسخهٔ انگلیسی و عربی سایت در گوگل دیده شود",
         "metaTitle": "سئو سایت چندزبانه؛ hreflang، آدرس هر زبان و راست‌به‌چپ",

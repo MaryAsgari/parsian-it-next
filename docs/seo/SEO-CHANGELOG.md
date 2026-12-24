@@ -1,5 +1,10 @@
 # SEO Changelog
 
+## 2026-12-24 (3) — multilingual SEO post in English and Arabic (Phase 2, GCC)
+- PR #15 merged (0ac5462): medical checklist post + Balad sameAs; GitLab push handled by the owner's push thread.
+- `/en/blog/multilingual-website-seo/` and `/ar/blog/multilingual-website-seo/` added (same structure, FAQs and checklist as fa, localized links). hreflang fa/en/ar + x-default now on the post; multilingual service chip shows on all three languages; post listed in llms.txt (en section).
+- Crawl: 217 URLs, all 200, 0 broken links, 0 orphans.
+
 ## 2026-12-24 (2) — medical cluster post, Balad
 - Balad listing «دفتر پارسیان آی تی» (https://balad.ir/p/7dEqreIOAdqR1l, approved 2026-12-24) added to Organization sameAs and the footer icons.
 - PR #14 live (verified: ar SEO page shows the facts box).
