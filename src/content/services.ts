@@ -335,7 +335,7 @@ export const SERVICES: Service[] = [
     related: [
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
-      { href: '/fa/blog/online-store-launch-checklist/', label: { fa: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی' } },
+      { href: '/fa/blog/online-store-launch-checklist/', label: { fa: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی', en: 'Store launch checklist', ar: 'قائمة إطلاق المتجر' } },
     ],
     copy: {
       en: {

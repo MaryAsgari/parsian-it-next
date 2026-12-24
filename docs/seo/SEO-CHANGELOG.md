@@ -98,3 +98,8 @@
 - Added English and Arabic versions of `/blog/wordpress-or-custom-website/` (body, comparison table, FAQ with FAQPage JSON-LD). Timelines only, no Toman prices; links point to the USD packages page.
 - The corporate service chip for this post now shows in en/ar.
 - Local crawl: 219 URLs, all 200, 0 broken links, 0 orphans; hreflang fa/en/ar + x-default verified.
+
+## 2026-12-24: en/ar "Online store launch checklist" (GCC phase 2)
+- Added English and Arabic versions of `/blog/online-store-launch-checklist/`. The Iran-specific parts (Enamad, Toman prices) were replaced with general advice on payment provider approval, trade licence, business documents and VAT. Timelines match the en/ar e-commerce service page.
+- The e-commerce service chip for this post now shows in en/ar.
+- Local crawl: 221 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
