@@ -19,6 +19,8 @@ export const SITE = {
   telegram: 'https://t.me/+OGH_gjS4dNw1ZDI0',
   /** Neshan map listing of the Qom office (owner, 2026-12-16) */
   neshan: 'https://nshn.ir/c6_bsVpFOxQGZ0',
+  /** Balad map listing «دفتر پارسیان آی تی» (owner, approved 2026-12-24) */
+  balad: 'https://balad.ir/p/7dEqreIOAdqR1l',
   /** company profiles on B2B directories, confirmed as ours by the owner (2026-12-16) */
   directories: [
     'https://www.goodfirms.co/company/parsian-it-group',

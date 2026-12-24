@@ -58,7 +58,7 @@ export const siteJsonLd = {
         sameAs: [SITE.youtube],
       },
       // Official profiles confirmed by the owner (2026-12-16). The Telegram invite link is not a public profile, so it is left out.
-      sameAs: [SITE.linkedin, SITE.instagram, SITE.youtube, SITE.neshan, ...SITE.directories],
+      sameAs: [SITE.linkedin, SITE.instagram, SITE.youtube, SITE.neshan, SITE.balad, ...SITE.directories],
       knowsLanguage: ['en', 'ar', 'fa'],
       knowsAbout: ['Web development', 'Mobile app development', 'AI agents', 'CRM development', 'SEO', 'Digital signage', 'Product management'],
     },

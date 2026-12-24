@@ -26,10 +26,11 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-25 | P2 | AIO: blog author byline + author Person | 3×3÷1 | done (PR #13) | — |
 | B-26 | P1 | AEO: short-answer lines (price, time, scope) at top of service pages | 4×3÷2 | done: 6 fa pages (PR #11, #13), 7 en/ar pages (PR #14) | — |
 | B-27 | P2 | GEO: comparison tables in posts | 3×3÷2 | done for 2 posts (PR #13) | — |
-| B-28 | P1 | GEO/AIO: identical NAP/names across listings; Balad in sameAs | 4×3÷1 | todo | Balad link, street addresses |
+| B-28 | P1 | GEO/AIO: identical NAP/names across listings; Balad in sameAs | 4×3÷1 | Balad in sameAs (PR #15); NAP check open | street addresses |
 | B-29 | P2 | Measure AI referrals in GA4 + monthly prompt check | 3×4÷1 | todo | GA4 access |
 | B-30 | P2 | SXO: query-intent vs landing page review | 3×4÷2 | todo | GSC access |
 | B-32 | P1 | New page: طراحی سایت پزشکی و کلینیک (real prices) | 4×3÷2 | done (PR #13) | — |
+| B-33 | P2 | Medical cluster post + chip | 3×3÷2 | done (PR #15) | — |
 | B-31 | P1 | AEO/GEO: post summary box, TOC anchors, FAQ + FAQPage, dateModified; llms.txt Persian section | 4×3÷2 | done (PR #8) | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
 | B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | todo | street addresses of Tehran and Qom offices |
