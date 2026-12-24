@@ -153,7 +153,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
-      { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت' } },
+      { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت', en: 'How much does a website cost?', ar: 'كم تكلفة الموقع؟' } },
       { href: '/fa/blog/wordpress-or-custom-website/', label: { fa: 'وردپرس یا سایت اختصاصی؟', en: 'WordPress or custom?', ar: 'ووردبريس أم موقع مخصص؟' } },
     ],
     copy: {
@@ -248,7 +248,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/services/corporate-website-design/', label: { fa: 'طراحی سایت شرکتی', en: 'Corporate website design', ar: 'تصميم مواقع الشركات' } },
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
       { href: '/fa/blog/medical-website-checklist/', label: { fa: 'چک‌لیست سایت پزشکی', en: 'Medical website checklist', ar: 'قائمة الموقع الطبي' } },
-      { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت' } },
+      { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت', en: 'How much does a website cost?', ar: 'كم تكلفة الموقع؟' } },
     ],
     copy: {
       en: {

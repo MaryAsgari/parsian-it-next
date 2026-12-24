@@ -665,6 +665,136 @@ export const BLOG_POSTS: BlogPost[] = [
     "date": "2026-12-17",
     "faDate": "۱۴۰۵/۰۹/۲۶",
     "copy": {
+      "en": {
+        "title": "How much does a website cost, and what are you paying for?",
+        "metaTitle": "How Much Does a Website Cost? What Drives the Price",
+        "excerpt": "Website cost depends on the type of site, WordPress or custom, ready theme or custom design, and the features you add. This guide explains what drives the price, using Parsian IT's published fixed-price packages.",
+        "body": [
+          "When you ask several companies for a website quote, the numbers can be far apart. Usually that's not because one is cheap and another expensive; they are quoting different things. This guide explains what drives the price of a website and what you are paying for, using Parsian IT's published fixed-price packages.",
+          "## Four decisions that affect the price most",
+          "- The type of site: a company or product site, an online store, or a web application with user accounts.",
+          "- WordPress or a custom build with Next.js and Node.js.",
+          "- A ready theme or a custom UI design.",
+          "- The features you add: online booking, integrations, multiple languages, AI.",
+          "## Real numbers from our packages",
+          "| Package | Price | Timeline | What it is |",
+          "| Launch Site | $2,500 | 3 weeks | A 5 to 8 page website that explains your product and turns visitors into leads |",
+          "| MVP Sprint | $9,500 | 8 weeks | The first working version of a web product, with sign-up, a user dashboard and an admin panel |",
+          "| AI Add-on | $3,500 | 3 to 4 weeks | An AI chat assistant or sales agent added to a product you already have |",
+          "Payment is by milestone: for the Launch Site, 50% to start and 50% on delivery. You see the work before each payment.",
+          "## What the base price includes",
+          "The Launch Site package includes 5 to 8 pages, UI design in Figma, a Next.js or WordPress build, a CMS so your team can edit content, basic SEO, analytics and a lead form. Full source code and accounts are handed over on final payment.",
+          "## Costs that are often left out of a quote",
+          "- Domain and hosting, which you usually pay for directly.",
+          "- Content: page text, product data, photos. If you don't have it, writing it is extra work.",
+          "- Paid themes, plugins or third-party services such as email, maps or payment providers.",
+          "- Translation and a second language, if you need English and Arabic.",
+          "Ask every company what their quote includes and excludes, so you compare like with like.",
+          "## How extra features raise the price",
+          "Anything outside a package, such as online booking with special rules, a customer portal, or integration with accounting, a CRM or inventory, is quoted separately as a fixed-price add-on before we build it. Integrations vary the most, because the effort depends on the other system.",
+          "## Costs after launch",
+          "A website needs updates, security patches, backups and small changes. Our monthly Care Plans start at $490 (updates, security patches, uptime monitoring and 5 hours of development); Growth is $1,200 and Scale is $2,400 a month. Budget for this from the start.",
+          "## How to set the right budget",
+          "Write down the goal of the site, the pages and features you need now, and what can wait for a second phase. Start with what brings customers, launch it, and add the rest once you see real data. If you send us that list, we'll give you a fixed quote within 48 hours."
+        ],
+        "links": [
+          {
+            "href": "/en/packages/",
+            "label": "Fixed-price packages"
+          },
+          {
+            "href": "/en/services/web-development/",
+            "label": "Web development"
+          },
+          {
+            "href": "/en/blog/wordpress-or-custom-website/",
+            "label": "WordPress or a custom website?"
+          },
+          {
+            "href": "/en/blog/mvp-before-the-full-system/",
+            "label": "Build an MVP before the full system"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How much does a website cost?",
+            "a": "At Parsian IT, the Launch Site package, a 5 to 8 page website with UI design, CMS, basic SEO and a lead form, is $2,500 and takes 3 weeks. A first working version of a web product (MVP Sprint) is $9,500 over 8 weeks."
+          },
+          {
+            "q": "Why are website quotes so different?",
+            "a": "Because companies quote different things: WordPress or custom, a ready theme or custom design, and different features. Ask what each quote includes and excludes."
+          },
+          {
+            "q": "How much does website maintenance cost?",
+            "a": "Our monthly Care Plans are $490 (Basic), $1,200 (Growth) and $2,400 (Scale), covering updates, security patches, monitoring and development hours."
+          }
+        ]
+      },
+      "ar": {
+        "title": "كم تكلفة بناء موقع إلكتروني، وعلى ماذا تدفع؟",
+        "metaTitle": "كم تكلفة الموقع الإلكتروني؟ ما الذي يحدد السعر",
+        "excerpt": "تعتمد تكلفة الموقع على نوعه، وهل هو ووردبريس أم مخصص، وقالب جاهز أم تصميم مخصص، والميزات التي تضيفها. يشرح هذا الدليل ما يحدد السعر من خلال باقات بارسيان آي تي المنشورة بأسعار ثابتة.",
+        "body": [
+          "عندما تطلب عروض أسعار لموقع من عدة شركات، قد تتباعد الأرقام كثيراً. والسبب عادة ليس أن إحداها رخيصة والأخرى غالية، بل أنها تسعّر أشياء مختلفة. يشرح هذا الدليل ما يحدد سعر الموقع وعلى ماذا تدفع، من خلال باقات بارسيان آي تي المنشورة بأسعار ثابتة.",
+          "## أربعة قرارات تؤثر في السعر أكثر من غيرها",
+          "- نوع الموقع: موقع شركة أو منتج، أو متجر إلكتروني، أو تطبيق ويب بحسابات مستخدمين.",
+          "- ووردبريس أم بناء مخصص بـ Next.js وNode.js.",
+          "- قالب جاهز أم تصميم واجهات مخصص.",
+          "- الميزات التي تضيفها: الحجز الإلكتروني، والربط بأنظمة أخرى، وتعدد اللغات، والذكاء الاصطناعي.",
+          "## أرقام حقيقية من باقاتنا",
+          "| الباقة | السعر | المدة | ما هي |",
+          "| موقع الإطلاق | $2,500 | 3 أسابيع | موقع من 5 إلى 8 صفحات يعرّف بمنتجك ويحوّل الزوار إلى عملاء محتملين |",
+          "| النسخة الأولية MVP | $9,500 | 8 أسابيع | النسخة العاملة الأولى من منتج ويب، بتسجيل ولوحة مستخدم ولوحة إدارة |",
+          "| إضافة الذكاء الاصطناعي | $3,500 | من 3 إلى 4 أسابيع | مساعد محادثة أو وكيل مبيعات ذكي يضاف إلى منتج تملكه |",
+          "الدفع على مراحل: في باقة موقع الإطلاق، 50% عند البدء و50% عند التسليم. وترى العمل قبل كل دفعة.",
+          "## ما الذي يشمله السعر الأساسي",
+          "تشمل باقة موقع الإطلاق من 5 إلى 8 صفحات، وتصميم الواجهات في Figma، والتطوير بـ Next.js أو WordPress، ونظام إدارة محتوى يتيح لفريقك التعديل، وتهيئة أساسية لمحركات البحث، وأدوات تحليل الزيارات، ونموذجاً لاستقبال العملاء المحتملين. ويُسلَّم الكود المصدري والحسابات كاملة عند الدفعة الأخيرة.",
+          "## تكاليف تُغفل غالباً في عروض الأسعار",
+          "- النطاق والاستضافة، وتدفعها عادة مباشرة.",
+          "- المحتوى: نصوص الصفحات وبيانات المنتجات والصور. وإذا لم تكن جاهزة، فكتابتها عمل إضافي.",
+          "- القوالب والإضافات المدفوعة أو الخدمات الخارجية مثل البريد والخرائط ومزودي الدفع.",
+          "- الترجمة واللغة الثانية، إذا كنت تحتاج العربية والإنجليزية.",
+          "اسأل كل شركة عما يشمله عرضها وما لا يشمله، لتقارن بين أمور متماثلة.",
+          "## كيف ترفع الميزات الإضافية السعر",
+          "أي شيء خارج الباقة، مثل الحجز بقواعد خاصة أو بوابة للعملاء أو الربط بالمحاسبة أو نظام CRM أو المخزون، نسعّره بشكل منفصل كإضافة بسعر ثابت قبل تنفيذه. والربط بالأنظمة هو الأكثر تفاوتاً، لأن الجهد يعتمد على النظام الآخر.",
+          "## تكاليف ما بعد الإطلاق",
+          "يحتاج الموقع إلى تحديثات وإصلاحات أمنية ونسخ احتياطي وتعديلات صغيرة. تبدأ خطط الرعاية الشهرية لدينا من $490 (تحديثات وإصلاحات أمنية ومراقبة التشغيل و5 ساعات تطوير)، وخطة Growth بـ $1,200 وخطة Scale بـ $2,400 شهرياً. ضع هذا في الميزانية من البداية.",
+          "## كيف تحدد الميزانية المناسبة",
+          "اكتب هدف الموقع والصفحات والميزات التي تحتاجها الآن وما يمكن تأجيله لمرحلة ثانية. ابدأ بما يجلب العملاء، وأطلقه، ثم أضف الباقي بعد أن ترى بيانات حقيقية. وإذا أرسلت لنا هذه القائمة، نقدّم لك عرض سعر ثابتاً خلال 48 ساعة."
+        ],
+        "links": [
+          {
+            "href": "/ar/packages/",
+            "label": "باقات بأسعار ثابتة"
+          },
+          {
+            "href": "/ar/services/web-development/",
+            "label": "تطوير المواقع"
+          },
+          {
+            "href": "/ar/blog/wordpress-or-custom-website/",
+            "label": "ووردبريس أم موقع مخصص؟"
+          },
+          {
+            "href": "/ar/blog/mvp-before-the-full-system/",
+            "label": "ابدأ بنسخة أولية قبل النظام الكامل"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "كم تكلفة بناء موقع إلكتروني؟",
+            "a": "في بارسيان آي تي، باقة موقع الإطلاق، وهي موقع من 5 إلى 8 صفحات بتصميم واجهات ونظام إدارة محتوى وتهيئة أساسية لمحركات البحث ونموذج للعملاء المحتملين، سعرها $2,500 وتستغرق 3 أسابيع. والنسخة العاملة الأولى من منتج ويب (MVP) سعرها $9,500 خلال 8 أسابيع."
+          },
+          {
+            "q": "لماذا تختلف عروض أسعار المواقع كثيراً؟",
+            "a": "لأن الشركات تسعّر أشياء مختلفة: ووردبريس أم مخصص، وقالب جاهز أم تصميم مخصص، وميزات مختلفة. اسأل عما يشمله كل عرض وما لا يشمله."
+          },
+          {
+            "q": "كم تكلفة صيانة الموقع؟",
+            "a": "خطط الرعاية الشهرية لدينا بـ $490 (Basic) و$1,200 (Growth) و$2,400 (Scale)، وتشمل التحديثات والإصلاحات الأمنية والمراقبة وساعات التطوير."
+          }
+        ]
+      },
       "fa": {
         "title": "هزینهٔ طراحی سایت در ۱۴۰۵ از چه چیزهایی تشکیل می‌شود؟",
         "metaTitle": "هزینه طراحی سایت ۱۴۰۵؛ چه چیزهایی قیمت را تعیین می‌کند",
