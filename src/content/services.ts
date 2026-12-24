@@ -154,7 +154,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
       { href: '/fa/services/seo-services/', label: { fa: 'خدمات سئو', en: 'SEO services', ar: 'خدمات تحسين محركات البحث' } },
       { href: '/fa/blog/website-design-cost/', label: { fa: 'هزینهٔ طراحی سایت' } },
-      { href: '/fa/blog/wordpress-or-custom-website/', label: { fa: 'وردپرس یا سایت اختصاصی؟' } },
+      { href: '/fa/blog/wordpress-or-custom-website/', label: { fa: 'وردپرس یا سایت اختصاصی؟', en: 'WordPress or custom?', ar: 'ووردبريس أم موقع مخصص؟' } },
     ],
     copy: {
       en: {

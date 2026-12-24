@@ -472,6 +472,142 @@ export const BLOG_POSTS: BlogPost[] = [
     "faDate": "۱۴۰۵/۰۹/۲۶",
     "updated": "2026-12-21",
     "copy": {
+      "en": {
+        "title": "WordPress or a custom website? A practical guide for businesses",
+        "metaTitle": "WordPress or Custom Website: Which Is Right for Your Business?",
+        "excerpt": "WordPress is faster and cheaper to launch; a custom site gives you more flexibility and speed. This guide helps you choose based on your business, budget and plans for the next few years.",
+        "body": [
+          "One of the first questions anyone asks when planning a website is whether it should be built on WordPress or custom-built. The right answer depends on your business, your budget and your plans for the next few years, not on which technology is newer. This guide explains the differences in plain terms.",
+          "## What is WordPress, and what is a custom website?",
+          "WordPress is a ready-made content management system that is extended with themes and plugins. Much of the work already exists, and we configure and customize it for your business. A custom website is coded from scratch; at Parsian IT we usually use React and Next.js for the front end and Node.js for the back end and admin panel.",
+          "## When is WordPress the better choice?",
+          "- A corporate, personal or clinic website that is mostly about presenting your work and publishing content.",
+          "- An online store with standard products and a standard checkout.",
+          "- Your team wants to add articles and products themselves.",
+          "- Budget and time are limited and you want to launch soon.",
+          "For example, a corporate site on WordPress with a ready theme usually takes 2 to 3 weeks; with a custom design or a custom build it takes 5 to 10 weeks, from the day content and access are ready.",
+          "## When is a custom website worth it?",
+          "- The site needs features no plugin offers well, such as a customer portal, complex price calculation or booking with special rules.",
+          "- It has to connect to other systems: accounting, inventory, a CRM or your internal software.",
+          "- You have high traffic or speed is critical.",
+          "- The site will grow into a software product developed over several years.",
+          "## Side-by-side comparison",
+          "| Criterion | WordPress | Custom website (Next.js and Node.js) |",
+          "| Upfront cost | Lower, because much of the work already exists | Higher, because it is built from scratch |",
+          "| Time to launch | Corporate site: 2 to 3 weeks with a ready theme | 5 to 10 weeks |",
+          "| Speed | Good, with a light theme and the right setup | Usually faster |",
+          "| Security and maintenance | Needs regular theme and plugin updates | Fewer third-party plugins; changes need a developer |",
+          "| SEO | Can rank well | Can rank well |",
+          "| Content editing | The familiar WordPress dashboard | A custom content admin panel |",
+          "| Best for | Content sites and standard stores | Special features, integrations, high traffic |",
+          "Either way, what decides rankings is content, structure and speed, not the name of the technology.",
+          "## Common mistakes",
+          "The first mistake is choosing a custom build for a site that only presents the company; budget that could go into content and marketing goes into code. The second is the opposite: building a complex system out of dozens of WordPress plugins, which becomes slow and fragile and eventually has to be rebuilt.",
+          "## A middle path",
+          "If you are still unsure, start with WordPress and build the special features alongside it, or build the front end with Next.js and read content from WordPress. We explain the second approach in our article on classic versus headless WordPress.",
+          "If you like, send us what your site needs and we will tell you which path makes more sense and quote both."
+        ],
+        "links": [
+          {
+            "href": "/en/packages/",
+            "label": "Fixed-price packages"
+          },
+          {
+            "href": "/en/services/web-development/",
+            "label": "Web development"
+          },
+          {
+            "href": "/en/services/corporate-website-design/",
+            "label": "Corporate website design"
+          },
+          {
+            "href": "/en/blog/headless-cms-or-classic-wordpress/",
+            "label": "Classic WordPress or headless?"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "Is WordPress or a custom website better?",
+            "a": "For a corporate, personal or clinic site, or a store with a standard checkout and a limited budget, WordPress is usually the better choice. If the site needs special features, integrations with accounting or a CRM, high traffic or years of development, a custom site is worth it."
+          },
+          {
+            "q": "How long does each take?",
+            "a": "A corporate site on WordPress with a ready theme usually takes 2 to 3 weeks; with a custom design or a custom build, 5 to 10 weeks, from the day content and access are ready."
+          },
+          {
+            "q": "Does a WordPress site rank worse on Google?",
+            "a": "No. Both can rank well. Content, structure and speed decide rankings, not the technology."
+          }
+        ]
+      },
+      "ar": {
+        "title": "ووردبريس أم موقع مخصص؟ دليل عملي للشركات",
+        "metaTitle": "ووردبريس أم موقع مخصص: أيهما يناسب شركتك؟",
+        "excerpt": "ووردبريس أسرع وأقل تكلفة في الإطلاق، والموقع المخصص يمنحك مرونة وسرعة أكبر. يساعدك هذا الدليل على الاختيار حسب نشاطك وميزانيتك وخططك للسنوات القادمة.",
+        "body": [
+          "من أول الأسئلة عند التخطيط لموقع: هل يُبنى على ووردبريس أم يُبنى خصيصاً؟ الإجابة الصحيحة تعتمد على نشاطك وميزانيتك وخططك للسنوات القادمة، لا على أي تقنية أحدث. يشرح هذا الدليل الفروق بلغة بسيطة.",
+          "## ما هو ووردبريس، وما هو الموقع المخصص؟",
+          "ووردبريس نظام جاهز لإدارة المحتوى يُكمَّل بالقوالب والإضافات. جزء كبير من العمل موجود مسبقاً، ونحن نضبطه ونخصصه لنشاطك. أما الموقع المخصص فيُبرمج من الصفر؛ وفي بارسيان آي تي نستخدم عادة React وNext.js للواجهة وNode.js للخادم ولوحة الإدارة.",
+          "## متى يكون ووردبريس الخيار الأفضل؟",
+          "- موقع شركة أو موقع شخصي أو موقع عيادة يركز على التعريف ونشر المحتوى.",
+          "- متجر إلكتروني بمنتجات ومسار شراء قياسي.",
+          "- فريقك يريد إضافة المقالات والمنتجات بنفسه.",
+          "- الميزانية والوقت محدودان وتريد الإطلاق قريباً.",
+          "مثلاً، موقع الشركة على ووردبريس بقالب جاهز يستغرق عادة من أسبوعين إلى ثلاثة، وبتصميم مخصص أو موقع مبني خصيصاً من 5 إلى 10 أسابيع، من يوم جاهزية المحتوى والصلاحيات.",
+          "## متى يستحق الموقع المخصص؟",
+          "- يحتاج الموقع إلى ميزات لا توفرها الإضافات جيداً، مثل بوابة للعملاء أو حساب أسعار معقد أو حجز بقواعد خاصة.",
+          "- يجب ربطه بأنظمة أخرى: المحاسبة أو المخزون أو نظام CRM أو برامجك الداخلية.",
+          "- لديك زيارات عالية أو السرعة حاسمة.",
+          "- سيتحول الموقع إلى منتج برمجي يتطور لسنوات.",
+          "## مقارنة جنباً إلى جنب",
+          "| المعيار | ووردبريس | موقع مخصص (Next.js وNode.js) |",
+          "| التكلفة الأولية | أقل، لأن جزءاً كبيراً من العمل جاهز | أعلى، لأنه يُبنى من الصفر |",
+          "| مدة الإطلاق | موقع الشركة: من أسبوعين إلى ثلاثة بقالب جاهز | من 5 إلى 10 أسابيع |",
+          "| السرعة | جيدة مع قالب خفيف وإعداد صحيح | أسرع عادة |",
+          "| الأمان والصيانة | يحتاج تحديثاً منتظماً للقالب والإضافات | إضافات خارجية أقل؛ التعديلات تحتاج مطوراً |",
+          "| محركات البحث | يمكن أن يتصدر النتائج | يمكن أن يتصدر النتائج |",
+          "| تحرير المحتوى | لوحة ووردبريس المألوفة | لوحة إدارة محتوى مخصصة |",
+          "| الأنسب لـ | مواقع المحتوى والمتاجر القياسية | الميزات الخاصة والربط والزيارات العالية |",
+          "في الحالتين، ما يحدد الترتيب هو المحتوى والبنية والسرعة، لا اسم التقنية.",
+          "## أخطاء شائعة",
+          "الخطأ الأول اختيار موقع مخصص لموقع يعرّف بالشركة فقط؛ فتذهب ميزانية كان يمكن صرفها على المحتوى والتسويق إلى البرمجة. والخطأ الثاني عكسه: بناء نظام معقد من عشرات إضافات ووردبريس، فيصبح بطيئاً وهشاً ويضطر صاحبه في النهاية لإعادة بنائه.",
+          "## طريق وسط",
+          "إذا لم تكن متأكداً بعد، ابدأ بووردبريس وابنِ الميزات الخاصة إلى جانبه، أو ابنِ الواجهة بـ Next.js واقرأ المحتوى من ووردبريس. نشرح الطريقة الثانية في مقالنا عن ووردبريس التقليدي والبنية المنفصلة.",
+          "إذا رغبت، أرسل لنا احتياجات موقعك وسنخبرك أي الطريقين أنسب ونقدّم عرض سعر لكليهما."
+        ],
+        "links": [
+          {
+            "href": "/ar/packages/",
+            "label": "باقات بأسعار ثابتة"
+          },
+          {
+            "href": "/ar/services/web-development/",
+            "label": "تطوير المواقع"
+          },
+          {
+            "href": "/ar/services/corporate-website-design/",
+            "label": "تصميم مواقع الشركات"
+          },
+          {
+            "href": "/ar/blog/headless-cms-or-classic-wordpress/",
+            "label": "ووردبريس التقليدي أم البنية المنفصلة؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "أيهما أفضل: ووردبريس أم موقع مخصص؟",
+            "a": "لموقع شركة أو موقع شخصي أو عيادة، أو متجر بمسار شراء قياسي وميزانية محدودة، يكون ووردبريس عادة الخيار الأفضل. وإذا احتاج الموقع ميزات خاصة أو ربطاً بالمحاسبة أو CRM أو زيارات عالية أو تطويراً لسنوات، فالموقع المخصص يستحق."
+          },
+          {
+            "q": "كم يستغرق كل منهما؟",
+            "a": "موقع الشركة على ووردبريس بقالب جاهز يستغرق عادة من أسبوعين إلى ثلاثة، وبتصميم مخصص أو موقع مبني خصيصاً من 5 إلى 10 أسابيع، من يوم جاهزية المحتوى والصلاحيات."
+          },
+          {
+            "q": "هل يظهر موقع ووردبريس أضعف في Google؟",
+            "a": "لا. كلاهما يمكن أن يتصدر النتائج. المحتوى والبنية والسرعة هي ما يحدد الترتيب، لا التقنية."
+          }
+        ]
+      },
       "fa": {
         "title": "وردپرس یا سایت اختصاصی؟ راهنمای انتخاب برای کسب‌وکارها",
         "metaTitle": "وردپرس یا سایت اختصاصی؛ کدام برای کسب‌وکار شما بهتر است",
