@@ -75,6 +75,11 @@ export const SERVICES: Service[] = [
           { title: 'Multilingual and RTL', desc: 'English, Arabic and Persian versions with proper right-to-left layouts, hreflang and translated metadata.' },
         ],
         fit: 'For startups launching a first version, and companies replacing a slow or hard-to-change website or internal tool.',
+        quick: [
+          { k: 'Stack', v: 'Next.js and React, Node.js or Python, WordPress or WooCommerce when you edit content yourself' },
+          { k: 'First version of a web app', v: 'Usually 6 to 12 weeks, with a reviewable version at the end of every short cycle' },
+          { k: 'Languages', v: 'English, Arabic and Persian, with right-to-left layout and a URL per language' },
+        ],
         faqs: [
           { q: 'Which technologies do you use for web development?', a: 'Mostly Next.js and React on the front end, Node.js or Python on the back end, and WordPress or WooCommerce when the client needs to edit content and products themselves. We choose per project, not by habit.' },
           { q: 'Can you build a website in English and Arabic?', a: 'Yes. We build multilingual sites with a proper right-to-left Arabic layout, separate URLs per language and hreflang, so each version can rank in its own market.' },
@@ -94,6 +99,11 @@ export const SERVICES: Service[] = [
           { title: 'تعدد اللغات ودعم RTL', desc: 'نسخ عربية وإنجليزية بتخطيط صحيح من اليمين إلى اليسار وروابط مستقلة لكل لغة.' },
         ],
         fit: 'للشركات الناشئة التي تطلق نسختها الأولى، وللشركات التي تريد استبدال موقع أو أداة داخلية بطيئة أو صعبة التعديل.',
+        quick: [
+          { k: 'التقنيات', v: 'Next.js وReact، وNode.js أو Python، وووردبريس أو ووكومرس عندما تدير المحتوى بنفسك' },
+          { k: 'النسخة الأولى من تطبيق الويب', v: 'عادة من 6 إلى 12 أسبوعاً، مع نسخة قابلة للمراجعة في نهاية كل دورة قصيرة' },
+          { k: 'اللغات', v: 'العربية والإنجليزية والفارسية، بتخطيط من اليمين لليسار ورابط مستقل لكل لغة' },
+        ],
         faqs: [
           { q: 'ما التقنيات التي تستخدمونها في تطوير المواقع؟', a: 'غالبًا Next.js وReact للواجهة، وNode.js أو Python للخادم، وووردبريس أو WooCommerce عندما يحتاج العميل إلى تعديل المحتوى والمنتجات بنفسه. نختار التقنية حسب المشروع.' },
           { q: 'هل يمكنكم بناء موقع باللغتين العربية والإنجليزية؟', a: 'نعم. نبني مواقع متعددة اللغات بتخطيط عربي صحيح من اليمين إلى اليسار، وروابط مستقلة لكل لغة، حتى تظهر كل نسخة في سوقها.' },
@@ -161,6 +171,11 @@ export const SERVICES: Service[] = [
           { title: 'Multilingual versions', desc: 'English, Arabic and Persian versions with a correct right-to-left layout and a URL per language.' },
         ],
         fit: 'For service companies, manufacturers, consultancies and clinics whose current site is outdated, slow or does not bring in enquiries.',
+        quick: [
+          { k: 'Timeline', v: '2 to 3 weeks on WordPress with a ready theme; 5 to 10 weeks with a custom design or custom build' },
+          { k: 'Included', v: 'About, services, projects, team and contact pages, lead forms, articles and a CMS' },
+          { k: 'Content', v: 'You provide text and images; page copywriting is an add-on' },
+        ],
         faqs: [
           { q: 'WordPress or a custom corporate site?', a: 'WordPress is faster and cheaper and your team can edit it easily. A custom Next.js site suits companies that need custom features, very high speed or integrations with internal systems.' },
           { q: 'How long does a corporate website take?', a: 'Usually 2 to 3 weeks on WordPress with a ready theme, and 5 to 10 weeks with a custom design or a custom-built site, from the day content and access are ready.' },
@@ -181,6 +196,11 @@ export const SERVICES: Service[] = [
           { title: 'نسخ متعددة اللغات', desc: 'نسخ عربية وإنجليزية وفارسية بتخطيط صحيح من اليمين لليسار ورابط مستقل لكل لغة.' },
         ],
         fit: 'لشركات الخدمات والمصانع والاستشارات والعيادات التي أصبح موقعها قديماً أو بطيئاً أو لا يجلب طلبات.',
+        quick: [
+          { k: 'المدة', v: 'من أسبوعين إلى ثلاثة على ووردبريس بقالب جاهز؛ من 5 إلى 10 أسابيع بتصميم مخصص أو موقع مبني خصيصاً' },
+          { k: 'يشمل', v: 'صفحات من نحن والخدمات والمشاريع والفريق والتواصل، ونماذج الطلب، والمقالات، ولوحة إدارة' },
+          { k: 'المحتوى', v: 'تقدّم النصوص والصور؛ كتابة المحتوى خدمة إضافية' },
+        ],
         faqs: [
           { q: 'ووردبريس أم موقع مخصص؟', a: 'ووردبريس أسرع وأقل تكلفة ويسهل على فريقك تعديله. الموقع المخصص بـ Next.js يناسب الشركات التي تحتاج ميزات خاصة أو سرعة عالية جداً أو ربطاً مع أنظمة داخلية.' },
           { q: 'كم يستغرق تصميم موقع الشركة؟', a: 'عادة من أسبوعين إلى ثلاثة على ووردبريس بقالب جاهز، ومن 5 إلى 10 أسابيع بتصميم مخصص أو موقع مبني خصيصاً، من يوم جاهزية المحتوى والصلاحيات.' },
@@ -243,6 +263,11 @@ export const SERVICES: Service[] = [
           { title: 'Fast, mobile-first and SEO-ready', desc: 'Most patients search on their phone: mobile layout, speed, structured data and a sitemap are included.' },
         ],
         fit: 'For clinics, specialist doctors, dental practices and beauty centres whose site is outdated or does not bring in appointment requests.',
+        quick: [
+          { k: 'Included', v: 'Doctor and service pages, health articles and an appointment request form' },
+          { k: 'Online booking', v: 'Online booking with your rules and patient panels are scoped separately' },
+          { k: 'Built for mobile', v: 'Mobile layout, speed, structured data and a sitemap' },
+        ],
         faqs: [
           { q: 'WordPress or a custom site for a clinic?', a: 'WordPress suits most clinics: it is faster to launch and easy to edit. A custom site suits clinics that need a request-management panel, patient accounts or integrations.' },
           { q: 'Can patients book online?', a: 'The base package includes an appointment request form. Online booking with your own rules, patient records and patient panels are scoped separately after a technical review.' },
@@ -261,6 +286,11 @@ export const SERVICES: Service[] = [
           { title: 'سريع ومناسب للجوال', desc: 'معظم المرضى يبحثون من الهاتف: تصميم للجوال وسرعة وبيانات منظمة وخريطة موقع.' },
         ],
         fit: 'للعيادات والأطباء المتخصصين وعيادات الأسنان ومراكز التجميل التي أصبح موقعها قديماً أو لا يجلب طلبات مواعيد.',
+        quick: [
+          { k: 'يشمل', v: 'صفحات الأطباء والخدمات ومقالات صحية ونموذج طلب موعد' },
+          { k: 'الحجز الإلكتروني', v: 'الحجز بقواعدك الخاصة ولوحات المرضى تُقدَّر بشكل منفصل' },
+          { k: 'للجوال أولاً', v: 'تصميم للجوال وسرعة وبيانات منظمة وخريطة موقع' },
+        ],
         faqs: [
           { q: 'ووردبريس أم موقع مخصص للعيادة؟', a: 'ووردبريس يناسب معظم العيادات: أسرع في الإطلاق وسهل التعديل. الموقع المخصص يناسب العيادات التي تحتاج لوحة لإدارة الطلبات أو حسابات للمرضى أو ربطاً مع أنظمة أخرى.' },
           { q: 'هل يمكن للمرضى الحجز عبر الإنترنت؟', a: 'الباقة الأساسية تتضمن نموذج طلب موعد. الحجز الإلكتروني بقواعدك الخاصة وملفات المرضى ولوحات المرضى تُقدَّر بشكل منفصل بعد مراجعة تقنية.' },
@@ -321,6 +351,11 @@ export const SERVICES: Service[] = [
           { title: 'Multilingual and RTL', desc: 'English, Arabic and Persian storefronts with correct right-to-left layout and a separate URL for each language.' },
         ],
         fit: 'For brands moving from Instagram or a marketplace to their own store, and for shops whose current site is slow or cannot handle their products.',
+        quick: [
+          { k: 'Timeline', v: 'WooCommerce: 3 to 5 weeks with a ready theme, 2 to 3 months with a custom design; custom store: 2 to 4 months' },
+          { k: 'Included', v: 'Store pages, customer accounts, one payment gateway, standard shipping and your first 20 products' },
+          { k: 'Add-ons', v: 'Virtual try-on, 3D configurators and shoppable video from our own widgets' },
+        ],
         faqs: [
           { q: 'WooCommerce or a custom store?', a: 'WooCommerce is faster to launch and easy for your team to run. A custom Next.js and Node.js store suits complex catalogues, custom checkout flows, high traffic or integrations with accounting and stock systems.' },
           { q: 'Can you add virtual try-on or a 3D configurator?', a: 'Yes. They are our own products, so they can be added to a new store or to the one you already have. Each has its own price list on our widget pricing page.' },
@@ -341,6 +376,11 @@ export const SERVICES: Service[] = [
           { title: 'متعدد اللغات ومن اليمين لليسار', desc: 'واجهات بالعربية والإنجليزية والفارسية بتخطيط صحيح ورابط مستقل لكل لغة.' },
         ],
         fit: 'للعلامات التي تنتقل من إنستغرام أو من منصات البيع إلى متجرها الخاص، وللمتاجر التي أصبح موقعها بطيئاً أو لا يناسب منتجاتها.',
+        quick: [
+          { k: 'المدة', v: 'ووكومرس: من 3 إلى 5 أسابيع بقالب جاهز، ومن شهرين إلى ثلاثة بتصميم مخصص؛ المتجر المخصص: من شهرين إلى أربعة' },
+          { k: 'يشمل', v: 'صفحات المتجر وحسابات العملاء وبوابة دفع واحدة وشحن قياسي وأول 20 منتجاً' },
+          { k: 'إضافات', v: 'القياس الافتراضي والعرض ثلاثي الأبعاد والفيديو القابل للتسوق من منتجاتنا' },
+        ],
         faqs: [
           { q: 'ووكومرس أم متجر مخصص؟', a: 'ووكومرس أسرع في الإطلاق وسهل الإدارة. المتجر المخصص بـ Next.js وNode.js يناسب الكتالوجات المعقدة ومسارات الشراء الخاصة والزيارات العالية والربط مع أنظمة المحاسبة والمخزون.' },
           { q: 'هل يمكن إضافة القياس الافتراضي أو العرض ثلاثي الأبعاد؟', a: 'نعم، فهي من منتجاتنا ويمكن إضافتها إلى متجر جديد أو إلى متجرك الحالي، ولكل منها قائمة أسعار في صفحة أسعار الودجات.' },
@@ -404,6 +444,11 @@ export const SERVICES: Service[] = [
           { title: 'Same-page language switcher', desc: 'Visitors switch language and stay on the same page, and your team edits every language from one admin panel.' },
         ],
         fit: 'For companies selling in the Gulf, Iraq or Iran as well as internationally, and for brands whose current site has one good language and weak translations.',
+        quick: [
+          { k: 'Languages', v: 'English, Arabic and Persian with correct right-to-left layout' },
+          { k: 'SEO setup', v: 'A URL per language, hreflang and a sitemap per language' },
+          { k: 'Existing sites', v: 'We can add a language after reviewing how the site is built' },
+        ],
         faqs: [
           { q: 'Do you translate the content?', a: 'We can write or edit the content in Persian, and work with your translated English and Arabic text. Translation services can be added and are quoted separately.' },
           { q: 'Will each language rank separately in Google?', a: 'That is the goal of the setup: separate URLs, hreflang links between versions and metadata per language let Google show the right version to each market. Rankings still depend on content and competition.' },
@@ -423,6 +468,11 @@ export const SERVICES: Service[] = [
           { title: 'تبديل اللغة في الصفحة نفسها', desc: 'يبدّل الزائر اللغة ويبقى في الصفحة نفسها، ويحرر فريقك كل اللغات من لوحة إدارة واحدة.' },
         ],
         fit: 'للشركات التي تبيع في الخليج والعراق وإيران وعلى المستوى الدولي، وللعلامات التي لديها لغة واحدة جيدة وترجمات ضعيفة.',
+        quick: [
+          { k: 'اللغات', v: 'العربية والإنجليزية والفارسية بتخطيط صحيح من اليمين لليسار' },
+          { k: 'تهيئة محركات البحث', v: 'رابط مستقل لكل لغة وhreflang وخريطة موقع لكل لغة' },
+          { k: 'المواقع الحالية', v: 'يمكن إضافة لغة بعد مراجعة طريقة بناء الموقع' },
+        ],
         faqs: [
           { q: 'هل تترجمون المحتوى؟', a: 'نكتب المحتوى الفارسي أو نحرره، ونعمل على النصوص الإنجليزية والعربية المترجمة التي تقدمها. يمكن إضافة خدمة الترجمة بعرض سعر منفصل.' },
           { q: 'هل ستظهر كل لغة في جوجل بشكل مستقل؟', a: 'هذا هدف الإعداد: روابط مستقلة وhreflang بين النسخ وبيانات وصفية لكل لغة تساعد جوجل على عرض النسخة المناسبة لكل سوق. الترتيب يعتمد أيضاً على المحتوى والمنافسة.' },
@@ -482,6 +532,11 @@ export const SERVICES: Service[] = [
           { title: 'Product management', desc: 'Scope, specs, milestones and weekly demos, so you see working software before each payment.' },
         ],
         fit: 'For companies whose processes no longer fit ready-made software, and for founders building a first product that has to work with real users.',
+        quick: [
+          { k: 'Price', v: 'A fixed price for a defined first version, after a short discovery; paid by milestones' },
+          { k: 'First version', v: 'Usually 6 to 12 weeks, in short cycles you can review' },
+          { k: 'Source code', v: 'Handed over to you once the project is paid in full' },
+        ],
         faqs: [
           { q: 'How much does custom software cost?', a: 'It depends on scope. We start with a short discovery, then give a fixed price for a clearly defined first version, paid by milestones.' },
           { q: 'How long does the first version take?', a: 'A focused first version usually takes 6 to 12 weeks. Work is split into short cycles, each ending with a version you can review.' },
@@ -502,6 +557,11 @@ export const SERVICES: Service[] = [
           { title: 'إدارة المنتج', desc: 'نطاق ومواصفات ومراحل وعروض أسبوعية، لترى برمجيات تعمل قبل كل دفعة.' },
         ],
         fit: 'للشركات التي لم تعد إجراءاتها تناسب البرمجيات الجاهزة، وللمؤسسين الذين يبنون منتجاً أولاً يجب أن يعمل مع مستخدمين حقيقيين.',
+        quick: [
+          { k: 'السعر', v: 'سعر ثابت لنسخة أولى محددة بعد مرحلة استكشاف قصيرة؛ الدفع على مراحل' },
+          { k: 'النسخة الأولى', v: 'عادة من 6 إلى 12 أسبوعاً، في دورات قصيرة قابلة للمراجعة' },
+          { k: 'الشيفرة المصدرية', v: 'تُسلَّم لك بعد سداد قيمة المشروع كاملة' },
+        ],
         faqs: [
           { q: 'كم تكلفة البرمجيات المخصصة؟', a: 'تعتمد على النطاق. نبدأ بمرحلة استكشاف قصيرة، ثم نقدم سعراً ثابتاً لنسخة أولى محددة بوضوح، تُدفع على مراحل.' },
           { q: 'كم تستغرق النسخة الأولى؟', a: 'النسخة الأولى المركزة تستغرق عادة من 6 إلى 12 أسبوعاً، مقسمة إلى دورات قصيرة تنتهي كل منها بنسخة يمكنك مراجعتها.' },
@@ -860,6 +920,11 @@ export const SERVICES: Service[] = [
           { title: 'Keyword research and content plan', desc: 'Keyword maps per language and market, and pages written for what buyers actually search.' },
         ],
         fit: 'For companies whose site gets little organic traffic, and businesses entering Arabic or English-speaking markets.',
+        quick: [
+          { k: 'Timeline', v: 'Technical fixes often picked up within weeks; competitive rankings usually take 3 to 6 months' },
+          { k: 'Languages', v: 'Arabic, English and Persian keyword research, hreflang and schema' },
+          { k: 'Start', v: 'An audit and a prioritized list before any code changes' },
+        ],
         faqs: [
           { q: 'Do you offer SEO for Arabic websites?', a: 'Yes. We handle Arabic keyword research, right-to-left page structure, hreflang between Arabic and English versions, and Arabic metadata and schema.' },
           { q: 'How long does SEO take to show results?', a: 'Technical fixes are often picked up within weeks. Rankings for competitive terms usually take three to six months of steady work on content and links.' },
@@ -879,6 +944,11 @@ export const SERVICES: Service[] = [
           { title: 'بحث الكلمات المفتاحية وخطة المحتوى', desc: 'خرائط كلمات لكل لغة وسوق، وصفحات تُكتب لما يبحث عنه المشترون فعلًا.' },
         ],
         fit: 'للشركات التي يزورها عدد قليل من محركات البحث، وللشركات التي تدخل الأسواق العربية أو الناطقة بالإنجليزية.',
+        quick: [
+          { k: 'المدة', v: 'الإصلاحات التقنية تظهر غالباً خلال أسابيع؛ الترتيب للكلمات التنافسية يحتاج عادة من 3 إلى 6 أشهر' },
+          { k: 'اللغات', v: 'بحث كلمات مفتاحية بالعربية والإنجليزية والفارسية، وhreflang وبيانات منظمة' },
+          { k: 'البداية', v: 'تدقيق وقائمة أولويات قبل أي تعديل في الكود' },
+        ],
         faqs: [
           { q: 'هل تقدمون SEO للمواقع العربية؟', a: 'نعم. نتولى بحث الكلمات المفتاحية بالعربية، وبنية الصفحات من اليمين إلى اليسار، وhreflang بين النسختين العربية والإنجليزية، والبيانات الوصفية العربية.' },
           { q: 'متى تظهر نتائج SEO؟', a: 'الإصلاحات التقنية تظهر غالبًا خلال أسابيع، أما الترتيب في الكلمات التنافسية فيحتاج عادة من ثلاثة إلى ستة أشهر من العمل المستمر.' },

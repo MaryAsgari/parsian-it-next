@@ -1,5 +1,9 @@
 # SEO Changelog
 
+## 2026-12-24 — en/ar "at a glance" facts
+- PR #13 live (verified 2026-12-24: /fa/services/medical-website-design/ renders with title, H1 and price box).
+- `quick` facts added for en and ar on web-development, corporate, e-commerce, custom software, SEO, multilingual and medical pages (timelines, scope, languages). Values restate each page's own en/ar FAQs; no USD prices invented.
+
 ## 2026-12-22 — «طراحی سایت پزشکی» service page
 - Owner: sitemap.xml submitted in Search Console and indexing requested for corporate-website-design, website-design-cost, about/maryam-askari, online-store-launch-checklist (2026-12-22). First GSC baseline around 2027-01-19.
 - New `/{fa,en,ar}/services/medical-website-design/` (clinics, doctors, dentists). fa prices, times and base scope from the owner's pricing table (WordPress 30/65, custom 65/105 million Toman; up to 8 pages, 3 doctors, articles, appointment request form); online booking and patient panels scoped separately, as on /fa/packages/. en/ar without Toman prices.
