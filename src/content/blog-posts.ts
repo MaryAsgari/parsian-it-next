@@ -314,6 +314,148 @@ export const BLOG_POSTS: BlogPost[] = [
     "faDate": "۱۴۰۵/۰۹/۲۹",
     "updated": "2026-12-21",
     "copy": {
+      "en": {
+        "title": "Online store launch checklist: what to prepare before building your e-commerce site",
+        "metaTitle": "Online Store Launch Checklist: What to Prepare Before Development",
+        "excerpt": "Most delays in an online store project don't come from code. They come from product data, photos, payment setup and shipping rules that aren't ready. This checklist shows what to prepare before development starts.",
+        "body": [
+          "When a business moves from Instagram or a marketplace to its own online store, the first questions are usually about price and timeline. In practice, most delays in these projects don't come from design or development. They come from product data, photos, payment setup and shipping rules that aren't ready yet. We wrote this checklist from Parsian IT's store projects so you know what to prepare before you start.",
+          "## 1. Products and product data",
+          "A store lives on its products, and entering them takes longer than most people expect. Before you start, prepare a spreadsheet with this for every product:",
+          "- Name, category, and a short and a full description.",
+          "- Price and stock; if the product comes in sizes or colours, the price and stock of each variant.",
+          "- Weight or dimensions, if shipping cost depends on them.",
+          "- A product code (SKU), if you will later connect the store to accounting or inventory.",
+          "Products with sizes and colours (variable products) take more work and are priced separately in the project, so count them from the start.",
+          "## 2. Product photos",
+          "Good photos have the biggest effect on online sales. Shoot with the same background and aspect ratio, take several angles of each product, and name the files by SKU so they can be imported quickly. Phone photos work too, with good light and a plain background.",
+          "## 3. Payment gateway and business documents",
+          "Choose a payment provider that supports your country, your currency and the cards your customers use. Most providers ask for a registered business, a trade licence, a business bank account and published policy pages before they activate live payments. Approval can take days or weeks, so apply when design starts, not after the site is delivered. If your business is registered for VAT, decide with your accountant how prices and invoices should show it.",
+          "## 4. Shipping and returns",
+          "Decide how you will ship (courier, postal service or your own delivery), whether shipping is a flat fee or depends on weight and city, and the order value for free shipping. Write your return and exchange terms too: customers trust them, and the site needs them for its policy pages.",
+          "## 5. Content for the main pages",
+          "Prepare the text for About, Contact, Terms and Conditions, Shipping and Returns, and FAQ. If you don't have it, include content writing in the quote so the site doesn't launch with empty pages. For a store in English and Arabic, plan both languages from the start.",
+          "## 6. WooCommerce or a custom store",
+          "For most small and medium stores, WooCommerce with a ready theme is a fast, affordable start that your team can manage easily. If you have a complex catalogue, a special checkout, high traffic or need to connect to accounting and inventory, a custom store built with Next.js and Node.js is the better choice.",
+          "| | WooCommerce | Custom store |",
+          "| Timeline | 3 to 5 weeks with a ready theme; 2 to 3 months with a custom design | 2 to 4 months, depending on scope |",
+          "| Day-to-day management | The WordPress dashboard, easy for your team | A custom admin panel |",
+          "| Best for | Small and medium stores with a standard checkout | Complex catalogues, special checkouts, high traffic, accounting and inventory integration |",
+          "## 7. After launch",
+          "A store needs work after it goes live: plugin updates, backups, new products and fixes. Decide early who will do this and budget for monthly support. Connect analytics and Google Search Console from day one so you know where buyers come from.",
+          "## Checklist summary",
+          "- A product spreadsheet with prices, stock and variants.",
+          "- Consistent photos for every product.",
+          "- A domain, business documents and a payment provider application, started alongside design.",
+          "- Shipping methods, costs and return terms.",
+          "- Text for the main and policy pages.",
+          "- A support plan for after launch.",
+          "If you have these ready, or want help preparing them, send us what you need and we'll tell you the timeline and cost for your store."
+        ],
+        "links": [
+          {
+            "href": "/en/services/ecommerce-website-development/",
+            "label": "E-commerce development"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Fixed-price packages"
+          },
+          {
+            "href": "/en/blog/wordpress-or-custom-website/",
+            "label": "WordPress or a custom website?"
+          },
+          {
+            "href": "/en/blog/multilingual-website-seo/",
+            "label": "Multilingual website SEO"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What should I prepare before building an online store?",
+            "a": "A product spreadsheet with prices, stock and variants, consistent product photos, a domain and business documents, a payment provider application, shipping methods and return terms, text for the main pages, and a support plan for after launch."
+          },
+          {
+            "q": "How long does it take to build an online store?",
+            "a": "A WooCommerce store usually takes 3 to 5 weeks with a ready theme and 2 to 3 months with a custom design. A custom-built store takes 2 to 4 months, depending on scope."
+          },
+          {
+            "q": "Should I build my store with WooCommerce or custom?",
+            "a": "For most small and medium stores, WooCommerce with a ready theme is a fast, affordable start. For a complex catalogue, a special checkout, high traffic or accounting and inventory integration, a custom store is better."
+          }
+        ]
+      },
+      "ar": {
+        "title": "قائمة إطلاق المتجر الإلكتروني: ما الذي تجهزه قبل بناء متجرك",
+        "metaTitle": "قائمة إطلاق المتجر الإلكتروني: ما تجهزه قبل التطوير",
+        "excerpt": "معظم تأخيرات مشاريع المتاجر الإلكترونية لا تأتي من البرمجة، بل من بيانات المنتجات والصور وبوابة الدفع وقواعد الشحن غير الجاهزة. توضح هذه القائمة ما تجهزه قبل بدء التطوير.",
+        "body": [
+          "عندما ينتقل نشاط تجاري من إنستغرام أو منصات البيع إلى متجره الخاص، يكون السؤال الأول عادة عن السعر والمدة. لكن في الواقع، معظم تأخيرات هذه المشاريع لا تأتي من التصميم أو البرمجة، بل من بيانات المنتجات والصور وبوابة الدفع وقواعد الشحن التي لم تجهز بعد. كتبنا هذه القائمة من مشاريع المتاجر في بارسيان آي تي لتعرف ما تجهزه قبل البدء.",
+          "## 1. المنتجات وبياناتها",
+          "المتجر يعيش بمنتجاته، وإدخالها يستغرق وقتاً أطول مما يتوقعه معظم الناس. قبل البدء، جهّز جدول بيانات فيه لكل منتج:",
+          "- الاسم والتصنيف ووصف قصير وآخر كامل.",
+          "- السعر والمخزون؛ وإذا كان للمنتج مقاسات أو ألوان، فسعر ومخزون كل خيار على حدة.",
+          "- الوزن أو الأبعاد، إذا كانت تكلفة الشحن تعتمد عليها.",
+          "- رمز المنتج (SKU)، إذا كنت ستربط المتجر لاحقاً بالمحاسبة أو المخزون.",
+          "المنتجات ذات المقاسات والألوان (المنتجات متعددة الخيارات) تحتاج عملاً أكثر وتُسعّر بشكل منفصل في المشروع، فاحسب عددها من البداية.",
+          "## 2. صور المنتجات",
+          "الصور الجيدة هي الأكثر تأثيراً في البيع عبر الإنترنت. صوّر بخلفية ونسبة أبعاد موحدة، والتقط عدة زوايا لكل منتج، وسمِّ الملفات برمز المنتج لتسريع استيرادها. صور الهاتف تصلح أيضاً مع إضاءة جيدة وخلفية بسيطة.",
+          "## 3. بوابة الدفع ووثائق النشاط",
+          "اختر مزود دفع يدعم بلدك وعملتك والبطاقات التي يستخدمها عملاؤك. يطلب معظم المزودين نشاطاً مسجلاً ورخصة تجارية وحساباً بنكياً تجارياً وصفحات سياسات منشورة قبل تفعيل الدفع الفعلي. قد تستغرق الموافقة أياماً أو أسابيع، لذا قدّم الطلب مع بدء التصميم لا بعد تسليم الموقع. وإذا كان نشاطك مسجلاً في ضريبة القيمة المضافة، فاتفق مع محاسبك على طريقة إظهارها في الأسعار والفواتير.",
+          "## 4. الشحن والإرجاع",
+          "حدد طريقة الشحن (شركة شحن أو بريد أو توصيل خاص بك)، وهل الشحن رسم ثابت أم يعتمد على الوزن والمدينة، والحد الأدنى للطلب للشحن المجاني. واكتب شروط الإرجاع والاستبدال أيضاً: فالعملاء يثقون بها، والموقع يحتاجها لصفحات السياسات.",
+          "## 5. محتوى الصفحات الرئيسية",
+          "جهّز نصوص صفحات من نحن واتصل بنا والشروط والأحكام والشحن والإرجاع والأسئلة الشائعة. وإذا لم تكن لديك، فأضف كتابة المحتوى إلى عرض السعر حتى لا يُطلق الموقع بصفحات فارغة. ولمتجر بالعربية والإنجليزية، خطط للغتين من البداية.",
+          "## 6. ووكومرس أم متجر مخصص",
+          "لمعظم المتاجر الصغيرة والمتوسطة، ووكومرس بقالب جاهز بداية سريعة وبتكلفة معقولة يديرها فريقك بسهولة. وإذا كان لديك كتالوج معقد أو مسار شراء خاص أو زيارات عالية أو تحتاج الربط بالمحاسبة والمخزون، فالمتجر المخصص المبني بـ Next.js وNode.js هو الخيار الأفضل.",
+          "| | ووكومرس | متجر مخصص |",
+          "| المدة | من 3 إلى 5 أسابيع بقالب جاهز؛ من شهرين إلى ثلاثة بتصميم مخصص | من شهرين إلى أربعة حسب النطاق |",
+          "| الإدارة اليومية | لوحة ووردبريس، سهلة لفريقك | لوحة إدارة مخصصة |",
+          "| الأنسب لـ | المتاجر الصغيرة والمتوسطة بمسار شراء قياسي | الكتالوجات المعقدة ومسارات الشراء الخاصة والزيارات العالية والربط بالمحاسبة والمخزون |",
+          "## 7. بعد الإطلاق",
+          "يحتاج المتجر إلى عمل بعد إطلاقه: تحديث الإضافات والنسخ الاحتياطي وإضافة منتجات جديدة وإصلاح المشكلات. حدد مبكراً من سيقوم بذلك وضع ميزانية للدعم الشهري. واربط أدوات التحليلات وGoogle Search Console من اليوم الأول لتعرف من أين يأتي المشترون.",
+          "## ملخص القائمة",
+          "- جدول منتجات بالأسعار والمخزون والخيارات.",
+          "- صور موحدة لكل المنتجات.",
+          "- نطاق ووثائق النشاط وطلب مزود الدفع، بالتوازي مع التصميم.",
+          "- طرق الشحن وتكلفته وشروط الإرجاع.",
+          "- نصوص الصفحات الرئيسية وصفحات السياسات.",
+          "- خطة دعم لما بعد الإطلاق.",
+          "إذا كانت هذه جاهزة لديك، أو تريد مساعدة في تجهيزها، أرسل لنا احتياجاتك وسنخبرك بمدة متجرك وتكلفته."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/ecommerce-website-development/",
+            "label": "تطوير المتاجر الإلكترونية"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "باقات بأسعار ثابتة"
+          },
+          {
+            "href": "/ar/blog/wordpress-or-custom-website/",
+            "label": "ووردبريس أم موقع مخصص؟"
+          },
+          {
+            "href": "/ar/blog/multilingual-website-seo/",
+            "label": "تحسين محركات البحث للمواقع متعددة اللغات"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "ما الذي أجهزه قبل بناء متجر إلكتروني؟",
+            "a": "جدول منتجات بالأسعار والمخزون والخيارات، وصور منتجات موحدة، ونطاق ووثائق النشاط، وطلب مزود الدفع، وطرق الشحن وشروط الإرجاع، ونصوص الصفحات الرئيسية، وخطة دعم لما بعد الإطلاق."
+          },
+          {
+            "q": "كم يستغرق بناء متجر إلكتروني؟",
+            "a": "متجر ووكومرس يستغرق عادة من 3 إلى 5 أسابيع بقالب جاهز ومن شهرين إلى ثلاثة بتصميم مخصص. المتجر المبني خصيصاً يستغرق من شهرين إلى أربعة أشهر حسب النطاق."
+          },
+          {
+            "q": "هل أبني متجري بووكومرس أم بشكل مخصص؟",
+            "a": "لمعظم المتاجر الصغيرة والمتوسطة، ووكومرس بقالب جاهز بداية سريعة وبتكلفة معقولة. أما للكتالوج المعقد أو مسار الشراء الخاص أو الزيارات العالية أو الربط بالمحاسبة والمخزون، فالمتجر المخصص أفضل."
+          }
+        ]
+      },
       "fa": {
         "title": "چک‌لیست راه‌اندازی فروشگاه اینترنتی: قبل از طراحی سایت فروشگاهی چه چیزهایی را آماده کنیم",
         "metaTitle": "چک‌لیست راه‌اندازی فروشگاه اینترنتی قبل از طراحی سایت",
