@@ -103,3 +103,8 @@
 - Added English and Arabic versions of `/blog/online-store-launch-checklist/`. The Iran-specific parts (Enamad, Toman prices) were replaced with general advice on payment provider approval, trade licence, business documents and VAT. Timelines match the en/ar e-commerce service page.
 - The e-commerce service chip for this post now shows in en/ar.
 - Local crawl: 221 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
+
+## 2026-12-24: en/ar "Medical website checklist" (GCC phase 2)
+- Added English and Arabic versions of `/blog/medical-website-checklist/`. Neshan/Balad and the Qom example are replaced with Google Maps and "near me" searches; no Toman prices (scope only, matching the en/ar medical service page).
+- The medical service chip for this post now shows in en/ar.
+- Local crawl: 223 URLs, all 200, 0 broken links, 0 orphans; hreflang and FAQPage verified.
