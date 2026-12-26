@@ -127,3 +127,8 @@
 - New post `/blog/what-seo-service-includes/` in fa, en and ar: what a proper SEO service includes (technical audit, code fixes, keyword mapping, content, AI answers, multilingual, measurement) and a table of questions to ask before hiring. No prices or ranking guarantees; timelines match the service page. New SVG cover.
 - The SEO service page gets related chips for the first time (this post, the multilingual SEO post, multilingual design) in all three languages.
 - Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-26: Service → article links for all software services
+- Every service page now has related chips. New on mobile app development, digital signage and product management consulting; added article chips to CRM, custom software, AI solutions and AI agents (posts that existed in fa/en/ar but were not linked from their service page).
+- The two CRM article chips that showed only in English now show in fa and ar too.
+- Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.

@@ -32,7 +32,8 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-32 | P1 | New page: طراحی سایت پزشکی و کلینیک (real prices) | 4×3÷2 | done (PR #13) | — |
 | B-33 | P2 | Medical cluster post + chip | 3×3÷2 | done (PR #15) | — |
 | B-34 | P2 | Corporate cluster post (fa/en/ar) + chip | 3×3÷2 | done (PR #22) | — |
-| B-36 | P2 | SEO-services cluster post (fa/en/ar) + chips | 3×3÷2 | PR #23 | — |
+| B-36 | P2 | SEO-services cluster post (fa/en/ar) + chips | 3×3÷2 | done (PR #23) | — |
+| B-37 | P2 | Service→article chips on every service page | 3×3÷1 | PR #24 | — |
 | B-35 | P2 | en/ar versions of all fa-only posts | 3×3÷2 | done (PR #16–#20); llms.txt Arabic section (PR #21) | — |
 | B-31 | P1 | AEO/GEO: post summary box, TOC anchors, FAQ + FAQPage, dateModified; llms.txt Persian section | 4×3÷2 | done (PR #8) | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
