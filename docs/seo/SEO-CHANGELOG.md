@@ -133,6 +133,9 @@
 - The two CRM article chips that showed only in English now show in fa and ar too.
 - Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.
 
+## 2026-12-26: AI-referral measurement steps (B-29, docs only)
+- ANALYTICS-SETUP.md: owner steps for a GA4 custom channel group "AI assistants" (ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek, You.com) placed above Referral.
+- AI-SEARCH-STRATEGY.md: monthly prompt list in fa/en/ar and an empty log table. No results recorded yet.
 ## 2026-12-26: Office addresses (NAP, B-28)
 - `SITE.offices` holds both offices (owner, 2026-12-26): Tehran, Shariati St., south of Bahar-e Shiraz, No. 350, Unit 20; Qom, Hafez St. (building number pending).
 - The same source feeds the Organization JSON-LD (`streetAddress`, `addressLocality`, `addressRegion`), a new address block in the footer of every page (fa/en/ar), and `/llms.txt`.
