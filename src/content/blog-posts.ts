@@ -30,6 +30,203 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "what-seo-service-includes",
+    "cover": "/blog/what-seo-service-includes.svg",
+    "date": "2026-12-26",
+    "faDate": "۱۴۰۵/۱۰/۰۵",
+    "copy": {
+      "fa": {
+        "title": "خدمات سئو شامل چه کارهایی است؟ قبل از سپردن سئو سایت چه بپرسیم",
+        "metaTitle": "خدمات سئو شامل چه کارهایی است؛ سؤال‌های قبل از قرارداد سئو",
+        "excerpt": "سئو فقط کلمهٔ کلیدی و لینک نیست. این راهنما توضیح می‌دهد خدمات سئو در ۲۰۲۶ از چه بخش‌هایی تشکیل می‌شود، از سئوی فنی تا دیده شدن در جواب‌های هوش مصنوعی، و قبل از سپردن سئو چه سؤال‌هایی بپرسید.",
+        "body": [
+          "وقتی برای سئو سایت از چند شرکت پیشنهاد می‌گیرید، معمولاً با فهرستی از کارها روبه‌رو می‌شوید که مقایسه‌شان سخت است. این راهنما توضیح می‌دهد خدمات سئوی درست از چه بخش‌هایی تشکیل می‌شود، هر بخش چه اثری دارد و قبل از قرارداد چه سؤال‌هایی بپرسید.",
+          "## ۱. بررسی فنی سایت",
+          "کار با بررسی فنی شروع می‌شود: آیا گوگل می‌تواند همهٔ صفحه‌ها را پیدا و ایندکس کند، صفحهٔ تکراری یا لینک خراب هست، سرعت و تجربهٔ موبایل در چه وضعی است و نقشهٔ سایت و robots.txt درست تنظیم شده‌اند. خروجی این مرحله باید یک فهرست اولویت‌دار باشد، نه گزارشی صدصفحه‌ای که کسی اجرایش نمی‌کند.",
+          "## ۲. اصلاح در کد",
+          "بیشتر مشکلات فنی در خود کد سایت حل می‌شوند: عنوان و توضیح هر صفحه، آدرس canonical، دادهٔ ساختاریافته (Schema)، سرعت بارگذاری و ساختار لینک‌های داخلی. اگر شرکت سئو به کد سایت دسترسی ندارد یا نمی‌تواند تغییرش دهد، بخش زیادی از کار روی کاغذ می‌ماند.",
+          "## ۳. تحقیق کلمات و نقشهٔ صفحه‌ها",
+          "تحقیق کلمات یعنی بفهمیم مشتری‌ها با چه عبارت‌هایی دنبال خدمات شما می‌گردند و برای هر عبارت مهم کدام صفحه جواب می‌دهد. اگر برای یک خدمت مهم صفحه‌ای ندارید، باید ساخته شود؛ و اگر چند صفحه برای یک عبارت با هم رقابت می‌کنند، باید یکی شوند.",
+          "## ۴. محتوا",
+          "محتوای خوب به سؤال واقعی مشتری جواب می‌دهد: قیمت، زمان، مقایسه و مراحل کار. صفحه‌های خدمت را کامل کنید و مقاله‌هایی بنویسید که به همان صفحه‌ها لینک می‌دهند. هر عدد و ادعایی باید واقعی باشد؛ آمار ساختگی هم به اعتماد مشتری آسیب می‌زند و هم به اعتبار سایت.",
+          "## ۵. دیده شدن در جواب‌های هوش مصنوعی",
+          "حالا بخشی از جستجوها در ChatGPT، Gemini و خلاصه‌های هوش مصنوعی گوگل جواب می‌گیرند. برای اینکه این ابزارها سایت شما را منبع بدانند، جواب‌های کوتاه و روشن بالای صفحه، پرسش‌های متداول، جدول مقایسه، نام نویسنده و اطلاعات یکسان کسب‌وکار در همه‌جا کمک می‌کند. این کار جدا از سئو نیست؛ روی همان پایهٔ فنی و محتوایی ساخته می‌شود.",
+          "## ۶. سئوی چندزبانه",
+          "اگر سایت به فارسی، انگلیسی یا عربی است، هر زبان باید آدرس جدا، hreflang درست و عنوان و توضیح مخصوص خودش را داشته باشد. ترجمهٔ ماشینی صفحه‌ها کافی نیست؛ هر زبان باید برای جستجوی همان بازار نوشته شود.",
+          "## ۷. اندازه‌گیری",
+          "Google Search Console و ابزار آمار باید از روز اول وصل باشند تا ببینید سایت برای چه عبارت‌هایی نمایش داده می‌شود، چند نفر کلیک می‌کنند و چند نفر تماس می‌گیرند یا فرم پر می‌کنند. گزارش ماهانه باید همین عددها را نشان دهد، نه فقط فهرست کارهای انجام‌شده.",
+          "## سؤال‌هایی که قبل از قرارداد سئو بپرسید",
+          "| سؤال | جواب خوب |",
+          "| کار از کجا شروع می‌شود؟ | بررسی فنی و فهرست اولویت‌دار |",
+          "| اصلاحات فنی را چه کسی در کد انجام می‌دهد؟ | خود تیم سئو، یا با هماهنگی روشن با برنامه‌نویس شما |",
+          "| رتبهٔ اول را تضمین می‌کنید؟ | نه؛ کسی نمی‌تواند رتبه را تضمین کند |",
+          "| لینک می‌خرید؟ | نه؛ خرید لینک خطر جریمه دارد |",
+          "| گزارش ماهانه چه چیزی نشان می‌دهد؟ | نمایش، کلیک و تماس واقعی از Search Console و ابزار آمار |",
+          "| نتیجه کی دیده می‌شود؟ | اصلاحات فنی در چند هفته؛ رتبه در کلمات رقابتی معمولاً سه تا شش ماه |",
+          "اگر می‌خواهید سایتتان را بررسی کنیم، آدرس سایت و خدمات اصلی‌تان را برای ما بفرستید تا فهرست اولویت‌ها را بگوییم."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/seo-services/",
+            "label": "خدمات سئو"
+          },
+          {
+            "href": "/fa/blog/multilingual-website-seo/",
+            "label": "سئوی سایت چندزبانه"
+          },
+          {
+            "href": "/fa/services/multilingual-website-design/",
+            "label": "طراحی سایت چندزبانه"
+          },
+          {
+            "href": "/fa/blog/website-design-cost/",
+            "label": "هزینهٔ طراحی سایت از چه چیزهایی تشکیل می‌شود؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "خدمات سئو شامل چه کارهایی است؟",
+            "a": "بررسی فنی سایت، اصلاح مشکلات در کد، تحقیق کلمات و نقشهٔ صفحه‌ها، محتوا، آماده‌سازی برای جواب‌های هوش مصنوعی، سئوی چندزبانه و اندازه‌گیری با Search Console و ابزار آمار."
+          },
+          {
+            "q": "نتیجهٔ سئو کی دیده می‌شود؟",
+            "a": "اصلاحات فنی معمولاً در چند هفته دیده می‌شوند. رتبه در کلمات رقابتی معمولاً سه تا شش ماه کار پیوسته روی محتوا و لینک لازم دارد."
+          },
+          {
+            "q": "آیا شرکت سئو می‌تواند رتبهٔ اول گوگل را تضمین کند؟",
+            "a": "نه. هیچ‌کس نمی‌تواند رتبه را تضمین کند، چون گوگل الگوریتمش را منتشر نمی‌کند. شرکتی که تضمین رتبه می‌دهد یا لینک می‌خرد، سایت شما را در خطر جریمه قرار می‌دهد."
+          }
+        ]
+      },
+      "en": {
+        "title": "What does an SEO service include? Questions to ask before you hire",
+        "metaTitle": "What Does an SEO Service Include? Questions to Ask Before Hiring",
+        "excerpt": "SEO isn't just keywords and links. This guide explains what a proper SEO service includes in 2026, from technical fixes to showing up in AI answers, and what to ask before you hire someone.",
+        "body": [
+          "When you get SEO proposals from several companies, you usually face lists of tasks that are hard to compare. This guide explains what a proper SEO service is made of, what each part does, and what to ask before you sign.",
+          "## 1. Technical audit",
+          "The work starts with a technical audit: can Google find and index every page, are there duplicate pages or broken links, how are speed and the mobile experience, and are the sitemap and robots.txt set up correctly. The output should be a prioritized list, not a hundred-page report nobody acts on.",
+          "## 2. Fixes in the code",
+          "Most technical problems are fixed in the site's code: each page's title and description, canonical URLs, structured data (schema), load speed and internal linking. If the SEO company can't access or change your code, much of the work stays on paper.",
+          "## 3. Keyword research and page mapping",
+          "Keyword research means finding the phrases customers use to look for your services and which page answers each important phrase. If an important service has no page, one should be built; if several pages compete for one phrase, they should be merged.",
+          "## 4. Content",
+          "Good content answers real customer questions: price, timeline, comparisons and process. Complete your service pages and write articles that link to them. Every number and claim must be true; fake statistics hurt both customer trust and your site's credibility.",
+          "## 5. Showing up in AI answers",
+          "A growing share of searches are now answered in ChatGPT, Gemini and Google's AI summaries. To be cited by these tools, short clear answers at the top of pages, FAQs, comparison tables, named authors and consistent business details everywhere all help. This isn't separate from SEO; it's built on the same technical and content foundation.",
+          "## 6. Multilingual SEO",
+          "If your site is in English and Arabic, each language needs its own URLs, correct hreflang, and its own titles and descriptions. Machine-translating pages isn't enough; each language should be written for searches in its own market.",
+          "## 7. Measurement",
+          "Google Search Console and analytics should be connected from day one so you can see which phrases the site appears for, how many people click, and how many call or fill in a form. The monthly report should show these numbers, not just a list of completed tasks.",
+          "## Questions to ask before you hire",
+          "| Question | A good answer |",
+          "| Where does the work start? | A technical audit and a prioritized list |",
+          "| Who makes the technical fixes in the code? | The SEO team itself, or in clear coordination with your developer |",
+          "| Do you guarantee the top position? | No; nobody can guarantee rankings |",
+          "| Do you buy links? | No; buying links risks a penalty |",
+          "| What does the monthly report show? | Real impressions, clicks and leads from Search Console and analytics |",
+          "| When will we see results? | Technical fixes within weeks; competitive rankings usually take 3 to 6 months |",
+          "If you'd like us to review your site, send us its address and your main services and we'll tell you the priorities."
+        ],
+        "links": [
+          {
+            "href": "/en/services/seo-services/",
+            "label": "SEO services"
+          },
+          {
+            "href": "/en/blog/multilingual-website-seo/",
+            "label": "Multilingual website SEO"
+          },
+          {
+            "href": "/en/services/multilingual-website-design/",
+            "label": "Multilingual website design"
+          },
+          {
+            "href": "/en/blog/website-design-cost/",
+            "label": "How much does a website cost?"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What does an SEO service include?",
+            "a": "A technical audit, fixes in the code, keyword research and page mapping, content, preparation for AI answers, multilingual SEO, and measurement with Search Console and analytics."
+          },
+          {
+            "q": "How long does SEO take to show results?",
+            "a": "Technical fixes are often picked up within weeks. Rankings for competitive terms usually take three to six months of steady work on content and links."
+          },
+          {
+            "q": "Can an SEO company guarantee the top position on Google?",
+            "a": "No. Nobody can guarantee rankings, because Google doesn't publish its algorithm. A company that guarantees rankings or buys links puts your site at risk of a penalty."
+          }
+        ]
+      },
+      "ar": {
+        "title": "ماذا تشمل خدمات تحسين محركات البحث؟ أسئلة قبل التعاقد",
+        "metaTitle": "ماذا تشمل خدمات SEO؟ أسئلة تطرحها قبل التعاقد",
+        "excerpt": "تحسين محركات البحث ليس كلمات مفتاحية وروابط فقط. يشرح هذا الدليل ما تشمله خدمة SEO الصحيحة في 2026، من الإصلاحات التقنية إلى الظهور في إجابات الذكاء الاصطناعي، وما تسأله قبل التعاقد.",
+        "body": [
+          "عندما تتلقى عروض SEO من عدة شركات، تواجه عادة قوائم مهام يصعب مقارنتها. يشرح هذا الدليل مكونات خدمة تحسين محركات البحث الصحيحة، وأثر كل جزء، وما تسأله قبل التوقيع.",
+          "## 1. التدقيق التقني",
+          "يبدأ العمل بتدقيق تقني: هل يستطيع Google العثور على كل الصفحات وفهرستها، وهل توجد صفحات مكررة أو روابط معطلة، وما حال السرعة وتجربة الجوال، وهل خريطة الموقع وملف robots.txt مضبوطان. ويجب أن يكون الناتج قائمة أولويات، لا تقريراً من مئة صفحة لا ينفذه أحد.",
+          "## 2. الإصلاحات في الكود",
+          "تُحل معظم المشكلات التقنية في كود الموقع نفسه: عنوان ووصف كل صفحة، والروابط الأساسية canonical، والبيانات المنظمة (Schema)، وسرعة التحميل، والروابط الداخلية. وإذا لم تستطع شركة SEO الوصول إلى الكود أو تعديله، يبقى جزء كبير من العمل على الورق.",
+          "## 3. بحث الكلمات المفتاحية وتوزيع الصفحات",
+          "بحث الكلمات المفتاحية يعني معرفة العبارات التي يستخدمها العملاء للبحث عن خدماتك، وأي صفحة تجيب عن كل عبارة مهمة. وإذا لم تكن لخدمة مهمة صفحة، فيجب بناؤها؛ وإذا تنافست عدة صفحات على عبارة واحدة، فيجب دمجها.",
+          "## 4. المحتوى",
+          "المحتوى الجيد يجيب عن أسئلة العملاء الحقيقية: السعر والمدة والمقارنات وخطوات العمل. أكمل صفحات الخدمات واكتب مقالات تربط بها. ويجب أن يكون كل رقم وادعاء حقيقياً؛ فالإحصاءات المختلقة تضر بثقة العملاء وبمصداقية موقعك معاً.",
+          "## 5. الظهور في إجابات الذكاء الاصطناعي",
+          "باتت نسبة متزايدة من عمليات البحث تُجاب في ChatGPT وGemini وملخصات Google بالذكاء الاصطناعي. ولكي تستشهد هذه الأدوات بموقعك، تساعد الإجابات القصيرة الواضحة في أعلى الصفحات، والأسئلة الشائعة، وجداول المقارنة، وأسماء الكتّاب، وتطابق بيانات النشاط في كل مكان. وهذا ليس منفصلاً عن SEO، بل يُبنى على الأساس التقني والمحتوى نفسه.",
+          "## 6. تحسين محركات البحث متعدد اللغات",
+          "إذا كان موقعك بالعربية والإنجليزية، فكل لغة تحتاج إلى روابط مستقلة وhreflang صحيح وعناوين وأوصاف خاصة بها. والترجمة الآلية للصفحات لا تكفي؛ يجب أن تُكتب كل لغة لعمليات البحث في سوقها.",
+          "## 7. القياس",
+          "يجب ربط Google Search Console وأدوات التحليلات من اليوم الأول لترى العبارات التي يظهر لها الموقع، وكم شخصاً ينقر، وكم يتصل أو يملأ نموذجاً. ويجب أن يعرض التقرير الشهري هذه الأرقام، لا قائمة المهام المنجزة فقط.",
+          "## أسئلة تطرحها قبل التعاقد",
+          "| السؤال | الإجابة الجيدة |",
+          "| من أين يبدأ العمل؟ | تدقيق تقني وقائمة أولويات |",
+          "| من ينفذ الإصلاحات التقنية في الكود؟ | فريق SEO نفسه، أو بتنسيق واضح مع مطورك |",
+          "| هل تضمنون المركز الأول؟ | لا؛ لا أحد يستطيع ضمان الترتيب |",
+          "| هل تشترون روابط؟ | لا؛ شراء الروابط يعرّض الموقع للعقوبة |",
+          "| ماذا يعرض التقرير الشهري؟ | مرات الظهور والنقرات والعملاء الفعليون من Search Console والتحليلات |",
+          "| متى نرى النتائج؟ | الإصلاحات التقنية خلال أسابيع؛ الترتيب التنافسي عادة من 3 إلى 6 أشهر |",
+          "إذا أردت أن نراجع موقعك، أرسل لنا عنوانه وخدماتك الرئيسية وسنخبرك بالأولويات."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/seo-services/",
+            "label": "خدمات تحسين محركات البحث"
+          },
+          {
+            "href": "/ar/blog/multilingual-website-seo/",
+            "label": "تحسين محركات البحث للمواقع متعددة اللغات"
+          },
+          {
+            "href": "/ar/services/multilingual-website-design/",
+            "label": "تصميم المواقع متعددة اللغات"
+          },
+          {
+            "href": "/ar/blog/website-design-cost/",
+            "label": "كم تكلفة بناء موقع إلكتروني؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "ماذا تشمل خدمات تحسين محركات البحث؟",
+            "a": "تدقيقاً تقنياً، وإصلاحات في الكود، وبحث الكلمات المفتاحية وتوزيع الصفحات، والمحتوى، والتهيئة لإجابات الذكاء الاصطناعي، وتحسيناً متعدد اللغات، وقياساً عبر Search Console والتحليلات."
+          },
+          {
+            "q": "متى تظهر نتائج SEO؟",
+            "a": "الإصلاحات التقنية تظهر غالباً خلال أسابيع، أما الترتيب في الكلمات التنافسية فيحتاج عادة من ثلاثة إلى ستة أشهر من العمل المستمر."
+          },
+          {
+            "q": "هل تستطيع شركة SEO ضمان المركز الأول في Google؟",
+            "a": "لا. لا أحد يستطيع ضمان الترتيب لأن Google لا ينشر خوارزميته. والشركة التي تضمن الترتيب أو تشتري الروابط تعرّض موقعك لخطر العقوبة."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "corporate-website-checklist",
     "cover": "/blog/corporate-website-checklist.svg",
     "date": "2026-12-24",

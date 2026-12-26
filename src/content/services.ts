@@ -908,6 +908,11 @@ export const SERVICES: Service[] = [
     legacyIndex: 4,
     stack: ['Technical SEO', 'hreflang', 'Schema.org', 'Core Web Vitals', 'Search Console', 'Content'],
     cases: [],
+    related: [
+      { href: '/fa/blog/what-seo-service-includes/', label: { fa: 'خدمات سئو شامل چیست؟', en: 'What SEO includes', ar: 'ماذا تشمل خدمات SEO؟' } },
+      { href: '/fa/blog/multilingual-website-seo/', label: { fa: 'سئوی سایت چندزبانه', en: 'Multilingual SEO guide', ar: 'دليل SEO متعدد اللغات' } },
+      { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
+    ],
     copy: {
       en: {
         name: 'SEO services',
