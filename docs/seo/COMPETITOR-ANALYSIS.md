@@ -35,3 +35,22 @@ Also seen: azkiweb.com (CRM), rubinesh.com, codalin.ir, coditysoft.com (custom s
 - Pull top-20 Google.ir results per priority keyword (Semrush/Ahrefs or manual incognito check from Iran).
 - Referring domains, DR and top pages for the 10 domains above.
 - Core Web Vitals of competitors (CrUX).
+
+## App development prices published by Iranian competitors (checked 2026-12-26, Dey 1405)
+
+Read in the owner's browser; figures exactly as the pages show them.
+
+| Source | What | Published price |
+|---|---|---|
+| utta.ir/blog/app-development-cost (updated 2026-12-25) | Flutter app, Android + iOS, with admin panel and API | 165 to 280 million Toman |
+| orod.co/blog/android-app-cost (1405) | Basic app / MVP | 15 to 40 million Toman |
+| | Medium custom app (UI/UX, accounts, payment, reports) | 80 to 180 million Toman |
+| | Advanced app (custom backend, several roles) | 200 to 300 million Toman |
+| byasaa.com (1405) | Cross-platform store app | from 50 million Toman |
+| | Food-ordering app with admin panel | from 90 million Toman |
+| | Ride-hailing / large store with custom backend | from 350 / 400 million Toman |
+| sanjagh.pro (freelancer marketplace, Dey 1405) | Android app development (market median range) | 18 to 100 million Toman |
+| | iOS app development | 22.5 to 125 million Toman |
+| shinaweb.com | App pricing page | no price published |
+
+Our proposal (PR #30): cross-platform React Native app with admin panel, API and both stores from 120 million Toman; native or device-connected from 180 million. That sits above freelancer and entry-level agency prices, inside Orod's medium band, and below Utta's 165 million for a similar scope. No change made after the comparison.
