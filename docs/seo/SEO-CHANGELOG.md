@@ -150,3 +150,8 @@
 ## 2026-12-26: Persian mobile app page (GSC: «طراحی اپلیکیشن» at ~90)
 - /fa/services/mobile-app-development/ gets a quick-facts box (platforms, what's included, real portfolio examples) and three more FAQs (what drives the cost, MVP first, Iran vs abroad). FAQPage JSON-LD updates automatically.
 - No prices or timelines: none are published for apps yet. Owner asked for app price ranges, like the website price list.
+
+## 2026-12-26: English snippets for queries already ranking (GSC)
+- /en/blog/ringcentral-crm-integration/: meta title and description now use "RingCentral integrations" (GSC: "ringcentral integrations", position ~13, 23 impressions).
+- /en/blog/crm-for-logistics-companies/: meta title and description lead with "logistics CRM" (GSC: "logistics crm", position ~32, 20 impressions).
+- Page titles (H1) and body unchanged. Small samples; recheck in GSC after ~4 weeks.
