@@ -518,6 +518,9 @@ export const SERVICES: Service[] = [
       { href: '/fa/services/crm-development/', label: { fa: 'طراحی CRM اختصاصی', en: 'Custom CRM development', ar: 'تطوير CRM مخصص' } },
       { href: '/fa/services/mobile-app-development/', label: { fa: 'طراحی اپلیکیشن موبایل', en: 'Mobile app development', ar: 'تطوير تطبيقات الجوال' } },
       { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ مدیریت محصول', en: 'Product management consulting', ar: 'استشارات إدارة المنتجات' } },
+      { href: '/fa/blog/why-software-projects-fail/', label: { fa: 'چرا پروژه‌های نرم‌افزاری شکست می‌خورند؟', en: 'Why software projects fail', ar: 'لماذا تفشل مشاريع البرمجيات؟' } },
+      { href: '/fa/blog/mvp-before-the-full-system/', label: { fa: 'نسخهٔ اولیه قبل از سیستم کامل', en: 'First version before the full system', ar: 'النسخة الأولى قبل النظام الكامل' } },
+      { href: '/fa/blog/writing-a-useful-product-spec/', label: { fa: 'سند محصول مفید', en: 'Writing a useful product spec', ar: 'وثيقة منتج مفيدة' } },
     ],
     copy: {
       en: {
@@ -611,6 +614,7 @@ export const SERVICES: Service[] = [
       { href: '/fa/plugins/product-finder/', label: { fa: 'راهنمای هوشمند انتخاب محصول', en: 'AI product finder', ar: 'مساعد اختيار المنتج الذكي' } },
       { href: '/fa/plugins/ai-product-finder/', label: { fa: 'جستجوی تصویری محصول', en: 'Visual product search', ar: 'البحث المرئي عن المنتجات' } },
       { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ محصول هوش مصنوعی', en: 'AI product consulting', ar: 'استشارات منتجات الذكاء الاصطناعي' } },
+      { href: '/fa/blog/ai-agents-in-real-products/', label: { fa: 'عامل هوش مصنوعی در محصول واقعی', en: 'AI agents in real products', ar: 'وكلاء الذكاء الاصطناعي في المنتجات' } },
     ],
     copy: {
       en: {
@@ -682,6 +686,11 @@ export const SERVICES: Service[] = [
     legacyIndex: 1,
     stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
     cases: ['italfit', 'hel3y', 'avaedugroup'],
+    related: [
+      { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
+      { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ مدیریت محصول', en: 'Product management consulting', ar: 'استشارات إدارة المنتجات' } },
+      { href: '/fa/blog/mvp-before-the-full-system/', label: { fa: 'نسخهٔ اولیه قبل از سیستم کامل', en: 'First version before the full system', ar: 'النسخة الأولى قبل النظام الكامل' } },
+    ],
     copy: {
       en: {
         name: 'Mobile app development',
@@ -750,6 +759,8 @@ export const SERVICES: Service[] = [
     cases: ['groundline', 'ai-agent-console', 'usedconex'],
     related: [
       { href: '/fa/services/ai-solutions/', label: { fa: 'همهٔ خدمات هوش مصنوعی', en: 'All AI solutions', ar: 'كل حلول الذكاء الاصطناعي' } },
+      { href: '/fa/blog/ai-agents-in-real-products/', label: { fa: 'عامل هوش مصنوعی در محصول واقعی', en: 'AI agents in real products', ar: 'وكلاء الذكاء الاصطناعي في المنتجات' } },
+      { href: '/fa/blog/ai-sales-agent-facebook-messenger/', label: { fa: 'عامل فروش هوش مصنوعی در مسنجر', en: 'AI sales agent for Messenger', ar: 'وكيل مبيعات ذكي لماسنجر' } },
     ],
     copy: {
       en: {
@@ -819,8 +830,10 @@ export const SERVICES: Service[] = [
     cases: ['usedconex', 'haram-nama', 'mehr-app'],
     related: [
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
-      { href: '/fa/blog/crm-for-logistics-companies/', label: { en: 'CRM for logistics: what to build first' } },
-      { href: '/fa/blog/ringcentral-crm-integration/', label: { en: 'RingCentral CRM integration guide' } },
+      { href: '/fa/blog/crm-for-logistics-companies/', label: { fa: 'CRM برای شرکت‌های لجستیک', en: 'CRM for logistics: what to build first', ar: 'CRM لشركات اللوجستيات' } },
+      { href: '/fa/blog/ringcentral-crm-integration/', label: { fa: 'اتصال RingCentral به CRM', en: 'RingCentral CRM integration guide', ar: 'تكامل RingCentral مع CRM' } },
+      { href: '/fa/blog/custom-crm-vs-salesforce-hubspot/', label: { fa: 'CRM اختصاصی یا Salesforce؟', en: 'Custom CRM vs Salesforce or HubSpot', ar: 'CRM مخصص أم Salesforce؟' } },
+      { href: '/fa/blog/custom-crm-arabic-gulf-companies/', label: { fa: 'CRM برای شرکت‌های خلیج فارس', en: 'Custom CRM for Gulf companies', ar: 'CRM مخصص لشركات الخليج' } },
     ],
     copy: {
       en: {
@@ -989,6 +1002,9 @@ export const SERVICES: Service[] = [
     legacyIndex: 5,
     stack: ['Cloud CMS', 'IoT', 'MQTT', 'React', 'Android players', 'Remote control'],
     cases: [],
+    related: [
+      { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
+    ],
     copy: {
       en: {
         name: 'Digital signage software',
@@ -1055,6 +1071,12 @@ export const SERVICES: Service[] = [
     legacyIndex: -1,
     stack: ['Product discovery', 'Roadmapping', 'MVP scoping', 'Product specs', 'Delivery management', 'AI product strategy'],
     cases: ['usedconex', 'ai-agent-console'],
+    related: [
+      { href: '/fa/blog/when-to-hire-a-product-management-consultant/', label: { fa: 'کی مشاور مدیریت محصول بگیریم؟', en: 'When to hire a PM consultant', ar: 'متى تحتاج مستشار إدارة منتجات؟' } },
+      { href: '/fa/blog/writing-a-useful-product-spec/', label: { fa: 'سند محصول مفید', en: 'Writing a useful product spec', ar: 'وثيقة منتج مفيدة' } },
+      { href: '/fa/blog/why-software-projects-fail/', label: { fa: 'چرا پروژه‌های نرم‌افزاری شکست می‌خورند؟', en: 'Why software projects fail', ar: 'لماذا تفشل مشاريع البرمجيات؟' } },
+      { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
+    ],
     copy: {
       en: {
         name: 'Product management consulting',
