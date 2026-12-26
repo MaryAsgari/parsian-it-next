@@ -2684,8 +2684,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       "en": {
         "title": "What should a useful product spec contain?",
-        "metaTitle": "Product Spec Guide: Goals, Non-Goals and Acceptance Criteria",
-        "excerpt": "A product spec should record decisions, not just a list of wishes. A goal, non-goals and acceptance criteria are enough.",
+        "metaTitle": "How to Specify a Product: Goals, Non-Goals and Acceptance Criteria",
+        "excerpt": "How to specify a product so your team builds the right thing: a short spec that records the goal, what you will not build, and the acceptance criteria that say when the work is done.",
         "body": [
           "A document that is just a long list of features doesn't help the team decide anything. A good spec has three parts: the goal we are trying to reach, what we are deliberately not doing, and the criteria that tell us the work is done.",
           "## 1. The goal",

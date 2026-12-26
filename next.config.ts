@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
     return [
       // only the demo pages (.html); images and og images under /labs/ stay indexable
       { source: '/labs/:path(.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
+      // same for the story-site demos under /showcase/, shown on the /{locale}/web-design/ page
+      { source: '/showcase/:path(.*\\.html)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }] },
     ];
   },
   experimental: {
