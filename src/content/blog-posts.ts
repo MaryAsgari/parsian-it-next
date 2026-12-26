@@ -30,6 +30,206 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "corporate-website-checklist",
+    "cover": "/blog/corporate-website-checklist.svg",
+    "date": "2026-12-24",
+    "faDate": "۱۴۰۵/۱۰/۰۳",
+    "copy": {
+      "fa": {
+        "title": "سایت شرکتی چه صفحه‌هایی لازم دارد؟ چک‌لیست محتوا قبل از طراحی",
+        "metaTitle": "سایت شرکتی چه صفحاتی لازم دارد؛ چک‌لیست طراحی سایت شرکتی",
+        "excerpt": "سایت شرکتی خوب به بازدیدکننده می‌گوید شما چه کار می‌کنید، چرا می‌شود به شما اعتماد کرد و قدم بعدی چیست. این چک‌لیست صفحه‌ها و محتوایی را مرور می‌کند که قبل از شروع طراحی سایت شرکتی باید آماده کنید.",
+        "body": [
+          "بیشتر کسانی که سایت شرکت شما را باز می‌کنند، در چند ثانیه دنبال جواب سه سؤال هستند: این شرکت دقیقاً چه کار می‌کند، چرا به آن اعتماد کنم و حالا چطور با آن تماس بگیرم. سایت شرکتی خوب این سه جواب را روشن و سریع می‌دهد. این چک‌لیست را بر اساس بستهٔ طراحی سایت شرکتی پارسیان آی‌تی نوشته‌ایم تا قبل از شروع بدانید چه صفحه‌ها و چه محتوایی لازم است.",
+          "## ۱. صفحهٔ اصلی",
+          "صفحهٔ اصلی باید در یک جمله بگوید چه کار می‌کنید و برای چه کسی. زیر آن خدمات اصلی، چند نمونه‌کار یا مشتری واقعی و یک دکمهٔ روشن برای درخواست مشاوره یا تماس بیاید. از اسلایدرهای سنگین و جمله‌های کلی مثل «ما بهترین هستیم» پرهیز کنید.",
+          "## ۲. یک صفحه برای هر خدمت",
+          "به‌جای یک صفحهٔ کلی «خدمات»، برای هر خدمت اصلی صفحهٔ جدا بسازید: این خدمت چیست، برای چه کسی مناسب است، چه چیزی تحویل می‌دهید، چقدر طول می‌کشد و قدم بعدی چیست. مشتری‌ها معمولاً نام خدمت را جستجو می‌کنند، پس این صفحه‌ها بیشترین شانس دیده شدن در گوگل را دارند.",
+          "## ۳. نمونه‌کار و مشتریان",
+          "نمونه‌کار واقعی قوی‌ترین دلیل اعتماد است. برای هر پروژه بنویسید مشتری چه مشکلی داشت، شما چه کردید و نتیجه چه شد. نام یا لوگوی مشتری را فقط با اجازهٔ خودش بیاورید و هرگز نظر یا آمار ساختگی نگذارید.",
+          "## ۴. دربارهٔ ما و تیم",
+          "صفحهٔ «دربارهٔ ما» بگوید شرکت از چه سالی کار می‌کند، چه کسانی آن را اداره می‌کنند و چه چیزی شما را متفاوت می‌کند. عکس واقعی از تیم و مدیران، به‌جای عکس‌های آماده، اعتماد بیشتری می‌سازد.",
+          "## ۵. تماس و درخواست مشاوره",
+          "صفحهٔ تماس باید شماره تلفن قابل کلیک، واتس‌اپ یا پیام‌رسان، ایمیل، آدرس دقیق با لینک نقشه و ساعت کاری داشته باشد. فرم درخواست را کوتاه نگه دارید: نام، شماره تماس و یک خط دربارهٔ نیاز کافی است. همین اطلاعات تماس را پایین همهٔ صفحه‌ها هم بیاورید.",
+          "## ۶. مقاله‌ها و پرسش‌های متداول",
+          "بخش مقالات کمک می‌کند کسانی که سؤالشان را جستجو می‌کنند به سایت شما برسند. با چند مقاله که به سؤال‌های واقعی مشتریان جواب می‌دهد شروع کنید. صفحهٔ پرسش‌های متداول هم سؤال‌های تکراری را پیش از تماس جواب می‌دهد.",
+          "## ۷. فنی و سئو",
+          "سایت باید روی گوشی سریع باز شود، هر صفحه عنوان و توضیح خودش را داشته باشد و نقشهٔ سایت و دادهٔ ساختاریافته برای گوگل آماده باشد. Google Search Console و ابزار آمار را از روز اول وصل کنید تا بدانید بازدیدکننده‌ها از کجا می‌آیند.",
+          "## خلاصهٔ چک‌لیست",
+          "| صفحه | چه چیزی لازم است |",
+          "| صفحهٔ اصلی | یک جملهٔ روشن دربارهٔ کار شما، خدمات اصلی، نمونه‌کار، دکمهٔ تماس |",
+          "| صفحهٔ خدمت | چیست، برای چه کسی، چه تحویل می‌دهید، زمان، قدم بعدی |",
+          "| نمونه‌کار | مشکل، راه‌حل، نتیجه؛ نام مشتری فقط با اجازه |",
+          "| دربارهٔ ما | سابقه، مدیران، تفاوت شما، عکس واقعی |",
+          "| تماس | تلفن قابل کلیک، واتس‌اپ، آدرس و نقشه، ساعت کاری، فرم کوتاه |",
+          "| مقالات و پرسش‌ها | جواب سؤال‌های واقعی مشتریان |",
+          "| فنی | سرعت، موبایل، عنوان و توضیح هر صفحه، نقشهٔ سایت |",
+          "در تعرفهٔ آذر ۱۴۰۵ پارسیان آی‌تی، سایت شرکتی وردپرسی از ۲۵ میلیون تومان و اختصاصی با React و Node.js از ۵۵ میلیون تومان شروع می‌شود و بستهٔ پایه تا ۸ صفحه، فرم درخواست، بخش مقالات و پنل مدیریت را دارد. متن و تصاویر را در قیمت پایه خودتان می‌دهید؛ اگر بخواهید، نگارش محتوای هر صفحه هم جدا قیمت دارد. برای برآورد دقیق سایت شرکت خودتان، نیازتان را برای ما بفرستید."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/corporate-website-design/",
+            "label": "طراحی سایت شرکتی"
+          },
+          {
+            "href": "/fa/packages/",
+            "label": "جدول کامل قیمت طراحی سایت"
+          },
+          {
+            "href": "/fa/blog/website-design-cost/",
+            "label": "هزینهٔ طراحی سایت از چه چیزهایی تشکیل می‌شود؟"
+          },
+          {
+            "href": "/fa/blog/wordpress-or-custom-website/",
+            "label": "وردپرس یا سایت اختصاصی؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "سایت شرکتی چه صفحه‌هایی باید داشته باشد؟",
+            "a": "صفحهٔ اصلی، یک صفحه برای هر خدمت اصلی، نمونه‌کار، دربارهٔ ما، تماس با فرم کوتاه درخواست، و بخش مقالات و پرسش‌های متداول."
+          },
+          {
+            "q": "متن سایت شرکتی را چه کسی می‌نویسد؟",
+            "a": "در بستهٔ پایهٔ پارسیان آی‌تی، متن و تصاویر را خود شما می‌دهید. اگر متن ندارید، نگارش محتوای هر صفحه را می‌شود جدا به پروژه اضافه کرد تا سایت با صفحهٔ خالی منتشر نشود."
+          },
+          {
+            "q": "قیمت طراحی سایت شرکتی چقدر است؟",
+            "a": "در تعرفهٔ آذر ۱۴۰۵ پارسیان آی‌تی، سایت شرکتی وردپرسی از ۲۵ میلیون تومان و اختصاصی با React و Node.js از ۵۵ میلیون تومان شروع می‌شود. بستهٔ پایه تا ۸ صفحه، فرم درخواست، بخش مقالات و پنل مدیریت را دارد."
+          }
+        ]
+      },
+      "en": {
+        "title": "What pages does a corporate website need? A content checklist before you build",
+        "metaTitle": "Corporate Website Checklist: The Pages and Content You Need",
+        "excerpt": "A good company website tells visitors what you do, why they can trust you and what to do next. This checklist covers the pages and content to prepare before you start building a corporate website.",
+        "body": [
+          "Most people who open your company's website are looking for answers to three questions within seconds: what exactly does this company do, why should I trust it, and how do I get in touch now. A good corporate website answers all three clearly and quickly. We wrote this checklist from Parsian IT's corporate website package so you know which pages and content you need before you start.",
+          "## 1. Home page",
+          "The home page should say in one sentence what you do and for whom. Below that, show your main services, a few real projects or clients, and one clear button to request a consultation or get in touch. Avoid heavy sliders and generic lines like \"we are the best\".",
+          "## 2. A page for each service",
+          "Instead of one general Services page, give each main service its own page: what it is, who it's for, what you deliver, how long it takes and what the next step is. Clients often search for the service by name, so these pages have the best chance of being found on Google.",
+          "## 3. Projects and clients",
+          "Real projects are the strongest reason to trust you. For each project, write what problem the client had, what you did and what the result was. Show a client's name or logo only with their permission, and never publish fake reviews or statistics.",
+          "## 4. About and team",
+          "The About page should say how long the company has been working, who runs it and what makes you different. Real photos of the team and leadership build more trust than stock images.",
+          "## 5. Contact and consultation requests",
+          "The Contact page needs a clickable phone number, WhatsApp, email, the exact address with a map link, and opening hours. Keep the request form short: name, phone number and one line about the need is enough. Repeat the contact details in the footer of every page.",
+          "## 6. Articles and FAQ",
+          "An articles section helps people who search for their question find your site. Start with a few articles that answer real client questions. An FAQ page answers repeated questions before people call.",
+          "## 7. Technical and SEO",
+          "The site should load fast on a phone, every page should have its own title and description, and a sitemap and structured data should be ready for Google. Connect Google Search Console and analytics from day one so you know where visitors come from. If you serve clients in English and Arabic, plan both languages from the start.",
+          "## Checklist summary",
+          "| Page | What it needs |",
+          "| Home | One clear sentence about what you do, main services, projects, contact button |",
+          "| Service page | What it is, who it's for, what you deliver, timeline, next step |",
+          "| Projects | Problem, solution, result; client name only with permission |",
+          "| About | History, leadership, what makes you different, real photos |",
+          "| Contact | Clickable phone, WhatsApp, address and map, hours, a short form |",
+          "| Articles and FAQ | Answers to real client questions |",
+          "| Technical | Speed, mobile, a title and description per page, sitemap |",
+          "If you'd like a fixed quote for your company website, send us what you need. Our fixed-price Launch Site package covers 5 to 8 pages, UI design, a CMS, basic SEO and a lead form."
+        ],
+        "links": [
+          {
+            "href": "/en/services/corporate-website-design/",
+            "label": "Corporate website design"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Fixed-price packages"
+          },
+          {
+            "href": "/en/blog/website-design-cost/",
+            "label": "How much does a website cost?"
+          },
+          {
+            "href": "/en/blog/wordpress-or-custom-website/",
+            "label": "WordPress or a custom website?"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What pages should a corporate website have?",
+            "a": "A home page, a page for each main service, projects, About, Contact with a short request form, and an articles and FAQ section."
+          },
+          {
+            "q": "Who writes the content for a company website?",
+            "a": "Usually the company provides the text and photos. If you don't have them, content writing can be added to the project so the site doesn't launch with empty pages."
+          },
+          {
+            "q": "How much does a corporate website cost?",
+            "a": "Parsian IT's fixed-price Launch Site package, 5 to 8 pages with UI design, a CMS, basic SEO and a lead form, is $2,500 and takes 3 weeks."
+          }
+        ]
+      },
+      "ar": {
+        "title": "ما الصفحات التي يحتاجها موقع الشركة؟ قائمة المحتوى قبل البناء",
+        "metaTitle": "قائمة موقع الشركة: الصفحات والمحتوى الذي تحتاجه",
+        "excerpt": "موقع الشركة الجيد يخبر الزائر بما تفعله ولماذا يمكنه الوثوق بك وما الخطوة التالية. تستعرض هذه القائمة الصفحات والمحتوى الذي تجهزه قبل بدء بناء موقع الشركة.",
+        "body": [
+          "معظم من يفتحون موقع شركتك يبحثون خلال ثوانٍ عن إجابات ثلاثة أسئلة: ماذا تفعل هذه الشركة بالضبط، ولماذا أثق بها، وكيف أتواصل معها الآن. موقع الشركة الجيد يجيب عن الثلاثة بوضوح وسرعة. كتبنا هذه القائمة من باقة مواقع الشركات في بارسيان آي تي لتعرف الصفحات والمحتوى اللازم قبل البدء.",
+          "## 1. الصفحة الرئيسية",
+          "يجب أن تقول الصفحة الرئيسية في جملة واحدة ماذا تفعل ولمن. وتحتها خدماتك الرئيسية وبعض المشاريع أو العملاء الحقيقيين وزر واضح لطلب استشارة أو التواصل. وتجنب شرائح العرض الثقيلة والعبارات العامة مثل «نحن الأفضل».",
+          "## 2. صفحة لكل خدمة",
+          "بدلاً من صفحة خدمات عامة واحدة، خصص لكل خدمة رئيسية صفحتها: ما هي، ولمن تناسب، وماذا تسلّم، وكم تستغرق، وما الخطوة التالية. يبحث العملاء غالباً عن الخدمة باسمها، لذا فهذه الصفحات لديها أفضل فرصة للظهور في Google.",
+          "## 3. المشاريع والعملاء",
+          "المشاريع الحقيقية أقوى سبب للثقة. اكتب لكل مشروع ما المشكلة التي واجهها العميل وما الذي فعلته وما النتيجة. واعرض اسم العميل أو شعاره بإذنه فقط، ولا تنشر أبداً آراء أو إحصاءات مختلقة.",
+          "## 4. من نحن والفريق",
+          "يجب أن تقول صفحة «من نحن» منذ متى تعمل الشركة ومن يديرها وما الذي يميزك. والصور الحقيقية للفريق والإدارة تبني ثقة أكبر من الصور الجاهزة.",
+          "## 5. التواصل وطلب الاستشارة",
+          "تحتاج صفحة التواصل إلى رقم هاتف قابل للنقر وواتساب وبريد إلكتروني والعنوان الدقيق مع رابط الخريطة وساعات العمل. اجعل نموذج الطلب قصيراً: الاسم ورقم الهاتف وسطر عن الحاجة يكفي. وكرر بيانات التواصل في أسفل كل صفحة.",
+          "## 6. المقالات والأسئلة الشائعة",
+          "يساعد قسم المقالات من يبحثون عن أسئلتهم في الوصول إلى موقعك. ابدأ ببعض المقالات التي تجيب عن أسئلة العملاء الحقيقية. وصفحة الأسئلة الشائعة تجيب عن الأسئلة المتكررة قبل الاتصال.",
+          "## 7. الجانب التقني وتحسين محركات البحث",
+          "يجب أن يفتح الموقع بسرعة على الهاتف، وأن يكون لكل صفحة عنوانها ووصفها، وأن تكون خريطة الموقع والبيانات المنظمة جاهزة لـ Google. واربط Google Search Console وأدوات التحليلات من اليوم الأول لتعرف من أين يأتي الزوار. وإذا كنت تخدم عملاء بالعربية والإنجليزية، فخطط للغتين من البداية.",
+          "## ملخص القائمة",
+          "| الصفحة | ما تحتاجه |",
+          "| الرئيسية | جملة واضحة عما تفعله، الخدمات الرئيسية، المشاريع، زر التواصل |",
+          "| صفحة الخدمة | ما هي، لمن تناسب، ماذا تسلّم، المدة، الخطوة التالية |",
+          "| المشاريع | المشكلة، الحل، النتيجة؛ اسم العميل بإذنه فقط |",
+          "| من نحن | التاريخ، الإدارة، ما يميزك، صور حقيقية |",
+          "| التواصل | هاتف قابل للنقر، واتساب، العنوان والخريطة، الساعات، نموذج قصير |",
+          "| المقالات والأسئلة | إجابات عن أسئلة العملاء الحقيقية |",
+          "| الجانب التقني | السرعة، الجوال، عنوان ووصف لكل صفحة، خريطة الموقع |",
+          "إذا أردت عرض سعر ثابتاً لموقع شركتك، أرسل لنا احتياجاتك. تشمل باقة موقع الإطلاق بسعر ثابت من 5 إلى 8 صفحات وتصميم الواجهات ونظام إدارة محتوى وتهيئة أساسية لمحركات البحث ونموذجاً للعملاء المحتملين."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/corporate-website-design/",
+            "label": "تصميم مواقع الشركات"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "باقات بأسعار ثابتة"
+          },
+          {
+            "href": "/ar/blog/website-design-cost/",
+            "label": "كم تكلفة بناء موقع إلكتروني؟"
+          },
+          {
+            "href": "/ar/blog/wordpress-or-custom-website/",
+            "label": "ووردبريس أم موقع مخصص؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "ما الصفحات التي يجب أن يتضمنها موقع الشركة؟",
+            "a": "الصفحة الرئيسية، وصفحة لكل خدمة رئيسية، والمشاريع، ومن نحن، والتواصل مع نموذج طلب قصير، وقسم للمقالات والأسئلة الشائعة."
+          },
+          {
+            "q": "من يكتب محتوى موقع الشركة؟",
+            "a": "عادة تقدم الشركة النصوص والصور. وإذا لم تكن لديك، يمكن إضافة كتابة المحتوى إلى المشروع حتى لا يُطلق الموقع بصفحات فارغة."
+          },
+          {
+            "q": "كم تكلفة موقع الشركة؟",
+            "a": "باقة موقع الإطلاق بسعر ثابت من بارسيان آي تي، من 5 إلى 8 صفحات بتصميم واجهات ونظام إدارة محتوى وتهيئة أساسية لمحركات البحث ونموذج للعملاء المحتملين، سعرها $2,500 وتستغرق 3 أسابيع."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "medical-website-checklist",
     "cover": "/blog/medical-website-checklist.svg",
     "date": "2026-12-24",

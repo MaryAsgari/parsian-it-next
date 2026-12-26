@@ -31,6 +31,8 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-30 | P2 | SXO: query-intent vs landing page review | 3×4÷2 | todo | GSC access |
 | B-32 | P1 | New page: طراحی سایت پزشکی و کلینیک (real prices) | 4×3÷2 | done (PR #13) | — |
 | B-33 | P2 | Medical cluster post + chip | 3×3÷2 | done (PR #15) | — |
+| B-34 | P2 | Corporate cluster post (fa/en/ar) + chip | 3×3÷2 | PR #22 | — |
+| B-35 | P2 | en/ar versions of all fa-only posts | 3×3÷2 | done (PR #16–#20); llms.txt Arabic section (PR #21) | — |
 | B-31 | P1 | AEO/GEO: post summary box, TOC anchors, FAQ + FAQPage, dateModified; llms.txt Persian section | 4×3÷2 | done (PR #8) | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
 | B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | todo | street addresses of Tehran and Qom offices |
