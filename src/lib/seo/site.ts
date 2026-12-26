@@ -36,11 +36,14 @@ export const siteJsonLd = {
       description: 'Software and product development company: web and mobile apps, AI agents, custom CRM, SEO and product management consulting.',
       email: 'info@parsianitco.com',
       foundingDate: '2018',
-      // Offices in Tehran and Qom (owner, 2026-12-16). Add street addresses once confirmed.
-      address: [
-        { '@type': 'PostalAddress', addressLocality: 'Tehran', addressCountry: 'IR' },
-        { '@type': 'PostalAddress', addressLocality: 'Qom', addressCountry: 'IR' },
-      ],
+      // Offices in Tehran and Qom (owner, 2026-12-26), from SITE.offices so the footer and JSON-LD match.
+      address: SITE.offices.map((o) => ({
+        '@type': 'PostalAddress',
+        streetAddress: o.streetAddress,
+        addressLocality: o.locality,
+        addressRegion: o.region,
+        addressCountry: 'IR',
+      })),
       contactPoint: {
         '@type': 'ContactPoint',
         telephone: '+98-912-251-8754',

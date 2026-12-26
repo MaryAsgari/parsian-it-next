@@ -21,6 +21,27 @@ export const SITE = {
   neshan: 'https://nshn.ir/c6_bsVpFOxQGZ0',
   /** Balad map listing «دفتر پارسیان آی تی» (owner, approved 2026-12-24) */
   balad: 'https://balad.ir/p/7dEqreIOAdqR1l',
+  /** Office addresses (owner, 2026-12-26). Qom has the street only until the building number is confirmed. */
+  offices: [
+    {
+      city: { fa: 'تهران', en: 'Tehran', ar: 'طهران' },
+      line: {
+        fa: 'تهران، خیابان شریعتی، پایین‌تر از بهار شیراز، پلاک ۳۵۰، واحد ۲۰',
+        en: 'No. 350, Unit 20, Shariati St., south of Bahar-e Shiraz St., Tehran, Iran',
+        ar: 'طهران، شارع شريعتي، جنوب تقاطع بهار شيراز، رقم 350، الوحدة 20',
+      },
+      streetAddress: 'خیابان شریعتی، پایین‌تر از بهار شیراز، پلاک ۳۵۰، واحد ۲۰',
+      locality: 'Tehran',
+      region: 'Tehran',
+    },
+    {
+      city: { fa: 'قم', en: 'Qom', ar: 'قم' },
+      line: { fa: 'قم، خیابان حافظ', en: 'Hafez St., Qom, Iran', ar: 'قم، شارع حافظ' },
+      streetAddress: 'خیابان حافظ',
+      locality: 'Qom',
+      region: 'Qom',
+    },
+  ],
   /** company profiles on B2B directories, confirmed as ours by the owner (2026-12-16) */
   directories: [
     'https://www.goodfirms.co/company/parsian-it-group',

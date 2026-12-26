@@ -56,6 +56,11 @@ export default function Footer({ locale, messages }: Props) {
             </Link>
             <p className="footer-desc">{t('footer.desc')}</p>
             <p className="footer-slogan font-en">{ct.l(SITE).slogan}</p>
+            <address className="footer-address">
+              {SITE.offices.map((o) => (
+                <span key={o.locality}>{o.line[locale]}</span>
+              ))}
+            </address>
             <div className="footer-social">
               {socialLinks.map(({ Icon, href, label }) => (
                 <a

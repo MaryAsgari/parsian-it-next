@@ -1,6 +1,7 @@
 import { SERVICES } from '@/content/services';
 import { CASE_STUDIES } from '@/content/case-studies';
 import { BLOG_POSTS } from '@/content/blog-posts';
+import { SITE } from '@/config/site';
 
 /** /llms.txt: a plain summary of the site for AI assistants, built from the same content as the pages. */
 export const dynamic = 'force-static';
@@ -29,6 +30,7 @@ export function GET() {
     `- [Founder and CEO: Maryam Askari](${B}/en/about/maryam-askari/)`,
     `- [Packages and prices (USD)](${B}/en/packages/)`,
     `- [Contact](${B}/en/contact/)`,
+    ...SITE.offices.map((o) => `- Office: ${o.line.en}`),
     `- Arabic site: ${B}/ar/`,
     `- Persian site: ${B}/fa/`,
     '',
@@ -38,6 +40,7 @@ export function GET() {
     '',
     `- [قیمت طراحی سایت ۱۴۰۵](${B}/fa/packages/)`,
     `- [مریم عسکری، بنیان‌گذار و مدیرعامل](${B}/fa/about/maryam-askari/)`,
+    ...SITE.offices.map((o) => `- دفتر: ${o.line.fa}`),
     ...SERVICES.map((s) => `- [${s.copy.fa.name}](${B}/fa/services/${s.slug}/): ${s.copy.fa.metaDesc}`),
     '',
     '### مقاله‌ها',
