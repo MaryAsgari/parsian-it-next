@@ -150,3 +150,8 @@
 ## 2026-12-26: Persian mobile app page (GSC: «طراحی اپلیکیشن» at ~90)
 - /fa/services/mobile-app-development/ gets a quick-facts box (platforms, what's included, real portfolio examples) and three more FAQs (what drives the cost, MVP first, Iran vs abroad). FAQPage JSON-LD updates automatically.
 - No prices or timelines: none are published for apps yet. Owner asked for app price ranges, like the website price list.
+
+## 2026-12-26: Persian app starting prices (owner asked for reasonable figures)
+- /fa/services/mobile-app-development/: quick facts and a price FAQ. Cross-platform React Native app (iOS + Android, up to 10 screens, one user type, admin panel, API, store release) from 120 million Toman, 40 to 70 working days; native (Kotlin/Swift) or device-connected apps from 180 million Toman, timeline after a technical review. Meta description mentions the starting price.
+- Basis: above the custom online store (from 110 million, 40 to 80 working days), since an app needs two platforms, a backend and store release.
+- /llms.txt Persian section lists the app prices.

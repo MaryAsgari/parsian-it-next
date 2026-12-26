@@ -36,7 +36,7 @@ export function GET() {
     '',
     '## فارسی (Persian, for the Iranian market)',
     '',
-    'Website design prices in Iran (Toman, Azar 1405): /fa/packages/. WordPress sites start at 15 million Toman (personal), 25 million (corporate) and 40 million (online store); custom React/Node.js sites start at 55 million (corporate) and 110 million (online store). These are website prices; platforms, web apps and multi-panel systems are quoted separately.',
+    'Website design prices in Iran (Toman, Azar 1405): /fa/packages/. WordPress sites start at 15 million Toman (personal), 25 million (corporate) and 40 million (online store); custom React/Node.js sites start at 55 million (corporate) and 110 million (online store). These are website prices; platforms, web apps and multi-panel systems are quoted separately. Mobile apps (Dey 1405): cross-platform React Native iOS+Android apps start at 120 million Toman (40 to 70 working days); native or device-connected apps start at 180 million Toman.',
     '',
     `- [قیمت طراحی سایت ۱۴۰۵](${B}/fa/packages/)`,
     `- [مریم عسکری، بنیان‌گذار و مدیرعامل](${B}/fa/about/maryam-askari/)`,
