@@ -27,3 +27,22 @@ Owner asked (2026-12-20) to work on all five. They overlap; this file says what 
 
 ## Monthly AI answer check (log)
 Prompts to run by hand each month, in fa/en/ar: "best web design company in Qom", «شرکت طراحی سایت در قم», «قیمت طراحی سایت ۱۴۰۵», "custom CRM company Iran", "Arabic RTL website developer". Record whether Parsian IT is mentioned or cited, and which page. No results recorded yet.
+
+
+## Monthly prompt check log (B-29)
+
+Ask each assistant (ChatGPT, Gemini, Perplexity) with no login history if possible. Mark Named / Linked / Not mentioned. Record only what you see.
+
+| Prompt | Language |
+|---|---|
+| قیمت طراحی سایت شرکتی ۱۴۰۵ | fa |
+| شرکت طراحی سایت پزشکی و کلینیک | fa |
+| خدمات سئو شامل چه کارهایی است | fa |
+| custom CRM development company for Gulf businesses | en |
+| fixed price MVP development agency | en |
+| شركة تطوير نظام CRM مخصص في الإمارات | ar |
+| تصميم موقع عيادة بالعربية والإنجليزية | ar |
+
+| Month | Assistant | Prompt | Result | Note |
+|---|---|---|---|---|
+| (first check: January 2027) | | | | |

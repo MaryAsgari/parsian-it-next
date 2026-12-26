@@ -21,3 +21,17 @@
 - dataLayer lead event pushed by the site: `generate_lead`, only after the server confirms receipt, from the home booking form (`form: home-contact`) and service discovery forms (`form: <service>-discovery`). No name, email or phone is pushed.
 - The GTM custom event trigger for leads must listen for `generate_lead` (version 2 listened for `lead_form_success`, which the site never pushes).
 - Turn OFF "user-provided data collection" in the container's Google tag settings: the site never sends personal data to analytics.
+
+## Measuring visits from AI assistants (B-29)
+
+GA4 already records visits from ChatGPT, Perplexity, Gemini and Copilot, but files them under "Referral" mixed with other sites. A custom channel group puts them in their own row. Owner steps, about 5 minutes, no code change:
+
+1. GA4 → Admin → Data display → Channel groups → Create new channel group. Name: `Default + AI`. GA4 copies the default channels into it.
+2. Add new channel. Name: `AI assistants`. Condition: **Source** · **matches regex** ·
+   `chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|deepseek\.com|you\.com`
+3. Drag `AI assistants` **above** `Referral` (GA4 uses the first matching rule), then Save.
+4. Reports → Acquisition → Traffic acquisition → change the primary dimension to the `Default + AI` channel group. The group applies to past data too.
+
+What to watch monthly: sessions from `AI assistants`, their landing pages, and their `generate_lead` / `click_whatsapp` / `click_phone` events. Some AI traffic arrives with no referrer and shows as Direct, so treat this number as a floor.
+
+Monthly prompt check (manual): ask ChatGPT, Gemini and Perplexity the questions listed in AI-SEARCH-STRATEGY.md in fa/en/ar and log whether parsianitco.com is named or linked. Record only what you actually see.

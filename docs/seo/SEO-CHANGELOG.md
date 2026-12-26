@@ -132,3 +132,7 @@
 - Every service page now has related chips. New on mobile app development, digital signage and product management consulting; added article chips to CRM, custom software, AI solutions and AI agents (posts that existed in fa/en/ar but were not linked from their service page).
 - The two CRM article chips that showed only in English now show in fa and ar too.
 - Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-26: AI-referral measurement steps (B-29, docs only)
+- ANALYTICS-SETUP.md: owner steps for a GA4 custom channel group "AI assistants" (ChatGPT, Perplexity, Gemini, Copilot, Claude, DeepSeek, You.com) placed above Referral.
+- AI-SEARCH-STRATEGY.md: monthly prompt list in fa/en/ar and an empty log table. No results recorded yet.
