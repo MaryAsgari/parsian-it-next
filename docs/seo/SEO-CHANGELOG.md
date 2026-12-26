@@ -122,3 +122,8 @@
 - New post `/blog/corporate-website-checklist/` in fa, en and ar: the pages and content a company site needs, a summary table and FAQ (FAQPage). Prices: fa uses the corporate service page's published Toman figures; en/ar use the published USD Launch Site package. New SVG cover.
 - Linked from the corporate service page chips in all three languages; appears in llms.txt automatically.
 - Local crawl: 228 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-26: SEO-services cluster post (fa/en/ar)
+- New post `/blog/what-seo-service-includes/` in fa, en and ar: what a proper SEO service includes (technical audit, code fixes, keyword mapping, content, AI answers, multilingual, measurement) and a table of questions to ask before hiring. No prices or ranking guarantees; timelines match the service page. New SVG cover.
+- The SEO service page gets related chips for the first time (this post, the multilingual SEO post, multilingual design) in all three languages.
+- Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.
