@@ -146,3 +146,7 @@
 - `/showcase/*.html` demo files get `X-Robots-Tag: noindex, follow`, like `/labs/`; the /web-design/ page that shows them stays indexable.
 - GSC showed "how to get a product specified" at position ~4 with 0 clicks (22 impressions, small sample): rewrote the English meta title and description of /en/blog/writing-a-useful-product-spec/ to match that intent.
 - Local crawl: 237 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-26: Persian mobile app page (GSC: «طراحی اپلیکیشن» at ~90)
+- /fa/services/mobile-app-development/ gets a quick-facts box (platforms, what's included, real portfolio examples) and three more FAQs (what drives the cost, MVP first, Iran vs abroad). FAQPage JSON-LD updates automatically.
+- No prices or timelines: none are published for apps yet. Owner asked for app price ranges, like the website price list.
