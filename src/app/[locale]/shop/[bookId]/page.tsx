@@ -1,4 +1,4 @@
-import { setContentLocale } from '@/lib/content-i18n/server';
+import { pageAlternates, setContentLocale } from '@/lib/content-i18n/server';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -23,8 +23,19 @@ export async function generateMetadata({
   const { locale, bookId } = await params;
   const book = getBook(bookId);
   if (!book) return { title: 'Parsian IT' };
-  const title = book.title[locale as keyof typeof book.title] ?? book.title.fa;
-  return { title: `${title} | Parsian IT` };
+  const l = (locales as readonly string[]).includes(locale) ? (locale as Locale) : 'fa';
+  // absolute: the layout's title template would otherwise add "| Parsian IT" a second time
+  const title = `${book.title[l]}: ${book.subtitle[l]} | ${l === 'fa' ? 'پارسیان آی‌تی' : l === 'ar' ? 'بارسيان آي تي' : 'Parsian IT'}`;
+  const description = book.description[l].slice(0, 160);
+  const alternates = pageAlternates(l, `shop/${book.id}/`);
+  return {
+    title: { absolute: title },
+    description,
+    alternates,
+    // the shop can be switched off while the payment gateway is reviewed; then the page is a 404 anyway
+    robots: BOOK_SHOP_ENABLED ? undefined : { index: false },
+    openGraph: { type: 'website', url: alternates.canonical, siteName: 'Parsian IT', title, description, images: [book.cover] },
+  };
 }
 
 export default async function BookCheckoutPage({

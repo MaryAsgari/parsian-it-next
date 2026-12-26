@@ -4,6 +4,7 @@ import { BLOG_POSTS, postLocales } from '@/content/blog-posts';
 import { BOOK_SHOP_ENABLED } from '@/config/features';
 import { SERVICES } from '@/content/services';
 import { CASE_STUDIES } from '@/content/case-studies';
+import { BOOKS } from '@/config/books';
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parsianitco.com';
 
@@ -84,6 +85,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
         alternates: langs.length > 1 ? { languages } : undefined,
       });
+    }
+  }
+  // Book pages in the shop, only while the shop is on.
+  if (BOOK_SHOP_ENABLED) {
+    for (const book of BOOKS) {
+      const languages: Record<string, string> = {};
+      for (const l of locales) languages[l] = `${BASE}/${l}/shop/${book.id}/`;
+      languages['x-default'] = languages.en;
+      for (const l of locales) {
+        entries.push({ url: `${BASE}/${l}/shop/${book.id}/`, changeFrequency: 'monthly', priority: 0.5, alternates: { languages } });
+      }
     }
   }
   return entries;

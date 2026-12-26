@@ -140,3 +140,9 @@
 - `SITE.offices` holds both offices (owner, 2026-12-26): Tehran, Shariati St., south of Bahar-e Shiraz, No. 350, Unit 20; Qom, Hafez St. (building number pending).
 - The same source feeds the Organization JSON-LD (`streetAddress`, `addressLocality`, `addressRegion`), a new address block in the footer of every page (fa/en/ar), and `/llms.txt`.
 - Local crawl: 231 URLs, all 200, 0 broken links, 0 orphans.
+
+## 2026-12-26: Search Console follow-ups (book pages, showcase demos, spec post snippet)
+- Book pages `/{locale}/shop/{bookId}/` now have a canonical, hreflang (fa/en/ar + x-default), a description, Open Graph with the cover, and a title without the doubled "| Parsian IT". They are added to the sitemap while the shop is on, and noindex if it is switched off.
+- `/showcase/*.html` demo files get `X-Robots-Tag: noindex, follow`, like `/labs/`; the /web-design/ page that shows them stays indexable.
+- GSC showed "how to get a product specified" at position ~4 with 0 clicks (22 impressions, small sample): rewrote the English meta title and description of /en/blog/writing-a-useful-product-spec/ to match that intent.
+- Local crawl: 237 URLs, all 200, 0 broken links, 0 orphans.
