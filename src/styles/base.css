@@ -551,6 +551,16 @@ html[dir="rtl"] p, [dir="rtl"] p { line-height: 1.85 }
   color: var(--color-secondary);
   opacity: .9;
 }
+.footer-address {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  margin: 0;
+  font-style: normal;
+  font-size: .78rem;
+  line-height: 1.8;
+  color: var(--text2);
+}
 html[dir="ltr"] .footer-slogan {
   letter-spacing: .12em;
   text-transform: uppercase;
