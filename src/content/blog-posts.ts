@@ -1955,8 +1955,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       "en": {
         "title": "CRM for logistics companies: what to build first",
-        "metaTitle": "CRM for Logistics Companies: What to Build First",
-        "excerpt": "Logistics sales teams don't need another generic CRM. They need quotes, inventory, deliveries and calls in one place. Here is what to build first.",
+        "metaTitle": "Logistics CRM: What a Logistics Company Should Build First",
+        "excerpt": "A logistics CRM should put quotes, inventory, deliveries and calls in one place, not copy a generic sales pipeline. Here is what a logistics company should build first.",
         "body": [
           "A logistics company sells something that keeps moving after the deal closes. The quote depends on size, distance and availability, and the sale isn't finished until the delivery is. That is why off-the-shelf CRMs, built around a simple pipeline of leads and deals, often leave logistics teams running the real work in spreadsheets and phone notes.",
           "We built the CRM and logistics modules for UsedConex, a US shipping container marketplace, and the same lessons apply to freight forwarders, moving companies and equipment dealers. Here is what we recommend building first.",
@@ -2082,8 +2082,8 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       "en": {
         "title": "RingCentral CRM integration: a practical guide for custom CRMs",
-        "metaTitle": "RingCentral CRM Integration: A Practical Guide for Custom CRMs",
-        "excerpt": "How to connect RingCentral to a custom CRM: click-to-call, automatic call logs, SMS and recordings, and the pitfalls to plan for.",
+        "metaTitle": "RingCentral Integrations for Custom CRMs: Calls, SMS and Logs",
+        "excerpt": "RingCentral integrations for a custom CRM: click-to-call, automatic call logging, SMS and call recordings through the RingCentral APIs, and the pitfalls to plan for.",
         "body": [
           "RingCentral ships ready-made integrations for the big CRMs. If your company runs a custom CRM, or a heavily customized one, you connect it yourself through the RingCentral platform APIs. We have done this for a US sales team, and this guide covers what to build, in what order, and what tends to go wrong.",
           "## What the integration should do",
