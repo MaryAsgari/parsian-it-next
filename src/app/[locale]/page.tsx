@@ -39,6 +39,10 @@ const SKIP_LABEL: Record<Locale, string> = {
   ar: 'الانتقال إلى المحتوى الرئيسي',
 };
 
+// The build may have no database access, so it can save the page without customer reviews.
+// Rebuild it on the server at most once a minute so published reviews show up after a deploy.
+export const revalidate = 60;
+
 export function generateStaticParams() {
   return locales.map(locale => ({ locale }));
 }

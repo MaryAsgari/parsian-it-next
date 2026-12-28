@@ -50,7 +50,10 @@ export async function getPublishedTestimonials(limit?: number): Promise<PublicTe
         /* fall through */
       }
     }
-    return [];
+    // The build must not fail without a database. On the live server, fail the refresh
+    // instead, so Next.js keeps serving the last good page rather than an empty list.
+    if (process.env.NEXT_PHASE === 'phase-production-build' || process.env.NODE_ENV === 'development') return [];
+    throw err;
   }
 }
 
