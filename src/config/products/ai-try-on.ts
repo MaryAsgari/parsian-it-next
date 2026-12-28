@@ -26,10 +26,10 @@ export const PROMPT_FILES: { fa: string | null; en: string | null } = { fa: null
 
 /** رسانه‌ها */
 export const PREVIEW_IMAGE = {
-  src: '/labs/ai-try-on/preview.webp',
-  width: 1440,
-  height: 1000,
-  alt: 'رابط اتاق پرو در فروشگاه: کارت‌های لباس با دکمهٔ «پرو کن» و پنل اتاق پرو با مانکن، انتخاب زن/مرد و سایز',
+  src: '/labs/ai-try-on/preview-2.webp',
+  width: 1672,
+  height: 941,
+  alt: 'نمای فروشگاه با پرو مجازی: کارت‌های لباس با دکمهٔ «پرو کن» و اتاق پرو که شلوار صورتی را روی مدل نشان می‌دهد',
 };
 /** ویدیوی دمو (MP4/H.264) با پوستر. null یعنی هنوز آماده نیست و بخش ویدیو نمایش داده نمی‌شود. */
 export const DEMO_VIDEO: { src: string; poster: string; width: number; height: number } | null = {
