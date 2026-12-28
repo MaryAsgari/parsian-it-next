@@ -32,13 +32,28 @@ export interface DemoGarment {
   excerpt: string;
 }
 
+/**
+ * نماها (روبه‌رو، پشت، کنار، جزئیات) و ویدئوی چرخش از مدل‌های سه‌بعدی واقعی رندر شده‌اند.
+ * مجوز CC BY 4.0 است؛ اگر لباسی عوض شد، DEMO_CREDITS هم باید عوض شود.
+ */
 export const DEMO_GARMENTS: DemoGarment[] = [
-  { slug: 'linen-shirt', name: 'پیراهن کتان', subtitle: 'پیراهن · کرم', priceToman: 1_480_000, excerpt: 'کتان سبک با جیب سینه.' },
-  { slug: 'wool-coat', name: 'کت پشمی', subtitle: 'کت · شتری', priceToman: 4_900_000, excerpt: 'یقهٔ کت، دو دکمه و جیب درپوش‌دار.' },
-  { slug: 'cable-knit', name: 'بافت طنابی', subtitle: 'بافت · زیتونی', priceToman: 2_250_000, excerpt: 'بافت طنابی با سرآستین و پایین کشی.' },
-  { slug: 'midi-dress', name: 'پیراهن میدی', subtitle: 'پیراهن زنانه · آجری', priceToman: 2_890_000, excerpt: 'یقهٔ هفت با کمربند بندی.' },
-  { slug: 'hoodie', name: 'هودی', subtitle: 'هودی · زغالی', priceToman: 1_750_000, excerpt: 'کلاه‌دار با جیب جلو.' },
-  { slug: 'trench-coat', name: 'بارانی', subtitle: 'بارانی · سنگی', priceToman: 5_600_000, excerpt: 'دوردیف دکمه با کمربند و سردوشی.' },
+  { slug: 'denim-jacket', name: 'کت جین', subtitle: 'کت · آبی', priceToman: 2_890_000, excerpt: 'جین با دو جیب سینه و دکمهٔ فلزی.' },
+  { slug: 'checked-shirt', name: 'پیراهن چهارخانه', subtitle: 'پیراهن · آبی و قرمز', priceToman: 1_480_000, excerpt: 'چهارخانه با دو جیب درپوش‌دار.' },
+  { slug: 'wool-coat', name: 'پالتوی پشمی', subtitle: 'پالتو · خاکستری', priceToman: 5_600_000, excerpt: 'یقه‌ایستاده با جیب مورب.' },
+  { slug: 'hoodie', name: 'هودی', subtitle: 'هودی · قرمز', priceToman: 1_750_000, excerpt: 'کلاه‌دار با زیپ جلو.' },
+  { slug: 'silk-dress', name: 'پیراهن بلند', subtitle: 'پیراهن زنانه · آبی روشن', priceToman: 4_250_000, excerpt: 'یقهٔ پاپیونی با کمربند پارچه‌ای.' },
+  { slug: 'shearling-jacket', name: 'کت یقه‌خزدار', subtitle: 'کت · سرمه‌ای', priceToman: 4_900_000, excerpt: 'آستر و یقهٔ خزدار با دکمهٔ فلزی.' },
+];
+
+/** سازندگان مدل‌های سه‌بعدی (شرط مجوز CC BY 4.0) */
+export const DEMO_LICENSE_URL = 'https://creativecommons.org/licenses/by/4.0/';
+export const DEMO_CREDITS: { author: string; title: string; url: string }[] = [
+  { author: 'Sircher', title: 'Jeans Jacket', url: 'https://sketchfab.com/3d-models/4348be24475c45dd9a5bdf6e62ba7ebc' },
+  { author: 'Artyom Tarakanov', title: 'Checkered Jacket', url: 'https://sketchfab.com/3d-models/796531a764284083803f6f8d6030d249' },
+  { author: '3DECraft', title: 'Wool Coat', url: 'https://sketchfab.com/3d-models/216b5f7332b5475099c930c29acf9f37' },
+  { author: '3Dshoot.co', title: 'sweat-shirt 3d scan', url: 'https://sketchfab.com/3d-models/bf173dc731214db99257617e2a7b3f6e' },
+  { author: 'Effigy', title: 'Silk Dress', url: 'https://sketchfab.com/3d-models/26640d041edf4570b396c555efd4f818' },
+  { author: 'Thomas Flynn', title: 'Cheap Shearling Jacket', url: 'https://sketchfab.com/3d-models/7a83e42df056449cae4465039a73a691' },
 ];
 
 /* ───────────────────────── Content ───────────────────────── */
