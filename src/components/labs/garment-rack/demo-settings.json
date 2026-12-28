@@ -90,7 +90,7 @@
   "shadow_size": 10,
   "shadow_color": "#27272130",
   "blend": "no",
-  "hanger": "yes",
+  "hanger": "no",
   "cord": "yes",
   "hanger_style": "wood",
   "wood_color": "#bc9670",

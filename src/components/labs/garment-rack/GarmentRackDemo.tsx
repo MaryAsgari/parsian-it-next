@@ -109,9 +109,9 @@ export default function GarmentRackDemo() {
                   <span className="gr-sway">
                     <Hanger />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="gr-rack-image" src={p.rack} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={500} />
+                    <img className="gr-rack-image" src={p.rack} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={564} />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="gr-rack-image gr-side-image" src={p.side} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={500} />
+                    <img className="gr-rack-image gr-side-image" src={p.side} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={564} />
                     {p.video && <video className="gr-turn-video" data-src={p.video} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
                   </span>
                 </span>
