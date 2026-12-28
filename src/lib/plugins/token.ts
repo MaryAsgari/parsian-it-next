@@ -23,6 +23,15 @@ function secret(): string {
   return s;
 }
 
+/** Without the secret a paid buyer gets no license page or download link. */
+export function accessTokenConfigured(): boolean {
+  try {
+    return Boolean(secret());
+  } catch {
+    return false;
+  }
+}
+
 function sign(payload: string): string {
   return createHmac('sha256', secret()).update(`${DOMAIN}.${payload}`).digest('base64url');
 }
