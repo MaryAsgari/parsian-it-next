@@ -1,0 +1,60 @@
+/* Page-side settings for the live demo. pvto.css is the plugin's own file, unmodified. */
+.lb .pvto {
+  --pvto-accent: var(--lb-plum);
+  --pvto-dark: #0d0d1a;
+  --pvto-surface: var(--lb-surface);
+  --pvto-text: var(--lb-ink);
+  --pvto-muted: var(--lb-ink-3);
+  --pvto-line: var(--lb-line);
+  --pvto-sticky-top: 96px;
+  --pvto-radius: 12px;
+  --pvto-surface-2: #eeeef0;
+  text-align: start;
+}
+/* These sit on white or on the photo in both themes */
+.lb .pvto-tryon:not(:hover, .is-loading),
+.lb .pvto-wish:not(:hover, .is-active),
+.lb .pvto-model__size,
+.lb .pvto-stage__loader-text { color: #0d0d1a; }
+.lb .pvto-tryon svg,
+.lb .pvto-wish:is(:hover, .is-active) { color: #802392; }
+.lb .pvto-tryon:is(:hover, .is-loading) svg { color: #e3a6ee; }
+.dark .lb .pvto-room { --pvto-dark: #802392; }
+.dark .lb .pvto-act:hover { border-color: var(--pvto-accent); }
+.dark .lb .pvto-act--primary:hover { background: #6a1c7a; border-color: #6a1c7a; }
+.lb .pvto-act--primary:hover { background: #802392; border-color: #802392; }
+.dark .lb .pvto-toast { border: 1px solid rgba(255, 255, 255, 0.18); }
+
+/* Touch users and anyone who has not hovered yet should see what to press */
+.lb .pvto-card__bar { transform: none; opacity: 1; }
+.lb .pvto-card__img { padding-bottom: 60px; }
+.lb .pvto-room { scrollbar-gutter: stable; }
+.lb .pvto-card__title { white-space: normal; }
+.lb .pvto-layer img { object-position: top; object-fit: cover; }
+.lb .pvto button:focus-visible,
+.lb .pvto a:focus-visible { outline: 2px solid var(--pvto-accent); outline-offset: 2px; }
+
+/* The fitting-room button floats over the page: only while the demo is on screen */
+.lb .pvto-live:not([data-inview]) .pvto-fab { display: none; }
+
+@media (max-width: 767px) {
+  .lb .pvto-card__img { padding-bottom: 46px; }
+  .lb .pvto-tryon, .lb .pvto-card__cart { min-height: 40px; }
+  .lb .pvto-card__cart { width: 40px; height: 40px; }
+}
+
+/* Without the AI photo option there is one model and nothing to pick */
+.lb .pvto-live:not([data-ai]) :is(.pvto-models, .pvto-room__note) { display: none; }
+
+/* Drawer: keep the action buttons within reach under the photo */
+@media (max-width: 1024px) {
+  .lb .pvto--drawer-tablet .pvto-room { gap: 12px; padding: 16px; }
+  .lb .pvto--drawer-tablet .pvto-stage { max-height: 42vh; max-width: calc(42vh * 0.75); }
+}
+
+/* Desktop: the whole room, down to the buy button, fits beside the products */
+@media (min-width: 1025px) {
+  .lb .pvto-room { gap: 11px; padding: 16px; }
+  .lb .pvto-stage { width: clamp(200px, calc((100vh - 500px) * 0.75), 100%); margin-inline: auto; }
+  .lb .pvto-live[data-ai] .pvto-stage { width: clamp(200px, calc((100vh - 660px) * 0.75), 100%); }
+}

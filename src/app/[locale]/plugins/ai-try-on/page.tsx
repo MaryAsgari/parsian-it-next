@@ -27,6 +27,7 @@ import {
 } from '@/config/products/ai-try-on';
 import LandingTracker from '@/components/labs/shoppable-reels/LandingTracker';
 import { DemoVideo, DownloadPluginButton, DownloadPromptButton, SetupRequestButton } from '@/components/labs/ai-try-on/TryOnActions';
+import TryOnDemo from '@/components/labs/ai-try-on/TryOnDemo';
 import LabsPricingSection from '@/components/labs/LabsPricingSection';
 import { getLabsPricing, ldOffers } from '@/config/products/pricing';
 import '@/components/labs/labs.css';
@@ -177,9 +178,22 @@ export default async function AiTryOnPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
+        {/* Live demo */}
+        <section id="demo" className="lb-sec lb-sec--tight" aria-labelledby="to-live-title" style={{ background: 'var(--lb-mist)' }}>
+          <div className="lb-wrap">
+            <div className="lb-head lb-head--center">
+              <h2 className="lb-h2" id="to-live-title">
+                {ct("همین‌جا پرو کن")}
+              </h2>
+              <p className="lb-lead">{ct("یک لباس انتخاب کن و «پرو کن» را بزن؛ لباس روی مدل می‌نشیند.")}</p>
+            </div>
+            <TryOnDemo />
+          </div>
+        </section>
+
         {/* Demo video (only when a video is configured) */}
         {ct.l(DEMO_VIDEO) && (
-          <section id="demo" className="lb-sec lb-sec--tight" aria-labelledby="to-demo-title" style={{ background: 'var(--lb-mist)' }}>
+          <section id="video" className="lb-sec lb-sec--tight" aria-labelledby="to-demo-title">
             <div className="lb-wrap">
               <div className="lb-head lb-head--center">
                 <h2 className="lb-h2" id="to-demo-title">
