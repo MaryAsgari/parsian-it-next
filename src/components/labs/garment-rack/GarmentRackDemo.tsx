@@ -1,10 +1,10 @@
 'use client';
 
 import { useCt } from '@/lib/content-i18n/client';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Ct } from '@/lib/content-i18n/core';
 import Script from 'next/script';
-import { DEMO_GARMENTS, DEMO_SCRIPT, formatTomanFa } from '@/config/products/garment-rack';
+import { DEMO_CREDITS, DEMO_GARMENTS, DEMO_LICENSE_URL, DEMO_SCRIPT, formatTomanFa } from '@/config/products/garment-rack';
 import demo from './demo-settings.json';
 import './garment-rack.css';
 
@@ -16,17 +16,17 @@ type Settings = Record<string, string | number>;
 const settings = demo.settings as Settings;
 
 /** Same data shape the plugin's PHP (gr_product_data) hands to its script. */
-const buildProducts = (ct: Ct) => ct.l(DEMO_GARMENTS).map((g, i) => ({
+const buildProducts = (ct: Ct, clips: boolean) => ct.l(DEMO_GARMENTS).map((g, i) => ({
   id: i + 1,
   name: g.name,
   url: '#gr-demo-note',
-  rack: `${ITEMS}/${g.slug}-front.svg`,
-  side: '',
-  video: '',
+  rack: `${ITEMS}/${g.slug}-front.webp`,
+  side: `${ITEMS}/${g.slug}-side.webp`,
+  video: clips ? `${ITEMS}/${g.slug}-turn.webm` : '',
   views: [
-    { url: `${ITEMS}/${g.slug}-front.svg`, alt: ct.t("${g.name}، نمای روبه‌رو", [g.name]), id: i * 3 + 1 },
-    { url: `${ITEMS}/${g.slug}-back.svg`, alt: ct.t("${g.name}، نمای پشت", [g.name]), id: i * 3 + 2 },
-    { url: `${ITEMS}/${g.slug}-detail.svg`, alt: ct.t("${g.name}، جزئیات", [g.name]), id: i * 3 + 3 },
+    { url: `${ITEMS}/${g.slug}-front.webp`, alt: ct.t("${g.name}، نمای روبه‌رو", [g.name]), id: i * 3 + 1 },
+    { url: `${ITEMS}/${g.slug}-back.webp`, alt: ct.t("${g.name}، نمای پشت", [g.name]), id: i * 3 + 2 },
+    { url: `${ITEMS}/${g.slug}-detail.webp`, alt: ct.t("${g.name}، جزئیات", [g.name]), id: i * 3 + 3 },
   ],
   subtitle: g.subtitle,
   price: `<span class="woocommerce-Price-amount amount"><bdi>${ct.l(formatTomanFa(g.priceToman))}</bdi></span>`,
@@ -40,6 +40,16 @@ const classes = [
   ...demo.toggles.map((k) => `gr-${k.replace(/_/g, '-')}-${settings[k]}`),
 ].join(' ');
 
+
+/**
+ * The turn clips are transparent VP9, which WebKit paints on black, and they only
+ * play on hover. Everywhere else the plugin fades from the side photo to the front.
+ */
+function canPlayTurnClips() {
+  const webkit = 'GestureEvent' in window || CSS.supports('-webkit-touch-callout', 'none');
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  return !webkit && !saveData && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+}
 
 function Hanger() {
   return (
@@ -62,7 +72,11 @@ function Hanger() {
  */
 export default function GarmentRackDemo() {
   const ct = useCt();
-  const products = useMemo(() => buildProducts(ct), [ct]);
+  // null until the browser is known: the plugin reads the markup once, so its script waits for this.
+  const [clips, setClips] = useState<boolean | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setClips(canPlayTurnClips()), []);
+  const products = useMemo(() => buildProducts(ct, clips === true), [ct, clips]);
   const lsettings = useMemo(() => ct.l(settings), [ct]);
   const dataGr = JSON.stringify({ settings: lsettings, products });
   return (
@@ -83,7 +97,7 @@ export default function GarmentRackDemo() {
             {products.map((p, index) => (
               <button
                 key={p.id}
-                className="gr-item"
+                className="gr-item gr-natural"
                 data-index={index}
                 aria-label={p.name}
                 type="button"
@@ -96,6 +110,9 @@ export default function GarmentRackDemo() {
                     <Hanger />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className="gr-rack-image" src={p.rack} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={500} />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="gr-rack-image gr-side-image" src={p.side} alt="" draggable={false} loading="lazy" decoding="async" width={400} height={500} />
+                    {p.video && <video className="gr-turn-video" data-src={p.video} muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
                   </span>
                 </span>
               </button>
@@ -141,7 +158,25 @@ export default function GarmentRackDemo() {
       <p id="gr-demo-note" className="lb-gr__note">
         {ct("لباس‌ها و قیمت‌ها نمونه‌اند. در فروشگاه تو، محصولات دستهٔ «رگال» با عکس‌ها و قیمت واقعی‌شان این‌جا می‌نشینند.")}
       </p>
-      <Script src={ct.l(DEMO_SCRIPT)} strategy="lazyOnload" />
+      <p className="lb-gr__note lb-gr__credits">
+        {ct('مدل‌های سه‌بعدی لباس‌ها:')}{' '}
+        <span dir="ltr">
+          {DEMO_CREDITS.map((c, i) => (
+            <span key={c.url}>
+              {i > 0 && ' · '}
+              <a href={c.url} target="_blank" rel="noopener noreferrer" title={c.title}>
+                {c.author}
+              </a>
+            </span>
+          ))}
+        </span>
+        {ct('، با مجوز ')}
+        <a href={DEMO_LICENSE_URL} target="_blank" rel="license noopener noreferrer" dir="ltr">
+          CC BY 4.0
+        </a>
+        {ct('؛ تصویرها از روی همین مدل‌ها رندر شده‌اند.')}
+      </p>
+      {clips !== null && <Script src={ct.l(DEMO_SCRIPT)} strategy="lazyOnload" />}
     </>
   );
 }
