@@ -19,7 +19,7 @@ const PATH = 'about/maryam-askari/';
 const COPY: Record<Locale, {
   title: string; desc: string; crumb: string; name: string; role: string; intro: string[];
   workTitle: string; work: string[]; booksTitle: string; channelTitle: string; channel: string; channelCta: string;
-  aboutLink: string; contactLine: string; contactCta: string;
+  videosLink: string; aboutLink: string; contactLine: string; contactCta: string;
 }> = {
   fa: {
     title: 'مریم عسکری؛ بنیان‌گذار و مدیرعامل پارسیان آی‌تی',
@@ -42,6 +42,7 @@ const COPY: Record<Locale, {
     channelTitle: 'کانال یوتیوب',
     channel: 'مریم عسکری در کانال یوتیوب خود دربارهٔ ساخت محصول، مدیریت پروژه و فناوری صحبت می‌کند.',
     channelCta: 'دیدن کانال یوتیوب',
+    videosLink: 'تماشای ویدیوهای کوتاه در همین سایت',
     aboutLink: 'دربارهٔ پارسیان آی‌تی',
     contactLine: 'برای مشاوره دربارهٔ پروژهٔ نرم‌افزاری یا سایت، با تیم پارسیان در تماس باشید.',
     contactCta: 'تماس با ما',
@@ -65,8 +66,9 @@ const COPY: Record<Locale, {
     ],
     booksTitle: 'Books',
     channelTitle: 'YouTube channel',
-    channel: 'On her YouTube channel, Maryam Askari talks about building products, project management and technology (in Persian).',
+    channel: 'On her YouTube channel, Maryam Askari talks about building products, project management and technology.',
     channelCta: 'Visit the YouTube channel',
+    videosLink: 'Watch the short videos on this site',
     aboutLink: 'About Parsian IT',
     contactLine: 'Have a product or website to build? The first consultation is free.',
     contactCta: 'Contact us',
@@ -90,8 +92,9 @@ const COPY: Record<Locale, {
     ],
     booksTitle: 'الكتب',
     channelTitle: 'قناة يوتيوب',
-    channel: 'تتحدث مريم عسكري في قناتها على يوتيوب عن بناء المنتجات وإدارة المشاريع والتقنية (بالفارسية).',
+    channel: 'تتحدث مريم عسكري في قناتها على يوتيوب عن بناء المنتجات وإدارة المشاريع والتقنية.',
     channelCta: 'زيارة قناة يوتيوب',
+    videosLink: 'شاهد الفيديوهات القصيرة على هذا الموقع',
     aboutLink: 'عن بارسيان آي تي',
     contactLine: 'لديك منتج أو موقع تريد بناءه؟ الاستشارة الأولى مجانية.',
     contactCta: 'تواصل معنا',
@@ -329,6 +332,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           <section className="about-more__sec">
             <h2>{c.channelTitle}</h2>
             <p>{c.channel}</p>
+            <p><a href={`/${locale}/videos/`}>{c.videosLink}</a></p>
             <p><a href={SITE_CONFIG.youtube} target="_blank" rel="noopener noreferrer me">{c.channelCta}</a></p>
           </section>
 

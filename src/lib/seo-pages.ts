@@ -82,13 +82,14 @@ export function seoTitle(title: string, max = 60): string {
   return i > 0 ? title.slice(0, i) : title;
 }
 
-const PAGE_CRUMB: Record<'about' | 'contact' | 'portfolio' | 'pricing' | 'packages' | 'blog', Record<Locale, string>> = {
+const PAGE_CRUMB: Record<'about' | 'contact' | 'portfolio' | 'pricing' | 'packages' | 'blog' | 'videos', Record<Locale, string>> = {
   about: { fa: 'درباره ما', en: 'About', ar: 'من نحن' },
   contact: { fa: 'تماس با ما', en: 'Contact', ar: 'تواصل معنا' },
   portfolio: { fa: 'نمونه‌کارها', en: 'Portfolio', ar: 'أعمالنا' },
   pricing: { fa: 'قیمت‌ها', en: 'Pricing', ar: 'الأسعار' },
   packages: { fa: 'قیمت طراحی سایت', en: 'Packages', ar: 'الباقات' },
   blog: { fa: 'وبلاگ', en: 'Blog', ar: 'المدونة' },
+  videos: { fa: 'ویدیوها', en: 'Videos', ar: 'الفيديوهات' },
 };
 
 /** Home › page BreadcrumbList for a top-level page such as /en/about/. */

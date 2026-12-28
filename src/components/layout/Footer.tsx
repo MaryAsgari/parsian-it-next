@@ -41,6 +41,7 @@ export default function Footer({ locale, messages }: Props) {
     [locale === 'fa' ? 'قیمت طراحی سایت' : t('nav.packages'), `/${locale}/packages/`],
     ...(ct.l(BOOK_SHOP_ENABLED) ? [[t('nav.shop'), `/${locale}/shop/`] as [string, string]] : []),
     [t('nav.blog'), `/${locale}/blog/`],
+    [t('nav.videos'), `/${locale}/videos/`],
     [t('nav.team'), `/${locale}/#team`],
     [locale === 'en' ? 'Contact' : locale === 'ar' ? ct('اتصل') : ct('تماس'), `/${locale}/#contact`],
   ];
