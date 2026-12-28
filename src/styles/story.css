@@ -759,6 +759,25 @@ html[dir='rtl'] .story-on .story-fill.story-process__head h2 {
 .blog-page .blog-page__title { --story-fill: 100% !important; }
 @media (min-width: 1000px) { .blog-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .blog-card__cover { width: 100%; height: auto; aspect-ratio: 500 / 320; border-radius: 12px; display: block; }
+.shorts-intro { max-width: 46rem; margin: -1rem 0 2rem; color: var(--text2); line-height: 1.9; }
+.shorts-intro a { color: var(--highlight-text); font-weight: 700; text-decoration: none; }
+.shorts-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: dense; gap: 2rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.short-card { display: grid; gap: 0.4rem; align-content: start; }
+.short-card__frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border: 1px solid var(--hs-border); border-radius: var(--hs-radius); background: #000; }
+.short-card__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.short-card__play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.short-card__play:focus-visible { outline: 3px solid var(--hs-accent); outline-offset: -3px; border-radius: inherit; }
+.short-card__play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.short-card__icon { position: absolute; inset-inline-end: 0.5rem; bottom: 0.5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, 0.72); color: #fff; transition: background-color 0.2s ease, color 0.2s ease; }
+.short-card__play:hover .short-card__icon { background: var(--hs-accent); color: #06231f; }
+.short-card__title { margin: 0; font-size: 1rem; font-weight: 800; line-height: 1.6; }
+.short-card__original { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--text3); text-align: start; }
+[dir="rtl"] .short-card__original { text-align: right; }
+.short-card__link { justify-self: start; padding-block: 0.25rem; color: var(--highlight-text); font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+/* two columns are too narrow for YouTube's player: the playing card takes the full row */
+@media (max-width: 759px) { .short-card--playing { grid-column: 1 / -1; } }
+@media (min-width: 760px) { .shorts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .shorts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .blog-post__cover { width: 100%; max-width: 40rem; height: auto; border-radius: var(--hs-radius); display: block; }
 
 /* Scroll fill for titles: driven by the scroll position in CSS, with no JS writes (avoids hydration mismatches) */

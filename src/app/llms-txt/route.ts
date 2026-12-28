@@ -28,6 +28,7 @@ export function GET() {
     '## Company',
     `- [About](${B}/en/about/)`,
     `- [Founder and CEO: Maryam Askari](${B}/en/about/maryam-askari/)`,
+    `- [Short videos by Maryam Askari](${B}/en/videos/)`,
     `- [Packages and prices (USD)](${B}/en/packages/)`,
     `- [Contact](${B}/en/contact/)`,
     ...SITE.offices.map((o) => `- Office: ${o.line.en}`),
