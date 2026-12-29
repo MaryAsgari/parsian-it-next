@@ -115,13 +115,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'taxiboard', num: '07', year: '2023', cat: 'Platform', accent: '#14B8A6',
-    tags: ['dashboard', 'fleet', 'real-time', 'web', 'maps'],
-    tech: ['React', 'Socket.io', 'Node.js', 'Neshan Maps', 'PostgreSQL', 'PWA'],
+    tags: ['digital-signage', 'advertising', 'remote-control', 'dashboard', 'qr-code'],
+    tech: ['React', 'Node.js', 'MQTT', 'QR codes'],
     img: img('taxiboard'), url: url('taxiboard'),
     copy: {
-      en: { title: 'TaxiBoard', logline: 'Live fleet dispatch and analytics for taxi operators.', challenge: 'Needed Farsi RTL, local maps, and Iranian fare structures.', approach: 'Real-time map with Socket.io, RTL tables, Neshan API integration.', outcome: '400+ vehicles managed. Dispatch time: 47 seconds average.' },
-      fa: { title: 'TaxiBoard', logline: 'دیسپچ و آنالیتیکس ناوگان تاکسی — هر خودرو، هر ثانیه.', challenge: 'نیاز به RTL فارسی و نقشه محلی.', approach: 'نقشه real-time با Socket.io و یکپارچه با نشان.', outcome: '۴۰۰+ خودرو؛ زمان دیسپچ ۴۷ ثانیه.' },
-      ar: { title: 'TaxiBoard', logline: 'إرسال وتحليلات أسطول تاكسي.', challenge: 'RTL فارسي وخرائط محلية.', approach: 'Socket.io وخرائط نشان.', outcome: '400+ مركبة.' },
+      en: { title: 'TaxiBoard', logline: 'Smart in-taxi advertising screens, controlled remotely from one dashboard.', challenge: 'Screens in many taxis had to be managed remotely, and advertisers needed passengers to engage and results to measure.', approach: 'Remote screen control, campaigns with dates and target taxis, QR codes, coupons, contests and surveys for passengers, and an operator dashboard for taxis, drivers and reports.', outcome: 'An in-taxi ad network where advertisers schedule and measure campaigns and drivers join with a free installation.' },
+      fa: { title: 'TaxiBoard', logline: 'نمایشگر هوشمند تبلیغاتی داخل تاکسی، با کنترل از راه دور از یک داشبورد.', challenge: 'نمایشگرهای خودروهای زیاد باید از راه دور مدیریت می‌شد و تبلیغ‌دهنده‌ها به تعامل مسافر و نتیجهٔ قابل اندازه‌گیری نیاز داشتند.', approach: 'کنترل نمایشگر از راه دور، کمپین با تاریخ و تعداد تاکسی هدف، QR کد، کوپن، مسابقه و نظرسنجی برای مسافران، و داشبورد اپراتور برای تاکسی‌ها، راننده‌ها و گزارش‌ها.', outcome: 'شبکهٔ تبلیغات داخل تاکسی که تبلیغ‌دهنده کمپینش را زمان‌بندی و اندازه‌گیری می‌کند و راننده با نصب رایگان به آن می‌پیوندد.' },
+      ar: { title: 'TaxiBoard', logline: 'شاشات إعلانية ذكية داخل التاكسي يُتحكم بها عن بُعد من لوحة واحدة.', challenge: 'إدارة شاشات سيارات كثيرة عن بُعد، مع تفاعل الركاب ونتائج قابلة للقياس للمعلنين.', approach: 'تحكم عن بُعد، وحملات بتواريخ وعدد سيارات مستهدف، ورموز QR وقسائم ومسابقات واستبيانات، ولوحة تشغيل للسيارات والسائقين والتقارير.', outcome: 'شبكة إعلانات داخل التاكسي يجدول فيها المعلن حملاته ويقيسها وينضم إليها السائق بتركيب مجاني.' },
     },
   },
   {
