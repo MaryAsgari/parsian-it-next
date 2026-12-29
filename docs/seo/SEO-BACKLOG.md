@@ -37,7 +37,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-38 | P1 | «طراحی سایت» round 2: «مراحل طراحی سایت» post + service FAQ/chips | 4×3÷1 | done (PR) | — |
 | B-35 | P2 | en/ar versions of all fa-only posts | 3×3÷2 | done (PR #16–#20); llms.txt Arabic section (PR #21) | — |
 | B-31 | P1 | AEO/GEO: post summary box, TOC anchors, FAQ + FAQPage, dateModified; llms.txt Persian section | 4×3÷2 | done (PR #8) | — |
-| B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | todo | client permission |
+| B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | JibJib done (own product); VEGA Wear, Poolback, TaxiBoard named by owner | client OK to publish |
 | B-19 | P1 | Balad + Neshan business listings, consistent NAP (GBP blocked by sanctions 2026-12-16) | 4×4÷2 | Balad + Neshan live; owner to match address text | Qom number |
 | B-20 | P2 | GA4 events: form submit, WhatsApp, tel, quote CTA | 4×4÷2 | done (PR #12, GTM-K33BVLG5 key events) | — |
 | B-21 | P3 | City pages (Tehran/Qom) | 3×2÷3 | todo | needs real local presence |

@@ -163,3 +163,9 @@
 ## 2026-12-29 — «مراحل طراحی سایت» post, web-development round 2 (B-38)
 - New post `/{fa,en,ar}/blog/website-design-process/` («مراحل طراحی سایت»): 8 stages (goals, sitemap and content, WordPress vs custom, visual design, development, technical SEO and redirects, testing, launch), a stage table (what the client provides, output), timelines from existing published figures only (fa: WordPress 10–15 / custom 20–50 working days, 30-day bug fixes; en/ar: Launch Site ~3 weeks, Care plans). 3 FAQs per locale, author byline, SVG cover.
 - `/fa/services/web-development/`: new FAQ «مراحل طراحی سایت چیست؟» (FAQPage JSON-LD) and article chips (process, cost, WordPress vs custom) in fa/en/ar. Corporate page gets the process chip.
+
+## 2026-12-29 (2) — JibJib case study (B-18, first of the owner's list)
+- New `/{fa,en,ar}/case-studies/jibjib/`: our own product (CEO is head of engineering since 2020, per her About page). Facts only from the portfolio entry and the app screens in the repo: home screen services, price comparison with cashback per offer, top-up/bills/traffic fines, referral code, bank payout, React Native + PWA, Node.js, PostgreSQL. No user numbers or results claimed; screens labelled as app design.
+- Linked from the mobile app service page (case list + fa «نمونه‌ها» fact). Sitemap and llms.txt pick it up automatically.
+- Other owner-named clients (VEGA Wear, Poolback, TaxiBoard) wait for confirmation that they agreed to publication; no client personal names in the repo.
+

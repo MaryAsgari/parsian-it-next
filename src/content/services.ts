@@ -690,7 +690,7 @@ export const SERVICES: Service[] = [
     icon: '📱',
     legacyIndex: 1,
     stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
-    cases: ['italfit', 'hel3y', 'avaedugroup'],
+    cases: ['jibjib', 'italfit', 'hel3y', 'avaedugroup'],
     related: [
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
       { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ مدیریت محصول', en: 'Product management consulting', ar: 'استشارات إدارة المنتجات' } },
@@ -753,7 +753,7 @@ export const SERVICES: Service[] = [
           { k: 'زمان اجرا', v: 'اپ چندسکویی ۴۰ تا ۷۰ روز کاری؛ اپ نیتیو بعد از بررسی فنی' },
           { k: 'پلتفرم', v: 'iOS و اندروید با یک کد React Native؛ Kotlin و Swift وقتی اپ با سخت‌افزار کار می‌کند' },
           { k: 'همراه با', v: 'طراحی رابط، پنل مدیریت و API، انتشار در App Store و Google Play' },
-          { k: 'نمونه‌ها', v: 'ItalFit (کنترل دستگاه با بلوتوث)، Hel3y (خدمات پزشکی در منزل)، AvaEduGroup (آموزش آنلاین)' },
+          { k: 'نمونه‌ها', v: 'جیب‌جیب (سوپراپلیکیشن پاداش نقدی)، ItalFit (کنترل دستگاه با بلوتوث)، Hel3y (خدمات پزشکی در منزل)، AvaEduGroup (آموزش آنلاین)' },
         ],
         faqs: [
           { q: 'اپ را نیتیو می‌سازید یا چندسکویی؟', a: 'هر دو. پیش‌فرض ما React Native است چون یک کد برای iOS و اندروید کافی است. وقتی اپ به سخت‌افزاری مثل دستگاه بلوتوثی وابسته است، نیتیو با Kotlin و Swift می‌سازیم.' },
