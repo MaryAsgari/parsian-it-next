@@ -175,3 +175,7 @@
 - `/{fa,en,ar}/case-studies/vega-wear/`: WooCommerce store, from the portfolio entry. Linked from the e-commerce page.
 - Portfolio card for TaxiBoard corrected (owner approved): it said "fleet dispatch, 400+ vehicles, 47-second dispatch", which matched neither the screenshots nor site.ts. Now describes the in-taxi ad screen, with no numbers.
 
+## 2026-12-29 (5) — «هزینهٔ طراحی اپلیکیشن» post (B-39)
+- New `/{fa,en,ar}/blog/app-development-cost/`: six cost drivers (cross-platform vs native, screens and roles, admin and backend, integrations, UI design, launch and maintenance), a price table and ways to cut cost. fa uses the approved tariff (from 120M / 180M toman, 40–70 working days); en/ar use the published MVP Sprint ($9,500, ~8 weeks). 3 FAQs per locale, SVG cover. Links to the JibJib and ItalFit case studies and the MVP post.
+- Mobile app service page gets the article chip in all three languages.
+

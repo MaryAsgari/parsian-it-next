@@ -692,6 +692,7 @@ export const SERVICES: Service[] = [
     stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
     cases: ['jibjib', 'italfit', 'hel3y', 'avaedugroup'],
     related: [
+      { href: '/fa/blog/app-development-cost/', label: { fa: 'هزینهٔ طراحی اپلیکیشن', en: 'What an app costs', ar: 'تكلفة تطوير التطبيق' } },
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
       { href: '/fa/services/product-management-consulting/', label: { fa: 'مشاورهٔ مدیریت محصول', en: 'Product management consulting', ar: 'استشارات إدارة المنتجات' } },
       { href: '/fa/blog/mvp-before-the-full-system/', label: { fa: 'نسخهٔ اولیه قبل از سیستم کامل', en: 'First version before the full system', ar: 'النسخة الأولى قبل النظام الكامل' } },

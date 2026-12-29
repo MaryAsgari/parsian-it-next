@@ -30,6 +30,201 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "app-development-cost",
+    "cover": "/blog/app-development-cost.svg",
+    "date": "2026-12-29",
+    "faDate": "۱۴۰۵/۱۰/۰۸",
+    "copy": {
+      "fa": {
+        "title": "هزینهٔ طراحی اپلیکیشن در ۱۴۰۵: قیمت به چه چیزهایی بستگی دارد؟",
+        "metaTitle": "هزینهٔ طراحی اپلیکیشن ۱۴۰۵؛ قیمت اپ اندروید و iOS از چه تشکیل می‌شود",
+        "excerpt": "قیمت طراحی اپلیکیشن به تعداد صفحه‌ها، نقش‌های کاربری، پنل مدیریت، اتصال به سرویس‌های دیگر و چندسکویی یا نیتیو بودن اپ بستگی دارد. این راهنما هر عامل را توضیح می‌دهد و تعرفهٔ پایهٔ پارسیان آی‌تی را هم نشان می‌دهد.",
+        "body": [
+          "وقتی برای ساخت اپلیکیشن قیمت می‌گیرید، معمولاً عددها خیلی با هم فرق دارند؛ از چند ده میلیون تا چند صد میلیون تومان. بیشتر این فاصله از تفاوت در دامنهٔ کار می‌آید، نه فقط از گران یا ارزان بودن تیم. این راهنما می‌گوید قیمت اپ از چه چیزهایی ساخته می‌شود تا پیشنهادها را درست مقایسه کنید.",
+          "## ۱. چندسکویی یا نیتیو",
+          "اپ چندسکویی (مثلاً با React Native) با یک کد برای iOS و اندروید ساخته می‌شود و برای بیشتر اپ‌های فروشگاهی، خدماتی و محتوایی کافی است. اپ نیتیو با Kotlin و Swift جدا برای هر سیستم‌عامل نوشته می‌شود و وقتی لازم است که اپ به سخت‌افزاری مثل دستگاه بلوتوثی وصل شود یا امکان خاصی از گوشی را بخواهد. نیتیو معمولاً گران‌تر است چون کار دو بار انجام می‌شود.",
+          "## ۲. تعداد صفحه‌ها و نقش‌های کاربری",
+          "هر صفحه طراحی، پیاده‌سازی و تست می‌خواهد. اپی که فقط یک نوع کاربر دارد ساده‌تر از اپی است که مثلاً مشتری، راننده و پشتیبان هر کدام صفحه‌ها و دسترسی جدا دارند. هر نقش تازه تقریباً یک اپ کوچک جدید است.",
+          "## ۳. پنل مدیریت و سرور",
+          "بیشتر اپ‌ها یک پنل مدیریت می‌خواهند تا تیم شما محصول، سفارش، کاربر یا محتوا را مدیریت کند، و یک سرور و API که داده را نگه دارد. این بخش‌ها دیده نمی‌شوند ولی بخش بزرگی از هزینه‌اند. اگر پیشنهادی پنل و سرور را جدا حساب نکرده، بپرسید چه چیزی شامل آن است.",
+          "## ۴. اتصال به سرویس‌های دیگر",
+          "درگاه پرداخت، ورود با پیامک، نقشه، پیام‌رسان، نرم‌افزار حسابداری یا CRM و دستگاه‌های بلوتوثی هر کدام کار جداگانه دارند. هرچه اپ به سرویس‌های بیشتری وصل شود، زمان ساخت و تست بیشتر می‌شود.",
+          "## ۵. طراحی رابط کاربری",
+          "طراحی اختصاصی با هویت برند و نمونهٔ قابل کلیک، پیش از برنامه‌نویسی، هزینه دارد ولی جلوی تغییرهای گران بعد از ساخت را می‌گیرد. استفاده از الگوهای آماده ارزان‌تر است ولی اپ شبیه اپ‌های دیگر می‌شود.",
+          "## ۶. انتشار و نگهداری",
+          "انتشار در App Store و Google Play (و در ایران، بازار و مایکت) نیاز به آماده‌سازی صفحهٔ استور و گذر از بررسی دارد. بعد از انتشار هم اپ با هر نسخهٔ تازهٔ iOS و اندروید به‌روزرسانی می‌خواهد. هزینهٔ نگهداری را از اول در برنامه بگذارید.",
+          "## تعرفهٔ پایهٔ پارسیان آی‌تی (دی ۱۴۰۵)",
+          "| نوع اپ | قیمت پایه | زمان |",
+          "| اپ چندسکویی iOS و اندروید (React Native) | از ۱۲۰ میلیون تومان | ۴۰ تا ۷۰ روز کاری |",
+          "| اپ نیتیو یا متصل به دستگاه (Kotlin و Swift) | از ۱۸۰ میلیون تومان | بعد از بررسی فنی |",
+          "قیمت پایهٔ اپ چندسکویی تا ۱۰ صفحه، یک نوع کاربر، پنل مدیریت، API و انتشار در App Store و Google Play را شامل می‌شود. نقش کاربری بیشتر، اتصال‌های تازه یا طراحی پیچیده‌تر قیمت را بالا می‌برد.",
+          "## چطور هزینه را کم کنیم؟",
+          "- با نسخهٔ اولیه (MVP) شروع کنید: یک مسیر اصلی کامل که کاربر واقعی از آن استفاده کند.",
+          "- اگر به سخت‌افزار خاص نیاز ندارید، اپ چندسکویی بسازید.",
+          "- فهرست امکانات را به «حتماً لازم» و «بعداً» تقسیم کنید.",
+          "- پیش از برنامه‌نویسی، طرح صفحه‌ها را تأیید کنید.",
+          "اگر می‌خواهید برای اپ خودتان قیمت ثابت بگیرید، ایده، نقش‌های کاربری و امکانات اصلی را برای ما بفرستید. بعد از یک جلسهٔ رایگان، دامنهٔ کار را می‌نویسیم و قیمت می‌دهیم."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/mobile-app-development/",
+            "label": "طراحی اپلیکیشن"
+          },
+          {
+            "href": "/fa/case-studies/jibjib/",
+            "label": "نمونه‌کار جیب‌جیب"
+          },
+          {
+            "href": "/fa/case-studies/italfit/",
+            "label": "نمونه‌کار ItalFit"
+          },
+          {
+            "href": "/fa/blog/mvp-before-the-full-system/",
+            "label": "چرا اول MVP بسازیم؟"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "هزینهٔ طراحی اپلیکیشن چقدر است؟",
+            "a": "در تعرفهٔ دی ۱۴۰۵ پارسیان آی‌تی، اپ چندسکویی iOS و اندروید از ۱۲۰ میلیون تومان و ۴۰ تا ۷۰ روز کاری است، و اپ نیتیو یا متصل به دستگاه از ۱۸۰ میلیون تومان. قیمت نهایی به تعداد صفحه‌ها، نقش‌ها و اتصال‌ها بستگی دارد."
+          },
+          {
+            "q": "چه چیزهایی قیمت اپلیکیشن را بالا می‌برد؟",
+            "a": "نیتیو بودن، نقش‌های کاربری بیشتر، صفحه‌های بیشتر، پنل مدیریت پیچیده، اتصال به سرویس‌هایی مثل درگاه پرداخت، نقشه یا دستگاه بلوتوثی، و طراحی اختصاصی رابط کاربری."
+          },
+          {
+            "q": "اپ چندسکویی بهتر است یا نیتیو؟",
+            "a": "برای بیشتر اپ‌های فروشگاهی، خدماتی و محتوایی، چندسکویی کافی و ارزان‌تر است. نیتیو وقتی لازم است که اپ به سخت‌افزار خاص وصل شود یا امکانی از گوشی را بخواهد که چندسکویی خوب پشتیبانی نمی‌کند."
+          }
+        ]
+      },
+      "en": {
+        "title": "How much does it cost to build a mobile app? What drives the price",
+        "metaTitle": "How Much Does It Cost to Build an App? What Drives the Price",
+        "excerpt": "App prices depend on the number of screens and user roles, the admin panel and backend, integrations, and whether the app is cross-platform or native. This guide explains each factor and shows our MVP starting price.",
+        "body": [
+          "Quotes for the same app idea can differ by a factor of ten. Most of that gap comes from differences in scope, not just from one team being expensive. This guide explains what an app's price is made of, so you can compare proposals properly.",
+          "## 1. Cross-platform or native",
+          "A cross-platform app (for example in React Native) uses one codebase for iOS and Android and is enough for most commerce, service and content apps. A native app is written separately in Kotlin and Swift, and makes sense when the app talks to hardware such as Bluetooth devices or needs platform features that cross-platform tools handle poorly. Native usually costs more because much of the work is done twice.",
+          "## 2. Screens and user roles",
+          "Every screen has to be designed, built and tested. An app with one type of user is simpler than one where customers, drivers and support staff each have their own screens and permissions. Each new role is close to a small new app.",
+          "## 3. Admin panel and backend",
+          "Most apps need an admin panel where your team manages products, orders, users or content, and a backend and API that store the data. You don't see these parts, but they are a large share of the cost. If a quote doesn't list them, ask what it includes.",
+          "## 4. Integrations",
+          "Payments, SMS or social login, maps, messaging, accounting or CRM software and Bluetooth devices each add their own work. The more services an app connects to, the longer it takes to build and test.",
+          "## 5. UI design",
+          "A custom design in your brand, with a clickable prototype before development, costs more up front but prevents expensive changes after the build. Ready-made patterns are cheaper but make the app look like everyone else's.",
+          "## 6. Launch and maintenance",
+          "Publishing on the App Store and Google Play takes store listings and a review process. After launch, the app needs updates for each new iOS and Android version. Budget for maintenance from the start.",
+          "## Our starting point",
+          "| Package | Starting price | Timeline |",
+          "| MVP Sprint (web or mobile) | from $9,500 | about 8 weeks |",
+          "The MVP Sprint covers sign-up and login, a user dashboard, one or two core features, an admin panel, an API, UI design and deployment. Larger apps get a fixed quote after a free call.",
+          "## How to keep the cost down",
+          "- Start with an MVP: one complete core flow that real users can use.",
+          "- Build cross-platform unless you need specific hardware.",
+          "- Split features into must-have now and later.",
+          "- Approve screen designs before development starts.",
+          "If you'd like a fixed quote for your app, send us the idea, the user roles and the main features."
+        ],
+        "links": [
+          {
+            "href": "/en/services/mobile-app-development/",
+            "label": "Mobile app development"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Packages and prices"
+          },
+          {
+            "href": "/en/case-studies/jibjib/",
+            "label": "JibJib case study"
+          },
+          {
+            "href": "/en/blog/mvp-before-the-full-system/",
+            "label": "Why build an MVP first"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How much does it cost to build a mobile app?",
+            "a": "It depends on screens, user roles, the admin panel, integrations and whether the app is native. Our MVP Sprint for a web or mobile first version starts at $9,500 and takes about 8 weeks; larger apps get a fixed quote after a free call."
+          },
+          {
+            "q": "What makes an app more expensive?",
+            "a": "Native development, more user roles and screens, a complex admin panel, integrations such as payments, maps or Bluetooth devices, and custom UI design."
+          },
+          {
+            "q": "Should I build cross-platform or native?",
+            "a": "Cross-platform is enough and cheaper for most commerce, service and content apps. Native is worth it when the app depends on specific hardware or platform features that cross-platform tools handle poorly."
+          }
+        ]
+      },
+      "ar": {
+        "title": "كم تكلفة تطوير تطبيق جوال؟ ما الذي يحدد السعر",
+        "metaTitle": "كم تكلفة تطوير تطبيق جوال؟ العوامل التي تحدد السعر",
+        "excerpt": "يعتمد سعر التطبيق على عدد الشاشات وأدوار المستخدمين، ولوحة الإدارة والخادم، والربط بالخدمات الأخرى، وكون التطبيق متعدد المنصات أو أصلياً. يشرح هذا الدليل كل عامل ويعرض سعر البداية لباقة النسخة الأولى لدينا.",
+        "body": [
+          "قد تختلف عروض الأسعار لفكرة التطبيق نفسها عشرة أضعاف. ومعظم هذا الفرق يأتي من اختلاف نطاق العمل، لا من غلاء فريق أو رخص آخر فقط. يشرح هذا الدليل مما يتكون سعر التطبيق لتقارن العروض بشكل صحيح.",
+          "## 1. متعدد المنصات أم أصلي",
+          "التطبيق متعدد المنصات (مثلاً بـ React Native) يستخدم شيفرة واحدة لـ iOS وAndroid، ويكفي لمعظم تطبيقات التجارة والخدمات والمحتوى. أما التطبيق الأصلي فيُكتب بـ Kotlin وSwift لكل نظام على حدة، ويكون منطقياً عندما يتصل التطبيق بأجهزة مثل البلوتوث أو يحتاج إلى مزايا لا تدعمها الأدوات متعددة المنصات جيداً. والأصلي أغلى عادةً لأن جزءاً كبيراً من العمل يُنجز مرتين.",
+          "## 2. الشاشات وأدوار المستخدمين",
+          "كل شاشة تحتاج إلى تصميم وبناء واختبار. والتطبيق الذي له نوع واحد من المستخدمين أبسط من تطبيق لكل من العميل والسائق وفريق الدعم فيه شاشات وصلاحيات خاصة. وكل دور جديد يكاد يكون تطبيقاً صغيراً جديداً.",
+          "## 3. لوحة الإدارة والخادم",
+          "تحتاج معظم التطبيقات إلى لوحة إدارة يدير منها فريقك المنتجات أو الطلبات أو المستخدمين أو المحتوى، وإلى خادم وواجهة API لحفظ البيانات. هذه الأجزاء لا تُرى لكنها نصيب كبير من التكلفة. وإن لم يذكرها العرض فاسأل عما يشمله.",
+          "## 4. الربط بالخدمات الأخرى",
+          "الدفع الإلكتروني، وتسجيل الدخول بالرسائل أو الحسابات الاجتماعية، والخرائط، والمراسلة، وبرامج المحاسبة أو CRM، وأجهزة البلوتوث، كلٌّ منها يضيف عملاً خاصاً. وكلما زادت الخدمات المرتبطة طال البناء والاختبار.",
+          "## 5. تصميم الواجهة",
+          "التصميم المخصص بهوية علامتك مع نموذج قابل للنقر قبل البرمجة يكلف أكثر في البداية، لكنه يمنع تعديلات مكلفة بعد البناء. والأنماط الجاهزة أرخص لكنها تجعل التطبيق يشبه غيره.",
+          "## 6. النشر والصيانة",
+          "يتطلب النشر على App Store وGoogle Play صفحات متجر وعملية مراجعة. وبعد الإطلاق يحتاج التطبيق إلى تحديث مع كل إصدار جديد من iOS وAndroid، فخطّط لميزانية الصيانة من البداية.",
+          "## نقطة البداية لدينا",
+          "| الباقة | سعر البداية | المدة |",
+          "| MVP Sprint (ويب أو جوال) | من 9,500 دولار | نحو 8 أسابيع |",
+          "تشمل باقة MVP Sprint التسجيل وتسجيل الدخول، ولوحة للمستخدم، وميزة أو ميزتين أساسيتين، ولوحة إدارة، وواجهة API، وتصميم الواجهة، والنشر. أما التطبيقات الأكبر فنقدم لها عرض سعر ثابتاً بعد مكالمة مجانية.",
+          "## كيف تخفض التكلفة",
+          "- ابدأ بنسخة أولى (MVP): مسار أساسي كامل يستخدمه مستخدمون حقيقيون.",
+          "- اختر متعدد المنصات ما لم تحتج إلى أجهزة خاصة.",
+          "- قسّم المزايا إلى ضروري الآن ومؤجل.",
+          "- وافق على تصميم الشاشات قبل بدء البرمجة.",
+          "إذا أردت عرض سعر ثابتاً لتطبيقك، أرسل لنا الفكرة وأدوار المستخدمين والمزايا الأساسية."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/mobile-app-development/",
+            "label": "تطوير تطبيقات الجوال"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "الباقات والأسعار"
+          },
+          {
+            "href": "/ar/case-studies/jibjib/",
+            "label": "دراسة حالة جيب جيب"
+          },
+          {
+            "href": "/ar/blog/mvp-before-the-full-system/",
+            "label": "لماذا نبدأ بنسخة أولى"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "كم تكلفة تطوير تطبيق جوال؟",
+            "a": "يعتمد ذلك على الشاشات وأدوار المستخدمين ولوحة الإدارة والربط بالخدمات وكون التطبيق أصلياً. تبدأ باقة MVP Sprint لنسخة أولى للويب أو الجوال من 9,500 دولار وتستغرق نحو 8 أسابيع، والتطبيقات الأكبر تحصل على عرض سعر ثابت بعد مكالمة مجانية."
+          },
+          {
+            "q": "ما الذي يرفع تكلفة التطبيق؟",
+            "a": "التطوير الأصلي، وزيادة أدوار المستخدمين والشاشات، ولوحة إدارة معقدة، والربط بخدمات مثل الدفع والخرائط وأجهزة البلوتوث، والتصميم المخصص للواجهة."
+          },
+          {
+            "q": "هل أختار تطبيقاً متعدد المنصات أم أصلياً؟",
+            "a": "متعدد المنصات يكفي وأرخص لمعظم تطبيقات التجارة والخدمات والمحتوى. والأصلي يستحق عندما يعتمد التطبيق على أجهزة خاصة أو مزايا لا تدعمها الأدوات متعددة المنصات جيداً."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "website-design-process",
     "cover": "/blog/website-design-process.svg",
     "date": "2026-12-29",
