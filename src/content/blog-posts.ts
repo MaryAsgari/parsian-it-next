@@ -30,6 +30,230 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "website-design-process",
+    "cover": "/blog/website-design-process.svg",
+    "date": "2026-12-29",
+    "faDate": "۱۴۰۵/۱۰/۰۸",
+    "copy": {
+      "fa": {
+        "title": "مراحل طراحی سایت: از جلسهٔ اول تا انتشار، قدم به قدم",
+        "metaTitle": "مراحل طراحی سایت قدم به قدم؛ از جلسهٔ اول تا انتشار",
+        "excerpt": "طراحی سایت از چند مرحلهٔ مشخص تشکیل می‌شود: تعیین هدف، نقشهٔ صفحه‌ها و محتوا، انتخاب روش ساخت، طراحی ظاهر، پیاده‌سازی، سئوی فنی، تست و انتشار. این راهنما می‌گوید هر مرحله چه خروجی‌ای دارد و چه چیزی از شما لازم است.",
+        "body": [
+          "اگر اولین بار است که سایت سفارش می‌دهید، دانستن مراحل کار کمک می‌کند بدانید هر هفته منتظر چه چیزی باشید و کجا باید تصمیم بگیرید. این راهنما مراحل طراحی سایت را به ترتیبی که ما کار می‌کنیم توضیح می‌دهد.",
+          "## ۱. جلسهٔ اول و تعیین هدف",
+          "اول مشخص می‌شود سایت قرار است چه کاری بکند: معرفی شرکت، گرفتن تماس و درخواست مشاوره، فروش آنلاین یا نوبت‌دهی. مخاطب اصلی، زبان‌های سایت، سایت‌های رقیب و بودجه هم در همین جلسه روشن می‌شود. خروجی این مرحله یک فهرست کوتاه از هدف‌ها و صفحه‌های اصلی است.",
+          "## ۲. نقشهٔ صفحه‌ها و محتوا",
+          "فهرست صفحه‌ها و ترتیب منو نوشته می‌شود و برای هر خدمت مهم یک صفحهٔ جدا در نظر گرفته می‌شود، چون هر صفحه برای جستجوی مخصوص خودش در گوگل دیده می‌شود. متن، عکس و لوگو را معمولاً خود شما می‌دهید؛ اگر آماده نیست، از همین مرحله شروع کنید، چون آماده نبودن محتوا یکی از دلایل رایج طولانی شدن پروژه است.",
+          "## ۳. انتخاب روش ساخت",
+          "برای سایت معرفی، محتوایی یا فروشگاه استاندارد، وردپرس سریع‌تر و ارزان‌تر است. اگر سایت منطق خاص، پنل کاربری، اتصال به نرم‌افزار دیگر یا سرعت بسیار بالا لازم دارد، ساخت اختصاصی با React و Node.js بهتر است. این انتخاب روی قیمت و زمان اثر مستقیم دارد.",
+          "## ۴. طراحی ظاهر",
+          "اول چیدمان صفحه‌ها (وایرفریم) آماده می‌شود و بعد طرح نهایی صفحهٔ اصلی و یک صفحهٔ داخلی با رنگ‌ها و فونت برند. تا این طرح‌ها را تأیید نکنید، پیاده‌سازی شروع نمی‌شود؛ تغییر در این مرحله ارزان است و بعد از ساخت گران.",
+          "## ۵. پیاده‌سازی",
+          "صفحه‌ها ساخته می‌شوند، نمایش در موبایل درست می‌شود، فرم‌ها، دکمهٔ تماس و واتس‌اپ وصل می‌شوند و پنل مدیریت محتوا آماده می‌شود تا تیم خودتان بتواند متن و عکس را عوض کند. در سایت فروشگاهی درگاه پرداخت و روش ارسال هم در همین مرحله وصل می‌شود.",
+          "## ۶. سئوی فنی و آماده‌سازی انتشار",
+          "پیش از انتشار، عنوان و توضیح هر صفحه، آدرس‌ها، نقشهٔ سایت، سرعت بارگذاری و دادهٔ ساختاریافته بررسی می‌شود. سایت به Google Search Console و ابزار آمار وصل می‌شود تا از روز اول بدانید چند نفر سایت را دیده‌اند و چند نفر تماس گرفته‌اند. اگر سایت قبلی دارید، آدرس‌های قدیمی به آدرس جدید منتقل (ریدایرکت) می‌شوند تا رتبهٔ فعلی از دست نرود.",
+          "## ۷. تست و تحویل",
+          "سایت در موبایل و کامپیوتر و در چند مرورگر تست می‌شود، همهٔ فرم‌ها یک بار واقعاً ارسال می‌شوند و یک جلسهٔ آموزش کار با پنل برگزار می‌شود.",
+          "## ۸. انتشار و پشتیبانی",
+          "سایت روی دامنهٔ اصلی منتشر می‌شود. در ۳۰ روز اول اشکال‌ها رفع می‌شوند و بعد از آن می‌توانید پشتیبانی ماهانه بگیرید یا سایت را خودتان نگه دارید.",
+          "## خلاصهٔ مراحل",
+          "| مرحله | از شما چه لازم است | خروجی |",
+          "| جلسهٔ اول | هدف، مخاطب و بودجه | فهرست هدف‌ها و صفحه‌ها |",
+          "| نقشه و محتوا | متن، عکس و لوگو | نقشهٔ صفحه‌ها |",
+          "| روش ساخت | تصمیم دربارهٔ امکانات | وردپرس یا اختصاصی |",
+          "| طراحی ظاهر | تأیید طرح | طرح صفحهٔ اصلی و داخلی |",
+          "| پیاده‌سازی | جواب سریع به سؤال‌ها | سایت روی نسخهٔ آزمایشی |",
+          "| سئو و تست | بررسی نسخهٔ آزمایشی | سایت آمادهٔ انتشار |",
+          "| انتشار | دسترسی دامنه و هاست | سایت منتشرشده و ۳۰ روز پشتیبانی |",
+          "## طراحی سایت چقدر طول می‌کشد؟",
+          "در پارسیان آی‌تی سایت شرکتی وردپرسی معمولاً ۱۰ تا ۱۵ روز کاری و سایت اختصاصی ۲۰ تا ۵۰ روز کاری زمان می‌برد. این زمان از روزی حساب می‌شود که محتوا آماده باشد و طرح تأیید شده باشد.",
+          "اگر می‌خواهید برای سایتتان برنامهٔ زمانی و قیمت دقیق بگیریم، نوع سایت و صفحه‌های اصلی را برای ما بفرستید."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/web-development/",
+            "label": "طراحی سایت"
+          },
+          {
+            "href": "/fa/blog/website-design-cost/",
+            "label": "هزینهٔ طراحی سایت از چه چیزهایی تشکیل می‌شود؟"
+          },
+          {
+            "href": "/fa/blog/wordpress-or-custom-website/",
+            "label": "وردپرس یا سایت اختصاصی؟"
+          },
+          {
+            "href": "/fa/blog/corporate-website-checklist/",
+            "label": "چک‌لیست سایت شرکتی"
+          },
+          {
+            "href": "/fa/packages/",
+            "label": "قیمت طراحی سایت"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "مراحل طراحی سایت چیست؟",
+            "a": "جلسهٔ اول و تعیین هدف، نقشهٔ صفحه‌ها و محتوا، انتخاب روش ساخت (وردپرس یا اختصاصی)، طراحی ظاهر، پیاده‌سازی، سئوی فنی و آماده‌سازی انتشار، تست و تحویل، و در آخر انتشار و ۳۰ روز پشتیبانی."
+          },
+          {
+            "q": "طراحی سایت چقدر طول می‌کشد؟",
+            "a": "سایت شرکتی وردپرسی معمولاً ۱۰ تا ۱۵ روز کاری و سایت اختصاصی ۲۰ تا ۵۰ روز کاری، از روزی که محتوا آماده و طرح تأیید شده باشد."
+          },
+          {
+            "q": "متن و عکس سایت را چه کسی آماده می‌کند؟",
+            "a": "معمولاً خود کارفرما، چون اطلاعات دقیق کسب‌وکار را دارد. ما ساختار صفحه‌ها و عنوان‌ها را پیشنهاد می‌دهیم تا متن‌ها برای کاربر و گوگل مناسب باشند."
+          }
+        ]
+      },
+      "en": {
+        "title": "The website design process, step by step: from first call to launch",
+        "metaTitle": "Website Design Process: 8 Steps from First Call to Launch",
+        "excerpt": "A website project has clear stages: goals, sitemap and content, build approach, visual design, development, technical SEO, testing and launch. This guide explains what each stage produces and what you need to provide.",
+        "body": [
+          "If this is your first website project, knowing the stages helps you see what to expect each week and where you need to make decisions. This guide walks through the website design process in the order we work.",
+          "## 1. First call and goals",
+          "First we agree on what the site has to do: present the company, bring in calls and enquiries, sell online or take bookings. The main audience, the languages, competing sites and the budget are settled in the same call. The output is a short list of goals and main pages.",
+          "## 2. Sitemap and content",
+          "We write the list of pages and the menu order, with a separate page for each important service, because each page can rank for its own search. You usually supply the text, photos and logo. If they aren't ready, start now: missing content is one of the most common reasons a project runs late.",
+          "## 3. Choosing how to build it",
+          "For a company site, a content site or a standard store, WordPress is faster and cheaper. If the site needs custom logic, user accounts, integrations with other software or very high speed, a custom build with React and Node.js is the better fit. This choice drives both price and timeline.",
+          "## 4. Visual design",
+          "We start with page layouts (wireframes), then the final design of the home page and one inner page in your brand colours and fonts. Development starts only after you approve them: changes are cheap at this stage and expensive later.",
+          "## 5. Development",
+          "We build the pages, make them work on mobile, connect forms, call and WhatsApp buttons, and set up the content management panel so your team can change text and images. For an online store, payments and shipping are connected at this stage too.",
+          "## 6. Technical SEO and launch preparation",
+          "Before launch we check every page's title and description, the URLs, the sitemap, load speed and structured data. The site is connected to Google Search Console and analytics so you know from day one how many people visit and how many get in touch. If you have an existing site, old URLs are redirected to the new ones so you keep your current rankings.",
+          "## 7. Testing and handover",
+          "We test on mobile and desktop in several browsers, send every form once for real, and run a training session on the admin panel.",
+          "## 8. Launch and support",
+          "The site goes live on your domain. After launch you can take a monthly Care plan for updates, security and small changes, or run the site yourself.",
+          "## The stages at a glance",
+          "| Stage | What we need from you | Output |",
+          "| First call | Goals, audience and budget | List of goals and pages |",
+          "| Sitemap and content | Text, photos and logo | Page map |",
+          "| Build approach | Decisions on features | WordPress or custom |",
+          "| Visual design | Design approval | Home and inner page designs |",
+          "| Development | Quick answers to questions | Site on a staging version |",
+          "| SEO and testing | Review of the staging site | Site ready to launch |",
+          "| Launch | Domain and hosting access | Live site |",
+          "## How long does it take?",
+          "Our Launch Site package takes about 3 weeks. Larger custom sites and web apps take longer and get a timeline after the first call. Timelines start once content is ready and the design is approved.",
+          "If you'd like a timeline and quote for your site, send us the type of site and its main pages."
+        ],
+        "links": [
+          {
+            "href": "/en/services/web-development/",
+            "label": "Web development"
+          },
+          {
+            "href": "/en/blog/website-design-cost/",
+            "label": "How much does a website cost?"
+          },
+          {
+            "href": "/en/blog/wordpress-or-custom-website/",
+            "label": "WordPress or a custom website?"
+          },
+          {
+            "href": "/en/blog/corporate-website-checklist/",
+            "label": "Corporate website checklist"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Packages and prices"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "What are the steps of website design?",
+            "a": "First call and goals, sitemap and content, choosing WordPress or a custom build, visual design, development, technical SEO and launch preparation, testing and handover, then launch."
+          },
+          {
+            "q": "How long does it take to design a website?",
+            "a": "Our Launch Site package takes about 3 weeks. Larger custom sites take longer and get a timeline after the first call, counted from when content is ready and the design is approved."
+          },
+          {
+            "q": "Who writes the website content?",
+            "a": "Usually the client, because you know the business best. We propose the page structure and headings so the text works for visitors and for Google."
+          }
+        ]
+      },
+      "ar": {
+        "title": "مراحل تصميم الموقع الإلكتروني خطوة بخطوة: من الاجتماع الأول إلى الإطلاق",
+        "metaTitle": "مراحل تصميم الموقع الإلكتروني: 8 خطوات من الاجتماع الأول إلى الإطلاق",
+        "excerpt": "لمشروع الموقع مراحل واضحة: الأهداف، وخريطة الصفحات والمحتوى، وطريقة البناء، والتصميم، والتطوير، وتحسين محركات البحث التقني، والاختبار والإطلاق. يشرح هذا الدليل ما تنتجه كل مرحلة وما المطلوب منك.",
+        "body": [
+          "إذا كان هذا أول موقع تطلبه، فمعرفة المراحل تساعدك على فهم ما تنتظره كل أسبوع وأين تحتاج إلى اتخاذ قرار. يشرح هذا الدليل مراحل تصميم الموقع بالترتيب الذي نعمل به.",
+          "## 1. الاجتماع الأول وتحديد الأهداف",
+          "نتفق أولاً على ما يجب أن يحققه الموقع: تعريف الشركة، أو جلب الاتصالات وطلبات الاستشارة، أو البيع عبر الإنترنت، أو حجز المواعيد. ونحدد في الاجتماع نفسه الجمهور الرئيسي واللغات والمواقع المنافسة والميزانية. والنتيجة قائمة قصيرة بالأهداف والصفحات الرئيسية.",
+          "## 2. خريطة الصفحات والمحتوى",
+          "نكتب قائمة الصفحات وترتيب القائمة، مع صفحة مستقلة لكل خدمة مهمة، لأن كل صفحة يمكن أن تظهر في Google لبحثها الخاص. عادةً تقدّم أنت النصوص والصور والشعار، وإن لم تكن جاهزة فابدأ بها الآن، لأن تأخر المحتوى من أكثر أسباب تأخر المشاريع شيوعاً.",
+          "## 3. اختيار طريقة البناء",
+          "لموقع تعريفي أو محتوى أو متجر قياسي، يكون WordPress أسرع وأقل تكلفة. وإذا احتاج الموقع إلى منطق خاص أو حسابات مستخدمين أو ربط ببرامج أخرى أو سرعة عالية جداً، فالبناء المخصص بـ React وNode.js أنسب. ويؤثر هذا الاختيار مباشرة في السعر والمدة.",
+          "## 4. التصميم المرئي",
+          "نبدأ بتخطيط الصفحات (Wireframe)، ثم التصميم النهائي للصفحة الرئيسية وصفحة داخلية بألوان وخطوط علامتك التجارية. ولا يبدأ التطوير قبل موافقتك، لأن التعديل في هذه المرحلة رخيص وبعد البناء مكلف.",
+          "## 5. التطوير",
+          "نبني الصفحات ونضبط عرضها على الجوال، ونربط النماذج وأزرار الاتصال وواتساب، ونجهّز لوحة إدارة المحتوى ليغيّر فريقك النصوص والصور بنفسه. وفي المتجر الإلكتروني نربط الدفع والشحن في هذه المرحلة أيضاً.",
+          "## 6. تحسين محركات البحث التقني والتحضير للإطلاق",
+          "قبل الإطلاق نراجع عنوان ووصف كل صفحة، والروابط، وخريطة الموقع، وسرعة التحميل، والبيانات المنظمة. ونربط الموقع بـ Google Search Console وأداة الإحصاءات لتعرف من اليوم الأول عدد الزوار وعدد من تواصلوا معك. وإن كان لديك موقع سابق، نعيد توجيه الروابط القديمة إلى الجديدة كي لا تخسر ترتيبك الحالي.",
+          "## 7. الاختبار والتسليم",
+          "نختبر الموقع على الجوال والحاسوب وفي عدة متصفحات، ونرسل كل نموذج مرة فعلية، ونعقد جلسة تدريب على لوحة الإدارة.",
+          "## 8. الإطلاق والدعم",
+          "يُطلق الموقع على نطاقك. وبعد الإطلاق يمكنك الاشتراك في خطة دعم شهرية للتحديثات والأمان والتعديلات الصغيرة، أو إدارة الموقع بنفسك.",
+          "## المراحل باختصار",
+          "| المرحلة | المطلوب منك | النتيجة |",
+          "| الاجتماع الأول | الأهداف والجمهور والميزانية | قائمة الأهداف والصفحات |",
+          "| الخريطة والمحتوى | النصوص والصور والشعار | خريطة الصفحات |",
+          "| طريقة البناء | قرارات حول المزايا | WordPress أو بناء مخصص |",
+          "| التصميم | الموافقة على التصميم | تصميم الصفحة الرئيسية والداخلية |",
+          "| التطوير | إجابات سريعة عن الأسئلة | الموقع على نسخة تجريبية |",
+          "| SEO والاختبار | مراجعة النسخة التجريبية | موقع جاهز للإطلاق |",
+          "| الإطلاق | الوصول إلى النطاق والاستضافة | موقع منشور |",
+          "## كم يستغرق تصميم الموقع؟",
+          "تستغرق باقة Launch Site لدينا نحو 3 أسابيع. أما المواقع المخصصة الأكبر وتطبيقات الويب فتستغرق وقتاً أطول ونحدد مدتها بعد الاجتماع الأول. وتُحسب المدة من جاهزية المحتوى والموافقة على التصميم.",
+          "إذا أردت جدولاً زمنياً وعرض سعر لموقعك، أرسل لنا نوع الموقع وصفحاته الرئيسية."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/web-development/",
+            "label": "تطوير المواقع"
+          },
+          {
+            "href": "/ar/blog/website-design-cost/",
+            "label": "كم تكلفة بناء موقع إلكتروني؟"
+          },
+          {
+            "href": "/ar/blog/wordpress-or-custom-website/",
+            "label": "WordPress أم موقع مخصص؟"
+          },
+          {
+            "href": "/ar/blog/corporate-website-checklist/",
+            "label": "قائمة تحقق موقع الشركة"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "الباقات والأسعار"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "ما مراحل تصميم الموقع الإلكتروني؟",
+            "a": "الاجتماع الأول وتحديد الأهداف، وخريطة الصفحات والمحتوى، واختيار WordPress أو البناء المخصص، والتصميم، والتطوير، وتحسين محركات البحث التقني والتحضير للإطلاق، والاختبار والتسليم، ثم الإطلاق."
+          },
+          {
+            "q": "كم يستغرق تصميم الموقع؟",
+            "a": "تستغرق باقة Launch Site نحو 3 أسابيع. أما المواقع المخصصة الأكبر فتستغرق وقتاً أطول ونحدد مدتها بعد الاجتماع الأول، محسوبة من جاهزية المحتوى والموافقة على التصميم."
+          },
+          {
+            "q": "من يكتب محتوى الموقع؟",
+            "a": "عادةً العميل، لأنه يعرف نشاطه أفضل من أي أحد. ونحن نقترح بنية الصفحات والعناوين لتناسب النصوص الزوار وGoogle."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "what-seo-service-includes",
     "cover": "/blog/what-seo-service-includes.svg",
     "date": "2026-12-26",

@@ -159,3 +159,7 @@
 - /fa/services/mobile-app-development/: quick facts and a price FAQ. Cross-platform React Native app (iOS + Android, up to 10 screens, one user type, admin panel, API, store release) from 120 million Toman, 40 to 70 working days; native (Kotlin/Swift) or device-connected apps from 180 million Toman, timeline after a technical review. Meta description mentions the starting price.
 - Basis: above the custom online store (from 110 million, 40 to 80 working days), since an app needs two platforms, a backend and store release.
 - /llms.txt Persian section lists the app prices.
+
+## 2026-12-29 — «مراحل طراحی سایت» post, web-development round 2 (B-38)
+- New post `/{fa,en,ar}/blog/website-design-process/` («مراحل طراحی سایت»): 8 stages (goals, sitemap and content, WordPress vs custom, visual design, development, technical SEO and redirects, testing, launch), a stage table (what the client provides, output), timelines from existing published figures only (fa: WordPress 10–15 / custom 20–50 working days, 30-day bug fixes; en/ar: Launch Site ~3 weeks, Care plans). 3 FAQs per locale, author byline, SVG cover.
+- `/fa/services/web-development/`: new FAQ «مراحل طراحی سایت چیست؟» (FAQPage JSON-LD) and article chips (process, cost, WordPress vs custom) in fa/en/ar. Corporate page gets the process chip.
