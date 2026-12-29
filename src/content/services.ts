@@ -337,7 +337,7 @@ export const SERVICES: Service[] = [
     icon: '🛒',
     legacyIndex: -1,
     stack: ['WooCommerce', 'Next.js', 'React', 'Node.js', 'Payment gateways', '3D & AR product views'],
-    cases: ['shindokht', 'usedconex'],
+    cases: ['vega-wear', 'shindokht', 'usedconex'],
     related: [
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
@@ -1017,7 +1017,7 @@ export const SERVICES: Service[] = [
     icon: '📺',
     legacyIndex: 5,
     stack: ['Cloud CMS', 'IoT', 'MQTT', 'React', 'Android players', 'Remote control'],
-    cases: [],
+    cases: ['taxiboard'],
     related: [
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
     ],

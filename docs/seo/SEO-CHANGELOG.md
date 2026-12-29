@@ -169,3 +169,9 @@
 - Linked from the mobile app service page (case list + fa «نمونه‌ها» fact). Sitemap and llms.txt pick it up automatically.
 - Other owner-named clients (VEGA Wear, Poolback, TaxiBoard) wait for confirmation that they agreed to publication; no client personal names in the repo.
 
+## 2026-12-29 (3) — TaxiBoard and VEGA Wear case studies (B-18)
+- Owner confirmed (via coordinator, «هر دو»): clients agreed, show brand and person names. VEGA Wear names its owner, Mohammad Karimi. TaxiBoard names its founder, Masoud Kabourani. No quotes or results attributed to anyone.
+- `/{fa,en,ar}/case-studies/taxiboard/`: in-taxi smart display, built from the taxiboard.net screenshots and site.ts (remote control, campaigns, QR, coupons, contests, surveys, operator dashboard). Dashboard numbers marked as sample data. Linked from the digital signage page.
+- `/{fa,en,ar}/case-studies/vega-wear/`: WooCommerce store, from the portfolio entry. Linked from the e-commerce page.
+- Not used: the portfolio card for TaxiBoard says "fleet dispatch, 400+ vehicles, 47-second dispatch", which matches neither the screenshots nor site.ts. Asked the owner whether to correct it.
+
