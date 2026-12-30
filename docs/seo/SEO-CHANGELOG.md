@@ -175,3 +175,7 @@
 - `/{fa,en,ar}/case-studies/vega-wear/`: WooCommerce store, from the portfolio entry. Linked from the e-commerce page.
 - Portfolio card for TaxiBoard corrected (owner approved): it said "fleet dispatch, 400+ vehicles, 47-second dispatch", which matched neither the screenshots nor site.ts. Now describes the in-taxi ad screen, with no numbers.
 
+## 2026-12-29 (4) — Pullback (پول‌بک) case study (B-18)
+- `/{fa,en,ar}/case-studies/pullback/`: cashback super app for everyday payments, founded by Masoumeh Pourahmadi (owner confirmed name and role). Built from the repo screens in `public/portfoliop/pullback/`: bill hub (6+ types), pay by bill ID or barcode, bill breakdown, cashback shown before paying, top-up, traffic fines, shopping categories, wallet and invite code. Kept distinct from JibJib (price comparison across providers). No live link: the portfolio's www.pullback.com was not confirmed as the product's site. Sample data noted.
+- Linked from the mobile app page case list.
+
