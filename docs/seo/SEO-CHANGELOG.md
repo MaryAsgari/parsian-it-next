@@ -179,3 +179,7 @@
 - `/{fa,en,ar}/case-studies/pullback/`: cashback super app for everyday payments, founded by Masoumeh Pourahmadi (owner confirmed name and role). Built from the repo screens in `public/portfoliop/pullback/`: bill hub (6+ types), pay by bill ID or barcode, bill breakdown, cashback shown before paying, top-up, traffic fines, shopping categories, wallet and invite code. Kept distinct from JibJib (price comparison across providers). No live link: the portfolio's www.pullback.com was not confirmed as the product's site. Sample data noted.
 - Linked from the mobile app page case list.
 
+## 2026-12-29 (5) — «هزینهٔ طراحی اپلیکیشن» post (B-39)
+- New `/{fa,en,ar}/blog/app-development-cost/`: six cost drivers (cross-platform vs native, screens and roles, admin and backend, integrations, UI design, launch and maintenance), a price table and ways to cut cost. fa uses the approved tariff (from 120M / 180M toman, 40–70 working days); en/ar use the published MVP Sprint ($9,500, ~8 weeks). 3 FAQs per locale, SVG cover. Links to the JibJib and ItalFit case studies and the MVP post.
+- Mobile app service page gets the article chip in all three languages.
+
