@@ -36,6 +36,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-37 | P2 | Service→article chips on every service page | 3×3÷1 | done (PR #24) | — |
 | B-38 | P1 | «طراحی سایت» round 2: «مراحل طراحی سایت» post + service FAQ/chips | 4×3÷1 | done (PR) | — |
 | B-39 | P1 | «هزینهٔ طراحی اپلیکیشن» post (fa/en/ar) + chip | 4×3÷1 | done (PR) | — |
+| B-40 | P1 | «هزینهٔ طراحی سایت فروشگاهی» post (fa/en/ar) + chip | 4×3÷1 | done (PR) | — |
 | B-35 | P2 | en/ar versions of all fa-only posts | 3×3÷2 | done (PR #16–#20); llms.txt Arabic section (PR #21) | — |
 | B-31 | P1 | AEO/GEO: post summary box, TOC anchors, FAQ + FAQPage, dateModified; llms.txt Persian section | 4×3÷2 | done (PR #8) | — |
 | B-18 | P2 | Case studies: verified results + screenshots | 4×4÷3 | JibJib, TaxiBoard, VEGA Wear, Pullback done | — |

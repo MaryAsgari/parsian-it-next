@@ -183,3 +183,7 @@
 - New `/{fa,en,ar}/blog/app-development-cost/`: six cost drivers (cross-platform vs native, screens and roles, admin and backend, integrations, UI design, launch and maintenance), a price table and ways to cut cost. fa uses the approved tariff (from 120M / 180M toman, 40–70 working days); en/ar use the published MVP Sprint ($9,500, ~8 weeks). 3 FAQs per locale, SVG cover. Links to the JibJib and ItalFit case studies and the MVP post.
 - Mobile app service page gets the article chip in all three languages.
 
+## 2026-12-30 — «هزینهٔ طراحی سایت فروشگاهی» post (B-40)
+- New `/{fa,en,ar}/blog/online-store-cost/`: six cost drivers (WooCommerce vs custom, theme vs custom design, products, payments and shipping, add-ons, maintenance), a price table and cost-control tips. fa uses the published tariff from /fa/packages/ (WooCommerce 40/65M, custom 110/170M toman, with timelines and base scope); en/ar use only the published timelines and inclusions (no USD store prices exist). 3 FAQs per locale, SVG cover; links to the VEGA Wear case study and the store launch checklist.
+- E-commerce service page gets the article chip in all three languages.
+

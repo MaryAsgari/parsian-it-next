@@ -30,6 +30,207 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    "slug": "online-store-cost",
+    "cover": "/blog/online-store-cost.svg",
+    "date": "2026-12-30",
+    "faDate": "۱۴۰۵/۱۰/۰۹",
+    "copy": {
+      "fa": {
+        "title": "هزینهٔ طراحی سایت فروشگاهی در ۱۴۰۵: ووکامرس یا فروشگاه اختصاصی؟",
+        "metaTitle": "هزینهٔ طراحی سایت فروشگاهی ۱۴۰۵؛ قیمت ووکامرس و فروشگاه اختصاصی",
+        "excerpt": "قیمت طراحی سایت فروشگاهی به روش ساخت (ووکامرس یا اختصاصی)، طراحی قالب، تعداد محصول، درگاه پرداخت، روش ارسال و امکانات اضافه بستگی دارد. این راهنما هر عامل را توضیح می‌دهد و تعرفهٔ دی ۱۴۰۵ پارسیان آی‌تی را نشان می‌دهد.",
+        "body": [
+          "قیمت‌هایی که برای فروشگاه اینترنتی می‌گیرید، معمولاً با هم خیلی فرق دارند. بیشتر این فاصله از این می‌آید که هر پیشنهاد چه چیزهایی را شامل می‌شود: قالب آماده یا طراحی اختصاصی، ورود محصول، درگاه، ارسال و پنل مدیریت. این راهنما اجزای قیمت را توضیح می‌دهد تا پیشنهادها را درست مقایسه کنید.",
+          "## ۱. ووکامرس یا فروشگاه اختصاصی",
+          "ووکامرس افزونهٔ فروشگاهی وردپرس است و برای بیشتر فروشگاه‌های استاندارد کافی، سریع و ارزان‌تر است. فروشگاه اختصاصی با React، Next.js و Node.js وقتی بهتر است که منطق خاص قیمت‌گذاری و موجودی، تعداد زیاد محصول و بازدید، یا اتصال به انبار و حسابداری لازم باشد.",
+          "## ۲. قالب آماده یا طراحی اختصاصی",
+          "قالب آماده ارزان‌تر و سریع‌تر است. طراحی اختصاصی هویت برند را بهتر نشان می‌دهد و برای برندهایی که ظاهر محصول در فروششان مهم است، مثل پوشاک، ارزشش را دارد.",
+          "## ۳. محصول‌ها و دسته‌بندی‌ها",
+          "ورود هر محصول یعنی عکس، توضیح، قیمت، ویژگی‌ها مثل رنگ و سایز، و موجودی. اگر صدها محصول دارید، ورود گروهی با فایل اکسل یا اتصال به نرم‌افزار انبار را از اول در نظر بگیرید.",
+          "## ۴. پرداخت و ارسال",
+          "هر درگاه پرداخت و هر روش ارسال کار جداگانه دارد. فروشگاهی که فقط یک درگاه و ارسال استاندارد دارد ساده‌تر از فروشگاهی است که چند درگاه، پرداخت اقساطی یا محاسبهٔ هزینهٔ ارسال بر اساس وزن و شهر می‌خواهد.",
+          "## ۵. امکانات اضافه",
+          "کد تخفیف، باشگاه مشتریان، فیلتر پیشرفته، زبان دوم، اتصال به CRM، و ابزارهایی مثل پرو مجازی لباس یا نمایش سه‌بعدی محصول قیمت را بالا می‌برند، ولی بعضی‌شان مستقیم روی فروش اثر دارند.",
+          "## ۶. پشتیبانی و نگهداری",
+          "فروشگاه باید به‌روز، امن و همیشه در دسترس بماند. هزینهٔ ماهانهٔ پشتیبانی را از روز اول در بودجه بگذارید.",
+          "## تعرفهٔ پایهٔ پارسیان آی‌تی (دی ۱۴۰۵)",
+          "| روش ساخت | قیمت پایه | زمان |",
+          "| ووکامرس با قالب آماده | ۴۰ میلیون تومان | ۱۵ تا ۲۵ روز |",
+          "| ووکامرس با قالب اختصاصی | ۶۵ میلیون تومان | ۴۰ تا ۶۰ روز |",
+          "| اختصاصی با رابط آماده و بک‌اند | ۱۱۰ میلیون تومان | ۴۰ تا ۶۰ روز |",
+          "| اختصاصی با طراحی اختصاصی و بک‌اند | ۱۷۰ میلیون تومان | ۶۰ تا ۸۰ روز |",
+          "قیمت پایهٔ ووکامرس صفحه‌های استاندارد فروشگاه و حساب کاربری، یک درگاه پرداخت، روش‌های ارسال استاندارد و ورود ۲۰ محصول را دارد. قیمت پایهٔ فروشگاه اختصاصی مدیریت محصول، موجودی و سفارش، سبد خرید و خرید مهمان، یک درگاه، جست‌وجو و فیلتر، کد تخفیف و ورود ۲۰ محصول را دارد. جزئیات و امکانات اضافه در صفحهٔ تعرفه‌ها آمده است.",
+          "## چطور هزینه را کنترل کنیم؟",
+          "- با ووکامرس و قالب آماده شروع کنید، مگر اینکه نیاز مشخصی به ساخت اختصاصی دارید.",
+          "- امکانات را به «برای شروع لازم» و «بعد از اولین فروش‌ها» تقسیم کنید.",
+          "- عکس و توضیح محصول‌ها را خودتان آماده کنید.",
+          "- یک درگاه و ارسال استاندارد را اول راه بیندازید و بعد گسترش دهید.",
+          "اگر می‌خواهید برای فروشگاه خودتان قیمت دقیق بگیرید، تعداد محصول، روش ارسال و امکانات لازم را برای ما بفرستید."
+        ],
+        "links": [
+          {
+            "href": "/fa/services/ecommerce-website-development/",
+            "label": "طراحی سایت فروشگاهی"
+          },
+          {
+            "href": "/fa/packages/",
+            "label": "تعرفهٔ طراحی سایت"
+          },
+          {
+            "href": "/fa/blog/online-store-launch-checklist/",
+            "label": "چک‌لیست راه‌اندازی فروشگاه اینترنتی"
+          },
+          {
+            "href": "/fa/case-studies/vega-wear/",
+            "label": "نمونه‌کار فروشگاه VEGA Wear"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "هزینهٔ طراحی سایت فروشگاهی چقدر است؟",
+            "a": "در تعرفهٔ دی ۱۴۰۵ پارسیان آی‌تی، فروشگاه ووکامرس با قالب آماده از ۴۰ میلیون تومان (۱۵ تا ۲۵ روز) و با قالب اختصاصی ۶۵ میلیون تومان است. فروشگاه اختصاصی از ۱۱۰ تا ۱۷۰ میلیون تومان و ۴۰ تا ۸۰ روز زمان می‌برد."
+          },
+          {
+            "q": "ووکامرس بهتر است یا فروشگاه اختصاصی؟",
+            "a": "برای بیشتر فروشگاه‌های استاندارد ووکامرس کافی و ارزان‌تر است. فروشگاه اختصاصی وقتی لازم است که منطق خاص قیمت و موجودی، محصول و بازدید زیاد یا اتصال به انبار و حسابداری داشته باشید."
+          },
+          {
+            "q": "در قیمت پایهٔ فروشگاه چه چیزی هست؟",
+            "a": "در ووکامرس: صفحه‌های استاندارد فروشگاه و حساب کاربری، یک درگاه پرداخت، ارسال استاندارد و ورود ۲۰ محصول. در اختصاصی: مدیریت محصول، موجودی و سفارش، سبد خرید، خرید مهمان، یک درگاه، جست‌وجو و فیلتر، کد تخفیف و ورود ۲۰ محصول."
+          }
+        ]
+      },
+      "en": {
+        "title": "How much does an online store cost? WooCommerce vs a custom store",
+        "metaTitle": "How Much Does an Online Store Cost? WooCommerce vs Custom",
+        "excerpt": "An online store's price depends on the platform (WooCommerce or custom), the design, the number of products, payments and shipping, and add-ons. This guide explains each factor and typical timelines.",
+        "body": [
+          "Quotes for an online store often differ a lot. Most of the gap comes from what each quote includes: a ready theme or a custom design, product entry, payments, shipping and the admin panel. This guide explains the parts of the price so you can compare proposals properly.",
+          "## 1. WooCommerce or a custom store",
+          "WooCommerce is WordPress's store plugin. For most standard stores it is enough, faster and cheaper. A custom store built with React, Next.js and Node.js is better when you need custom pricing or stock logic, large catalogues and traffic, or integration with warehouse and accounting software.",
+          "## 2. Ready theme or custom design",
+          "A ready theme is cheaper and faster. A custom design shows your brand better and pays off where looks sell the product, such as fashion.",
+          "## 3. Products and categories",
+          "Each product needs photos, a description, a price, attributes such as colour and size, and stock. If you have hundreds of products, plan for bulk import from a spreadsheet or a link to your inventory system from the start.",
+          "## 4. Payments and shipping",
+          "Each payment provider and shipping method is separate work. A store with one payment gateway and standard shipping is simpler than one with several gateways, instalments or shipping rates by weight and region.",
+          "## 5. Add-ons",
+          "Discount codes, loyalty programmes, advanced filters, a second language, CRM integration and tools such as virtual try-on or 3D product views raise the price, but some of them have a direct effect on sales.",
+          "## 6. Support and maintenance",
+          "A store has to stay updated, secure and online. Budget for monthly care from day one.",
+          "## Typical timelines",
+          "| Build | Timeline |",
+          "| WooCommerce with a ready theme | 3 to 5 weeks |",
+          "| WooCommerce with a custom design | 2 to 3 months |",
+          "| Custom store | 2 to 4 months |",
+          "Every store includes store pages, customer accounts, one payment gateway, standard shipping and your first 20 products. We give a fixed quote after a free call.",
+          "## How to keep the cost under control",
+          "- Start with WooCommerce and a ready theme unless you have a specific reason to go custom.",
+          "- Split features into needed for launch and after the first sales.",
+          "- Prepare product photos and descriptions yourself.",
+          "- Launch with one gateway and standard shipping, then expand.",
+          "If you'd like a quote for your store, send us the number of products, how you ship and the features you need."
+        ],
+        "links": [
+          {
+            "href": "/en/services/ecommerce-website-development/",
+            "label": "E-commerce development"
+          },
+          {
+            "href": "/en/blog/online-store-launch-checklist/",
+            "label": "Online store launch checklist"
+          },
+          {
+            "href": "/en/case-studies/vega-wear/",
+            "label": "VEGA Wear case study"
+          },
+          {
+            "href": "/en/packages/",
+            "label": "Packages and prices"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "How much does an online store cost?",
+            "a": "It depends on the platform, design, products, payments, shipping and add-ons. WooCommerce with a ready theme takes 3 to 5 weeks, with a custom design 2 to 3 months, and a custom store 2 to 4 months. We give a fixed quote after a free call."
+          },
+          {
+            "q": "Should I use WooCommerce or build a custom store?",
+            "a": "WooCommerce is enough and cheaper for most standard stores. A custom store makes sense for custom pricing or stock logic, large catalogues and traffic, or integration with warehouse and accounting software."
+          },
+          {
+            "q": "What does a basic store include?",
+            "a": "Store pages, customer accounts, one payment gateway, standard shipping and your first 20 products."
+          }
+        ]
+      },
+      "ar": {
+        "title": "كم تكلفة إنشاء متجر إلكتروني؟ WooCommerce أم متجر مخصص",
+        "metaTitle": "كم تكلفة إنشاء متجر إلكتروني؟ WooCommerce أم متجر مخصص",
+        "excerpt": "يعتمد سعر المتجر الإلكتروني على المنصة (WooCommerce أو مخصص)، والتصميم، وعدد المنتجات، والدفع والشحن، والإضافات. يشرح هذا الدليل كل عامل والمدد المعتادة.",
+        "body": [
+          "كثيراً ما تختلف عروض أسعار المتجر الإلكتروني اختلافاً كبيراً. ومعظم الفرق يأتي مما يشمله كل عرض: قالب جاهز أو تصميم مخصص، وإدخال المنتجات، والدفع، والشحن، ولوحة الإدارة. يشرح هذا الدليل مكونات السعر لتقارن العروض بشكل صحيح.",
+          "## 1. WooCommerce أم متجر مخصص",
+          "WooCommerce إضافة المتاجر في WordPress، وهو يكفي لمعظم المتاجر القياسية وأسرع وأقل تكلفة. أما المتجر المخصص المبني بـ React وNext.js وNode.js فأفضل عندما تحتاج إلى منطق خاص للتسعير أو المخزون، أو كتالوج كبير وزيارات كثيرة، أو ربط ببرامج المستودعات والمحاسبة.",
+          "## 2. قالب جاهز أم تصميم مخصص",
+          "القالب الجاهز أرخص وأسرع. والتصميم المخصص يُظهر علامتك بشكل أفضل ويستحق تكلفته حيث يبيع المظهر المنتج، كما في الملابس.",
+          "## 3. المنتجات والأقسام",
+          "كل منتج يحتاج إلى صور ووصف وسعر وخصائص مثل اللون والمقاس، وإلى مخزون. وإن كانت لديك مئات المنتجات فخطط من البداية للاستيراد الجماعي من جدول بيانات أو للربط بنظام المخزون.",
+          "## 4. الدفع والشحن",
+          "كل بوابة دفع وكل طريقة شحن عمل مستقل. والمتجر الذي فيه بوابة واحدة وشحن قياسي أبسط من متجر فيه عدة بوابات أو تقسيط أو أسعار شحن حسب الوزن والمنطقة.",
+          "## 5. الإضافات",
+          "أكواد الخصم، وبرامج الولاء، والفلاتر المتقدمة، واللغة الثانية، والربط بـ CRM، وأدوات مثل القياس الافتراضي أو العرض ثلاثي الأبعاد ترفع السعر، لكن بعضها يؤثر مباشرة في المبيعات.",
+          "## 6. الدعم والصيانة",
+          "يجب أن يبقى المتجر محدّثاً وآمناً ومتاحاً دائماً، فخصّص ميزانية للدعم الشهري من اليوم الأول.",
+          "## المدد المعتادة",
+          "| طريقة البناء | المدة |",
+          "| WooCommerce بقالب جاهز | من 3 إلى 5 أسابيع |",
+          "| WooCommerce بتصميم مخصص | من شهرين إلى ثلاثة |",
+          "| متجر مخصص | من شهرين إلى أربعة |",
+          "يشمل كل متجر صفحات المتجر وحسابات العملاء وبوابة دفع واحدة وشحناً قياسياً وأول 20 منتجاً. ونقدم عرض سعر ثابتاً بعد مكالمة مجانية.",
+          "## كيف تتحكم في التكلفة",
+          "- ابدأ بـ WooCommerce وقالب جاهز ما لم يكن لديك سبب واضح للبناء المخصص.",
+          "- قسّم المزايا إلى ضروري للإطلاق وما بعد أولى المبيعات.",
+          "- جهّز صور المنتجات وأوصافها بنفسك.",
+          "- أطلق ببوابة واحدة وشحن قياسي ثم توسّع.",
+          "إذا أردت عرض سعر لمتجرك، أرسل لنا عدد المنتجات وطريقة الشحن والمزايا التي تحتاجها."
+        ],
+        "links": [
+          {
+            "href": "/ar/services/ecommerce-website-development/",
+            "label": "تطوير المتاجر الإلكترونية"
+          },
+          {
+            "href": "/ar/blog/online-store-launch-checklist/",
+            "label": "قائمة إطلاق المتجر الإلكتروني"
+          },
+          {
+            "href": "/ar/case-studies/vega-wear/",
+            "label": "دراسة حالة VEGA Wear"
+          },
+          {
+            "href": "/ar/packages/",
+            "label": "الباقات والأسعار"
+          }
+        ],
+        "faqs": [
+          {
+            "q": "كم تكلفة إنشاء متجر إلكتروني؟",
+            "a": "يعتمد ذلك على المنصة والتصميم والمنتجات والدفع والشحن والإضافات. يستغرق WooCommerce بقالب جاهز من 3 إلى 5 أسابيع، وبتصميم مخصص من شهرين إلى ثلاثة، والمتجر المخصص من شهرين إلى أربعة. ونقدم عرض سعر ثابتاً بعد مكالمة مجانية."
+          },
+          {
+            "q": "هل أستخدم WooCommerce أم أبني متجراً مخصصاً؟",
+            "a": "WooCommerce يكفي وأرخص لمعظم المتاجر القياسية. والمتجر المخصص منطقي لمنطق تسعير أو مخزون خاص، أو كتالوج كبير وزيارات كثيرة، أو ربط ببرامج المستودعات والمحاسبة."
+          },
+          {
+            "q": "ماذا يشمل المتجر الأساسي؟",
+            "a": "صفحات المتجر وحسابات العملاء وبوابة دفع واحدة وشحناً قياسياً وأول 20 منتجاً."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "app-development-cost",
     "cover": "/blog/app-development-cost.svg",
     "date": "2026-12-29",
