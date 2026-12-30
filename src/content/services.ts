@@ -690,7 +690,7 @@ export const SERVICES: Service[] = [
     icon: '📱',
     legacyIndex: 1,
     stack: ['React Native', 'Kotlin', 'Swift', 'Flutter', 'Bluetooth LE', 'Firebase'],
-    cases: ['jibjib', 'italfit', 'hel3y', 'avaedugroup'],
+    cases: ['jibjib', 'pullback', 'italfit', 'hel3y', 'avaedugroup'],
     related: [
       { href: '/fa/blog/app-development-cost/', label: { fa: 'هزینهٔ طراحی اپلیکیشن', en: 'What an app costs', ar: 'تكلفة تطوير التطبيق' } },
       { href: '/fa/services/custom-software-development/', label: { fa: 'طراحی نرم‌افزار اختصاصی', en: 'Custom software development', ar: 'تطوير البرمجيات المخصصة' } },
