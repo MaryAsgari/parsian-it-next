@@ -339,6 +339,7 @@ export const SERVICES: Service[] = [
     stack: ['WooCommerce', 'Next.js', 'React', 'Node.js', 'Payment gateways', '3D & AR product views'],
     cases: ['vega-wear', 'shindokht', 'usedconex'],
     related: [
+      { href: '/fa/blog/online-store-cost/', label: { fa: 'هزینهٔ طراحی سایت فروشگاهی', en: 'What an online store costs', ar: 'تكلفة المتجر الإلكتروني' } },
       { href: '/fa/packages/', label: { fa: 'قیمت طراحی سایت', en: 'Packages and prices', ar: 'الباقات والأسعار' } },
       { href: '/fa/services/multilingual-website-design/', label: { fa: 'طراحی سایت چندزبانه', en: 'Multilingual website design', ar: 'تصميم المواقع متعددة اللغات' } },
       { href: '/fa/blog/online-store-launch-checklist/', label: { fa: 'چک‌لیست راه‌اندازی فروشگاه اینترنتی', en: 'Store launch checklist', ar: 'قائمة إطلاق المتجر' } },
