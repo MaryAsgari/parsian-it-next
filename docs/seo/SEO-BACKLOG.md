@@ -28,7 +28,7 @@ Scoring: Impact (1–5) × Confidence (1–5) ÷ Effort (1–5). Status: todo / 
 | B-27 | P2 | GEO: comparison tables in posts | 3×3÷2 | done for 2 posts (PR #13) | — |
 | B-28 | P1 | GEO/AIO: identical NAP/names across listings; Balad in sameAs | 4×3÷1 | Balad in sameAs (PR #15); addresses on site + JSON-LD (PR #26); Qom building number open | Qom number |
 | B-29 | P2 | Measure AI referrals in GA4 + monthly prompt check | 3×4÷1 | steps + log template written (PR #25); owner sets up the GA4 channel group | GA4 access |
-| B-30 | P2 | SXO: query-intent vs landing page review | 3×4÷2 | todo | GSC access |
+| B-30 | P2 | SXO: query-intent vs landing page review | 3×4÷2 | done (PR, SXO-REVIEW.md); recheck 2027-01-23 | — |
 | B-32 | P1 | New page: طراحی سایت پزشکی و کلینیک (real prices) | 4×3÷2 | done (PR #13) | — |
 | B-33 | P2 | Medical cluster post + chip | 3×3÷2 | done (PR #15) | — |
 | B-34 | P2 | Corporate cluster post (fa/en/ar) + chip | 3×3÷2 | done (PR #22) | — |

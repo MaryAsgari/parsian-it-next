@@ -187,3 +187,9 @@
 - New `/{fa,en,ar}/blog/online-store-cost/`: six cost drivers (WooCommerce vs custom, theme vs custom design, products, payments and shipping, add-ons, maintenance), a price table and cost-control tips. fa uses the published tariff from /fa/packages/ (WooCommerce 40/65M, custom 110/170M toman, with timelines and base scope); en/ar use only the published timelines and inclusions (no USD store prices exist). 3 FAQs per locale, SVG cover; links to the VEGA Wear case study and the store launch checklist.
 - E-commerce service page gets the article chip in all three languages.
 
+## 2026-12-31 — SXO review from Search Console (B-30)
+- Query-to-page review in `docs/seo/SXO-REVIEW.md` (GSC, 28 days to 12-29). All main queries land on the right page; the gaps were wording.
+- `/fa/services/mobile-app-development/`: title, description and H1 now say «آیفون (iOS)» (queries «طراحی اپلیکیشن آیفون/ios»), plus an iPhone FAQ.
+- `/ar/services/mobile-app-development/`: H1 says "شركة تطوير وبرمجة تطبيقات الجوال" (company-intent queries), plus a "how to choose an app company" FAQ.
+- `/ar/services/ai-agent-development/`: title and H1 use the singular "وكيل ذكاء اصطناعي" and name customer service, plus a 24/7 customer-service FAQ.
+
