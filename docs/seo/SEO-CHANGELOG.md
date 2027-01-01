@@ -193,3 +193,7 @@
 - `/ar/services/mobile-app-development/`: H1 says "شركة تطوير وبرمجة تطبيقات الجوال" (company-intent queries), plus a "how to choose an app company" FAQ.
 - `/ar/services/ai-agent-development/`: title and H1 use the singular "وكيل ذكاء اصطناعي" and name customer service, plus a 24/7 customer-service FAQ.
 
+## 2027-01-01 — English plugin titles (SXO follow-up)
+- GSC showed English WooCommerce plugin searches ("woocommerce product finder plugin", "product recommendation quiz woocommerce", "woocommerce build a box", "pizza builder") landing on plugin pages at positions 60–75. Titles longer than 60 characters were being cut at the " | ", and some had weak wording.
+- New English titles (via `dict.en.json`, all ≤ 60 characters so the full title shows): Product Finder Quiz for WooCommerce; Build a Box for WooCommerce; Pizza Builder; Virtual Hair Colour Try-On; AI Sofa Upholstery Studio for WooCommerce. Platform named only where the catalog says WooCommerce.
+
